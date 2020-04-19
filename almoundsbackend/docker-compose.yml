@@ -1,0 +1,28 @@
+version: '3.7'
+
+services:
+   backend:
+     build:
+        context: .
+        dockerfile: Dockerfile
+     command: python runner.py run -h 0.0.0.0
+     env_file:
+      - ./.env.dev
+     environment:
+             DATABASE_URL: db://postgres:developer@db:5234/almound_development
+     ports:
+       - 2020:5000
+     volumes:
+       - '.:/user/src/app'
+     depends_on:
+       - db
+     container_name: backend
+   db:
+      build:
+       context: ./db
+       dockerfile: Dockerfile
+      ports:
+       - '5432:5432'
+      restart: on-failure
+      container_name: almounds_db
+
