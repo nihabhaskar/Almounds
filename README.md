@@ -4,7 +4,7 @@ The Almond Aficionados present Almounds
 
 To get started with the application start by doing: 
 ```
-cd almoundbackend
+cd almoundsbackend
 docker-compose up --build -d 
 ```
 
@@ -14,7 +14,7 @@ Then you will need the expo application on your mobile device before going to th
 
 Then to get the front-end started do:
 ```
-cd almoundfrontend
+cd almoundsfrontend
 ```
 You may have to go into the docker-compose.yml file and change your REACT_NATIVE_PACKAGER_HOSTNAME to whatver the first result is when you run the command: ``hostname -I``. Once that is done run the command:
 ```
