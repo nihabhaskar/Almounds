@@ -5,6 +5,7 @@ The Almond Aficionados present Almounds
 To get started with the application start by doing: 
 ```
 cd almoundsbackend
+chmod u+x entrypoint.sh
 docker-compose up --build -d 
 ```
 
@@ -16,7 +17,7 @@ Then to get the front-end started do:
 ```
 cd almoundsfrontend
 ```
-You may have to go into the docker-compose.yml file and change your REACT_NATIVE_PACKAGER_HOSTNAME to whatver the first result is when you run the command: ``hostname -I``. Once that is done run the command:
+You may have to go into the docker-compose.yml file and change your REACT_NATIVE_PACKAGER_HOSTNAME to whatver the first result is when you run the command: ``hostname -I`` if you are on windows or linux and run the command: ``ipconfig getifaddr en0`` if you are on Mac. Once that is done run the command:
 ```
 docker-compose up --build
 ```
