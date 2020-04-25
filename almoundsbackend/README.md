@@ -10,6 +10,7 @@
   - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for **models**
   - EveryWordIsCapitalized for class names
   - Class headers (below class name)
+    ```
     """
     Represents a user in the database with relevant attributes
     Fields:
@@ -22,6 +23,7 @@
     language --> User's language preference for the application.
     @author sravyabalasa
     """
+    ```
 
 ## Database Layer: Models - Queries
    - snake_case for function names
@@ -31,6 +33,7 @@
    - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/queries/#inserting-records) documentation for **queries, filter_by**
       - Ex: `User.query.filter_by...`
    - Function headers (below function name)
+      ```
       """
       Returns the student's checkoff score in this suite\n
       Params:\n
@@ -38,6 +41,7 @@
       Return:\n
       Student's score in the checkoff suite\n
       """
+      ```
     
     
 ## API layer
