@@ -1,13 +1,12 @@
 # Backend
 
 
-  - docker exec -it almounds_db psql -U postgres
+- docker exec -it almounds_db psql -U postgres
 
 - Models
   - SQLAlchemy documentation/guidelines
-  - classes - first letter in every word is capitalized
-  - comments
-  
+  - EveryWordIsCapitalized for class names
+  - Class headers (below class name)
     ```
     """
     Represents a user in the database with relevant attributes
@@ -28,6 +27,7 @@
     - Must annotate your return types! 
       - Returning the same type: `from __future__ import annotations`
       - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc. 
+    - Function headers (below function name)
     ```
     """
     Returns the student's checkoff score in this suite\n
@@ -39,4 +39,5 @@
     ```
     
 - API syntax
+    - TBD
     
