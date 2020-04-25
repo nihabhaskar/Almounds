@@ -4,11 +4,10 @@
 ## Important links
   - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/) for models, queries, filters. You. Name. It.
 
-## Models
+## Database Layer: Models
   - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for models
   - EveryWordIsCapitalized for class names
   - Class headers (below class name)
-    ```
     """
     Represents a user in the database with relevant attributes
     Fields:
@@ -21,17 +20,15 @@
     language --> User's language preference for the application.
     @author sravyabalasa
     """
-    ```
-    
-## Models - Queries
-    - snake_case for function names
-    - Must annotate your return types! 
+
+## Database Layer: Models - Queries
+   - snake_case for function names
+   - Must annotate your return types! 
       - Returning an object from the same class: `from __future__ import annotations`
       - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc.
-    - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/queries/#inserting-records) documentation for queries, filter_by
+   - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/queries/#inserting-records) documentation for queries, filter_by
       - Ex: `User.query.filter_by...`
-    - Function headers (below function name)
-      ```
+   - Function headers (below function name)
       """
       Returns the student's checkoff score in this suite\n
       Params:\n
@@ -39,8 +36,8 @@
       Return:\n
       Student's score in the checkoff suite\n
       """
-      ```
     
-- API syntax
+    
+## API layer
     - TBD
     
