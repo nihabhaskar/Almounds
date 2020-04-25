@@ -1,9 +1,7 @@
-# Backend
-
-
+# Almounds Backend
 - docker exec -it almounds_db psql -U postgres
 
-- Models
+## Models
   - SQLAlchemy documentation/guidelines
   - EveryWordIsCapitalized for class names
   - Class headers (below class name)
@@ -22,10 +20,10 @@
     """
     ```
     
-- Models - Queries
+## Models - Queries
     - snake_case for function names
     - Must annotate your return types! 
-      - Returning the same type: `from __future__ import annotations`
+      - Returning an object from the same class: `from __future__ import annotations`
       - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc. 
     - Function headers (below function name)
     ```
