@@ -27,7 +27,7 @@
     - snake_case for function names
     - Must annotate your return types! 
       - Returning the same type: `from __future__ import annotations`
-      - Refer to (typing)[!https://docs.python.org/3/library/typing.html] for annotating Optional, List, Dict, etc. 
+      - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc. 
     ```
     """
     Returns the student's checkoff score in this suite\n
