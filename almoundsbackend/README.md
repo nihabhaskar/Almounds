@@ -1,5 +1,6 @@
 # Almounds Backend
-- docker exec -it almounds_db psql -U postgres
+
+Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and utilizing Flask SQLAlchemy. Read below for **style guidelines**, **documentation**, and the description of different layers of the backend.
 
 ## Important Links
   - [Python3 Documentation](https://docs.python.org/3/)
@@ -43,8 +44,10 @@
       Student's score in the checkoff suite\n
       """
       ```
-    
-    
+      
+## Accessing the Database in Docker
+  - `docker exec -it almounds_db psql -U postgres` to enter a postgres shell
+
 ## API layer
     - TBD
     
