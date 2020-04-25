@@ -8,7 +8,7 @@
   - [HTTP Status Codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
 
 ## Database Layer: Models
-  - Refer to[Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for **models**
+  - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for **models**
   - EveryWordIsCapitalized for class names
   - Class headers (below class name)
     ```
