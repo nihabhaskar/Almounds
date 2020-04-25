@@ -2,6 +2,7 @@
 - docker exec -it almounds_db psql -U postgres
 
 ## Important Links
+  - [Python3 Documentation](https://docs.python.org/3/)
   - [Flask Documentation](https://flask.palletsprojects.com/en/1.1.x/)
   - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/) for models, queries, filters. You. Name. It.
   - [HTTP Status Codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
