@@ -1,8 +1,11 @@
 # Almounds Backend
 - docker exec -it almounds_db psql -U postgres
 
+## Important links
+  - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/) for models, queries, filters. You. Name. It.
+
 ## Models
-  - SQLAlchemy documentation/guidelines
+  - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for models
   - EveryWordIsCapitalized for class names
   - Class headers (below class name)
     ```
@@ -24,17 +27,19 @@
     - snake_case for function names
     - Must annotate your return types! 
       - Returning an object from the same class: `from __future__ import annotations`
-      - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc. 
+      - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc.
+    - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/queries/#inserting-records) documentation for queries, filter_by
+      - Ex: `User.query.filter_by...`
     - Function headers (below function name)
-    ```
-    """
-    Returns the student's checkoff score in this suite\n
-    Params:\n
-    student_id --> student to find checkoff for\n
-    Return:\n
-    Student's score in the checkoff suite\n
-    """
-    ```
+      ```
+      """
+      Returns the student's checkoff score in this suite\n
+      Params:\n
+      student_id --> student to find checkoff for\n
+      Return:\n
+      Student's score in the checkoff suite\n
+      """
+      ```
     
 - API syntax
     - TBD
