@@ -1,3 +1,5 @@
+# Front End README - Structure, Style, and React Tips
+
 File Structures
   - There are 3 main folders where content will go:
     - Full Page Displays will go in the "Routes" folder.
