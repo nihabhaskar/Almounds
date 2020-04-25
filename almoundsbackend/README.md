@@ -12,7 +12,7 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
   - Located under `database` folder
     - snake_case for file names like `user.py`
   - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for **models**
-  - EveryWordIsCapitalized for class names
+  - EveryWordIsCapitalized for class names like `class User(db.Model)`
   - Class headers (below class name)
     ```
     """
@@ -31,7 +31,7 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
    
    - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/queries/#inserting-records) documentation for **queries, filter_by**
       - Ex: `User.query.filter_by...`
-   - snake_case for function names
+   - snake_case for function names like `def find_all_users_for...`
    - Must annotate your return types! 
       - Returning an object from the same class: `from __future__ import annotations`
       - Refer to [typing](https://docs.python.org/3/library/typing.html) for annotating Optional, List, Dict, etc.
