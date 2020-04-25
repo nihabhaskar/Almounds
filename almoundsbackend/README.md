@@ -8,7 +8,9 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
   - [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/) for models, queries, filters. You. Name. It.
   - [HTTP Status Codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-## Database Layer: Models
+## Database Layer: Models + Queries
+  - Located under `database` folder
+    - snake_case for file names like `user.py`
   - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/models/) documentation for **models**
   - EveryWordIsCapitalized for class names
   - Class headers (below class name)
@@ -26,8 +28,7 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
     @author sravyabalasa
     """
     ```
-
-## Database Layer: Models - Queries
+   
    - Refer to [Flask SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/2.x/queries/#inserting-records) documentation for **queries, filter_by**
       - Ex: `User.query.filter_by...`
    - snake_case for function names
