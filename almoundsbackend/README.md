@@ -9,6 +9,7 @@
   - comments
   
     ```
+    """
     Represents a user in the database with relevant attributes
     Fields:
     id --> User ID. Unique to every user.
@@ -19,11 +20,15 @@
     role --> User's role in the application.
     language --> User's language preference for the application.
     @author sravyabalasa
+    """
     ```
     
 - Models - Queries
-    - snake case
-    - type annotations (optional, none, etc.)
+    - snake_case for function names
+    - Must annotate your return types! 
+      - Returning the same type: `from __future__ import annotations`
+      - Refer to (typing)[!https://docs.python.org/3/library/typing.html] for annotating Optional, List, Dict, etc. 
+    ```
     """
     Returns the student's checkoff score in this suite\n
     Params:\n
@@ -31,6 +36,7 @@
     Return:\n
     Student's score in the checkoff suite\n
     """
+    ```
     
 - API syntax
     
