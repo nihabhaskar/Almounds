@@ -1,5 +1,6 @@
 from almoundsbackend.src.setup import db
 from typing import Dict, Optional
+from enum import Enum
 
 '''
 NOTES:
@@ -7,6 +8,10 @@ NOTES:
 - What is the best way to to store the logged_in information and stuffs
 - What is the best way to do roles??
 '''
+
+class LangType(Enum):
+    english = "english"
+    spanish = "spanish"
 
 class User(db.Model):
     """
@@ -16,7 +21,6 @@ class User(db.Model):
     username --> User's username. Unique, primary key.\n
     first_name --> User's first name.\n
     last_name --> User's last name.\n
-    phone_number --> User's phone number.\n
     role --> User's role in the application.\n
     language --> User's language preference for the application.\n
     @author sravyabalasa
@@ -26,7 +30,7 @@ class User(db.Model):
     username = db.Column(db.String, unique=True, nullable=False)
     first_name = db.Column(db.String, nullable=False)
     last_name = db.Column(db.String, nullable=False)
-    language = db.Column(db.String, nullable=False)
+    language = db.Column(db.Enum(LangType), nullable=False)
     admin = db.Column(db.Boolean, nullable=False, default=False)
     escort = db.Column(db.Boolean, nullable=False, default=False)
     scaler = db.Column(db.Boolean, nullable=False, default=False)
