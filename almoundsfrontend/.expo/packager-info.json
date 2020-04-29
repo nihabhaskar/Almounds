@@ -2,9 +2,9 @@
   "devToolsPort": 19002,
   "expoServerPort": 19000,
   "packagerPort": 19001,
-  "packagerPid": 45,
+  "packagerPid": 39,
   "expoServerNgrokUrl": "https://rn-cuz.anonymous.app.exp.direct",
   "packagerNgrokUrl": "https://packager.rn-cuz.anonymous.app.exp.direct",
-  "ngrokPid": 88,
+  "ngrokPid": 64,
   "webpackServerPort": null
 }
