@@ -76,9 +76,6 @@ class User(db.Model):
     def find_user(username: str) -> Optional[User]:
         return User.query.filter_by(username=username).first()
 
-    def get_language_for_user(self):
-        return self.language
-
     def update_user(self, username:str, first_name:str, last_name:str, password: str,
                     language:str, admin:bool, escort:bool, scaler:bool) -> None:
         '''
@@ -101,7 +98,7 @@ class User(db.Model):
     
     def reset_password(self, password:str) -> None:
         '''
-        Currently unhashed???
+        need to do hashing things
         '''
         self.password = password
         self.save()
