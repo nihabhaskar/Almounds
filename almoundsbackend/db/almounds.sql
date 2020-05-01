@@ -1,5 +1,5 @@
 CREATE TABLE "USER" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"username" VARCHAR(255) NOT NULL UNIQUE,
 	"password" VARCHAR(255) NOT NULL,
 	"first_name" VARCHAR(255) NOT NULL,
@@ -8,14 +8,14 @@ CREATE TABLE "USER" (
 	"escort" BOOLEAN NOT NULL,
 	"scaler" BOOLEAN NOT NULL,
 	"language" VARCHAR(255) NOT NULL,
-	"logged_in" BINARY NOT NULL,
+	"logged_in" BOOLEAN NOT NULL,
 	CONSTRAINT "USER_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
 );
 
 CREATE TABLE "GRID" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"cells" integer NOT NULL,
 	"location" VARCHAR(255) NOT NULL,
 	"rows" integer NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE "GRID" (
 );
 
 CREATE TABLE "GRID_CELL" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"grid" integer NOT NULL,
 	"row" integer NOT NULL,
 	"column" integer NOT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE "GRID_CELL" (
 );
 
 CREATE TABLE "ELEVATOR" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"grid_cell" integer NOT NULL,
 	"is_available" BOOLEAN NOT NULL,
 	CONSTRAINT "ELEVATOR_pk" PRIMARY KEY ("id")
