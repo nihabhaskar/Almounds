@@ -4,9 +4,9 @@ CREATE TABLE "USER" (
 	"password" VARCHAR(255) NOT NULL,
 	"first_name" VARCHAR(255) NOT NULL,
 	"last_name" VARCHAR(255) NOT NULL,
-	"admin" BINARY NOT NULL,
-	"escort" BINARY NOT NULL,
-	"scaler" BINARY NOT NULL,
+	"admin" BOOLEAN NOT NULL,
+	"escort" BOOLEAN NOT NULL,
+	"scaler" BOOLEAN NOT NULL,
 	"language" VARCHAR(255) NOT NULL,
 	"logged_in" BINARY NOT NULL,
 	CONSTRAINT "USER_pk" PRIMARY KEY ("id")
@@ -42,7 +42,7 @@ CREATE TABLE "GRID_CELL" (
 CREATE TABLE "ELEVATOR" (
 	"id" integer NOT NULL,
 	"grid_cell" integer NOT NULL,
-	"is_available" BINARY NOT NULL,
+	"is_available" BOOLEAN NOT NULL,
 	CONSTRAINT "ELEVATOR_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
@@ -52,13 +52,13 @@ CREATE TABLE "LOAD_INFO" (
 	"id" serial NOT NULL,
 	"grower" VARCHAR(255) NOT NULL,
 	"almond_type" VARCHAR(255) NOT NULL,
-	"field" BINARY NOT NULL,
+	"field" BOOLEAN NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
 	"date_entered" TIME NOT NULL,
 	"license_plate" VARCHAR(255) NOT NULL,
 	"huller_ticket" VARCHAR(255) NOT NULL,
-	"is_dropped_off" BINARY NOT NULL,
+	"is_dropped_off" BOOLEAN NOT NULL,
 	"assigned_to" integer NOT NULL,
 	"cell" integer NOT NULL,
 	CONSTRAINT "LOAD_INFO_pk" PRIMARY KEY ("id")
