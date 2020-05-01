@@ -52,7 +52,7 @@ CREATE TABLE "LOAD_INFO" (
 	"id" serial NOT NULL,
 	"grower" VARCHAR(255) NOT NULL,
 	"almond_type" VARCHAR(255) NOT NULL,
-	"field" BOOLEAN NOT NULL,
+	"field" VARCHAR(255) NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
 	"date_entered" TIME NOT NULL,
