@@ -125,11 +125,12 @@ class User(db.Model):
         self.scaler = scaler
         self.save()
 
-    def update_user(self, username:str, first_name:str, last_name:str, password: str,
-                    language:str, admin:bool, escort:bool, scaler:bool) -> None:
+    def update_user(self, username: str, first_name: str,
+                    last_name: str, password: str, language: str,
+                    admin: bool, escort: bool, scaler: bool) -> None:
         '''
-        Admin can update any user. including password. Takes information from the
-        frontend through axios and updates a user's information.\n
+        Admin can update any user. including password. Takes information from
+        the frontend through axios and updates a user's information.\n
         Params:\n
         user_id --> User's id\n
         username --> User's username\n
@@ -142,17 +143,17 @@ class User(db.Model):
         scaler --> User is scaler or not\n
 
         TODO: Hashing passwords?
-        '''              
-        self.username=username
-        self.first_name=first_name
-        self.last_name=last_name
-        self.password=password
-        self.language=language
-        self.admin=admin
-        self.escort=escort
-        self.scaler=scaler
+        '''
+        self.username = username
+        self.first_name = first_name
+        self.last_name = last_name
+        self.password = password
+        self.language = language
+        self.admin = admin
+        self.escort = escort
+        self.scaler = scaler
         self.save()
-           
+
     def toggle_log(self):
         '''
         Toggle's the user's login status to resemble "on_duty"\n
@@ -163,8 +164,8 @@ class User(db.Model):
         '''
         self.logged_in = not self.logged_in
         self.save()
-    
-    def reset_password(self, password:str) -> None:
+
+    def reset_password(self, password: str) -> None:
         '''
         Resets the user password with the parameter\n
         Params:\n 
@@ -176,8 +177,8 @@ class User(db.Model):
         '''
         self.password = password
         self.save()
-    
-    def check_password(self, password:str) -> bool:
+
+    def check_password(self, password: str) -> bool:
         '''
         Checks if the entered password matches the user's in the database\n
         Params:\n
@@ -197,6 +198,9 @@ class User(db.Model):
         Return:\n
         Role of the user in string format
         '''
-        if self.admin: return "admin"
-        if self.escort: return "scaler"
-        if self.scaler: return "escort"
+        if self.admin:
+            return "admin"
+        if self.escort:
+            return "scaler"
+        if self.scaler:
+            return "escort"
