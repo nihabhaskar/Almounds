@@ -2,8 +2,8 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
     Logo: {
-        width: 300,
-        height: 300,
+        width: '75%',
+        height: '35%',
         alignSelf: 'center',
     },
     label: {
