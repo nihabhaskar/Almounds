@@ -5,7 +5,7 @@ CREATE TABLE "USER" (
 	"first_name" VARCHAR(255) NOT NULL,
 	"last_name" VARCHAR(255) NOT NULL,
 	"phone_number" VARCHAR(255) NOT NULL,
-	"role" VARCHAR(255) NOT NULL,
+	"role" integer NOT NULL,
 	"language" VARCHAR(255) NOT NULL,
 	CONSTRAINT "USER_pk" PRIMARY KEY ("email")
 ) WITH (
@@ -13,7 +13,7 @@ CREATE TABLE "USER" (
 );
 
 CREATE TABLE "GRID" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"cells" integer NOT NULL,
 	"field_location" VARCHAR(255) NOT NULL,
 	"rows" integer NOT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE "GRID_CELL" (
 CREATE TABLE "ELEVATOR" (
 	"id" integer NOT NULL,
 	"grid_cell" integer NOT NULL,
-	"is_available" BINARY NOT NULL,
+	"is_available" BOOLEAN NOT NULL,
 	CONSTRAINT "ELEVATOR_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
@@ -65,8 +65,8 @@ CREATE TABLE "LOAD_INFO" (
 	"huller_ticket" VARCHAR(255) NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
-	"is_assigned" BINARY NOT NULL,
-	"is_dropped_off" BINARY NOT NULL,
+	"is_assigned" BOOLEAN NOT NULL,
+	"is_dropped_off" BOOLEAN NOT NULL,
 	CONSTRAINT "LOAD_INFO_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE

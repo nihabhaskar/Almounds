@@ -1,5 +1,6 @@
-from almoundsbackend.src.setup import db
+from ..setup import db
 from typing import Dict
+
 
 class Grid(db.Model):
     '''
@@ -12,10 +13,10 @@ class Grid(db.Model):
     columns --> Number of columns in the grid.\n
     @author tiffany-meng
     '''
-    __tablename__ = 'grid'
-    id = db.Column(db.Integer, primary_key=True)
+    __tablename__ = 'GRID'
+    id = db.Column(db.Integer, primary_key=True, nullable=False)
     cells = db.Column(db.Integer, nullable=False)
-    location = db.Column(db.String, nullable=False)
+    field_location = db.Column(db.String, nullable=False)
     rows = db.Column(db.Integer, nullable=False)
     columns = db.Column(db.Integer, nullable=False)
 
@@ -26,7 +27,7 @@ class Grid(db.Model):
         Returns: A string containing the location of the grid.\n
         '''
         return self.location
-    
+
     def save(self) -> None:
         '''
         Saves the current object into the DB.\n
@@ -34,10 +35,10 @@ class Grid(db.Model):
         Returns: None.\n
         '''
         db.session.commit()
-    
+
     def to_json(self) -> Dict[str, str]:
         '''
-        Function that takes a grid object and returns it in dictionary 
+        Function that takes a grid object and returns it in dictionary
         form. Used on the API layer.\n
         Params: None.\n
         Returns: Dictionary of the grid info.\n
@@ -58,7 +59,7 @@ class Grid(db.Model):
         return self.location
 
     @staticmethod
-    def create_grid(cells: int, location: int, rows: int, columns: int) -> None:
+    def create_grid(cells: int, location: str, rows: int, col: int) -> None:
         '''
         Creates a new grid object and adds it to the database.\n
         Params: cells - the number of cells in the new grid
@@ -67,11 +68,6 @@ class Grid(db.Model):
         columns - the number of columns in the new grid
         Returns: None.\n
         '''
-        grid = Grid(cells=cells, location=location, rows=rows, columns=columns)
-        db.add(grid)
+        grid = Grid(cells=cells, field_location=location, rows=rows, columns=col)
+        db.session.add(grid)
         grid.save()
-    
-
-
-    
-    
