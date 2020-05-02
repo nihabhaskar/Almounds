@@ -1,6 +1,5 @@
 from almoundsbackend.src.setup import db
 from typing import Dict, Optional
-from enum import Enum
 
 '''
 NOTES:
@@ -10,13 +9,7 @@ NOTES:
 
 QUERIES:
 find_role_for_user
-check_password
-reset_password
 '''
-
-class LangType(Enum):
-    english = "english"
-    spanish = "spanish"
 
 class User(db.Model):
     """
@@ -36,7 +29,7 @@ class User(db.Model):
     first_name = db.Column(db.String, nullable=False)
     last_name = db.Column(db.String, nullable=False)
     password = db.Column(db.String, nullable=False)
-    language = db.Column(db.Enum(LangType), nullable=False)
+    language = db.Column(db.String, nullable=False)
     admin = db.Column(db.Boolean, nullable=False, default=False)
     escort = db.Column(db.Boolean, nullable=False, default=False)
     scaler = db.Column(db.Boolean, nullable=False, default=False)
@@ -64,23 +57,88 @@ class User(db.Model):
     @staticmethod
     def create_user(username: str, first_name: str, last_name: str,
                     password:str, language: str, admin: bool=False, 
-                    escort: bool=False, scaler: bool=False,
-                    logged_in: bool=False) -> None:
+                    escort: bool=False, scaler: bool=False) -> None:
+        '''
+        Creates a user with the corresponding fields in the database\n
+        Params:\n
+        username --> User's username\n
+        first_name --> User's first name\n
+        last_name --> User's last name\n
+        password --> User's password\n
+        language --> User's language\n
+        admin --> User is admin or not\n
+        escort --> User is escort or not\n
+        scaler --> User is scaler or not\n
+        '''
         user = User(username=username, first_name=first_name, last_name=last_name,
-                    language=language, admin=admin, escort=escort, scaler=scaler,
-                    logged_in=logged_in)
+                    language=language, admin=admin, escort=escort, scaler=scaler)
         db.add(user)
         user.save()
 
     @staticmethod
-    def find_user(username: str) -> Optional[User]:
+    def find_user_by_username(username: str) -> Optional[User]:
+        '''
+        Finds a user in the database based on their username\n
+        Params:\n
+        username --> username of the user we are querying for
+        Return:\n
+        User object with that username
+        '''
         return User.query.filter_by(username=username).first()
+
+    @staticmethod
+    def find_user_by_id(user_id: int) -> Optional[User]:
+        '''
+        Finds a user in the database based on their id/id\n
+        Params:\n
+        user_id --> id of the user we are querying for
+        Return:\n
+        User object with that user id
+        '''
+        return User.query.filter_by(id=user_id).first()
+
+    def update_current_user(self, username:str, first_name:str, last_name:str, password: str,
+                    language:str, admin:bool, escort:bool, scaler:bool) -> None:
+        '''
+        User updates their own settings. Takes information from the frontend through
+        axios and updates a user's information.\n
+        Params:\n
+        user_id --> User's id\n
+        username --> User's username\n
+        first_name --> User's first name\n
+        last_name --> User's last name\n
+        language --> User's language\n
+        admin --> User is admin or not\n
+        escort --> User is escort or not\n
+        scaler --> User is scaler or not\n
+        '''              
+        self.username=username
+        self.first_name=first_name
+        self.last_name=last_name
+        self.language=language
+        self.admin=admin
+        self.escort=escort
+        self.scaler=scaler
+        self.save()
 
     def update_user(self, username:str, first_name:str, last_name:str, password: str,
                     language:str, admin:bool, escort:bool, scaler:bool) -> None:
         '''
-        Takes information from the frontend and updates the current user??
-        '''
+        Admin can update any user. including password. Takes information from the
+        frontend through axios and updates a user's information.\n
+        Params:\n
+        user_id --> User's id\n
+        username --> User's username\n
+        first_name --> User's first name\n
+        last_name --> User's last name\n
+        password --> User's password\n
+        language --> User's language\n
+        admin --> User is admin or not\n
+        escort --> User is escort or not\n
+        scaler --> User is scaler or not\n
+
+        TODO: Hashing passwords?
+        '''              
         self.username=username
         self.first_name=first_name
         self.last_name=last_name
@@ -89,24 +147,52 @@ class User(db.Model):
         self.admin=admin
         self.escort=escort
         self.scaler=scaler
-
         self.save()
-    
+           
     def toggle_log(self):
+        '''
+        Toggle's the user's login status to resemble "on_duty"\n
+        Params:\n
+        None
+        Return:\n
+        None
+        '''
         self.logged_in = not self.logged_in
         self.save()
     
     def reset_password(self, password:str) -> None:
         '''
-        need to do hashing things
+        Resets the user password with the parameter\n
+        Params:\n 
+        password --> New password for user
+        Return:\n
+        None
+
+        TODO: Hashing passwords?
         '''
         self.password = password
         self.save()
     
     def check_password(self, password:str) -> bool:
         '''
-        need to do hashing things
+        Checks if the entered password matches the user's in the database\n
+        Params:\n
+        password --> User's current password
+        Return:\n
+        Whether the user's password matches or not
+
+        TODO: Hashing passwords?
         '''
-        if self.password is password:
-            return True
-        return False
+        return self.password is password
+
+    def get_role(self) -> str:
+        '''
+        Returns role of the user in string format
+        Params:\n
+        None\n
+        Return:\n
+        Role of the user in string format
+        '''
+        if self.admin: return "admin"
+        if self.escort: return "scaler"
+        if self.scaler: return "escort"
