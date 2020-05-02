@@ -16,7 +16,7 @@ class Grid(db.Model):
     __tablename__ = 'GRID'
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     cells = db.Column(db.Integer, nullable=False)
-    field_location = db.Column(db.String, nullable=False)
+    location = db.Column(db.String, nullable=False)
     rows = db.Column(db.Integer, nullable=False)
     columns = db.Column(db.Integer, nullable=False)
 
@@ -68,6 +68,6 @@ class Grid(db.Model):
         columns - the number of columns in the new grid
         Returns: None.\n
         '''
-        grid = Grid(cells=cells, field_location=location, rows=rows, columns=col)
+        grid = Grid(cells=cells, location=location, rows=rows, columns=col)
         db.session.add(grid)
         grid.save()
