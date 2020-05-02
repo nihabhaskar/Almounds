@@ -1,4 +1,5 @@
-from almoundsbackend.src.setup import db
+from __future__ import annotations
+from src.setup import db
 from typing import Dict, Optional
 
 '''
@@ -10,6 +11,7 @@ NOTES:
 QUERIES:
 find_role_for_user
 '''
+
 
 class User(db.Model):
     """
@@ -40,8 +42,8 @@ class User(db.Model):
 
     def save(self) -> None:
         db.session.commit()
-    
-    def to_json(self) -> Dict[str,str]:
+
+    def to_json(self) -> Dict[str, str]:
         ret = {}
         ret['id'] = self.id
         ret['username'] = self.username
@@ -50,14 +52,14 @@ class User(db.Model):
         ret['password'] = self.password
         ret['lanuage'] = self.lanugage
         ret['admin'] = self.admin
-        ret['escort'] = self.escort 
-        ret['scaler'] = self.scaler 
+        ret['escort'] = self.escort
+        ret['scaler'] = self.scaler
         ret['logged_in'] = self.logged_in
 
     @staticmethod
     def create_user(username: str, first_name: str, last_name: str,
-                    password:str, language: str, admin: bool=False, 
-                    escort: bool=False, scaler: bool=False) -> None:
+                    password: str, language: str, admin: bool = False,
+                    escort: bool = False, scaler: bool = False) -> None:
         '''
         Creates a user with the corresponding fields in the database\n
         Params:\n
@@ -70,8 +72,9 @@ class User(db.Model):
         escort --> User is escort or not\n
         scaler --> User is scaler or not\n
         '''
-        user = User(username=username, first_name=first_name, last_name=last_name,
-                    language=language, admin=admin, escort=escort, scaler=scaler)
+        user = User(username=username, first_name=first_name,
+                    last_name=last_name, language=language, admin=admin,
+                    escort=escort, scaler=scaler)
         db.add(user)
         user.save()
 
@@ -97,11 +100,12 @@ class User(db.Model):
         '''
         return User.query.filter_by(id=user_id).first()
 
-    def update_current_user(self, username:str, first_name:str, last_name:str, password: str,
-                    language:str, admin:bool, escort:bool, scaler:bool) -> None:
+    def update_current_user(self, username: str, first_name: str,
+                            last_name: str, password: str, language: str,
+                            admin: bool, escort: bool, scaler: bool) -> None:
         '''
-        User updates their own settings. Takes information from the frontend through
-        axios and updates a user's information.\n
+        User updates their own settings. Takes information from the frontend
+        through axios and updates a user's information.\n
         Params:\n
         user_id --> User's id\n
         username --> User's username\n
@@ -111,14 +115,14 @@ class User(db.Model):
         admin --> User is admin or not\n
         escort --> User is escort or not\n
         scaler --> User is scaler or not\n
-        '''              
-        self.username=username
-        self.first_name=first_name
-        self.last_name=last_name
-        self.language=language
-        self.admin=admin
-        self.escort=escort
-        self.scaler=scaler
+        '''
+        self.username = username
+        self.first_name = first_name
+        self.last_name = last_name
+        self.language = language
+        self.admin = admin
+        self.escort = escort
+        self.scaler = scaler
         self.save()
 
     def update_user(self, username:str, first_name:str, last_name:str, password: str,
