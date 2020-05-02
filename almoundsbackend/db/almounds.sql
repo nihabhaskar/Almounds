@@ -1,5 +1,5 @@
 CREATE TABLE "USER" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"email" VARCHAR(255) NOT NULL,
 	"password" VARCHAR(255) NOT NULL,
 	"first_name" VARCHAR(255) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE "USER" (
 );
 
 CREATE TABLE "GRID" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"cells" integer NOT NULL,
 	"field_location" VARCHAR(255) NOT NULL,
 	"rows" integer NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE "ROLE" (
 );
 
 CREATE TABLE "GRID_CELL" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"grid" integer NOT NULL,
 	"row" integer NOT NULL,
 	"column" integer NOT NULL,
@@ -47,7 +47,7 @@ CREATE TABLE "GRID_CELL" (
 );
 
 CREATE TABLE "ELEVATOR" (
-	"id" integer NOT NULL,
+	"id" serial NOT NULL,
 	"grid_cell" integer NOT NULL,
 	"is_available" BINARY NOT NULL,
 	CONSTRAINT "ELEVATOR_pk" PRIMARY KEY ("id")
