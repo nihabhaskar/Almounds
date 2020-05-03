@@ -1,18 +1,17 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 
-export default function UserSettings({navigation}) { 
+export default function Home() { 
     return (
-        <View>
-            <Text style={styles.container}>This is the forgot password page!</Text>
+        <View style={styles.container}>
+            <Text>This is the User Settings Page</Text>
         </View>
     );
 };
 const styles = StyleSheet.create({
     container: {
-      flex: 1,
-      backgroundColor: '#000',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-  });
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center"
+    }
+});
