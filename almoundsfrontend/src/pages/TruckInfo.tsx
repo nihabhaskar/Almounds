@@ -9,10 +9,10 @@ export default function TruckInfo(props) {
     const [almondType, setAlmondType] = useState("");
     const [field, setField] = useState("");
     const [license, setLicense] = useState("");
+    const [weight, setWeight] = useState("");
 
-    // asking to enter weight, but still needs to submit info
     const onSubmit = (event) => {
-
+        // TODO: need to be completed for functionality
     }
 
     // finish here
@@ -35,6 +35,10 @@ export default function TruckInfo(props) {
                 <Item floatingLabel style={styles.label}>
                     <Label>License Plate</Label>
                     <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
+                </Item>
+                <Item floatingLabel style={styles.label}>
+                    <Label>Initial Weight</Label>
+                    <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
                 </Item>
             <View style={styles.buttonRow}>
                 <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >

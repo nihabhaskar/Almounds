@@ -28,6 +28,7 @@ export const styles = StyleSheet.create({
       backgroundColor: "#A8A8A8",
       flexDirection: "row",
       justifyContent: "center",
+      borderRadius: 10,
   },
   buttonRow: {
     flexDirection: 'row',
