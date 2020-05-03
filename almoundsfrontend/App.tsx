@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import TruckInfo from './src/pages/TruckInfo';
+import UserSettings from './src/pages/UserSettings';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <TruckInfo />
+      <UserSettings />
     </View>
   );
 }
