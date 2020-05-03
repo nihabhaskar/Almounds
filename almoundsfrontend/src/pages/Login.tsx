@@ -1,23 +1,23 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
-import { StyleSheet, View, Image, ImageBackground, Text } from 'react-native';
-import {styles} from '../style/LoginStyle'
+import { View, Image, ImageBackground, Text } from 'react-native';
+import {styles} from '../style/LoginStyle';
+import {AuthContext} from '../context';
 
-export default function Login(props) {
+export default function Login({navigation}) {
 
     const [user, setUser] = useState("");
     const [password, setPass] = useState("");
     const [secureText, setSecureText] = useState(true);
-    const { navigation } = props;
-
     const eye = (secureText ? "eye" : "eye-slash");
-
+    const { signIn } = React.useContext(AuthContext);
     const onSubmit = (event) => {
         event.preventDefault();
-
         console.log(user);
         console.log(password);
+        signIn();
     }
+
     return (
     <View style={styles.container}>
         <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image.png')}>
