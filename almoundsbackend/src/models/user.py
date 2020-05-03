@@ -75,9 +75,9 @@ class User(UserMixin, db.Model):
         scaler --> User is scaler or not\n
         '''
         user = User(username=username, first_name=first_name,
-                    last_name=last_name, language=language, admin=admin,
-                    escort=escort, scaler=scaler)
-        db.add(user)
+                    password=password, last_name=last_name, language=language,
+                    admin=admin, escort=escort, scaler=scaler)
+        db.session.add(user)
         user.save()
 
     @staticmethod
@@ -190,7 +190,7 @@ class User(UserMixin, db.Model):
 
         TODO: Hashing passwords?
         '''
-        return self.password is password
+        return self.password == password
 
     def get_role(self) -> str:
         '''

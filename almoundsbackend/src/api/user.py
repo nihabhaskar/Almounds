@@ -14,9 +14,9 @@ def login():
 
     user = User.find_user_by_username(username)
     if user is None:
-        return({'reason': 'User and password do not match'}), 400
-    elif user.check_password(password):
-        return({'reason': 'User and password do not match'}), 400
+        return({'reason': 'User information is incorrect'}), 400
+    elif user.check_password(password) is False:
+        return({'reason': 'User information is incorrect'}), 400
 
     login_user(user)
     user.toggle_log()
@@ -25,25 +25,25 @@ def login():
 
 
 @user_bp.route("/logout", methods=['POST'])
-@login_required
+# @login_required
 def logout():
-    user = current_user()  # find by id from request json
+    user = User.find_user_by_id(request.json['id'])
     user.toggle_log()
     logout_user()
     return jsonify({'reason': 'User logged out'}), 201
 
 
 @user_bp.route("/createuser", methods=['POST'])
-@login_required
+# @login_required
 def create_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
     password = request.json['password']
     language = request.json['language']
-    admin = request.admin['admin']
-    escort = request.escort['escort']
-    scaler = request.scaler['scaler']
+    admin = request.json['admin']
+    escort = request.json['escort']
+    scaler = request.json['scaler']
 
     user = User.find_user_by_username(username)
     if user is None:
@@ -54,15 +54,15 @@ def create_user():
 
 
 @user_bp.route("/updatecurrentuser", methods=["PUT"])
-@login_required
+# @login_required
 def update_current_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
     language = request.json['language']
-    admin = request.admin['admin']
-    escort = request.escort['escort']
-    scaler = request.scaler['scaler']
+    admin = request.json['admin']
+    escort = request.json['escort']
+    scaler = request.json['scaler']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
@@ -73,16 +73,16 @@ def update_current_user():
 
 
 @user_bp.route("/updateuser", methods=["PUT"])
-@login_required
+# @login_required
 def update_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
     password = request.json['password']
     language = request.json['language']
-    admin = request.admin['admin']
-    escort = request.escort['escort']
-    scaler = request.scaler['scaler']
+    admin = request.json['admin']
+    escort = request.json['escort']
+    scaler = request.json['scaler']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
@@ -93,7 +93,7 @@ def update_user():
 
 
 @user_bp.route("/getuser", methods=["GET"])
-@login_required
+# @login_required
 def get_user():
     user = User.find_user_by_id(request.json['id'])
     if user is not None:
@@ -103,7 +103,7 @@ def get_user():
 
 
 @user_bp.route("/checkpassword", methods=["GET"])
-@login_required
+# @login_required
 def check_password():
     user = User.find_user_by_id(request.json['id'])
     if user.check_password(request.json['password']):
@@ -112,6 +112,7 @@ def check_password():
 
 
 @user_bp.route("/resetpassword", methods=["POST"])
+# @login_required
 def reset_password():
     user = User.find_user_by_id(request.json['id'])
     user.reset_password(request.json['password'])
@@ -119,6 +120,7 @@ def reset_password():
 
 
 @user_bp.route("/getrole", methods=["GET"])
+# @login_required
 def get_role():
     user = User.find_user_by_id(request.json['id'])
     role = user.get_role()
@@ -127,3 +129,13 @@ def get_role():
 
 # finding all the users
 # emailer? shelly
+
+'''
+TRACKING TESTS:
+
+- Login  --> Does exist
+- Login  --> Doesn't exist
+- Login  --> Does exist but passwords don't match
+- Create a new user --> Does not exist
+- Create a new user --> Does exist
+'''
