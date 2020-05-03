@@ -1,7 +1,7 @@
 from flask_cors import CORS
 from flask import Blueprint, request, jsonify
 from flask_login import current_user, login_required, login_user, logout_user
-from src.models.user import User
+from ..models.user import User
 
 user_bp = Blueprint('user', __name__)
 CORS(user_bp, supports_credentials=True)
@@ -9,15 +9,14 @@ CORS(user_bp, supports_credentials=True)
 
 @user_bp.route('/login', methods=['POST'])
 def login():
-    password = request.json['password'] if 'password' in request.password else None
+    password = request.json['password'] if 'password' in request.json else None
     username = request.json['username'] if 'username' in request.json else None
 
-    user = User.find_user(username)
-
+    user = User.find_user_by_username(username)
     if user is None:
-        return({'reason': 'User/Password do not match'}), 400
+        return({'reason': 'User and password do not match'}), 400
     elif user.check_password(password):
-        return({'reason': 'User/Password do not match'}), 400
+        return({'reason': 'User and password do not match'}), 400
 
     login_user(user)
     user.toggle_log()
@@ -46,7 +45,7 @@ def create_user():
     escort = request.escort['escort']
     scaler = request.scaler['scaler']
 
-    user = User.find_user(username)
+    user = User.find_user_by_username(username)
     if user is None:
         User.create_user(username, first_name, last_name, password,
                          language, admin, escort, scaler)
@@ -65,7 +64,7 @@ def update_current_user():
     escort = request.escort['escort']
     scaler = request.scaler['scaler']
 
-    user = User.find_user(request.json['id'])
+    user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
     user.update_current_user(username, first_name, last_name,
@@ -85,7 +84,7 @@ def update_user():
     escort = request.escort['escort']
     scaler = request.scaler['scaler']
 
-    user = User.find_user(request.json['id'])
+    user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
     user.update_user(username, first_name, last_name, password, language,

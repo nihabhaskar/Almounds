@@ -1,6 +1,7 @@
 from __future__ import annotations
 from src.setup import db
 from typing import Dict, Optional
+from flask_login import UserMixin
 
 '''
 NOTES:
@@ -12,8 +13,7 @@ QUERIES:
 find_role_for_user
 '''
 
-
-class User(db.Model):
+class User(UserMixin, db.Model):
     """
     Represents a user in the database with relevant attributes\n
     Fields:\n
@@ -25,7 +25,7 @@ class User(db.Model):
     language --> User's language preference for the application.\n
     @author sravyabalasa
     """
-    __tablename__ = 'user'
+    __tablename__ = 'USER'
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String, unique=True, nullable=False)
     first_name = db.Column(db.String, nullable=False)
@@ -50,11 +50,13 @@ class User(db.Model):
         ret['first_name'] = self.first_name
         ret['last_name'] = self.last_name
         ret['password'] = self.password
-        ret['lanuage'] = self.lanugage
+        ret['language'] = self.language
         ret['admin'] = self.admin
         ret['escort'] = self.escort
         ret['scaler'] = self.scaler
         ret['logged_in'] = self.logged_in
+
+        return ret
 
     @staticmethod
     def create_user(username: str, first_name: str, last_name: str,
