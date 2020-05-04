@@ -62,4 +62,6 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
 ## API layer
   - Use [Postman](https://www.postman.com/)
   - Ask if you need help on Postman or such, big lazy to put screenshots!
+  - IMPORTANT: We will be using [Flask Blueprints](https://flask.palletsprojects.com/en/1.1.x/blueprints/)
+    - Make sure you create a blueprint in your `api/file.py` file and register it in `__init__.py`
     
