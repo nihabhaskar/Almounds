@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
 import { StyleSheet, View, Text, Modal} from 'react-native';
-import { styles } from '../style/TruckInfoStyle';
+import { styles } from '../style/UserSettingsStyle';
 
 export default function TruckInfo(props) {
 
@@ -25,7 +25,7 @@ export default function TruckInfo(props) {
 
     }
 
-    // change onChangeText to create functionality
+    // TODO: change onPress to create functionality
     return (
         <View style={styles.container}>
             <Form style={styles.form}>

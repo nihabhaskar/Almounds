@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: 25,
+      top: "70%",
       width: "100%",
       backgroundColor: "#A8A8A8",
       flexDirection: "row",

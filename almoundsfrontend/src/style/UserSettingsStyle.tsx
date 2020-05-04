@@ -23,26 +23,24 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: 25,
+      top: "10%",
+      width: "100%",
       backgroundColor: "#A8A8A8",
+      flexDirection: "row",
       justifyContent: "center",
       borderRadius: 10,
   },
-  RowInput: {
-    flex: 1, 
-    flexDirection: "column",
-    justifyContent: "space-between",
-    alignItems: "center"
+  buttonRow: {
+    flexDirection: 'row',
+    width: "50%",
   },
   label: {
     alignSelf: 'center',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   titleLabel: {
     alignSelf: 'center',
     fontSize: 40,
     fontFamily: "AmericanTypewriter",
     fontWeight: "500",
-  }, 
+  }
 });
