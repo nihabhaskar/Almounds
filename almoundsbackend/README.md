@@ -60,8 +60,8 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
     - `INSERT INTO "USER" (username, password, first_name, last_name, admin, escort, scaler, language, logged_in) values ('sbalasa', 'password', 'sravya', 'balasa', TRUE, FALSE, FALSE, 'spanish', FALSE);`
 
 ## API layer
-  - Use [Postman](https://www.postman.com/)
-  - Ask if you need help on Postman or such, big lazy to put screenshots!
   - IMPORTANT: We will be using [Flask Blueprints](https://flask.palletsprojects.com/en/1.1.x/blueprints/)
     - Make sure you create a blueprint in your `api/file.py` file and register it in `__init__.py`
+  - Use [Postman](https://www.postman.com/) to test
+    - Ask if you need help on Postman or such, big lazy to put screenshots!
     
