@@ -9,7 +9,6 @@ NOTES:
 - What is the best way to to store the logged_in information?
 
 QUERIES:
-- get_all_users
 - available users?
 - set role?
 

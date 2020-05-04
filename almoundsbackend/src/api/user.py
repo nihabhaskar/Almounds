@@ -20,13 +20,17 @@ TESTS COMPLETED:
 - Update current user --> Does not exist
 - Check password --> Does exist, matches
 - Check password --> Does exist, no match
+- Reset password --> Works!!
 - Get Role --> Works!!
 - Get User --> Does exist
 - Get user --> Doesn't exist
+- Get all Users --> Does exist
+- Get all Users --> Doesn't exist
 
 TODO:
 
 - @login_required security check through Flask
+- test logout
 '''
 
 # LOGIN AND AUTHENTICATION
