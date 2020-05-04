@@ -14,6 +14,15 @@ TESTS COMPLETED:
 - Login  --> Does exist but passwords don't match
 - Create a new user --> Does not exist
 - Create a new user --> Does exist
+- Update a user --> Does exist
+- Update a user --> Does not exist
+- Upddate current user --> Does exist
+- Update current user --> Does not exist
+- Check password --> Does exist, matches
+- Check password --> Does exist, no match
+- Get Role --> Works!!
+- Get User --> Does exist
+- Get user --> Doesn't exist
 
 TODO:
 

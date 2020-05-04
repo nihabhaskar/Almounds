@@ -108,7 +108,7 @@ class User(UserMixin, db.Model):
         return User.query.filter_by(id=user_id).first()
 
     def update_current_user(self, username: str, first_name: str,
-                            last_name: str, password: str, language: str,
+                            last_name: str, language: str,
                             admin: bool, escort: bool, scaler: bool) -> None:
         '''
         User updates their own settings. Takes information from the frontend
@@ -208,6 +208,6 @@ class User(UserMixin, db.Model):
         if self.admin:
             return "admin"
         if self.escort:
-            return "scaler"
-        if self.scaler:
             return "escort"
+        if self.scaler:
+            return "scaler"
