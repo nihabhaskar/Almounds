@@ -47,8 +47,17 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
       ```
       
 ## Accessing the Database in Docker
+  - `docker-compose up`
   - `docker exec -it almounds_db psql -U postgres` to enter a postgres shell
+  - `\c almound_development`
+  - Refer to [this link](https://www.postgresqltutorial.com/psql-commands/) for psql commands
+  - Example of a Query:
+    - `SELECT * FROM "USER" WHERE username='sbalasa';`
+    - Double quotes are needed for table names if there are capitals, single quotes for values
+  - Example of an Insert:
+    - `INSERT INTO "USER" (username, password, first_name, last_name, admin, escort, scaler, language, logged_in) values ('sbalasa', 'password', 'sravya', 'balasa', TRUE, FALSE, FALSE, 'spanish', FALSE);`
 
 ## API layer
-    - TBD
+  - Use [Postman](https://www.postman.com/)
+  - Ask if you need help on Postman or such, big lazy to put screenshots!
     
