@@ -12,23 +12,20 @@ export default function TruckInfo(props) {
     const [showInnerModal, setInnerModal] = useState(false);
 
     const onSubmit = (event) => {
-        // TODO: need to be completed for functionality
+        // TODO: need to be completed for functionality and show home page
     }
 
     const changePassword = (event) => {
-        // TODO: need to be completed for functionality
+        // TODO: need to be completed for functionality and hide modal
 
-        () => setInnerModal(false);
-        () => setModal(false);
     }
 
     const checkCurrentPassword = (event) => {
-        // TODO: need to be completed for functionality
+        // TODO: need to be completed for functionality amd show Modal
 
-        () => setInnerModal(true);
     }
 
-    // finish here
+    // change onChangeText to create functionality
     return (
         <View style={styles.container}>
             <Form style={styles.form}>
@@ -88,6 +85,10 @@ export default function TruckInfo(props) {
                                                 </Item>
                                                 <Button style={styles.buttonCont} onPress={() => setInnerModal(false)} >
                                                     <Text style={styles.button}>Confirm</Text>
+                                                </Button>
+                                                <Text></Text>
+                                                <Button style={styles.buttonCont} onPress={() => setInnerModal(false)} >
+                                                    <Text style={styles.button}>Go Back</Text>
                                                 </Button>
                                             </Form>
                                         </View>

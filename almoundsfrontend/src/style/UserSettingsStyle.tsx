@@ -45,11 +45,4 @@ export const styles = StyleSheet.create({
     fontFamily: "AmericanTypewriter",
     fontWeight: "500",
   }, 
-  checkboxContainer: {
-    flexDirection: "row",
-    marginBottom: 20,
-  },
-  checkbox: {
-    alignSelf: "center",
-  }
 });

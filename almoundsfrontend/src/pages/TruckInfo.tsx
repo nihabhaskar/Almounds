@@ -12,7 +12,7 @@ export default function TruckInfo(props) {
     const [weight, setWeight] = useState("");
 
     const onSubmit = (event) => {
-        // TODO: need to be completed for functionality
+        // TODO: need to be completed for functionality and return to Home page
     }
 
     // finish here
