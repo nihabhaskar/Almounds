@@ -3,7 +3,7 @@ import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'nati
 import { StyleSheet, View, Text, Modal} from 'react-native';
 import { styles } from '../style/UserSettingsStyle';
 
-export default function TruckInfo(props) {
+export default function UserSettings({navigation}) {
 
     const [name, setName] = useState("");
     const [language, setLanguage] = useState("");
@@ -103,7 +103,7 @@ export default function TruckInfo(props) {
                     </Modal>
                 </View>
                 <Text></Text>
-                <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                <Button style={styles.buttonCont} onPress={() => {navigation.navigate('Home')}} >
                         <Text style={styles.button}>Update</Text>
                 </Button>
             </Form>

@@ -3,7 +3,7 @@ import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
 import { StyleSheet, View, Image, ImageBackground, Text } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle'
 
-export default function TruckInfo(props) {
+export default function TruckInfo({navigation}) {
 
     const [grower, setGrower] = useState("");
     const [almondType, setAlmondType] = useState("");
@@ -41,7 +41,7 @@ export default function TruckInfo(props) {
                     <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
                 </Item>
             <View style={styles.buttonRow}>
-                <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                <Button style={styles.buttonCont} onPress={() => {navigation.navigate('Home')}} >
                     <Text style={styles.button}>Submit</Text>
                 </Button>
             </View>
