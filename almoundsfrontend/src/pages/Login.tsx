@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
 import { View, Image, ImageBackground, Text } from 'react-native';
 import {styles} from '../style/LoginStyle';
-import {AuthContext} from '../context';
+import {AuthContext} from '../navigation/context';
 
 export default function Login({navigation}) {
     // user, password, and hidden text tokens
@@ -13,16 +13,18 @@ export default function Login({navigation}) {
     // Icon for password visibility
     const eye = (secureText ? "eye" : "eye-slash");
 
-    // signIn function from Navigation
-    const { signIn } = React.useContext(AuthContext);
+    // signIn functions from Navigation
+    const { admin, escort, scaler } = React.useContext(AuthContext);
 
     // handle submission of form
-    const onSubmit = (event) => {
+    function onSubmit (event) {
         event.preventDefault();
         console.log(user);
         console.log(password);
-        // This part should only happen when it has been confirmed
-        signIn();
+        // This part should only happen when login is succesfull
+        // Should also be conditional based on role type (all 3 roles have already been imported)
+        // For now, you can change this manually to try a different role.
+        admin();
     }
 
     return (

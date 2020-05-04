@@ -5,9 +5,11 @@ export const styles = StyleSheet.create({
         marginBottom: 15,
         borderTopWidth: 1,
         borderTopColor: '#f4f4f4',
+        borderBottomColor: '#ffffff',
     },
     regularSection: {
         borderTopWidth: 1,
-        borderTopColor: '#f4f4f4',
-    }
+        borderTopColor: '#ffffff',
+        borderBottomColor: '#ffffff',
+    },
 });

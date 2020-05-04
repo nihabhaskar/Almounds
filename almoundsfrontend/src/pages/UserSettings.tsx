@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 
-export default function Home() { 
+export default function UserSettings({navigation}) { 
     return (
         <View style={styles.container}>
             <Text>This is the User Settings Page</Text>
