@@ -1,6 +1,6 @@
 from __future__ import annotations
 from src.setup import db
-from typing import Dict, Optional
+from typing import Dict, Optional, List
 from flask_login import UserMixin
 
 '''
@@ -106,6 +106,17 @@ class User(UserMixin, db.Model):
         User object with that user id
         '''
         return User.query.filter_by(id=user_id).first()
+
+    @staticmethod
+    def get_all_users() -> List[User]:
+        '''
+        Returns all users in the database\n
+        Params:\n
+        None\n
+        Return:\n
+        Returns all users in the database in a list\n
+        '''
+        return User.query.all()
 
     def update_current_user(self, username: str, first_name: str,
                             last_name: str, language: str,

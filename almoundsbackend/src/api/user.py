@@ -234,4 +234,19 @@ def get_user():
     return jsonify({'reason': 'User does not exist'}), 400
 
 
+@user_bp.route("/getallusers", methods=["GET"])
 # get all users
+def get_all_users():
+    '''
+    Returns all users in the database in json format (User Dropdown)\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if there are no users in the database\n
+    200 if users are iin the database along with all users in json format\n
+    '''
+    users = User.get_all_users()
+    if users is not None:
+        return jsonify({'reason': 'Users exist in the database',
+                        'users': list(map(lambda user: user.to_json(), users))}), 200
+    return jsonify({'reason': 'Users do not exist in the database'}), 400
