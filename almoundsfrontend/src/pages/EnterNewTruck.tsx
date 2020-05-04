@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
 import { StyleSheet, View, Image, ImageBackground, Text } from 'react-native';
-import { styles } from '../style/TruckInfoStyle'
+import { styles } from '../style/EnterNewTruckStyle'
 
 export default function TruckInfo(props) {
 
@@ -43,10 +43,6 @@ export default function TruckInfo(props) {
             <View style={styles.buttonRow}>
                 <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
                     <Text style={styles.button}>Submit</Text>
-                </Button>
-                <Text>   </Text>
-                <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
-                    <Text style={styles.button}>Enter Weight</Text>
                 </Button>
             </View>
             </Form>

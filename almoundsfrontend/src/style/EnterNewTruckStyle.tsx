@@ -32,7 +32,8 @@ export const styles = StyleSheet.create({
   },
   buttonRow: {
     flexDirection: 'row',
-    width: "50%",
+    width: "100%",
+    alignSelf: 'center',
   },
   label: {
     alignSelf: 'center',
