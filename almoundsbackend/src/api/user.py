@@ -1,10 +1,20 @@
 from flask_cors import CORS
 from flask import Blueprint, request, jsonify
-from flask_login import current_user, login_required, login_user, logout_user
+from flask_login import login_required, login_user, logout_user
 from ..models.user import User
 
 user_bp = Blueprint('user', __name__)
 CORS(user_bp, supports_credentials=True)
+
+'''
+TESTS COMPLETED:
+
+- Login  --> Does exist
+- Login  --> Doesn't exist
+- Login  --> Does exist but passwords don't match
+- Create a new user --> Does not exist
+- Create a new user --> Does exist
+'''
 
 
 @user_bp.route('/login', methods=['POST'])
@@ -127,15 +137,4 @@ def get_role():
     return jsonify({'reason': 'Role of user was found',
                     'role': role}), 200
 
-# finding all the users
-# emailer? shelly
-
-'''
-TRACKING TESTS:
-
-- Login  --> Does exist
-- Login  --> Doesn't exist
-- Login  --> Does exist but passwords don't match
-- Create a new user --> Does not exist
-- Create a new user --> Does exist
-'''
+# get all users

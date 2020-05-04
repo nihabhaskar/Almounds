@@ -6,12 +6,17 @@ from flask_login import UserMixin
 '''
 NOTES:
 - What is the best way to store language options?
-- What is the best way to to store the logged_in information and stuffs
-- What is the best way to do roles??
+- What is the best way to to store the logged_in information?
 
 QUERIES:
-find_role_for_user
+- get_all_users
+- available users?
+- set role?
+
+TODO:
+- Hashing?
 '''
+
 
 class User(UserMixin, db.Model):
     """
