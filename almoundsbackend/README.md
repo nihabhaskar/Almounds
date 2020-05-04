@@ -47,9 +47,11 @@ Hello new Almound!! Welcome to the Almounds Backend, written in Python3 and util
       ```
       
 ## Accessing the Database in Docker
-  - `docker-compose up`
-  - `docker exec -it almounds_db psql -U postgres` to enter a postgres shell
-  - `\c almound_development`
+  - Run the following commands
+    - `docker-compose up -d --build`
+      - Don't do the -d if you want to see errors as they show up, then run everything else in another window
+    - `docker exec -it almounds_db psql -U postgres` to enter a postgres shell
+    - `\c almound_development`
   - Refer to [this link](https://www.postgresqltutorial.com/psql-commands/) for psql commands
   - Example of a Query:
     - `SELECT * FROM "USER" WHERE username='sbalasa';`
