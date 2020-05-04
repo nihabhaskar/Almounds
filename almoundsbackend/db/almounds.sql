@@ -17,6 +17,7 @@ CREATE TABLE "USER" (
 CREATE TABLE "GRID" (
 	"id" serial NOT NULL,
 	"cells" integer NOT NULL,
+	"is_deleted" BOOLEAN NOT NULL,
 	"location" VARCHAR(255) NOT NULL,
 	"rows" integer NOT NULL,
 	"columns" integer NOT NULL,
@@ -34,6 +35,7 @@ CREATE TABLE "GRID_CELL" (
 	"curr_grower" VARCHAR(255) NOT NULL,
 	"curr_almond" VARCHAR(255) NOT NULL,
 	"curr_field" VARCHAR(255) NOT NULL,
+	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "GRID_CELL_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE

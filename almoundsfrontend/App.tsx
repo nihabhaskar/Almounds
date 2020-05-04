@@ -1,20 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import UserSettings from './src/pages/UserSettings';
+import AlmoundsNavigator from './src/navigation/navigation';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <UserSettings />
-    </View>
+    <AlmoundsNavigator />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
