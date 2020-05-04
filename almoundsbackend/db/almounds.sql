@@ -17,6 +17,7 @@ CREATE TABLE "USER" (
 CREATE TABLE "GRID" (
 	"id" serial NOT NULL,
 	"cells" integer NOT NULL,
+	"is_deleted" BOOLEAN NOT NULL,
 	"location" VARCHAR(255) NOT NULL,
 	"rows" integer NOT NULL,
 	"columns" integer NOT NULL,

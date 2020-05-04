@@ -1,6 +1,6 @@
 from ..setup import db
 from typing import Dict
-
+from __future__ import annotations
 
 class Grid(db.Model):
     '''
@@ -16,6 +16,7 @@ class Grid(db.Model):
     __tablename__ = 'GRID'
     id = db.Column(db.Integer, primary_key=True, nullable=False)
     cells = db.Column(db.Integer, nullable=False)
+    is_deleted = db.Column(db.Boolean, nullable=False)
     location = db.Column(db.String, nullable=False)
     rows = db.Column(db.Integer, nullable=False)
     columns = db.Column(db.Integer, nullable=False)
@@ -58,6 +59,19 @@ class Grid(db.Model):
         '''
         return self.location
 
+    def delete_grid(self) -> None:
+        '''
+        Sets the deleted flag of the grid to deleted.\n
+        Params: None.\n
+        Returns: None.\n
+        '''
+        self.is_deleted = True
+
+    @staticmethod
+    def find_by_id(id: int) -> Grid:
+        g = Grid.query.filter_by(id=id).first()
+        return g
+
     @staticmethod
     def create_grid(cells: int, location: str, rows: int, col: int) -> None:
         '''
@@ -68,6 +82,9 @@ class Grid(db.Model):
         columns - the number of columns in the new grid
         Returns: None.\n
         '''
-        grid = Grid(cells=cells, location=location, rows=rows, columns=col)
+        grid = Grid(cells=cells, location=location, is_deleted=False,
+                    rows=rows, columns=col)
         db.session.add(grid)
         grid.save()
+    
+    

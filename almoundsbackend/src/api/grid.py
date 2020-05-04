@@ -13,6 +13,12 @@ def create_grid():
     rows = request.json['rows']
     columns = request.json['columns']
 
-    Grid.create_grid(cells, location, rows, columns)
+    Grid.creae_grid(cells, location, rows, columns)
 
     return jsonify({'reason': 'grid created'}), 200
+
+
+@grid_api_bp.route('/delete_grid', methods=['PUT'])
+def delete_grid():
+    id = request.json['id']
+    
