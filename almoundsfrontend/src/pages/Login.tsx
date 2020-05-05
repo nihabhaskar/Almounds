@@ -32,9 +32,9 @@ export default function Login(props) {
         api.post(apiBaseUrl, payload)
             .then( function(response) {
                 setCurrUser(response.data.user)
-                if (response.data.user.admin == true) {
+                if (response.data.user.role == "admin") {
                     admin();
-                } else if (response.data.user.escort == true) {
+                } else if (response.data.user.role == "escort") {
                     escort()
                 } else {
                     scaler();
