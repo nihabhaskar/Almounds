@@ -11,7 +11,13 @@ export const styles = StyleSheet.create({
         alignSelf: 'center',
     },
     label: {
-        alignSelf: 'center',
+        alignSelf: 'center'
+    },
+    innerlabel: {
+        fontFamily: 'Optima-Bold'
+    },
+    input: {
+        fontFamily: 'Optima'
     },
     backgroundImage:{
         flex: 1,
@@ -36,7 +42,7 @@ export const styles = StyleSheet.create({
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "AmericanTypewriter",
+        fontFamily: "Optima",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',

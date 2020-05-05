@@ -58,12 +58,12 @@ export default function Login(props) {
                  <Card rounded style={styles.form}>
                         <Form style={{position: 'absolute', width: "95%"}}>
                             <Item floatingLabel style={styles.label}>
-                                <Label>Your Username</Label>
-                                <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
-                            </Item>
+                                <Label style={styles.innerlabel}>Your Username</Label>
+                                <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
+                            </Item> 
                             <Item floatingLabel style={styles.label}>
-                                <Label>Password</Label>
-                                <Input returnKeyType="done" secureTextEntry={secureText} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
+                                <Label style={styles.innerlabel}>Password</Label>
+                                <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
                                 <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
                             </Item>
                             <View style={{alignItems: 'center', position: 'relative', width: "100%"}}>
