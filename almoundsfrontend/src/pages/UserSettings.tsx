@@ -8,24 +8,63 @@ export default function UserSettings({navigation}) {
     const [name, setName] = useState("");
     const [language, setLanguage] = useState("");
     const [isSelected, setSelection] = useState(false);
+    const [currentPassword, setCurrentPassword] = useState("");
+    const [newPassword1, setNewPassword1] = useState("");
+    const [newPassword2, setNewPassword2] = useState("");
     const [showModal, setModal] = useState(false);
     const [showInnerModal, setInnerModal] = useState(false);
 
-    const onSubmit = (event) => {
-        // TODO: need to be completed for functionality and show home page
+    const onUpdate = (event) => {
+        // TODO: need to be completed for functionality
+
+        navigation.navigate('Home');
+    }
+
+    const onCancel = (event) => {
+        // TODO: need to be completed for functionality
+
+        setInnerModal(false);
+        setModal(false);
     }
 
     const changePassword = (event) => {
-        // TODO: need to be completed for functionality and hide modal
+        // TODO: need to be completed for functionality
+
+        setModal(true);
 
     }
 
     const checkCurrentPassword = (event) => {
-        // TODO: need to be completed for functionality amd show Modal
+        // TODO: need to be completed for functionality
+
+        setInnerModal(true);
 
     }
 
-    // TODO: change onPress to create functionality
+    const getNewPassword = (event) => {
+        // TODO: need to be completed for functionality
+
+        setInnerModal(false);
+        setModal(false);
+
+    }
+
+    const changeToSpanish = (event) => {
+        // TODO: need to be completed for functionality
+
+        setSelection(!isSelected);
+        setLanguage("Spanish");
+
+    }
+
+    const changeToEnglish = (event) => {
+        // TODO: need to be completed for functionality
+
+        setSelection(!isSelected);
+        setLanguage("English");
+
+    }
+
     return (
         <View style={styles.container}>
             <Form style={styles.form}>
@@ -44,19 +83,19 @@ export default function UserSettings({navigation}) {
                         <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                     </Item>
                     <ListItem>
-                    <CheckBox checked={isSelected} onPress={() => setSelection(!isSelected)} color="#00BFFF"/>
+                    <CheckBox checked={isSelected} onPress={(event) => changeToSpanish(event)} color="#00BFFF"/>
                         <Body>
                             <Label>    Spanish</Label>
                         </Body>
                     </ListItem>
                     <ListItem>
-                        <CheckBox checked={!isSelected} onPress={() => setSelection(!isSelected)} color="#00BFFF"/>
+                        <CheckBox checked={!isSelected} onPress={(event) => changeToEnglish(event)} color="#00BFFF"/>
                         <Body>
                             <Label>    English</Label>
                         </Body>
                     </ListItem>
                 </View>
-                <Button style={styles.buttonCont} onPress={() => setModal(true)} >
+                <Button style={styles.buttonCont} onPress={(event) => changePassword(event)} >
                         <Text style={styles.button}>Change Password</Text>
                 </Button>
                 <View style={styles.container}>
@@ -66,9 +105,9 @@ export default function UserSettings({navigation}) {
                                 <View style={styles.RowInput}>
                                     <Item FloatingLabel style={styles.label} disabled={true}>
                                         <Label>Current Password</Label>
-                                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} />
                                     </Item>
-                                    <Button style={styles.buttonCont} onPress={() => setInnerModal(true)} >
+                                    <Button style={styles.buttonCont} onPress={(event) => checkCurrentPassword(event)} >
                                         <Text style={styles.button}>Submit</Text>
                                     </Button>
                                     <Modal visible={showInnerModal}>
@@ -76,26 +115,26 @@ export default function UserSettings({navigation}) {
                                             <Form style={styles.form}>
                                                 <Item FloatingLabel style={styles.label} disabled={true}>
                                                     <Label>New Password</Label>
-                                                    <Input placeholder="at least 6 characters." returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                                                    <Input placeholder="at least 6 characters." returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} />
                                                 </Item>
                                                 <Text></Text>
                                                 <Item FloatingLabel style={styles.label} disabled={true}>
                                                     <Label>New Password</Label>
-                                                    <Input placeholder="Please enter again." returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                                                    <Input placeholder="Please enter again." returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} />
                                                 </Item>
-                                                <Button style={styles.buttonCont} onPress={() => setInnerModal(false)} >
+                                                <Button style={styles.buttonCont} onPress={(event) => getNewPassword(event)} >
                                                     <Text style={styles.button}>Confirm</Text>
                                                 </Button>
                                                 <Text></Text>
-                                                <Button style={styles.buttonCont} onPress={() => setInnerModal(false)} >
-                                                    <Text style={styles.button}>Go Back</Text>
+                                                <Button style={styles.buttonCont} onPress={(event) => onCancel(event)} >
+                                                    <Text style={styles.button}>Cancel</Text>
                                                 </Button>
                                             </Form>
                                         </View>
                                     </Modal>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={() => setModal(false)} >
+                                <Button style={styles.buttonCont} onPress={(event) => onCancel(event)} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>
@@ -103,7 +142,7 @@ export default function UserSettings({navigation}) {
                     </Modal>
                 </View>
                 <Text></Text>
-                <Button style={styles.buttonCont} onPress={() => {navigation.navigate('Home')}} >
+                <Button style={styles.buttonCont} onPress={(event) => onUpdate(event)} >
                         <Text style={styles.button}>Update</Text>
                 </Button>
             </Form>

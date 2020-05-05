@@ -1,4 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
   container: {
@@ -15,8 +18,8 @@ export const styles = StyleSheet.create({
       justifyContent: 'space-between'
   },
   button: {
-    fontSize: 17,
-    fontFamily: "AmericanTypewriter",
+    fontSize: 0.05 * width,
+    fontFamily: "Optima",
     fontWeight: "500",
     alignItems: 'center',
     textAlign: 'center',
@@ -28,7 +31,7 @@ export const styles = StyleSheet.create({
       backgroundColor: "#A8A8A8",
       flexDirection: "row",
       justifyContent: "center",
-      borderRadius: 10,
+      borderRadius: .011 * height,
   },
   buttonRow: {
     flexDirection: 'row',
@@ -39,8 +42,8 @@ export const styles = StyleSheet.create({
   },
   titleLabel: {
     alignSelf: 'center',
-    fontSize: 40,
-    fontFamily: "AmericanTypewriter",
+    fontSize: 0.13 * width,
+    fontFamily: "Optima",
     fontWeight: "500",
   }
 });
