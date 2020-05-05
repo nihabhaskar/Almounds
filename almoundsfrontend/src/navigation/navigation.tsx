@@ -85,18 +85,18 @@ export default function Navigation() {
         <AuthContext.Provider value={authContext}>
             <NavigationContainer>
                 {adminToken? (
-                        <AdminDrawer.Navigator initialRouteName='Home' drawerContent={props => <AdminDrawerContent{...props}/>}>
-                            <AdminDrawer.Screen name="Home Navigation" component={HomeNav} />
-                            <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNav}/>
-                            <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNav}/>
-                            <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNav}/>
-                            <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
-                            <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-                            <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
-                            <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditPriorLoadsNav}/>
-                            <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-                            <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
-                        </AdminDrawer.Navigator> 
+                    <AdminDrawer.Navigator initialRouteName='Home' drawerContent={props => <AdminDrawerContent{...props}/>}>
+                        <AdminDrawer.Screen name="Home Navigation" component={HomeNav} />
+                        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNav}/>
+                        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNav}/>
+                        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNav}/>
+                        <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
+                        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
+                        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
+                        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditPriorLoadsNav}/>
+                        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+                        <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
+                    </AdminDrawer.Navigator> 
                 ) : ( scalerToken? (
                     <ScalerDrawer.Navigator initialRouteName='Home' drawerContent={props => <ScalerDrawerContent{...props} />}>
                         <ScalerDrawer.Screen name="Home Navigation" component={HomeNav}/>

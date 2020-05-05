@@ -5,11 +5,10 @@ import {AuthContext} from '../navigation/context';
 export default function GetNewDropOff({navigation}) { 
     const { getcurruser } = React.useContext(AuthContext);
     let user = getcurruser();
-    console.log(user);
-
+    
     return (
         <View style={styles.container}>
-            <Text>hi {user.last_name}</Text>
+            <Text>Get A Drop Off Location {user.last_name}</Text>
         </View>
     );
 };
