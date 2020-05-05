@@ -5,12 +5,10 @@ from flask_login import UserMixin
 
 '''
 NOTES:
-- What is the best way to store language options?
 - What is the best way to to store the logged_in information?
 
 QUERIES:
-- available users?
-- set role?
+- Available users?
 
 TODO:
 - Hashing?
@@ -36,9 +34,7 @@ class User(UserMixin, db.Model):
     last_name = db.Column(db.String, nullable=False)
     password = db.Column(db.String, nullable=False)
     language = db.Column(db.String, nullable=False)
-    admin = db.Column(db.Boolean, nullable=False, default=False)
-    escort = db.Column(db.Boolean, nullable=False, default=False)
-    scaler = db.Column(db.Boolean, nullable=False, default=False)
+    role = db.Column(db.String, nullable=False)
     logged_in = db.Column(db.Boolean, nullable=False, default=False)
 
     def __repr__(self) -> str:
@@ -55,17 +51,14 @@ class User(UserMixin, db.Model):
         ret['last_name'] = self.last_name
         ret['password'] = self.password
         ret['language'] = self.language
-        ret['admin'] = self.admin
-        ret['escort'] = self.escort
-        ret['scaler'] = self.scaler
+        ret['role'] = self.role
         ret['logged_in'] = self.logged_in
 
         return ret
 
     @staticmethod
     def create_user(username: str, first_name: str, last_name: str,
-                    password: str, language: str, admin: bool = False,
-                    escort: bool = False, scaler: bool = False) -> None:
+                    password: str, language: str, role: str) -> None:
         '''
         Creates a user with the corresponding fields in the database\n
         Params:\n
@@ -74,13 +67,11 @@ class User(UserMixin, db.Model):
         last_name --> User's last name\n
         password --> User's password\n
         language --> User's language\n
-        admin --> User is admin or not\n
-        escort --> User is escort or not\n
-        scaler --> User is scaler or not\n
+        role --> User's role\n
         '''
         user = User(username=username, first_name=first_name,
                     password=password, last_name=last_name, language=language,
-                    admin=admin, escort=escort, scaler=scaler)
+                    role=role)
         db.session.add(user)
         user.save()
 
@@ -98,7 +89,7 @@ class User(UserMixin, db.Model):
     @staticmethod
     def find_user_by_id(user_id: int) -> Optional[User]:
         '''
-        Finds a user in the database based on their id/id\n
+        Finds a user in the database based on their id\n
         Params:\n
         user_id --> id of the user we are querying for
         Return:\n
@@ -118,8 +109,7 @@ class User(UserMixin, db.Model):
         return User.query.all()
 
     def update_current_user(self, username: str, first_name: str,
-                            last_name: str, language: str,
-                            admin: bool, escort: bool, scaler: bool) -> None:
+                            last_name: str) -> None:
         '''
         User updates their own settings. Takes information from the frontend
         through axios and updates a user's information.\n
@@ -128,64 +118,45 @@ class User(UserMixin, db.Model):
         username --> User's username\n
         first_name --> User's first name\n
         last_name --> User's last name\n
-        language --> User's language\n
-        admin --> User is admin or not\n
-        escort --> User is escort or not\n
-        scaler --> User is scaler or not\n
         '''
         self.username = username
         self.first_name = first_name
         self.last_name = last_name
-        self.language = language
-        self.admin = admin
-        self.escort = escort
-        self.scaler = scaler
         self.save()
 
     def update_user(self, username: str, first_name: str,
-                    last_name: str, password: str, language: str,
-                    admin: bool, escort: bool, scaler: bool) -> None:
+                    last_name: str, role: str) -> None:
         '''
-        Admin can update any user. including password. Takes information from
+        Admin can update any user, including role. Takes information from
         the frontend through axios and updates a user's information.\n
         Params:\n
         user_id --> User's id\n
         username --> User's username\n
         first_name --> User's first name\n
         last_name --> User's last name\n
-        password --> User's password\n
-        language --> User's language\n
-        admin --> User is admin or not\n
-        escort --> User is escort or not\n
-        scaler --> User is scaler or not\n
-
-        TODO: Hashing passwords?
+        role --> User's role\n
         '''
         self.username = username
         self.first_name = first_name
         self.last_name = last_name
-        self.password = password
-        self.language = language
-        self.admin = admin
-        self.escort = escort
-        self.scaler = scaler
+        self.role = role
         self.save()
 
-    def toggle_log(self):
+    def update_language(self, language: str) -> None:
         '''
-        Toggle's the user's login status to resemble "on_duty"\n
+        Sets the user's language with the parameter\n
         Params:\n
-        None
+        language --> New language for the user
         Return:\n
         None
         '''
-        self.logged_in = not self.logged_in
+        self.language = language
         self.save()
 
-    def reset_password(self, password: str) -> None:
+    def update_password(self, password: str) -> None:
         '''
         Resets the user password with the parameter\n
-        Params:\n 
+        Params:\n
         password --> New password for user
         Return:\n
         None
@@ -207,17 +178,13 @@ class User(UserMixin, db.Model):
         '''
         return self.password == password
 
-    def get_role(self) -> str:
+    def toggle_log(self) -> None:
         '''
-        Returns role of the user in string format
+        Toggle's the user's login status to resemble "on_duty"\n
         Params:\n
         None\n
         Return:\n
-        Role of the user in string format
+        None\n
         '''
-        if self.admin:
-            return "admin"
-        if self.escort:
-            return "escort"
-        if self.scaler:
-            return "scaler"
+        self.logged_in = True if False else True
+        self.save()

@@ -20,7 +20,8 @@ TESTS COMPLETED:
 - Update current user --> Does not exist
 - Check password --> Does exist, matches
 - Check password --> Does exist, no match
-- Reset password --> Works!!
+- Update password --> Works!!
+- Update language --> Works!!
 - Get Role --> Works!!
 - Get User --> Does exist
 - Get user --> Doesn't exist
@@ -96,14 +97,12 @@ def create_user():
     last_name = request.json['last_name']
     password = request.json['password']
     language = request.json['language']
-    admin = request.json['admin']
-    escort = request.json['escort']
-    scaler = request.json['scaler']
+    role = request.json['role']
 
     user = User.find_user_by_username(username)
     if user is None:
         User.create_user(username, first_name, last_name, password,
-                         language, admin, escort, scaler)
+                         language, role)
         return jsonify({'reason': 'User is created'}), 201
     return jsonify({'reason': 'User already exists'}), 301
 
@@ -123,17 +122,12 @@ def update_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
-    password = request.json['password']
-    language = request.json['language']
-    admin = request.json['admin']
-    escort = request.json['escort']
-    scaler = request.json['scaler']
+    role = request.json['role']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    user.update_user(username, first_name, last_name, password, language,
-                     admin, escort, scaler)
+    user.update_user(username, first_name, last_name, role)
     return jsonify({'reason': 'User successfully updated',
                     'user': user.to_json()}), 200
 
@@ -155,16 +149,11 @@ def update_current_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
-    language = request.json['language']
-    admin = request.json['admin']
-    escort = request.json['escort']
-    scaler = request.json['scaler']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    user.update_current_user(username, first_name, last_name,
-                             language, admin, escort, scaler)
+    user.update_current_user(username, first_name, last_name)
     return jsonify({'reason': 'User successfully updated',
                     'user': user.to_json()}), 200
 
@@ -187,37 +176,38 @@ def check_password():
     return jsonify({'reason': 'Password does not match'}), 400
 
 
-@user_bp.route("/resetpassword", methods=["POST"])
+@user_bp.route("/updatepassword", methods=["PUT"])
 # @login_required
-def reset_password():
+def update_password():
     '''
-    Updates the user's password in the DB (Editing password in User Settings)
+    Updates the user's password in the DB (Editing password by user/admin)
     Params:\n
     None\n
     Return:\n
-    200 indicating that the user's password is reset
+    200 indicating that the user's password is reset and user in json format
     '''
     user = User.find_user_by_id(request.json['id'])
-    user.reset_password(request.json['password'])
-    return jsonify({'reason': 'Password was successfully reset'}), 200
+    user.update_password(request.json['password'])
+    return jsonify({'reason': 'Password was successfully reset',
+                    'user': user.to_json()}), 200
+
+
+@user_bp.route("/updatelanguage", methods=["PUT"])
+# @login_required
+def update_language():
+    '''
+    Updates the user's language in the DB (Editing language by user/admin)
+    Params:\n
+    None:\n
+    Return:\n
+    200 indicating that the user's language is reset and user in json format
+    '''
+    user = User.find_user_by_id(request.json['id'])
+    user.update_language(request.json['language'])
+    return jsonify({'reason': 'Language was successfuly reset',
+                    'user': user.to_json()}), 200
 
 # GET METHODS
-
-
-@user_bp.route("/getrole", methods=["GET"])
-# @login_required
-def get_role():
-    '''
-    Returs the role of the user in string format\n
-    Params:\n
-    None\n
-    Return:\n
-    200 indicating that the user's role was found, role in string format
-    '''
-    user = User.find_user_by_id(request.json['id'])
-    role = user.get_role()
-    return jsonify({'reason': 'Role of user was found',
-                    'role': role}), 200
 
 
 @user_bp.route("/getuser", methods=["GET"])
