@@ -58,10 +58,10 @@ export default function Navigation() {
                 setScalerToken(null);
                 currentUser = null;
             },
-            setcurruser: (currUser) => {
+            setCurrUser: (currUser) => {
                 currentUser = currUser;
             },
-            getcurruser: () => {
+            getCurrUser: () => {
                 return currentUser;
             }
         }

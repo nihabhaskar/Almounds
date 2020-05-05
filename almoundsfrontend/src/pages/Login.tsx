@@ -17,7 +17,7 @@ export default function Login(props) {
     const eye = (secureText ? "eye" : "eye-slash");
 
     // signIn functions from Navigation
-    const { admin, escort, scaler, setcurruser } = React.useContext(AuthContext);
+    const { admin, escort, scaler, setCurrUser } = React.useContext(AuthContext);
 
     function onSubmit (event) {
         event.preventDefault();
@@ -31,7 +31,7 @@ export default function Login(props) {
 
         api.post(apiBaseUrl, payload)
             .then( function(response) {
-                setcurruser(response.data.user)
+                setCurrUser(response.data.user)
                 if (response.data.user.admin == true) {
                     admin();
                 } else if (response.data.user.escort == true) {

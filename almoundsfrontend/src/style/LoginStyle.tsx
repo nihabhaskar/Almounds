@@ -1,4 +1,8 @@
 import { StyleSheet } from 'react-native';
+import {Dimensions} from 'react-native';
+
+let width = Dimensions.get('window').width
+let height = Dimensions.get('window').height
 
 export const styles = StyleSheet.create({
     Logo: {
@@ -31,7 +35,7 @@ export const styles = StyleSheet.create({
         position: 'relative'
     },
     button: {
-        fontSize: 17,
+        fontSize: 0.05 * width,
         fontFamily: "AmericanTypewriter",
         fontWeight: "500",
         alignItems: 'center',
@@ -39,11 +43,13 @@ export const styles = StyleSheet.create({
         color: "#fff",
     },
     buttonCont: {
-        top: 25,
+        top: .027 * height,
         width: "90%",
         backgroundColor: "#00BFFF",
         flexDirection: "row",
         justifyContent: "center",
+        borderRadius: .011 * height,
+        left: .025 * width
     },
     userpassword: {
         flex: 1, 

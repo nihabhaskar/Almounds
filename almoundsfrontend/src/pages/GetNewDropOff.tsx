@@ -3,8 +3,8 @@ import {StyleSheet, View, Text} from 'react-native';
 import {AuthContext} from '../navigation/context';
 
 export default function GetNewDropOff({navigation}) { 
-    const { getcurruser } = React.useContext(AuthContext);
-    let user = getcurruser();
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
     
     return (
         <View style={styles.container}>
