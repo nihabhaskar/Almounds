@@ -1,6 +1,9 @@
 # dependencies
 almoundsfrontend/node_modules
 almoundsfrontend/node_modules/*
+almoundsfrontend/.expo/packager-info.json
+almoundsfrontend/.expo/settings.json
+almoundsfrontend/.expo/.*
 almoundsfrontend/.expo/*
 almoundsfrontend/package-lock.json
 almoundsfrontend/docker-compose.yml
