@@ -6,6 +6,4 @@ almoundsfrontend/.expo/settings.json
 almoundsfrontend/.expo/.*
 almoundsfrontend/.expo/*
 almoundsfrontend/package-lock.json
-almoundsfrontend/docker-compose.yml
-almoundsfrontend/Dockerfile
 almoundsfrontend/.idea/*
