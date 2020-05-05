@@ -1,1 +1,8 @@
-almoundsfrontend/*
+# dependencies
+almoundsfrontend/node_modules
+almoundsfrontend/node_modules/*
+almoundsfrontend/.expo/*
+almoundsfrontend/package-lock.json
+almoundsfrontend/docker-compose.yml
+almoundsfrontend/Dockerfile
+almoundsfrontend/.idea/*
