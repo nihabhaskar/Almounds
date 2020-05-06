@@ -1,25 +1,234 @@
-# from src.models.load import Load
-# from src.models.grid_cell import GridCell
-# from src.models.elevator import Elevator
+from math import pow
+from numpy import inf
+import heapq
 
 
-def findCell(l: Load):
-	l_almond_type = l.almond_type()
-	l_field = l.field()
-	l_grower = l.grower()
+class Elevator:
+    def __init__(self, name, x , y):
+        self.name = name
+        self.x = x
+        self.y = y
+    def __str__(self):
+        return "Elevator: %s" % \
+        (self.name)
 
-	elevators = Elevator.get_all_elevators()
 
+# CELL CLASS
+class Cell:
+    def __init__(self, name, x ,y ):
+        self.name = name
+        self.x = x
+        self.y = y
+    def __str__(self):
+        return "Elevator: %s" % \
+        (self.name)
 
-
-
-def findElevator():
-	# will return a list 
-	# ask eric bc he's working on this one lol
-	elevators = Elevator.get_all_elevators()
-
+'''
+findGridCells: To fill the original list of grid cells from DB
+'''
 def findGridCells(field: str, grower: str, almond_type: str): 
-	#Optional[List[GridCell]]
-	list += GridCell.query.filter_by(field=field, grower=grower, almond_type=almond_type)
-	list += GridCell.query.filter_by(fullness=0)
-	return list
+
+    # TODO QUERY: query gridcells table for cells that are same field, grower, and alondy type as passed in
+	list_of_cells += GridCell.query.filter_by(field=field, grower=grower, almond_type=almond_type)
+	
+    # TODO QUERY: query gridcells table for cells where fullness = 0
+    list_of_cells += GridCell.query.filter_by(fullness=0)
+
+''' 
+fillLists: To fill all the cell lists that will be used for all the cases
+'''
+def fillLists(list_of_cells):
+    for cell in list_of_cells
+        if cell.fullness == 0
+            empty_cells += cell
+        elif cell.fullness < 4
+            perfectCells += cell
+        else 
+            almostPCells += cell
+
+''' 
+fillLists: Fills q with cell list organized by distance from an elevator
+'''
+def distanceFromElevator(cellList):
+
+     q = []
+     # for loop over the cellsList
+     for cell in cellList:
+         minDist = float(inf)
+         currEl = Elevator('null',0 ,0 )
+
+         # TODO QUERY : query for available elevators
+         el1 = Elevator('el1', 5 ,6 )
+         el2 = Cell('el2', 4 , 8)
+         el3 = Cell('el3', 3 ,7)
+
+         elevatorList = [ el1, el2, el3 ]
+
+         for e in elevatorList:
+             # will need to replace .x and .y calls with database calls
+             # need to abs here?
+             dist = abs(pow((e.x - cell.x) , 2) - pow((e.y - cell.y),2))
+             if dist < minDist:
+                 minDist = dist
+                 currEl = e
+         # push onto the PQ that we are returning
+         heapq.heappush(q, ( minDist, currEl, cell )) ##How the frick do we know this is organized by distance ??
+
+     return q
+
+''' 
+case1: exists in grid & is not full so should be added to that grid cell
+'''
+def case1(perfectCells):
+
+    q = distanceFromElevator(perfectCells)
+    while q:
+        next_item = heapq.heappop(q)
+        # update DB stuff ? we dont update we just return correect grid cell and is done in load model?
+        # 0 is dist, 1 is elevator, 2 is cell
+            # returning name for NOW
+            #return next_item[2].name
+        return next_item
+
+''' 
+case2: exists in grid & is full so add to neighbor
+'''
+# case 2 and 3 reuse same logic, what changes is what lists ( from DB are gathered/currently passed in )
+def case2(almostPCells):
+
+    q = distanceFromElevator(almostPCells)
+    while q:
+        # pop the one with smallest dist to available elevator
+        next_item = heapq.heappop(q)
+        # 2 is cell location in PQ
+        cell = next_item[2]
+
+        # query database for empty_cells!!
+        alECells = distToCell(cell)
+        possibleFill = heapq.heappop(alEcells)
+
+    return possibleFill
+
+''' 
+case3: doesn’t exist in grid & almond type exists 
+'''
+def case3(sameAlmondTypeList):
+
+    q = distanceFromElevator(sameAlmondTypeList)
+    while q:
+        # pop the one with smallest dist to available elevator
+        next_item = heapq.heappop(q)
+
+        cell = next_item[2]
+
+        listPossible = disToCell(cell)
+        possibleFill = heapq.heappop(alEcells)
+    
+    return possibleFill
+
+'''
+helper for case 2 & 3 --> HOW DOES THIS ORGANIZE BY DIST?
+organizes empty_cells from PQ in order of distances away from cell
+'''
+def distToCell(currCell):
+    alECells = []
+    for eCell in empty_cells
+        minDist = abs(pow((currCell.x - eCell.x) , 2) - pow((currCell.y - eCell.y),2))
+        heapq.heappush(alECells, ( minDist, eCell ))
+
+    return alCells
+
+def fillAlomondPQC3(loadAlmondType):
+    sameAlmondTypeList = # TODO QUERY --> query for all cells with same almond type
+
+''' 
+case4: does not exist in grid, can place wherever (with constraints duh) --> "Block"
+'''
+def case4():
+    elevators = Elevator.get_all_elevators()
+    q = elevators
+    while q:
+        next_item = heapq.heappop(q)
+        empty_cells_E = findBlock(next_item) #finds empty cells in block
+        if empty_cells_E not empty
+            CellNeigbor = heapq.heappop(empty_cells_E)
+    
+    return CellNeighbor
+
+def findBlock(elevator):
+    
+    empty_elevator_cells = # TODO QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
+    
+    return empty_elevator_cells
+
+
+'''
+MAIN --> 
+Some questions:
+HOW DO WE REFER TO THE LOAD BEING PASSED IN??
+'''
+
+findGridCells(loadField, loadGrower, loadAlmondType)
+fillLists(list_of_cells)
+
+'''
+CASE 1 --> exists in grid & is not full so should be added to that grid cell
+TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
+'''
+if()
+    case1(perfectCells)
+'''
+CASE 2 --> exists in grid & is full so add to neighbor
+TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
+'''
+elif()
+    case2(almostPCells)
+    
+''' 
+CASE 3 --> doesn’t exist in grid & almond type exists
+TODO QUERY: Check if cells exit with same almond type 
+'''
+elif()
+    case3(almondPQ)
+
+''' 
+CASE 4 --> doesn’t exist
+'''
+else()
+    case4()
+
+# TESTING!!!  DISTANCE FROM CELLS
+
+print('Distance from Cells Testing')
+print('---------------------------')
+
+# example cell list
+cell11 = Cell('cell1', 1 ,1)
+cell22 = Cell('cell2', 0 , 0)
+cell33 = Cell('cell3', 2 ,2)
+
+cellList = [ cell11, cell22, cell33 ]
+
+q = distanceFromElevator(cellList)
+while q:
+    next_item = heapq.heappop(q)
+    print(next_item)
+print('\n')
+
+
+# TESTING CASE 1 :
+
+print('Case 1 Testing')
+print('--------------')
+
+#example cell list
+cell1 = Cell('cell1', 1 ,1 )
+cell2 = Cell('cell2', 0 , 0)
+cell3 = Cell('cell3', 2 ,2)
+
+perfectCells = [ cell1, cell2, cell3 ]
+
+print( case1(perfectCells))
+print('\n' )
+
+
