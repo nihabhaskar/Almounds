@@ -23,7 +23,33 @@ class Cell:
         return "Elevator: %s" % \
         (self.name)
 
+'''
+findGridCells: To fill the original list of grid cells from DB
+'''
+def findGridCells(field: str, grower: str, almond_type: str): 
+	#Optional[List[GridCell]]
 
+    # fills list with cells that are specified with field/ grower/ almond type
+	list_of_cells += GridCell.query.filter_by(field=field, grower=grower, almond_type=almond_type)
+	
+    #fills list with cells that are empty in grid
+    list_of_cells += GridCell.query.filter_by(fullness=0)
+
+''' 
+fillLists: To fill all the cell lists that will be used for all the cases
+'''
+def fillLists(list_of_cells):
+    for cell in list_of_cells
+        if cell.fullness == 0
+            empty_cells += cell
+        elif cell.fullness < 4
+            perfectCells += cell
+        else 
+            almostPCells += cell
+
+''' 
+fillLists: Fills q with cell list organized by distance from an elevator
+'''
 def distanceFromElevator(cellList):
 
      q = []
@@ -51,7 +77,9 @@ def distanceFromElevator(cellList):
 
      return q
 
-
+''' 
+case1: exists in grid & is not full so should be added to that grid cell
+'''
 def case1(perfectCells):
 
     q = distanceFromElevator(perfectCells)
@@ -62,8 +90,9 @@ def case1(perfectCells):
         # returning name for NOW
         return next_item[2].name
 
-
-
+''' 
+case2: exists in grid & is full so add to neighbor
+'''
 # case 2 and 3 reuse same logic, what changes is what lists ( from DB are gathered/currently passed in )
 def case2(almostPCells):
 
@@ -81,6 +110,9 @@ def case2(almostPCells):
         # return cell
 
 
+''' 
+case3: doesn’t exist in grid & almond type exists 
+'''
 def case3(almondPQ):
 
     q = distanceFromElevator(almondPQ)
@@ -96,6 +128,20 @@ def case3(almondPQ):
         # set all corresponding fields
         # return cell
 
+''' 
+case4: does not exist in grid, can place wherever (with constraints duh) --> "Block"
+'''
+def case4():
+    elevators = Elevator.get_all_elevators()
+    q = elevators
+    while q:
+        next_item = heapq.heappop(q)
+        # TODO: WRITE method that checks the cells around the elevator for whether they are filled or not
+        empty_cells_E = []
+        if empty_cells_E not empty
+            CellNeigbor = heapq.heappop(empty_cells_E)
+            #update database that load is going to CellNeighbor
+            return
 
 # TESTING  DISTANCE FROM CELLS
 
