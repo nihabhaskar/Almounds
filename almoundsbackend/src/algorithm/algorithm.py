@@ -51,6 +51,7 @@ fillLists: Fills q with cell list organized by distance from an elevator
 '''
 def distanceFromElevator(cellList):
 
+    # FOR THIS Q --> 0 is dist, 1 is elevator, 2 is cell
      q = []
      # for loop over the cellsList
      for cell in cellList:
@@ -65,7 +66,7 @@ def distanceFromElevator(cellList):
          elevatorList = [ el1, el2, el3 ]
 
          for e in elevatorList:
-             # will need to replace .x and .y calls with database calls
+             # will need to replace .x and .y calls with CELL MODEL CALLS
              # need to abs here?
              dist = abs(pow((e.x - cell.x) , 2) - pow((e.y - cell.y),2))
              if dist < minDist:
@@ -84,7 +85,6 @@ def case1(perfectCells):
     q = distanceFromElevator(perfectCells)
     while q:
         next_item = heapq.heappop(q)
-        # 0 is dist, 1 is elevator, 2 is cell
             # returning name for NOW
             # return next_item[2].name
         return next_item
@@ -130,8 +130,9 @@ helper for case 2 & 3 --> HOW DOES THIS ORGANIZE BY DIST?
 organizes empty_cells from PQ in order of distances away from cell
 '''
 def distToCell(currCell):
+     # FOR THIS Q --> 0 is dist, 1 is cell
     alECells = []
-    for eCell in empty_cells
+    for eCell in empty_cells # X AND Y will be cell MODEL calls
         minDist = abs(pow((currCell.x - eCell.x) , 2) - pow((currCell.y - eCell.y),2))
         heapq.heappush(alECells, ( minDist, eCell ))
 
