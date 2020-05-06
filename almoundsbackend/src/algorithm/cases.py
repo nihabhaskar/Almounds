@@ -27,12 +27,11 @@ class Cell:
 findGridCells: To fill the original list of grid cells from DB
 '''
 def findGridCells(field: str, grower: str, almond_type: str): 
-	#Optional[List[GridCell]]
 
-    # fills list with cells that are specified with field/ grower/ almond type
+    # TODO QUERY: query gridcells table for cells that are same field, grower, and alondy type as passed in
 	list_of_cells += GridCell.query.filter_by(field=field, grower=grower, almond_type=almond_type)
 	
-    #fills list with cells that are empty in grid
+    # TODO QUERY: query gridcells table for cells where fullness = 0
     list_of_cells += GridCell.query.filter_by(fullness=0)
 
 ''' 
@@ -58,7 +57,7 @@ def distanceFromElevator(cellList):
          minDist = float(inf)
          currEl = Elevator('null',0 ,0 )
 
-         # query for available elevators
+         # TODO QUERY : query for available elevators
          el1 = Elevator('el1', 5 ,6 )
          el2 = Cell('el2', 4 , 8)
          el3 = Cell('el3', 3 ,7)
@@ -73,7 +72,7 @@ def distanceFromElevator(cellList):
                  minDist = dist
                  currEl = e
          # push onto the PQ that we are returning
-         heapq.heappush(q, ( minDist, currEl, cell ))
+         heapq.heappush(q, ( minDist, currEl, cell )) ##How the frick do we know this is organized by distance ??
 
      return q
 
@@ -85,10 +84,11 @@ def case1(perfectCells):
     q = distanceFromElevator(perfectCells)
     while q:
         next_item = heapq.heappop(q)
-        # update DB stuff
+        # update DB stuff ? we dont update we just return correect grid cell and is done in load model?
         # 0 is dist, 1 is elevator, 2 is cell
-        # returning name for NOW
-        return next_item[2].name
+            # returning name for NOW
+            #return next_item[2].name
+        return next_item
 
 ''' 
 case2: exists in grid & is full so add to neighbor
@@ -104,29 +104,42 @@ def case2(almostPCells):
         cell = next_item[2]
 
         # query database for empty_cells!!
-        # TODO: organize empty_cells from PQ in order of distances away from cell
-        # pop the first from that ordering and return it
-        # set all corresponding fields
-        # return cell
+        alECells = distToCell(cell)
+        possibleFill = heapq.heappop(alEcells)
 
+    return possibleFill
 
 ''' 
 case3: doesn’t exist in grid & almond type exists 
 '''
-def case3(almondPQ):
+def case3(sameAlmondTypeList):
 
-    q = distanceFromElevator(almondPQ)
+    q = distanceFromElevator(sameAlmondTypeList)
     while q:
         # pop the one with smallest dist to available elevator
         next_item = heapq.heappop(q)
 
         cell = next_item[2]
 
-        # query database for empty_cells!!
-        # TODO: organize empty_cells from PQ in order of distances away from cell
-        # pop the first from that ordering and return it
-        # set all corresponding fields
-        # return cell
+        listPossible = disToCell(cell)
+        possibleFill = heapq.heappop(alEcells)
+    
+    return possibleFill
+
+'''
+helper for case 2 & 3 --> HOW DOES THIS ORGANIZE BY DIST?
+organizes empty_cells from PQ in order of distances away from cell
+'''
+def distToCell(currCell):
+    alECells = []
+    for eCell in empty_cells
+        minDist = abs(pow((currCell.x - eCell.x) , 2) - pow((currCell.y - eCell.y),2))
+        heapq.heappush(alECells, ( minDist, eCell ))
+
+    return alCells
+
+def fillAlomondPQC3(loadAlmondType):
+    sameAlmondTypeList = # TODO QUERY --> query for all cells with same almond type
 
 ''' 
 case4: does not exist in grid, can place wherever (with constraints duh) --> "Block"
@@ -136,20 +149,61 @@ def case4():
     q = elevators
     while q:
         next_item = heapq.heappop(q)
-        # TODO: WRITE method that checks the cells around the elevator for whether they are filled or not
-        empty_cells_E = []
+        empty_cells_E = findBlock(next_item) #finds empty cells in block
         if empty_cells_E not empty
             CellNeigbor = heapq.heappop(empty_cells_E)
-            #update database that load is going to CellNeighbor
-            return
+    
+    return CellNeighbor
 
-# TESTING  DISTANCE FROM CELLS
+def findBlock(elevator):
+    
+    empty_elevator_cells = # TODO QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
+    
+    return empty_elevator_cells
+
+
+'''
+MAIN --> 
+Some questions:
+HOW DO WE REFER TO THE LOAD BEING PASSED IN??
+'''
+
+findGridCells(loadField, loadGrower, loadAlmondType)
+fillLists(list_of_cells)
+
+'''
+CASE 1 --> exists in grid & is not full so should be added to that grid cell
+TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
+'''
+if()
+    case1(perfectCells)
+'''
+CASE 2 --> exists in grid & is full so add to neighbor
+TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
+'''
+elif()
+    case2(almostPCells)
+    
+''' 
+CASE 3 --> doesn’t exist in grid & almond type exists
+TODO QUERY: Check if cells exit with same almond type 
+'''
+elif()
+    case3(almondPQ)
+
+''' 
+CASE 4 --> doesn’t exist
+'''
+else()
+    case4()
+
+# TESTING!!!  DISTANCE FROM CELLS
 
 print('Distance from Cells Testing')
 print('---------------------------')
 
 # example cell list
-cell11 = Cell('cell1', 1 ,1 )
+cell11 = Cell('cell1', 1 ,1)
 cell22 = Cell('cell2', 0 , 0)
 cell33 = Cell('cell3', 2 ,2)
 
@@ -176,4 +230,5 @@ perfectCells = [ cell1, cell2, cell3 ]
 
 print( case1(perfectCells))
 print('\n' )
+
 
