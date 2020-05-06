@@ -72,7 +72,7 @@ def distanceFromElevator(cellList):
                  minDist = dist
                  currEl = e
          # push onto the PQ that we are returning
-         heapq.heappush(q, ( minDist, currEl, cell )) ##How the frick do we know this is organized by distance ??
+         heapq.heappush(q, ( minDist, currEl, cell ))
 
      return q
 
@@ -84,10 +84,9 @@ def case1(perfectCells):
     q = distanceFromElevator(perfectCells)
     while q:
         next_item = heapq.heappop(q)
-        # update DB stuff ? we dont update we just return correect grid cell and is done in load model?
         # 0 is dist, 1 is elevator, 2 is cell
             # returning name for NOW
-            #return next_item[2].name
+            # return next_item[2].name
         return next_item
 
 ''' 
@@ -165,7 +164,9 @@ def findBlock(elevator):
 '''
 MAIN --> 
 Some questions:
-HOW DO WE REFER TO THE LOAD BEING PASSED IN??
+    HOW DO WE REFER TO THE LOAD BEING PASSED IN??
+    DO WE NEED TO BE SENDING REQUESTS TO UPDATE DB THROUGHOUT?
+    IS IT JUST A HEAPQ property that allows it to be organized by list?
 '''
 
 findGridCells(loadField, loadGrower, loadAlmondType)
