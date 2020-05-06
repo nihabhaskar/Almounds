@@ -3,7 +3,7 @@ import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'nati
 import { StyleSheet, View, Text, Modal} from 'react-native';
 import { styles } from '../style/UserSettingsStyle';
 
-export default function UserSettings({navigation}) {
+export default function UserSettings(props) {
 
     const [name, setName] = useState("");
     const [language, setLanguage] = useState("");
@@ -17,7 +17,7 @@ export default function UserSettings({navigation}) {
     const onUpdate = (event) => {
         // TODO: need to be completed for functionality
 
-        navigation.navigate('Home');
+        props.navigation.navigate('Home');
     }
 
     const onCancel = (event) => {

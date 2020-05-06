@@ -4,7 +4,7 @@ import { StyleSheet, View, Text, Picker } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle';
 import { Dropdown } from 'react-native-material-dropdown';
 
-export default function TruckInfo({navigation}) {
+export default function TruckInfo(props) {
 
     const [grower, setGrower] = useState({});
     const [almondType, setAlmondType] = useState({});
@@ -41,7 +41,7 @@ export default function TruckInfo({navigation}) {
     const onSubmit = (event) => {
         // TODO: need to be completed for functionality
 
-        navigation.navigate('Home');
+       props.navigation.navigate('Home');
     }
 
     return (
