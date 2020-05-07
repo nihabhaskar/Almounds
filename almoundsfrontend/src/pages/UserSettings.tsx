@@ -74,13 +74,13 @@ export default function UserSettings({navigation}) {
                 <View style={styles.RowInput}>
                     <Item FloatingLabel style={styles.label} disabled={true}>
                         <Label>First Name:</Label>
-                        <Input placeholder="First Name Query" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                        <Input placeholder="First Name using Query" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
                     </Item>
                 </View>
                 <View style={styles.RowInput}>
                     <Item FloatingLabel style={styles.label} disabled={true}>
                         <Label>Last Name:</Label>
-                        <Input placeholder="Last Name Query" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                        <Input placeholder="Last Name using Query" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
                     </Item>
                 </View>
                 <View style={styles.RowInput}>
