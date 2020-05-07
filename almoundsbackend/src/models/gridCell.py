@@ -17,7 +17,7 @@ class Grid_Cell(db.Model):
     @author ericnguyen
     """
 
-    __tablename__ = 'grid_cell'
+    __tablename__ = 'GRID_CELL'
     id = db.Column(db.Integer, primary_key=True)
     grid = db.Column(db.Integer, unique=True, nullable=False)
     row = db.Column(db.Integer, unique=True, nullable=False)
@@ -47,6 +47,8 @@ class Grid_Cell(db.Model):
         ret['curr_field'] = self.field
         ret['is_deleted'] = self.is_deleted
         ret['fullness'] = self.fullness
+        
+        return ret
 
     @staticmethod
     def create_grid_cell(row=:int, column:int, grid:int) -> None
@@ -72,7 +74,6 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding id\n
       '''
-    
       return Grid_Cell.query.filter_by(id=id).first()
     
     @staticmethod
@@ -86,264 +87,167 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding location\n
       '''
- 
       return Grid_Cell.query.filter_by(row=row, column=column, grid=grid).first()
 
     @staticmethod
-    def delete_grid_cell_by_id(id:int) -> None
+    def find_same_grower_info(curr_grower: str, curr_almound: str, cur_field: str) -> List[Grid_Cell]
       '''
-      Deletes a grid cell in the database based on its id.\n
+      Finds all the grid cells that match the given grower, almound, and field.\n
       Params:\n
-      id --> The id of a specific grid cell\n
+      curr_grower --> The given grower of the grid cell\n
+      curr_almound --> The given almound type of the grid cell\n
+      curr_field --> The given field of the grid cell\n
+      Return:\n
+      Returns a list of all the grid cells that have the given grower, almound, and field.\n
       '''
+      return Grid_Cell.query.filter_by(curr_grower=curr_grower, curr_almound=curr_almound, 
+                                       cur_field=curr_field)
 
+    @staticmethod
+    def find_same_almound(curr_almound: str) -> List[Grid_Cell]
+      '''
+      Finds all the grid cells that match the given almound type.\n
+      Params:\n
+      curr_almound --> The given almound type of the grid cell\n
+      Return:\n
+      Returns a list of all the grid cells that have the given nalmound type.\n
+      '''
+      return Grid_Cell.query.filter_by(curr_almound=curr_almound)
+
+    @staticmethod
+    def find_empty_grid_cells() -> List[Grid_Cell]
+      '''
+      Finds all the grid cells where fullness is zero.\n
+      Params:\n
+      None\n
+      Return:\n
+      Returns a list of all the empty grid cells.\n
+      '''
+      return Grid_Cell.query.filter_by(fullness=0)
+
+    @staticmethod
+    def find_not_full_cells_with_same_grower(curr_grower: str, 
+                                             curr_almound: str, cur_field: str) -> List[Grid_Cell]
+      '''
+      Finds all the non-full grid cells that match the given grower, almound, and field.\n
+      Params:\n
+      curr_grower --> The given grower of the grid cell\n
+      curr_almound --> The given almound type of the grid cell\n
+      curr_field --> The given field of the grid cell\n
+      Return:\n
+      Returns a list of all the non-full grid cells that have the given grower, almound, and field.\n
+      '''
+      return Grid_Cell.query.filter_by(fullness<4, curr_grower=curr_grower, 
+                                       curr_almound=curr_almound, cur_field=curr_field)
+
+    @staticmethod
+    def find_full_cells_with_same_grower(curr_grower: str, 
+                                         curr_almound: str, cur_field: str) -> List[Grid_Cell]
+      '''
+      Finds all the full grid cells that match the given grower, almound, and field.\n
+      Params:\n
+      curr_grower --> The given grower of the grid cell\n
+      curr_almound --> The given almound type of the grid cell\n
+      curr_field --> The given field of the grid cell\n
+      Return:\n
+      Returns a list of all the full grid cells that have the given grower, almound, and field.\n
+      '''
+      return Grid_Cell.query.filter_by(fullness=4, curr_grower=curr_grower, 
+                                       curr_almound=curr_almound, cur_field=curr_field)
+
+    def delete_grid_cell(self) -> None
+      '''
+      Deletes a grid cell in the database.\n
+      Params:\n
+      None\n
+      Return:\n
+      None\n
+      '''
       grid_cell = find_grid_cell_by_id(id)
-      grid_cell.is_deleted = True
-      grid_cell.save()
+      self.is_deleted = True
+      self.save()
 
-    @staticmethod
-    def delete_grid_cell_by_location(row:int, column:int, grid:int) -> None
+    def get_fullness(self) -> int
       ''' 
-      Delters a grid cell in the database based on its location.\n
+      Gets the fullness of a grid cell in the database.\n
       Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      '''
-     
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      grid_cell.is_deleted = True
-      grid_cell.save()
-
-    @staticmethod
-    def get_fullness_by_id(id:int) -> int
-      '''
-      Gets the fullness of a grid cell in the database based on its id.\n
-      Params:\n
-      id --> The id of a specific grid cell\n
+      None\n
       Returns:\n
       Returns an int representing the fullness\n
       '''
-       
-      grid_cell = find_grid_cell_by_id(id)
-      return grid_cell.fullness
-
-    @staticmethod
-    def get_fullness_by_location(row:int, column:int, grid:int) -> int
-      ''' 
-      Gets the fullness of a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      Returns:\n
-      Returns an int representing the fullness\n
-      '''
-       
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      return grid_cell.fullness
+      return self.fullness
     
-    @staticmethod
-    def update_fullness_by_id(id:int, fullness:int) -> None
+    def update_fullness(self, fullness:int) -> None
       '''
-      Updates the fullness of a grid cell in the database based on its id.\n
+      Updates the fullness of a grid cell in the database.\n
       Params:\n
-      id --> The id of a specific grid cell\n
-      fullness --> The new fullness of the grid cell
+      fullness --> The new fullness of the grid cell\n
+      Return:\n
+      None\n
       '''
-
-      grid_cell = find_grid_cell_by_id(id)
-      grid_cell.fullness = fullness
-      grid_cell.save()
+      self.fullness = fullness
+      self.save()
    
-    @staticmethod
-    def update_fullness_by_location(row:int, column:int, grid:int, fullness:int) -> None
-      ''' 
-      Updates the fullness of a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      fullness --> The new fullness of the grid cell
+    def get_grower(self) -> str
       '''
-
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      grid_cell.fullness = fullness
-      grid_cell.save()
-
-    @staticmethod
-    def get_grower_by_id(id:int) -> str
-      '''
-      Gets the grower of a grid cell in the database based on its id.\n
+      Gets the grower of a grid cell in the database.\n
       Params:\n
-      id --> The id of a specific grid cell\n
+      None\n
       Returns:\n
-      Returns a string representing the grower\n
+      Returns a string representing the grower.\n
       '''
-       
-      grid_cell = find_grid_cell_by_id(id)
-      return grid_cell.curr_grower
+      return self.curr_grower
 
-    @staticmethod
-    def get_grower_by_location(row:int, column:int, grid:int) -> str
+    def update_grower(self, curr_grower: str) -> str
       ''' 
-      Gets the grower of a grid cell in the database based on its location.\n
+      Updates the grower of a grid cell in the database.\n
       Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
+      curr_grower --> The new grower of the grid cell\n
       Returns:\n
-      Returns a string representing the grower\n
+      Returns a string representing the grower.\n
       '''
-       
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      return grid_cell.curr_grower
+      self.curr_grower = curr_grower
+      self.save()
     
-    @staticmethod
-    def update_grower_by_id(id:int, curr_grower:str) -> None
+    def get_almound(self) -> str
       '''
-      Updates the grower of a grid cell in the database based on its id.\n
+      Gets the almound type of a grid cell in the database.\n
       Params:\n
-      id --> The id of a specific grid cell\n
-      curr_grower --> The new grower of the grid cell
+      None\n
+      Returns:\n
+      Returns a string representing the almound type.\n
       '''
+      return self.curr_almound
 
-      grid_cell = find_grid_cell_by_id(id)
-      grid_cell.curr_grower = curr_grower
-      grid_cell.save()
+    def update_almound(self, curr_almound: str) -> None
+      '''
+      Updates the almound type of a grid cell in the database.\n
+      Params:\n
+      curr_almound --> The new almound type of the grid cell\n
+      Return:\n
+      None\n
+      '''
+      self.curr_almound = curr_almound
+      self.save()
    
-    @staticmethod
-    def update_grower_by_location(row:int, column:int, grid:int, curr_grower:str) -> None
-      ''' 
-      Updates the grower of a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      curr_grower --> The new grower of the grid cell
+    def get_field(self) -> str
       '''
-
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      grid_cell.curr_grower = curr_grower
-      grid_cell.save()
-
-
-    @staticmethod
-    def get_almound_by_id(id:int) -> str
-      '''
-      Gets the almound type of a grid cell in the database based on its id.\n
+      Gets the field of a grid cell in the database.\n
       Params:\n
-      id --> The id of a specific grid cell\n
+      None\n
       Returns:\n
-      Returns a string representing the almound type\n
+      Returns a string representing the field.\n
       '''
-       
-      grid_cell = find_grid_cell_by_id(id)
-      return grid_cell.curr_almound
+      return self.curr_field
 
-    @staticmethod
-    def get_almound_by_location(row:int, column:int, grid:int) -> str
-      ''' 
-      Gets the almound type of a grid cell in the database based on its location.\n
+    def update_field(self, curr_field:str) -> None
+      '''
+      Updates the field of a grid cell in the database.\n
       Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      Returns:\n
-      Returns a string representing the almound type\n
+      curr_field --> The new field of the grid cell\n
+      Return:\n
+      None\n
       '''
-       
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      return grid_cell.curr_almound
-    
-    @staticmethod
-    def update_almound_by_id(id:int, curr_almound:str) -> None
-      '''
-      Updates the almound type of a grid cell in the database based on its id.\n
-      Params:\n
-      id --> The id of a specific grid cell\n
-      curr_almound --> The new almound type of the grid cell
-      '''
-
-      grid_cell = find_grid_cell_by_id(id)
-      grid_cell.curr_almound = curr_almound
-      grid_cell.save()
-   
-    @staticmethod
-    def update_almound_by_location(row:int, column:int, grid:int, curr_almound:str) -> None
-      ''' 
-      Updates the almound type of a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      curr_almound --> The new almound type of the grid cell
-      '''
-
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      grid_cell.curr_almound = curr_almound
-      grid_cell.save()
-
-    @staticmethod
-    def get_field_by_id(id:int) -> str
-      '''
-      Gets the field of a grid cell in the database based on its id.\n
-      Params:\n
-      id --> The id of a specific grid cell\n
-      Returns:\n
-      Returns a string representing the field\n
-      '''
-       
-      grid_cell = find_grid_cell_by_id(id)
-      return grid_cell.curr_field
-
-    @staticmethod
-    def get_field_by_location(row:int, column:int, grid:int) -> str
-      ''' 
-      Gets the field of a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      Returns:\n
-      Returns a string representing the field\n
-      '''
-       
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      return grid_cell.curr_field
-    
-    @staticmethod
-    def update_field_by_id(id:int, curr_field:str) -> None
-      '''
-      Updates the field of a grid cell in the database based on its id.\n
-      Params:\n
-      id --> The id of a specific grid cell\n
-      curr_field --> The new field of the grid cell
-      '''
-
-      grid_cell = find_grid_cell_by_id(id)
-      grid_cell.curr_field = curr_field
-      grid_cell.save()
-   
-    @staticmethod
-    def update_field_by_location(row:int, column:int, grid:int, curr_field:str) -> None
-      ''' 
-      Updates the field of a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      column --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      curr_field --> The new field of the grid cell
-      '''
-
-      grid_cell = find_grid_cell_by_location(row, column, grid)
-      grid_cell.curr_field = curr_field
-      grid_cell.save()
-
-
-
-
-
-
-
-
+      self.curr_field = curr_field
+      self.save()
+  

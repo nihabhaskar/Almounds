@@ -49,7 +49,7 @@ class Elevator(db.Model):
     @staticmethod
     def find_elevator_by_cell(grid_cell: int) -> Optional[Elevator]:
         '''
-	Finds an elevator in the database based on its location.\n
+	    Finds an elevator in the database based on its location.\n
         Params:\n
         grid_cell --> The grid_cell that contains the potential elevator\n
         Returns:\n
@@ -61,68 +61,58 @@ class Elevator(db.Model):
     @staticmethod
     def add_elevator(grid_cell: str, is_available: bool) -> None:
         '''
-	Adds an elevator to the database with the corresponding information.\n
+	    Adds an elevator to the database with the corresponding information.\n
         Params:\n
         grid_cell --> The grid_cell where the new elevator is located\n
         is_available --> Determines whether the new elvator is in use\n
+        Return:\n
+        None\n
         '''
-	elevator = Elevator(grid_cell=grid_cell, is_available=is_available)
+	    elevator = Elevator(grid_cell=grid_cell, is_available=is_available)
         db.add(elevator)
         elevator.save()
 
     @staticmethod
-    def make_elevator_avaliable_by_id(id: int) -> None
+    def find_all_available_elevators() -> List[Elevator]:
         '''
-	Makes an elevator in the database avaliable based on its id.\n
+	    Finds all the elevators that are not in use.\n
         Params:\n
-        id --> The id of a specific elevator\n
+        None\n
+        Return:
+        Returns a list of all the avaliable elevatos. 
         '''
-        elevator = find_elevator_by_id(id)
-        elevator.is_available = True
-        elevator.save()
+	    return Elevator.query.filter_by(is_available=True)
 
-    @staticmethod
-    def make_elevator_unavaliable_by_id(id: int) -> None
+    def make_elevator_avaliable_by_cell(self) -> None
         '''
-	Makes an elevator in the database unavaliable based on its id.\n
+	    Makes an elevator in the database avaliable based on its location.\n
         Params:\n
-        id --> The id of a specific elevator\n
+        None\n
+        Returns:\n
+        None\n
         '''
-        elevator = find_elevator_by_id(id)
-        elevator.is_available = False
-        elevator.save()
+        self.is_available = True
+        self.save()
+        
+    def make_elevator_unavaliable_by_cell(self) -> None
+        '''
+	    Makes an elevator in the database unavaliable based on its location.\n
+        Params:\n
+        None\n
+        Returns:\n
+        None\n
+        '''
+        self.is_available = False
+        self.save()
 
-    @staticmethod
-    def make_elevator_avaliable_by_cell(grid_cell: int) -> None
+    def move_elevator(self, new_grid_cell) -> None
         '''
-	Makes an elevator in the database avaliable based on its location.\n
+	    Changes an elevator's location in the database.\n
         Params:\n
-        grid_cell --> The grid cell location of a specific elevator\n
-        '''
-        elevator = find_elevator_by_cell(grid_cell)
-        elevator.is_available = True
-        elevator.save()
-
-    @staticmethod
-    def make_elevator_unavaliable_by_cell(grid_cell: int) -> None
-        '''
-	Makes an elevator in the database unavaliable based on its location.\n
-        Params:\n
-        grid_cell --> The grid cell location of a specific elevator\n
-        '''
-        elevator = find_elevator_by_cell(grid_cell)
-        elevator.is_available = False
-        elevator.save()
-
-    @staticmethod
-    def move_elevator(old_grid_cell: int, new_grid_cell) -> None
-        '''
-	Changes an elevator's location in the database.\n
-        Params:\n
-        old_grid_cell --> The current grid cell location of a specific elevator\n
         new_grid_cell --> The new grid cell location of a specific elevator\n
+        Return:\n
+        None
         '''
-        elevator = find_elevator_by_cell(old_grid_cell)
-        elevator.grid_cell = new_grid_cell
-        elevator.save()
+        self.grid_cell = new_grid_cell
+        self.save()
 
