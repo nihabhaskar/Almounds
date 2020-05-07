@@ -2,6 +2,11 @@ from math import pow
 from numpy import inf
 import heapq
 
+# LISTS that need 'global' scope
+list_of_cells = List[GridCell]
+empty_cells = List[GridCell]
+perfectCells = List[GridCell]
+almostPCells = List[GridCell]
 
 class Elevator:
     def __init__(self, name, x , y):
@@ -49,7 +54,7 @@ def fillLists(list_of_cells):
 ''' 
 fillLists: Fills q with cell list organized by distance from an elevator
 '''
-def distanceFromElevator(cellList):
+def distanceFromElevator(cellList: List[GridCell]):
 
     # FOR THIS Q --> 0 is dist, 1 is elevator, 2 is cell
      q = []
@@ -80,7 +85,7 @@ def distanceFromElevator(cellList):
 ''' 
 case1: exists in grid & is not full so should be added to that grid cell
 '''
-def case1(perfectCells):
+def case1(perfectCells: List[GridCell]):
 
     q = distanceFromElevator(perfectCells)
     while q:
@@ -93,7 +98,7 @@ def case1(perfectCells):
 case2: exists in grid & is full so add to neighbor
 '''
 # case 2 and 3 reuse same logic, what changes is what lists ( from DB are gathered/currently passed in )
-def case2(almostPCells):
+def case2(almostPCells: List[GridCell]):
 
     q = distanceFromElevator(almostPCells)
     while q:
@@ -111,7 +116,7 @@ def case2(almostPCells):
 ''' 
 case3: doesn’t exist in grid & almond type exists 
 '''
-def case3(sameAlmondTypeList):
+def case3(sameAlmondTypeList: List[GridCell] ):
 
     q = distanceFromElevator(sameAlmondTypeList)
     while q:
@@ -126,10 +131,10 @@ def case3(sameAlmondTypeList):
     return possibleFill
 
 '''
-helper for case 2 & 3 --> HOW DOES THIS ORGANIZE BY DIST?
+helper for case 2 & 3 -->
 organizes empty_cells from PQ in order of distances away from cell
 '''
-def distToCell(currCell):
+def distToCell(currCell : GridCell):
      # FOR THIS Q --> 0 is dist, 1 is cell
     alECells = []
     for eCell in empty_cells # X AND Y will be cell MODEL calls
@@ -138,7 +143,7 @@ def distToCell(currCell):
 
     return alCells
 
-def fillAlomondPQC3(loadAlmondType):
+def fillAlmondPQC3(almond_type: str):
     sameAlmondTypeList = # TODO QUERY --> query for all cells with same almond type
 
 ''' 
@@ -149,55 +154,53 @@ def case4():
     q = elevators
     while q:
         next_item = heapq.heappop(q)
-        empty_cells_E = findBlock(next_item) #finds empty cells in block
+        empty_cells_E = findBlock(next_item) # finds empty cells in block
         if empty_cells_E not empty
             CellNeigbor = heapq.heappop(empty_cells_E)
     
     return CellNeighbor
 
-def findBlock(elevator):
+'''
+Helper for case 4 -->
+finds empty cells in the block of the elevator
+'''
+def findBlock(elevator: Elevator):
     
     empty_elevator_cells = # TODO QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
     
     return empty_elevator_cells
 
-
 '''
 MAIN --> 
-Some questions:
-    HOW DO WE REFER TO THE LOAD BEING PASSED IN??
-    DO WE NEED TO BE SENDING REQUESTS TO UPDATE DB THROUGHOUT?
-    IS IT JUST A HEAPQ property that allows it to be organized by list?
 '''
+def findGridCell( load: Load ):
+    findGridCells(load.field, load.grower, load.almond_type)
+    fillLists(list_of_cells)
 
-findGridCells(loadField, loadGrower, loadAlmondType)
-fillLists(list_of_cells)
-
-'''
-CASE 1 --> exists in grid & is not full so should be added to that grid cell
-TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
-'''
-if()
-    case1(perfectCells)
-'''
-CASE 2 --> exists in grid & is full so add to neighbor
-TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
-'''
-elif()
-    case2(almostPCells)
-    
-''' 
-CASE 3 --> doesn’t exist in grid & almond type exists
-TODO QUERY: Check if cells exit with same almond type 
-'''
-elif()
-    case3(almondPQ)
-
-''' 
-CASE 4 --> doesn’t exist
-'''
-else()
-    case4()
+    '''
+    CASE 1 --> exists in grid & is not full so should be added to that grid cell
+    TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
+    '''
+    if()
+        case1(perfectCells)
+    '''
+    CASE 2 --> exists in grid & is full so add to neighbor
+    TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
+    '''
+    elif()
+        case2(almostPCells)
+    ''' 
+    CASE 3 --> doesn’t exist in grid & almond type exists
+    TODO QUERY: Check if cells exit with same almond type 
+    '''
+    elif()
+        fillAlmondPQC3(load.almond_type)
+        case3(almondPQ)
+    ''' 
+    CASE 4 --> doesn’t exist
+    '''
+    else()
+        case4()
 
 # TESTING!!!  DISTANCE FROM CELLS
 
