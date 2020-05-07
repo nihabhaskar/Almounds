@@ -20,8 +20,7 @@ class Elevator(db.Model):
     is_available = db.Column(db.Boolean, nullable=False, default=True)
 
     def __repr__(self) -> str:
-        return "Elevator ID: %s, Location: %s, Availability: %s" % 
-               (self.id, self.grid_cell, self.username)
+        return "Elevator ID: %s, Location: %s, Availability: %s" % (self.id, self.grid_cell, self.username)
     
     def save(self) -> None:
         db.session.commit()
@@ -31,8 +30,8 @@ class Elevator(db.Model):
         ret['id'] = self.id
         ret['grid_cell'] = self.grid_cell
         ret['is_available'] = self.is_available
-
-	return ret
+        
+        return ret
 
     @staticmethod
     def find_elevator_by_id(id: int) -> Optional[Elevator]:
@@ -68,7 +67,7 @@ class Elevator(db.Model):
         Return:\n
         None\n
         '''
-	    elevator = Elevator(grid_cell=grid_cell, is_available=is_available)
+        elevator = Elevator(grid_cell=grid_cell, is_available=is_available)
         db.add(elevator)
         elevator.save()
 
@@ -81,31 +80,30 @@ class Elevator(db.Model):
         Return:
         Returns a list of all the avaliable elevatos. 
         '''
-	    return Elevator.query.filter_by(is_available=True)
+        return Elevator.query.filter_by(is_available=True)
 
-    def make_elevator_avaliable_by_cell(self) -> None
+    def update_elevator_availability(self, is_available: bool) -> None:
         '''
 	    Makes an elevator in the database avaliable based on its location.\n
         Params:\n
-        None\n
+        is_avaliable --> The new availability of the elevator
         Returns:\n
         None\n
         '''
-        self.is_available = True
+        self.is_available = is_available
         self.save()
-        
-    def make_elevator_unavaliable_by_cell(self) -> None
+
+    def get_elevator_availability(self) -> None:
         '''
 	    Makes an elevator in the database unavaliable based on its location.\n
         Params:\n
         None\n
         Returns:\n
-        None\n
+        Returns whether elevator is avaliable
         '''
-        self.is_available = False
-        self.save()
+        return self.is_available
 
-    def move_elevator(self, new_grid_cell) -> None
+    def move_elevator(self, new_grid_cell) -> None:
         '''
 	    Changes an elevator's location in the database.\n
         Params:\n
