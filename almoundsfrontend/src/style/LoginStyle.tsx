@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import {Dimensions} from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -32,6 +31,15 @@ export const styles = StyleSheet.create({
       backgroundColor: '#fff',
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    useForm: {
+        position: 'absolute', 
+        width: "95%"
+    },
+    buttonView: {
+        alignItems: 'center', 
+        position: 'relative', 
+        width: "100%"
     },
     form: {
         flex: 1,

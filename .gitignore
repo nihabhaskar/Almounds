@@ -7,3 +7,4 @@ almoundsfrontend/.expo/.*
 almoundsfrontend/.expo/*
 almoundsfrontend/package-lock.json
 almoundsfrontend/.idea/*
+almoundsfrontend/web-build/

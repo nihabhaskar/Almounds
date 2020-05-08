@@ -11,8 +11,6 @@ export default function Login(props) {
     const [password, setPass] = useState("");
     const [secureText, setSecureText] = useState(true);
 
-    const navigation = props;
-
     // Icon for password visibility
     const eye = (secureText ? "eye" : "eye-slash");
 
@@ -35,7 +33,7 @@ export default function Login(props) {
                 if (response.data.user.role == "admin") {
                     admin();
                 } else if (response.data.user.role == "escort") {
-                    escort()
+                    escort();
                 } else {
                     scaler();
                 }
@@ -54,29 +52,29 @@ export default function Login(props) {
             style={styles.Logo}
             source={require('../../assets/almounds.png')}
             />
-              <View style={styles.userpassword}>
-                 <Card rounded style={styles.form}>
-                        <Form style={{position: 'absolute', width: "95%"}}>
-                            <Item floatingLabel style={styles.label}>
-                                <Label style={styles.innerlabel}>Your Username</Label>
-                                <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
-                            </Item> 
-                            <Item floatingLabel style={styles.label}>
-                                <Label style={styles.innerlabel}>Password</Label>
-                                <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
-                                <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
-                            </Item>
-                            <View style={{alignItems: 'center', position: 'relative', width: "100%"}}>
+            <View style={styles.userpassword}>
+                <Card rounded style={styles.form}>
+                    <Form style={styles.useForm}>
+                        <Item floatingLabel style={styles.label}>
+                             <Label style={styles.innerlabel}>Your Username</Label>
+                            <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
+                        </Item> 
+                         <Item floatingLabel style={styles.label}>
+                            <Label style={styles.innerlabel}>Password</Label>
+                            <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
+                            <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
+                        </Item>
+                        <View style={styles.buttonView}>
                             <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
                                 <Text style={styles.button}>Sign In</Text>
                             </Button>
                         </View>
-                        </Form>
-                    </Card>
-                </View>
-                </ImageBackground>
-          </View>
-        );
-    }
+                    </Form>
+                </Card>
+            </View>
+            </ImageBackground>
+        </View>
+    );
+}
       
   
