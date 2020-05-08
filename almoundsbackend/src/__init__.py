@@ -1,9 +1,11 @@
-from flask import Flask, jsonify
+#from flask import Flask, jsonify
+from src.api.loadinfo import load_bp
+from .setup import app
+
+#app = Flask(__name__)
+app.register_blueprint(load_bp, url_prefix="/api/load")
 
 
-app = Flask(__name__)
-
-
-@app.route("/")
-def hello_world():
-    return jsonify(hello="world")
+# @app.route("/")
+# def hello_world():
+#     return jsonify(hello="world")

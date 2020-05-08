@@ -3,6 +3,7 @@ from datetime import datetime
 from typing import Dict
 from queue import PriorityQueue
 
+
 class Load_Info(db.Model):
     """
     Represents a load of almonds.
@@ -31,28 +32,13 @@ class Load_Info(db.Model):
     almond_type = db.Column(db.String(255), nullable=False)
     grower = db.Column(db.String(255), nullable=False)
     cell = db.Column(db.Integer, db.ForeignKey('gridcell.id'),     #how does the foreign key work
-            nullable=False)
-    field = db.Column(db.Binary, nullable=False, default=0)           # 0-back, 1-front
+            nullable=True)
+    field = db.Column(db.String(255), nullable=False)           # 0-back, 1-front
     huller_ticket = db.Column(db.String(255), nullable=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
-    is_assigned = db.Column(db.Boolean, nullable=False, default=False)
+    assigned_to = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
-
-    def __init__(self, **kwargs):
-        """
-        The constructor of the load_info object.\n
-        Inputs:\n
-        license_plate --> license plate of the truck.\n
-        date_entered --> Timestamp of this load that came in.\n
-        almond_type --> type of almond\n
-        huller_ticket --> ticket ID???\n
-        initial_weight --> weight of truck with almonds\n
-        final_weight --> weight of truck without almonds\n
-        is_assigned --> whether the load has been assigned to a grid cell???\n
-        is_droped_off --> whether or not the load has been dropped at a stockpilegrower --> grower name\n
-        """
-        super(Load_Info, self).__init__(**kwargs)
 
     def save(self):
         """
@@ -77,11 +63,13 @@ class Load_Info(db.Model):
         ret['huller_ticket'] = self.huller_ticket
         ret['initial_weight'] = self.initial_weight
         ret['final_weight'] = self.final_weight
-        ret['is_assigned'] = self.is_assigned
+        ret['assigned_to'] = self.is_assigned
         ret['is_dropped_off'] = self.is_dropped_off
         return ret
 
-    def og_truck_info(self, license_plate: str, almond_type: str, grower: str, field: int, huller_ticket: str) -> None:
+    @staticmethod
+    def create_load(license_plate: str, almond_type: str, grower: str, 
+                    field: int, huller_ticket: str) -> None:
         '''
         Function that sets the license plate, almond type, grower and huller ticket.\n
         Params:
@@ -91,11 +79,13 @@ class Load_Info(db.Model):
         huller_ticket --> ticket id from the weigh station
         Returns: Nothing
         '''
-        self.license_plate = license_plate
-        self.almond_type = almond_type
-        self.grower = grower
-        self.field = field
-        self.huller_ticket = huller_ticket
+
+        load = Load_Info(license_place=license_plate, date_entered=datetime.now(), 
+                         almond_type=almond_type, grower=grower, cell=None, field=field,
+                         huller_ticket=huller_ticket, initial_weight=0, final_weight=0,
+                         is_assigned=None, is_dropped_off=False)
+        db.session.add(load)
+        load.save()
 
     def toggle_is_dropped_off(self) -> None:
         '''
@@ -108,20 +98,11 @@ class Load_Info(db.Model):
             self.is_dropped_off = False
         else:
             self.is_dropped_off = True
+        self.save()
 
-    def toggle_is_assigned(self) -> None:
-        '''
-        Function that toggles the is_dropped_off field
-        Params: none
-        Return: none
-        '''
 
-        if self.is_assigned == True:
-            self.is_assigned = False
-        else:
-            self.is_assigned = True
-
-    """ def set_cell(self, cell: gridcell) -> None:  # replace with db name
+    """ 
+    def set_cell(self, cell: gridcell) -> None:  # replace with db name
         '''
         Function to set the gridcell that this load is assigned to
         Params: a grid cell
@@ -129,9 +110,20 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell
-        # set assigned to true?
-        if self.is_assigned == False:
-            self.toggle_is_assigned """
+        self.save()
+         """
+
+    """ 
+    def set_assigned_to(self, user: User) -> None:
+        '''
+        Function to set the user this load is assigned to
+        Params: user id
+        Return: none
+        '''
+
+        self.assigned_to = user
+        self.save() 
+        """
 
     def set_initial_weight(self, weight: float) -> None:  # maybe combine with of truck info?
         '''
@@ -140,6 +132,7 @@ class Load_Info(db.Model):
         weight --> initial weight of truck with almonds
         '''
         self.initial_weight = weight
+        self.save()
 
     def set_final_weight(self, weight: float) -> None: 
         '''
@@ -148,8 +141,27 @@ class Load_Info(db.Model):
         weight --> final weight of truck after being emptied
         '''
         self.initial_weight = weight
+        self.save()
 
-    # should implement setters for each data field
+    '''
+    Things to implement
+    update_load
+    find_load_by_id @static query maybe by huller ticket id?
+    find_load_by_almond_grower @static query
+    find_load_by_almond @static query
+    get_all_loads @static query
+    '''
+
+    @staticmethod
+    def find_load_by_id(load_id: int) -> Load_Info:
+        '''
+        Finds a load in the database based on their id/id\n
+        Params:\n
+        load_id --> id of the load we are querying for
+        Return:\n
+        User object with that load id
+        '''
+        return Load_Info.query.filter_by(id=load_id).first()
 
     """ def distance_from_elevator(cell_list) -> PriorityQueue:
         distances = PriorityQueue()
