@@ -28,7 +28,7 @@ CREATE TABLE "GRID_CELL" (
 	"id" serial NOT NULL,
 	"grid" integer NOT NULL,
 	"row" integer NOT NULL,
-	"column" integer NOT NULL,
+	"col" integer NOT NULL,
 	"block" integer NOT NULL,
 	"fullness" integer NOT NULL,
 	"curr_grower" VARCHAR(255) NOT NULL,
