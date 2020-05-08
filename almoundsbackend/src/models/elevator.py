@@ -14,9 +14,9 @@ class Elevator(db.Model):
     @author ericnguyen
     """
 
-    __tablename__ = 'elevator'
+    __tablename__ = 'ELEVATOR'
     id = db.Column(db.Integer, primary_key=True)
-    grid_cell = db.Column(db.Integer, unique=True, nullable=False)
+    grid_cell = db.Column(db.Integer, unique=True, nullable=False) 
     is_available = db.Column(db.Boolean, nullable=False, default=True)
 
     def __repr__(self) -> str:
@@ -58,7 +58,7 @@ class Elevator(db.Model):
         return Elevator.query.filter_by(grid_cell=grid_cell).first()
 
     @staticmethod
-    def add_elevator(grid_cell: str, is_available: bool) -> None:
+    def add_elevator(grid_cell: int, is_available: bool) -> None:
         '''
 	    Adds an elevator to the database with the corresponding information.\n
         Params:\n
@@ -68,7 +68,7 @@ class Elevator(db.Model):
         None\n
         '''
         elevator = Elevator(grid_cell=grid_cell, is_available=is_available)
-        db.add(elevator)
+        db.session.add(elevator)
         elevator.save()
 
     @staticmethod

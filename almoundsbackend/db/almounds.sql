@@ -70,3 +70,8 @@ ALTER TABLE "GRID_CELL" ADD CONSTRAINT "GRID_CELL_fk0" FOREIGN KEY ("grid") REFE
 ALTER TABLE "ELEVATOR" ADD CONSTRAINT "ELEVATOR_fk0" FOREIGN KEY ("grid_cell") REFERENCES "GRID_CELL"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk0" FOREIGN KEY ("assigned_to") REFERENCES "USER"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk1" FOREIGN KEY ("cell") REFERENCES "GRID_CELL"("id");
+
+INSERT INTO "GRID" (cells, location, rows, columns) values (100, "north", 10, 10)
+INSERT INTO "GRID_CELL" (grid, row, column, fullness, curr_grower, curr_almond, curr_field) values(1, 4, 10, 2, "Eric", "nuts", "north")
+INSERT INTO "ELEVATOR" (grid_cell, is_available) values (1, TRUE)
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'sravya', 'balasa', 'admin', 'spanish', FALSE);

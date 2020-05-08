@@ -16,12 +16,12 @@ def create_elevator():
     '''
 
     grid_cell = request.json['grid_cell']
-    is_avaliable = request.json['is_avaliable']
+    is_available = request.json['is_available']
 
-    Elevator.add_elevator(grid_cell, is_avaliable)
+    Elevator.add_elevator(grid_cell, is_available)
     return jsonify({'reason': 'Elevator is created'}), 201
 
-@elevator_bp.route("/getavaliableelevators", method=['GET'])
+@elevator_bp.route("/getavaliableelevators", methods=['GET'])
 def get_avaliable_elevators():
     '''
     Returns all avaliable elevators in the database in json format\n

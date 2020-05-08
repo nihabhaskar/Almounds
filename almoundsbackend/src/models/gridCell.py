@@ -20,8 +20,8 @@ class Grid_Cell(db.Model):
     __tablename__ = 'GRID_CELL'
     id = db.Column(db.Integer, primary_key=True)
     grid = db.Column(db.Integer, unique=True, nullable=False)
-    row = db.Column(db.Integer, unique=True, nullable=False)
-    column = db.Column(db.Integer, unique=True, nullable=False)
+    row = db.Column(db.Integer, nullable=False)
+    column = db.Column(db.Integer, nullable=False)
     fullness = db.Column(db.Integer, nullable=False)
     curr_grower = db.Column(db.String, nullable=True)
     curr_almound = db.Column(db.String, nullable=True)
@@ -51,7 +51,7 @@ class Grid_Cell(db.Model):
         return ret
 
     @staticmethod
-    def create_grid_cell(row=:int, column:int, grid:int) -> None
+    def create_grid_cell(row:int, column:int, grid:int) -> None
        '''
        Adds a grid cell to the database with the corresponding information.\n
        Params:\n
@@ -62,7 +62,7 @@ class Grid_Cell(db.Model):
        grid_cell = Grid_Cell(grid=grid, row=row, column=column, fullness=0,
                              curr_grower=null, curr_almound=null, curr_field=null, 
                              is_deleted=False) 
-       db.add(grid_cell)
+       db.session.add(grid_cell)
        grid_cell.save() 
     
     @staticmethod
