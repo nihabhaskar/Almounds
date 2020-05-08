@@ -29,6 +29,7 @@ CREATE TABLE "GRID_CELL" (
 	"grid" integer NOT NULL,
 	"row" integer NOT NULL,
 	"column" integer NOT NULL,
+	"block" integer NOT NULL,
 	"fullness" integer NOT NULL,
 	"curr_grower" VARCHAR(255) NOT NULL,
 	"curr_almond" VARCHAR(255) NOT NULL,
