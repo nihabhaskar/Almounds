@@ -21,14 +21,14 @@ def create_elevator():
     Elevator.add_elevator(grid_cell, is_available)
     return jsonify({'reason': 'Elevator is created'}), 201
 
-@elevator_bp.route("/getavaliableelevators", methods=['GET'])
+@elevator_bp.route("/getavailableelevators", methods=['GET'])
 def get_avaliable_elevators():
     '''
-    Returns all avaliable elevators in the database in json format\n
+    Returns all available elevators in the database in json format\n
     Params:\n
     None\n
     Return:\n
-    400 if there are no avaliable elevators in the database\n
+    400 if there are no available elevators in the database\n
     200 if avaliable elevators are in the database and the elevators in json format\n
     '''
     elevators = Elevator.find_all_available_elevators()
@@ -47,7 +47,7 @@ def move_elevator():
     400 indicating that the elevator does not exists
     200 indicating that the elevator has been moved and the elevator in json format
     '''
-    elevator = find_elevator_by_id(request.json['id'])
+    elevator = Elevator.find_elevator_by_id(request.json['id'])
     if elevator is None:
         return jsonify({'reason': 'Elevator does not exist in the database'}), 400
     elevator.move_elevator(request.json['grid_cell'])
@@ -64,7 +64,7 @@ def update_elevator_availability():
     400 indicating that the elevator does not exists
     200 indicating that the elevator's availability has been changed and the elevator in json format
     '''
-    elevator = find_elevator_by_id(request.json['id'])
+    elevator = Elevator.find_elevator_by_id(request.json['id'])
     if elevator is None:
         return jsonify({'reason': 'Elevator does not exist in the database'}), 400
     elevator.update_elevator_availability(request.json['is_available'])

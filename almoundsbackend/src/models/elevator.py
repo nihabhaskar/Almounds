@@ -3,7 +3,6 @@ from src.setup import db
 from typing import Dict, Optional, List
 
 
-
 class Elevator(db.Model):
     """
     Represents an elevator in the database with relevant attributes\n
@@ -36,7 +35,7 @@ class Elevator(db.Model):
     @staticmethod
     def find_elevator_by_id(id: int) -> Optional[Elevator]:
         '''
-	Finds an elevator in the database based on its id.\n
+	    Finds an elevator in the database based on its id.\n
         Params:\n
         id --> The id of a specific elevator\n
         Returns:\n
