@@ -10,12 +10,12 @@ pwd = getenv('ALMOUNDS_PASS')
 
 def email_admin(user: User) -> None:
     '''
-    Emails all admins in the system the password of the user
+    Emails all admins in the system the password of the user\n
 
-    Params:
-    username --> User's username
-    password --> User's password
-    admin --> List of emails of all admins
+    Params:\n
+    username --> User's username\n
+    password --> User's password\n
+    admin --> List of emails of all admins\n
     '''
 
     message = []
