@@ -1,7 +1,8 @@
 from __future__ import annotations
 from src.setup import db
 from datetime import datetime
-from typing import Dict, Optional
+from typing import Dict, Optional, List
+import json
 
 from .user import User
 
@@ -21,20 +22,20 @@ class Load_Info(db.Model):
     initial_weight --> weight of truck with almonds
     final_weight --> weight of truck without almonds
     is_assigned --> whether the load has been assigned to a grid cell???
-    is_droped_off --> whether or not the load has been dropped at a stockpile
+    is_dropped_off --> whether or not the load has been dropped at a stockpile
     @author s3yao
     """
 
-    __tablename__ = "LOAD_INFO"
+    __tablename__ = 'LOAD_INFO'
     id = db.Column(db.Integer, primary_key=True, nullable=False)
-    grower = db.Column(db.String(255), nullable=False)
-    almond_type = db.Column(db.String(255), nullable=False)
-    field = db.Column(db.String(255), nullable=False)
+    grower = db.Column(db.String, nullable=False)
+    almond_type = db.Column(db.String, nullable=False)
+    field = db.Column(db.String, nullable=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
     date_entered = db.Column(db.DateTime, nullable=False)
-    license_plate = db.Column(db.String(255), nullable=False)
-    huller_ticket = db.Column(db.String(255), nullable=False)
+    license_plate = db.Column(db.String, nullable=False)
+    huller_ticket = db.Column(db.String, nullable=False)
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
     assigned_to = db.Column(db.Integer, db.ForeignKey(User.id),
                             nullable=True)
@@ -55,7 +56,8 @@ class Load_Info(db.Model):
         ret = {}
         ret['loadinfo_id'] = self.id
         ret['license_plate'] = self.license_plate
-        ret['date_entered'] = self.date_entered
+        ret['date_entered'] = json.dumps(self.date_entered, indent=4,
+                                         sort_keys=True, default=str)
         ret['almond_type'] = self.almond_type
         ret['grower'] = self.grower
         ret['cell'] = self.cell
@@ -63,7 +65,7 @@ class Load_Info(db.Model):
         ret['huller_ticket'] = self.huller_ticket
         ret['initial_weight'] = self.initial_weight
         ret['final_weight'] = self.final_weight
-        ret['assigned_to'] = self.is_assigned
+        ret['assigned_to'] = self.assigned_to
         ret['is_dropped_off'] = self.is_dropped_off
         return ret
 
@@ -115,7 +117,6 @@ class Load_Info(db.Model):
         self.save()
          """
 
-    """
     def set_assigned_to(self, user: User) -> None:
         '''
         Function to set the user this load is assigned to
@@ -123,9 +124,8 @@ class Load_Info(db.Model):
         Return: none
         '''
 
-        self.assigned_to = user
+        self.assigned_to = user.id
         self.save()
-        """
 
     def set_initial_weight(self, weight: float) -> None:
         '''
@@ -142,17 +142,8 @@ class Load_Info(db.Model):
         Params:
         weight --> final weight of truck after being emptied
         '''
-        self.initial_weight = weight
+        self.final_weight = weight
         self.save()
-
-    '''
-    Things to implement
-    update_load
-    find_load_by_id @static query maybe by huller ticket id?
-    find_load_by_almond_grower @static query
-    find_load_by_almond @static query
-    get_all_loads @static query
-    '''
 
     @staticmethod
     def find_load_by_id(load_id: int) -> Optional[Load_Info]:
@@ -164,6 +155,37 @@ class Load_Info(db.Model):
         User object with that load id
         '''
         return Load_Info.query.filter_by(id=load_id).first()
+
+    @staticmethod
+    def get_all_loads() -> List[Load_Info]:
+        '''
+        Returns all loads in the database\n
+        Params:\n
+        None\n
+        Return:\n
+        Returns all loads in the database in a list\n
+        '''
+        return Load_Info.query.all()
+
+    @staticmethod
+    def get_unassigned_loads() -> List[Load_Info]:
+        '''
+        Find all loads in the database that are not assigned to a user\n
+        Params:\n
+        Return:\n
+        All users whose assigned_to field is null in a list
+        '''
+        return Load_Info.query.filter_by(assigned_to=None)
+
+    @staticmethod
+    def get_active_loads() -> List[Load_Info]:
+        '''
+        Find all loads in the database that have not yet been dropped off\n
+        Params:\n
+        Return:\n
+        All users whose is_dropped_off field is false in a list
+        '''
+        return Load_Info.query.filter_by(is_dropped_off=False)
 
     """ def distance_from_elevator(cell_list) -> PriorityQueue:
         distances = PriorityQueue()
@@ -178,8 +200,3 @@ class Load_Info(db.Model):
                     elevator = el
             distances.put(cell,(elevator,min))
         return distances
-
-
-
-    # findcell() algorithm?
-    def findcell(self,) """

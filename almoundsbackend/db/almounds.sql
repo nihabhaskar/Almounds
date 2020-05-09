@@ -75,3 +75,7 @@ ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk1" FOREIGN KEY ("cell") REFE
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'sravya', 'balasa', 'admin', 'spanish', FALSE);
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'nick', 'taylor', 'escort', 'english', FALSE);
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'simonne', 'contreras', 'scaler', 'spanish', FALSE);
+
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 0, 0, '08:00:00', '333333', '123456', TRUE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '12:03:22', '4G8I93262', '789123', FALSE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '12:03:22', 'd84mg83', '456789', FALSE, 1, NULL);
