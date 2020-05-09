@@ -200,3 +200,4 @@ class Load_Info(db.Model):
                     elevator = el
             distances.put(cell,(elevator,min))
         return distances
+    """
