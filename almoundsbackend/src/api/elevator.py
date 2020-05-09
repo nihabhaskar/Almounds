@@ -5,6 +5,23 @@ from ..models.elevator import Elevator
 elevator_bp = Blueprint('elevator', __name__)
 CORS(elevator_bp, supports_credentials=True)
 
+@elevator_bp.route("/findelevatorbyid", methods=['GET'])
+def get_elevator_by_id():
+    '''
+    Returns an elevators in the database in json format\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if there is no matching elevator in the database\n
+    200 if elevator is found in the database and the elevator in json format\n
+    '''
+    elevator = Elevator.find_elevator_by_id(request.json['id'])
+    if elevator is not None:
+        return jsonify({'reason': 'elevator exists in the database',
+                        'elevators': elevator.to_json()}), 200
+    return jsonify({'reason': 'Elevator does not exist in the database'}), 400
+
+
 @elevator_bp.route("/addelevator", methods=['POST'])
 def create_elevator():
     '''
@@ -22,7 +39,7 @@ def create_elevator():
     return jsonify({'reason': 'Elevator is created'}), 201
 
 @elevator_bp.route("/getavailableelevators", methods=['GET'])
-def get_avaliable_elevators():
+def get_available_elevators():
     '''
     Returns all available elevators in the database in json format\n
     Params:\n
@@ -36,6 +53,21 @@ def get_avaliable_elevators():
         return jsonify({'reason': 'elevators exist in the database',
                         'elevators': list(map(lambda elevator: elevator.to_json(), elevators))}), 200
     return jsonify({'reason': 'Elevators do not exist in the database'}), 400
+
+@elevator_bp.route("/getelevatoravailability", methods=['GET'])
+def get_elevator_availability():
+    '''
+    Returns the availability of an elevator in json format\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if elevators is not available\n
+    200 if elevator is availabe\n
+    '''
+    elevator = Elevator.find_elevator_by_id(request.json['id'])
+    if elevator.get_elevator_availability():
+        return jsonify({'reason': 'Elevator is available'}), 200
+    return jsonify({'reason': 'Elevator is not available'}), 400
 
 @elevator_bp.route("/moveelevator", methods=["PUT"])
 def move_elevator():
