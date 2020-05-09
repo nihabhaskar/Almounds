@@ -1,7 +1,9 @@
-from almoundsbackend.src.setup import db
+from __future__ import annotations
+from src.setup import db
 from datetime import datetime
-from typing import Dict
-from queue import PriorityQueue
+from typing import Dict, Optional
+
+from .user import User
 
 
 class Load_Info(db.Model):
@@ -23,22 +25,20 @@ class Load_Info(db.Model):
     @author s3yao
     """
 
-    # should any of them need to be nullable
-    __tablename__ = 'Load_Info'
+    __tablename__ = "LOAD_INFO"
     id = db.Column(db.Integer, primary_key=True, nullable=False)
-    license_plate = db.Column(db.String(255), nullable=False)
-    date_entered = db.Column(db.DateTime, nullable=True,
-                            default=datetime.now())
-    almond_type = db.Column(db.String(255), nullable=False)
     grower = db.Column(db.String(255), nullable=False)
-    cell = db.Column(db.Integer, db.ForeignKey('gridcell.id'),     #how does the foreign key work
-            nullable=True)
-    field = db.Column(db.String(255), nullable=False)           # 0-back, 1-front
-    huller_ticket = db.Column(db.String(255), nullable=False)
+    almond_type = db.Column(db.String(255), nullable=False)
+    field = db.Column(db.String(255), nullable=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
-    assigned_to = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
+    date_entered = db.Column(db.DateTime, nullable=False)
+    license_plate = db.Column(db.String(255), nullable=False)
+    huller_ticket = db.Column(db.String(255), nullable=False)
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
+    assigned_to = db.Column(db.Integer, db.ForeignKey(User.id),
+                            nullable=True)
+    cell = db.Column(db.Integer, nullable=True)  # needs foreign key
 
     def save(self):
         """
@@ -68,10 +68,11 @@ class Load_Info(db.Model):
         return ret
 
     @staticmethod
-    def create_load(license_plate: str, almond_type: str, grower: str, 
-                    field: int, huller_ticket: str) -> None:
+    def create_load(license_plate: str, almond_type: str, grower: str,
+                    field: str, huller_ticket: str) -> None:
         '''
-        Function that sets the license plate, almond type, grower and huller ticket.\n
+        Function that sets the license plate, almond type, grower and huller
+        ticket.
         Params:
         license_plate --> license plate for this truck
         almond_type --> almond type that this truck is delivering
@@ -80,10 +81,12 @@ class Load_Info(db.Model):
         Returns: Nothing
         '''
 
-        load = Load_Info(license_place=license_plate, date_entered=datetime.now(), 
-                         almond_type=almond_type, grower=grower, cell=None, field=field,
-                         huller_ticket=huller_ticket, initial_weight=0, final_weight=0,
-                         is_assigned=None, is_dropped_off=False)
+        load = Load_Info(grower=grower, almond_type=almond_type, field=field,
+                         initial_weight=0, final_weight=0,
+                         date_entered=datetime.now(),
+                         license_plate=license_plate,
+                         huller_ticket=huller_ticket, is_dropped_off=False,
+                         assigned_to=None, cell=None)
         db.session.add(load)
         load.save()
 
@@ -94,14 +97,13 @@ class Load_Info(db.Model):
         Return: none
         '''
 
-        if self.is_dropped_off == True:
+        if self.is_dropped_off is True:
             self.is_dropped_off = False
         else:
             self.is_dropped_off = True
         self.save()
 
-
-    """ 
+    """
     def set_cell(self, cell: gridcell) -> None:  # replace with db name
         '''
         Function to set the gridcell that this load is assigned to
@@ -113,7 +115,7 @@ class Load_Info(db.Model):
         self.save()
          """
 
-    """ 
+    """
     def set_assigned_to(self, user: User) -> None:
         '''
         Function to set the user this load is assigned to
@@ -122,10 +124,10 @@ class Load_Info(db.Model):
         '''
 
         self.assigned_to = user
-        self.save() 
+        self.save()
         """
 
-    def set_initial_weight(self, weight: float) -> None:  # maybe combine with of truck info?
+    def set_initial_weight(self, weight: float) -> None:
         '''
         Function that sets the initial weight of almond load
         Params:
@@ -134,7 +136,7 @@ class Load_Info(db.Model):
         self.initial_weight = weight
         self.save()
 
-    def set_final_weight(self, weight: float) -> None: 
+    def set_final_weight(self, weight: float) -> None:
         '''
         Function that sets the final weight of almond load
         Params:
@@ -153,7 +155,7 @@ class Load_Info(db.Model):
     '''
 
     @staticmethod
-    def find_load_by_id(load_id: int) -> Load_Info:
+    def find_load_by_id(load_id: int) -> Optional[Load_Info]:
         '''
         Finds a load in the database based on their id/id\n
         Params:\n
@@ -169,7 +171,8 @@ class Load_Info(db.Model):
             min = 500
             elevator = None
             for el in elevators:            # query for available elevators
-                distance = ((el.cell.row - cell.row)**2 + (el.cell.col - cell.col)**2)**(1/2)
+                distance = ((el.cell.row - cell.row)**2 +
+                (el.cell.col - cell.col)**2)**(1/2)
                 if distance < min:
                     min = distance
                     elevator = el

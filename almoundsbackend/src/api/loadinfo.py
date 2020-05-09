@@ -5,6 +5,7 @@ from ..models.loadinfo import Load_Info
 load_bp = Blueprint('load', __name__)
 CORS(load_bp, supports_credentials=True)
 
+
 @load_bp.route("/createload", methods=['POST'])
 def create_load():
     '''
@@ -25,6 +26,7 @@ def create_load():
     Load_Info.create_load(license_plate, almond_type, grower, field,
                           huller_ticket)
     return jsonify({'reason': 'Load created'}), 201
+
 
 @load_bp.route("/updateload", methods=["PUT"])
 def update_load():
@@ -54,6 +56,7 @@ def update_load():
     return jsonify({'reason': 'Load successfully updated',
                     'load': load.to_json()}), 200
 
+
 @load_bp.route("/enterinitweight", methods=["POST"])
 def enter_initial_weight():
     '''
@@ -69,6 +72,7 @@ def enter_initial_weight():
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_initial_weight(request.json['initial_weight'])
     return jsonify({'reason': 'Inital weight successfully entered'}), 200
+
 
 @load_bp.route("/enterfinweight", methods=["POST"])
 def enter_final_weight():

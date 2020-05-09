@@ -59,8 +59,8 @@ CREATE TABLE "LOAD_INFO" (
 	"license_plate" VARCHAR(255) NOT NULL,
 	"huller_ticket" VARCHAR(255) NOT NULL,
 	"is_dropped_off" BOOLEAN NOT NULL,
-	"assigned_to" integer NOT NULL,
-	"cell" integer NOT NULL,
+	"assigned_to" integer,
+	"cell" integer,
 	CONSTRAINT "LOAD_INFO_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
