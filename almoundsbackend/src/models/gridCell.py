@@ -11,6 +11,7 @@ class Grid_Cell(db.Model):
     grid --> Determines which field a grid cell is located in.\n
     row --> Determines which row this particular grid cell is in the grid\n
     col --> Determines which column this particular grid cell is in the grid\n
+    block --> The block that a particular grid cell is in. 
     fullnes --> Determines how full this grid_cell is out of 4\n
     curr_grower --> The current grower of the load in this grid cell\n
     curr_almond --> The current almond type of the load in this grid cell\n
@@ -23,6 +24,7 @@ class Grid_Cell(db.Model):
     grid = db.Column(db.Integer, unique=True, nullable=False)
     row = db.Column(db.Integer, nullable=False)
     col = db.Column(db.Integer, nullable=False)
+    block = db.Column(db.Integer, nullable=False)
     fullness = db.Column(db.Integer, nullable=False)
     curr_grower = db.Column(db.String, nullable=True)
     curr_almond = db.Column(db.String, nullable=True)
@@ -41,6 +43,7 @@ class Grid_Cell(db.Model):
         ret['grid'] = self.grid
         ret['row'] = self.row
         ret['col'] = self.col
+        ret['block'] = self.block
         ret['fullness'] = self.fullness
         ret['curr_grower'] = self.curr_grower
         ret['curr_almond'] = self.curr_almond
@@ -51,15 +54,16 @@ class Grid_Cell(db.Model):
         return ret
 
     @staticmethod
-    def create_grid_cell(row:int, col:int, grid:int) -> None:
+    def create_grid_cell(row:int, col:int, grid:int, block:int) -> None:
        '''
        Adds a grid cell to the database with the corresponding information.\n
        Params:\n
        row --> The row that the grid cell is located in\n
        col --> The column that the grid cell is located in\n
        grid --> The grid that the grid cell is located in\n
+       block --> The block that the grid cell is located in\n
        '''
-       grid_cell = Grid_Cell(grid=grid, row=row, col=col, fullness=0,
+       grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
                              curr_grower="NULL", curr_almond="NULL", curr_field="NULL", 
                              is_deleted=False) 
        db.session.add(grid_cell)
@@ -125,6 +129,17 @@ class Grid_Cell(db.Model):
       return Grid_Cell.query.filter_by(fullness=0)
 
     @staticmethod
+    def get_empty_cells_in_same_block(block:int) -> List[Grid_Cell]:
+      '''
+      Finds all the grid cells that are in the same block.\n
+      Params:\n
+      block --> The block which we need to find grid cells in
+      Return:\n
+      Returns a list of all the empty grid cells that are in a given block.\n
+      '''
+      return Grid_Cell.query.filter_by(fullness=0, block=block)
+
+    @staticmethod
     def get_non_full_cells_with_same_load(curr_grower: str, curr_almond: str, curr_field: str) -> List[Grid_Cell]:
       '''
       Finds all the non-full grid cells that match the given grower, almond, and field.\n
@@ -135,7 +150,7 @@ class Grid_Cell(db.Model):
       Return:\n
       Returns a list of all the non-full grid cells that have the given grower, almond, and field.\n
       '''
-      return Grid_Cell.query.filter_by(fullness < 4, curr_grower=curr_grower, curr_almond=curr_almond, curr_field=curr_field)
+      return Grid_Cell.query.filter(Grid_Cell.fullness < 4 , Grid_Cell.curr_grower==curr_grower, Grid_Cell.curr_almond==curr_almond, Grid_Cell.curr_field==curr_field) 
 
     @staticmethod
     def get_full_cells_with_same_load(curr_grower: str, curr_almond: str, curr_field: str) -> List[Grid_Cell]:

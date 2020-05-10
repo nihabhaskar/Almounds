@@ -1,6 +1,7 @@
 from flask_cors import CORS
 from flask import Blueprint, request, jsonify
 from ..models.gridCell import Grid_Cell
+from ..models.elevator import Elevator
 
 grid_cell_bp = Blueprint('gridCell', __name__)
 CORS(grid_cell_bp, supports_credentials=True)
@@ -51,9 +52,10 @@ def create_grid_cell():
     row = request.json['row']
     col = request.json['col']
     grid = request.json['grid']
+    block = request.json['block']
 
     if Grid_Cell.find_grid_cell_by_location(row,col,grid) is None:
-        Grid_Cell.create_grid_cell(row,col,grid)
+        Grid_Cell.create_grid_cell(row,col,grid,block)
         return jsonify({'reason': 'Grid cell is created'}), 201
     return jsonify({'reason': 'Grid cell already exists'}), 400
 
@@ -289,4 +291,25 @@ def set_field():
     grid_cell.update_field(request.json['curr_field'])
     field = grid_cell.get_field()
     return jsonify({'reason': 'Matching grid cell exist in the database', 'field': field}), 200
+
+@grid_cell_bp.route("/getcellsinsameblock", methods=['GET'])
+def get_cells_within_block():
+    '''
+    Returns all the grid cells that are in the same block as the given elevator
+    Params:\n
+    None\n
+    Return:\n
+    400 if there is no grid cell in the given block\n
+    200 if there is grid cells withing that block in the database and the grid cells themselves in json format\n
+    '''
+    elevator = Elevator.find_elevator_by_id(request.json['id'])
+    grid_cell = Grid_Cell.find_grid_cell_by_id(elevator.grid_cell)
+    block = grid_cell.block
+    grid_cells = Grid_Cell.get_empty_cells_in_same_block(block)
+
+    if grid_cells is None:
+        return jsonify({'reason': 'Grid cells in that block do not exist in the database'}), 400
+        
+    return jsonify({'reason': 'Grid cells in that block exists in the database', 'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
+    
     
