@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
-import { View, Image, ImageBackground, Text } from 'react-native';
+import { View, Image, ImageBackground, Text, Alert } from 'react-native';
 import {styles} from '../style/LoginStyle';
 import {AuthContext} from '../navigation/context';
 import api from '../conf';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import DropdownAlert from 'react-native-dropdownalert';
 
 export default function Login(props) {
     // user, password, and hidden text tokens
@@ -16,6 +18,16 @@ export default function Login(props) {
 
     // signIn functions from Navigation
     const { admin, escort, scaler, setCurrUser } = React.useContext(AuthContext);
+
+    const createAlert = () =>
+    Alert.alert(
+      "Incorrect Information",
+      "Something you entered is incorrect. If you are sure you have correctly typed your username and password, please visit the forgot password page",
+      [
+        { text: "OK", onPress: () => console.log("OK Pressed") }
+      ],
+      { cancelable: false }
+    );
 
     function onSubmit (event) {
         event.preventDefault();
@@ -39,14 +51,20 @@ export default function Login(props) {
                 }
             })
             .catch(function(error) {
+                console.log("hello");
                 console.log("Incorrect username and/or password");
+                createAlert();
                 setUser('');
                 setPass('');
             })
     };
 
     return (
-        <View style={styles.container}>
+        <KeyboardAwareScrollView
+        style={{ backgroundColor: '#874c16' }}
+        resetScrollToCoords={{ x: 0, y: 0 }}
+        contentContainerStyle={styles.container}
+        scrollEnabled={false}>
             <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image.png')}>
             <Image
             style={styles.Logo}
@@ -73,7 +91,7 @@ export default function Login(props) {
                 </Card>
             </View>
             </ImageBackground>
-        </View>
+        </KeyboardAwareScrollView>
     );
 }
       

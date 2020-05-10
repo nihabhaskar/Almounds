@@ -3,8 +3,9 @@ import { Form, Input, Item, Label, Button } from 'native-base';
 import { StyleSheet, View, Text, Picker } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle';
 import { Dropdown } from 'react-native-material-dropdown';
+import Header from '../components/Header';
 
-export default function TruckInfo({navigation}) {
+export default function TruckInfo(props) {
 
     const [grower, setGrower] = useState({});
     const [almondType, setAlmondType] = useState({});
@@ -41,30 +42,33 @@ export default function TruckInfo({navigation}) {
     const onSubmit = (event) => {
         // TODO: need to be completed for functionality
 
-        navigation.navigate('Home');
+        props.navigation.navigate('Home');
     }
 
     return (
-        <View style={styles.container}>
-            <Form style={styles.form}>
-                <Label style={styles.titleLabel}>Enter Truck Information</Label>
-                <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
-                <Dropdown style={styles.label} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
-                <Dropdown style={styles.label} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
-                <Item floatingLabel style={styles.label}>
-                    <Label>License Plate</Label>
-                    <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
-                </Item>
-                <Item floatingLabel style={styles.label}>
-                    <Label>Initial Weight</Label>
-                    <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
-                </Item>
-            <View style={styles.buttonRow}>
-                <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
-                    <Text style={styles.button}>Submit</Text>
-                </Button>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Enter Truck Info!" type="md-menu"/>
+            <View style={styles.container}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Enter Truck Information</Label>
+                    <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
+                    <Dropdown style={styles.label} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
+                    <Dropdown style={styles.label} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                    <Item floatingLabel style={styles.label}>
+                        <Label>License Plate</Label>
+                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
+                    </Item>
+                    <Item floatingLabel style={styles.label}>
+                        <Label>Initial Weight</Label>
+                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
+                    </Item>
+                <View style={styles.buttonRow}>
+                    <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                        <Text style={styles.button}>Submit</Text>
+                    </Button>
+                </View>
+                </Form>
             </View>
-            </Form>
         </View>
     );
 }

@@ -115,7 +115,7 @@ export default function AdminDrawerContent(props) {
                             size={size} />
                     )}
                     label="Log Out" 
-                    onPress={() => {signOut()}}/>
+                    onPress={() => {signOut(props)}}/>
             </Drawer.Section>
         </View>
     );

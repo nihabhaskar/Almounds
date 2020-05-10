@@ -1,14 +1,18 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 import {AuthContext} from '../navigation/context';
+import Header from '../components/Header';
 
-export default function Home({navigation}) { 
+export default function Home(props) { 
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
 
     return (
-        <View style={styles.container}>
-            <Text>hi {user.first_name}</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Welcome!" type="md-menu"/>
+            <View style={styles.container}>
+                <Text>hi {user.first_name}</Text>
+            </View>
         </View>
     );
 };
