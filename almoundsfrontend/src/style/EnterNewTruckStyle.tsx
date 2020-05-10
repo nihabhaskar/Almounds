@@ -11,10 +11,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   form: {
-      backgroundColor: "#fff",
-      width: "90%",
-      alignSelf: 'center',
-      position: 'absolute',
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
   },
   button: {
     fontSize: 0.05 * width,
@@ -25,12 +25,12 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: "70%",
-      width: "100%",
-      backgroundColor: "#A8A8A8",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
+    top: "70%",
+    width: "100%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
   },
   buttonRow: {
     flexDirection: 'row',

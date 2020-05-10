@@ -1,25 +1,32 @@
 import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
-import { Button } from 'native-base';
+import { Form, Label, Button } from 'native-base';
+import { StyleSheet, View, Text, Picker } from 'react-native';
+import { styles } from '../style/ManageGridsStyle';
 
-export default function ManageGrids({navigation}) {
-    return(
-        <View style={styles.container}>
-            <Text>This is the Manage Grids Page</Text>
-            <Button onPress={() => {navigation.navigate('Add Grid')}} >
-                <Text>Add Grid</Text>
-            </Button>
-            <Button onPress={() => {navigation.navigate('Edit Grids')}} >
-                <Text>Edit Grids</Text>
-            </Button>
-        </View> 
-    )
-}
+export default function ManageGrids(props) {
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
+    const onEdit = (event) => {
+        props.navigation.navigate('Edit Grids');
     }
-});
+
+    const onAdd = (event) => {
+        props.navigation.navigate('Add Grid');
+    }
+
+    return (
+        <View style={styles.container}>
+            <Form style={styles.form}>
+                <Label style={styles.titleLabel}>Manage Grids</Label>
+                <View style={styles.buttonRow}>
+                    <Button style={styles.buttonCont} onPress={(event) => onAdd(event)} >
+                        <Text style={styles.button}>Add Grid</Text>
+                    </Button>
+                    <Text></Text>
+                    <Button style={styles.buttonCont} onPress={(event) => onEdit(event)} >
+                        <Text style={styles.button}>Edit Grids</Text>
+                    </Button>
+                </View>
+            </Form>
+        </View>
+    );
+}

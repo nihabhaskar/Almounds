@@ -59,11 +59,11 @@ export default function TruckInfo({navigation}) {
                     <Label>Initial Weight</Label>
                     <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
                 </Item>
-            <View style={styles.buttonRow}>
-                <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
-                    <Text style={styles.button}>Submit</Text>
-                </Button>
-            </View>
+                <View style={styles.buttonRow}>
+                    <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                        <Text style={styles.button}>Submit</Text>
+                    </Button>
+                </View>
             </Form>
         </View>
     );
