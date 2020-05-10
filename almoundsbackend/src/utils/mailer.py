@@ -35,7 +35,5 @@ def email_admin(user: User) -> None:
         with smtp.SMTP(server, TLS) as s:
             s.ehlo()
             s.starttls()
-            print(email)
-            print(pwd)
             s.login(email, pwd)
             s.sendmail(email, admin.email, to_send)
