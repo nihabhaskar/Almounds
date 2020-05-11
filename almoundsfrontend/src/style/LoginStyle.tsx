@@ -1,13 +1,22 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
+
+let width = Dimensions.get('window').width
+let height = Dimensions.get('window').height
 
 export const styles = StyleSheet.create({
     Logo: {
-        width: 300,
-        height: 300,
+        width: '80%',
+        height: '40%',
         alignSelf: 'center',
     },
     label: {
-        alignSelf: 'center',
+        alignSelf: 'center'
+    },
+    innerlabel: {
+        fontFamily: 'Optima-Bold'
+    },
+    input: {
+        fontFamily: 'Optima'
     },
     backgroundImage:{
         flex: 1,
@@ -23,6 +32,15 @@ export const styles = StyleSheet.create({
       alignItems: 'center',
       justifyContent: 'center',
     },
+    useForm: {
+        position: 'absolute', 
+        width: "95%"
+    },
+    buttonView: {
+        alignItems: 'center', 
+        position: 'relative', 
+        width: "100%"
+    },
     form: {
         flex: 1,
         backgroundColor: "#ffffff",
@@ -31,19 +49,21 @@ export const styles = StyleSheet.create({
         position: 'relative'
     },
     button: {
-        fontSize: 17,
-        fontFamily: "AmericanTypewriter",
+        fontSize: 0.05 * width,
+        fontFamily: "Optima",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
     },
     buttonCont: {
-        top: 25,
+        top: .027 * height,
         width: "90%",
         backgroundColor: "#00BFFF",
         flexDirection: "row",
         justifyContent: "center",
+        borderRadius: .011 * height,
+        left: .025 * width
     },
     userpassword: {
         flex: 1, 

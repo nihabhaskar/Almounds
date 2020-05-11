@@ -1,10 +1,14 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
+import Header from '../components/Header';
 
-export default function EmptyCell({navigation}) { 
+export default function EmptyCell(props) { 
     return (
-        <View style={styles.container}>
-            <Text>This is the Empty Cell Page</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Mark Cell Empty" type="md-arrow-round-back"/>
+            <View style={styles.container}>
+                <Text>This is the Empty Cell Page</Text>
+            </View>
         </View>
     );
 };

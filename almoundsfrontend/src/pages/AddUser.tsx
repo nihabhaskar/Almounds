@@ -93,6 +93,7 @@ export default function AddUser({navigation}) {
 
     return (
         <View style={styles.container}>
+            <Header {...props} name="Add User" type="md-arrow-round-back"/>
             <Form style={styles.form}>
                 <Label style={styles.titleLabel}>Add User</Label>
                 <Text></Text>

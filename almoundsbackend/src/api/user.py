@@ -2,6 +2,7 @@ from flask_cors import CORS
 from flask import Blueprint, request, jsonify
 from flask_login import login_user, logout_user  # , login_required
 from ..models.user import User
+from ..utils.mailer import email_admin
 
 user_bp = Blueprint('user', __name__)
 CORS(user_bp, supports_credentials=True)
@@ -50,7 +51,6 @@ def login():
     '''
     password = request.json['password'] if 'password' in request.json else None
     username = request.json['username'] if 'username' in request.json else None
-
     user = User.find_user_by_username(username)
     if user is None:
         return({'reason': 'User information is incorrect'}), 400
@@ -180,7 +180,7 @@ def check_password():
 # @login_required
 def update_password():
     '''
-    Updates the user's password in the DB (Editing password by user/admin)
+    Updates the user's password in the DB (Editing password by user/admin)\n
     Params:\n
     None\n
     Return:\n
@@ -190,6 +190,23 @@ def update_password():
     user.update_password(request.json['password'])
     return jsonify({'reason': 'Password was successfully reset',
                     'user': user.to_json()}), 200
+
+
+@user_bp.route("/forgotpassword", methods=["POST"])
+def forgot_password():
+    '''
+    Sends all admins an email with user's password if the user forgot it\n
+    Params:\n
+    None\n
+    Return:\n
+    200 indicating that the user exists and email was sent\n
+    400 indicating that the user does not exist
+    '''
+    user = User.find_user_by_username(request.json['username'])
+    if user is not None:
+        email_admin(user)
+        return jsonify({'reason': 'Password was sent to admin'})
+    return jsonify({'reason': 'User does not exist'})
 
 
 @user_bp.route("/updatelanguage", methods=["PUT"])
@@ -229,7 +246,6 @@ def get_user():
 
 
 @user_bp.route("/getallusers", methods=["GET"])
-# get all users
 def get_all_users():
     '''
     Returns all users in the database in json format (User Dropdown)\n
@@ -244,3 +260,4 @@ def get_all_users():
         return jsonify({'reason': 'Users exist in the database',
                         'users': list(map(lambda user: user.to_json(), users))}), 200
     return jsonify({'reason': 'Users do not exist in the database'}), 400
+

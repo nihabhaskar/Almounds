@@ -1,17 +1,74 @@
-import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
+import React, {useState} from 'react';
+import { Form, Input, Item, Label, Button } from 'native-base';
+import { StyleSheet, View, Text, Picker } from 'react-native';
+import { styles } from '../style/EnterNewTruckStyle';
+import { Dropdown } from 'react-native-material-dropdown';
+import Header from '../components/Header';
 
-export default function EnterNewTruck({navigation}) { 
+export default function TruckInfo(props) {
+
+    const [grower, setGrower] = useState({});
+    const [almondType, setAlmondType] = useState({});
+    const [field, setField] = useState({});
+    const [license, setLicense] = useState("");
+    const [weight, setWeight] = useState("12500");
+
+    /* TODO: calculate array values using queries to 
+     * complete functionality */
+    let growerData = [{
+        value: 'Simonne',
+        }, {
+        value: 'Nick',
+        }, {
+        value: 'Nandini',
+        }];
+
+    let almondTypeData = [{
+        value: 'Marcona',
+        }, {
+        value: 'Casa Nova',
+        }, {
+        value: 'Verdal',
+        }];
+
+    let fieldData = [{
+        value: 'North',
+        }, {
+        value: 'South',
+        }, {
+        value: 'Haupt',
+        }];
+
+    const onSubmit = (event) => {
+        // TODO: need to be completed for functionality
+
+        props.navigation.navigate('Home');
+    }
+
     return (
-        <View style={styles.container}>
-            <Text>This is the Enter New Truck Page</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Enter New Truck Info" type="md-menu"/>
+            <View style={styles.container}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Enter New Truck Info</Label>
+                    <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
+                    <Dropdown style={styles.label} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
+                    <Dropdown style={styles.label} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                    <Item floatingLabel style={styles.label}>
+                        <Label>License Plate</Label>
+                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
+                    </Item>
+                    <Item floatingLabel style={styles.label}>
+                        <Label>Initial Weight</Label>
+                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
+                    </Item>
+                <View style={styles.buttonRow}>
+                    <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                        <Text style={styles.button}>Submit</Text>
+                    </Button>
+                </View>
+                </Form>
+            </View>
         </View>
     );
-};
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
-    }
-});
+}
