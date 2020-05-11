@@ -1,5 +1,3 @@
-# still missing queries from LOAD MODEL and 1 query from elevator block line 173
-
 from math import pow
 from numpy import inf
 import heapq
@@ -171,10 +169,12 @@ finds empty cells in the block of the elevator
 '''
 def findBlock(elevator: Elevator):
     
-    elevatorBlock = #TODO QUERY get blocks of elevator passed in
+    elevatorCell = elevator.gridCell
+    gridCell = find_grid_cell_by_id(elevatorCell)
+    elevatorBlock = gridCell.block
     
     # DONE! QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
-    empty_elevator_cells =  get_empty_cells_in_same_block(elevatorBlock)
+    empty_elevator_cells =  gridCell.get_empty_cells_in_same_block(elevatorBlock)
     
     return empty_elevator_cells
 
@@ -183,32 +183,30 @@ MAIN -->
 '''
 def findGridCell( load: Load ):
     
-    # TODO QUERY: query for loads information
+    # TODO QUERY: query for loads information NOT SURE IF THIS IS RIGHT LOL
     findGridCells(load.field, load.grower, load.almond_type)
     fillLists(list_of_cells)
-
-
 
     '''
     CASE 1 --> exists in grid & is not full so should be added to that grid cell
     DONE! QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
     '''
     case1Cells = gridCell.get_non_full_cells_with_same_load(load.grower, load.almond_type, load.field)
-    if( len(case1Cells) == 0 )
+    if( len(case1Cells) != 0 )
         case1(perfectCells)
     '''
     CASE 2 --> exists in grid & is full so add to neighbor
     DONE! QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
     '''
     case2Cells = gridCell.get_full_cells_with_same_load(load.grower, load.almond_type, load.field)
-    elif( len(case2Cells) == 0 )
+    elif( len(case2Cells) != 0 )
         case2(almostPCells)
     ''' 
     CASE 3 --> doesn’t exist in grid & almond type exists
     DONE! QUERY: Check if cells exit with same almond type 
     '''
     case3Cells = gridCell.find_same_almond(load.almond_type)
-    elif( len(case3Cells) == 0 )
+    elif( len(case3Cells) != 0 )
         fillAlmondPQC3(load.almond_type)
         case3(almondPQ)
     ''' 
