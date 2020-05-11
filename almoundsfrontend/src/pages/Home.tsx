@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 import {AuthContext} from '../navigation/context';
 import { Dropdown } from 'react-native-material-dropdown';
-import { Form } from 'native-base';
+import { Form, Button } from 'native-base';
 import Header from '../components/Header';
 import { styles } from '../style/HomeStyle';
 
@@ -23,6 +23,9 @@ export default function Home(props) {
             <Header {...props} name="Home" type="md-menu"/>
             <View style={styles.container}>
                 <Text>hi {user.first_name}</Text>
+                <Button onPress={() => {props.navigation.navigate('Load Info')}} >
+                    <Text>Load Info</Text>
+                </Button>
             </View>
         </View>
     );
