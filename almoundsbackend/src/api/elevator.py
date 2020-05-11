@@ -31,7 +31,6 @@ def create_elevator():
     Return:\n
     200 if the elevator is successfully created in the database\n
     '''
-
     grid_cell = request.json['grid_cell']
     is_available = request.json['is_available']
 
