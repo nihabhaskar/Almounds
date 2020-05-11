@@ -6,7 +6,7 @@ import Header from '../components/Header';
 export default function EditGrids(props) { 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Edit Grids!" type="md-arrow-round-back"/>
+            <Header {...props} name="Edit Grids" type="md-arrow-round-back"/>
             <View style={styles.container}>
                 <Text>This is the Edit Grids Page</Text>
                 <Button onPress={() => {props.navigation.navigate('Edit Grid')}} >

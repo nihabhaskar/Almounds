@@ -1,6 +1,5 @@
 import React from 'react';
 import {Icon, Header, Left, Body, Title, Right} from 'native-base';
-import {Text} from 'react-native';
 import { styles } from '../style/HeaderStyle';
 
 export default function MyHeader(props) {
@@ -8,11 +7,11 @@ export default function MyHeader(props) {
         <Header style={styles.button}>
             <Left>
                 { props.type === "md-menu" ?
-                ( <Icon name={props.type} onPress={() => props.navigation.openDrawer()}/> ) :
-                ( <Icon name={props.type} onPress={() => props.navigation.goBack()}/>) }
+                ( <Icon name={props.type} onPress={ () => props.navigation.openDrawer() } /> ) :
+                ( <Icon name={props.type} onPress={ () => props.navigation.goBack()} /> ) }
             </Left>
-            <Body>
-                <Title> {props.name} </Title>
+            <Body style={{flex: 3}}>
+                <Title style={styles.header}> {props.name} </Title>
             </Body>
             <Right/>
         </Header>

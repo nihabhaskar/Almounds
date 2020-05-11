@@ -51,7 +51,6 @@ export default function Login(props) {
                 }
             })
             .catch(function(error) {
-                console.log("hello");
                 console.log("Incorrect username and/or password");
                 createAlert();
                 setUser('');
@@ -61,11 +60,11 @@ export default function Login(props) {
 
     return (
         <KeyboardAwareScrollView
-        style={{ backgroundColor: '#874c16' }}
-        resetScrollToCoords={{ x: 0, y: 0 }}
-        contentContainerStyle={styles.container}
-        scrollEnabled={false}>
-            <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image.png')}>
+            style={{ backgroundColor: '#874c16' }}
+            resetScrollToCoords={{ x: 0, y: 0 }}
+            contentContainerStyle={styles.container}
+            scrollEnabled={false}>
+            <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image1.jpg')}>
             <Image
             style={styles.Logo}
             source={require('../../assets/almounds.png')}
@@ -79,7 +78,7 @@ export default function Login(props) {
                         </Item> 
                          <Item floatingLabel style={styles.label}>
                             <Label style={styles.innerlabel}>Password</Label>
-                            <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
+                            <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit(event)} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
                         </Item>
                         <View style={styles.buttonView}>

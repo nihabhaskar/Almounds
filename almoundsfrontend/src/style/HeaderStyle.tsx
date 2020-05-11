@@ -8,6 +8,10 @@ export const styles = StyleSheet.create({
         paddingLeft: 20,
     },
     name: {
-        paddingLeft: -20,
+        borderStyle: 'solid',
+        borderColor: 'black',
+    },
+    header: {
+        fontFamily: 'Optima',
     }
   });

@@ -50,7 +50,7 @@ def login():
     '''
     password = request.json['password'] if 'password' in request.json else None
     username = request.json['username'] if 'username' in request.json else None
-
+    print(username, password)
     user = User.find_user_by_username(username)
     if user is None:
         return({'reason': 'User information is incorrect'}), 400

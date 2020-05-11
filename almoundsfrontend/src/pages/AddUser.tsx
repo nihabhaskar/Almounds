@@ -5,7 +5,7 @@ import Header from '../components/Header';
 export default function AddUser(props) { 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Add a User!" type="md-arrow-round-back"/>
+            <Header {...props} name="Add User" type="md-arrow-round-back"/>
             <View style={styles.container}>
                 <Text>This is the Add User Page</Text>
             </View>

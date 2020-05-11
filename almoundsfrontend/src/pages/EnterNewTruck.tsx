@@ -47,10 +47,10 @@ export default function TruckInfo(props) {
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Enter Truck Info!" type="md-menu"/>
+            <Header {...props} name="Enter New Truck Info" type="md-menu"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Enter Truck Information</Label>
+                    <Label style={styles.titleLabel}>Enter New Truck Info</Label>
                     <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
                     <Dropdown style={styles.label} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
                     <Dropdown style={styles.label} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />

@@ -5,8 +5,8 @@ let height = Dimensions.get('window').height
 
 export const styles = StyleSheet.create({
     Logo: {
-        width: '75%',
-        height: '35%',
+        width: '80%',
+        height: '40%',
         alignSelf: 'center',
     },
     label: {

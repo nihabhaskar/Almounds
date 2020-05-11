@@ -5,7 +5,7 @@ import Header from '../components/Header';
 export default function EnterFinalWeight(props) { 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Enter Final Weight!" type="md-menu"/>
+            <Header {...props} name="Enter Final Weight" type="md-menu"/>
             <View style={styles.container}>
                 <Text>This is the Enter Final Weight Page</Text>
             </View>

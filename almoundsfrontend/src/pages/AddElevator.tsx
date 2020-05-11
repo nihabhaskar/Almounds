@@ -5,7 +5,7 @@ import Header from '../components/Header';
 export default function AddElevator(props) { 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Add an Elevator!" type="md-arrow-round-back"/>
+            <Header {...props} name="Add Elevator" type="md-arrow-round-back"/>
             <View style={styles.container}>
                 <Text>This is the Add Elevator Page</Text>
             </View>
