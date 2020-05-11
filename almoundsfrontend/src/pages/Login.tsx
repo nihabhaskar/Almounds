@@ -1,10 +1,13 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
-import { View, Image, ImageBackground, Text } from 'react-native';
+import { View, Image, ImageBackground, Text, Alert } from 'react-native';
 import {styles} from '../style/LoginStyle';
 import {AuthContext} from '../navigation/context';
+import api from '../conf';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import DropdownAlert from 'react-native-dropdownalert';
 
-export default function Login({navigation}) {
+export default function Login(props) {
     // user, password, and hidden text tokens
     const [user, setUser] = useState("");
     const [password, setPass] = useState("");
@@ -14,48 +17,81 @@ export default function Login({navigation}) {
     const eye = (secureText ? "eye" : "eye-slash");
 
     // signIn functions from Navigation
-    const { admin, escort, scaler } = React.useContext(AuthContext);
+    const { admin, escort, scaler, setCurrUser } = React.useContext(AuthContext);
 
-    // handle submission of form
+    const createAlert = () =>
+    Alert.alert(
+      "Incorrect Information",
+      "Something you entered is incorrect. If you are sure you have correctly typed your username and password, please visit the forgot password page",
+      [
+        { text: "OK", onPress: () => console.log("OK Pressed") }
+      ],
+      { cancelable: false }
+    );
+
     function onSubmit (event) {
         event.preventDefault();
-        console.log(user);
-        console.log(password);
-        // This part should only happen when login is succesfull
-        // Should also be conditional based on role type (all 3 roles have already been imported)
-        // For now, you can change this manually to try a different role.
-        admin();
-    }
+        let apiBaseUrl: string = '/api/users/login';
+
+        let payload : object = {
+            "username": user,
+            "password": password
+        };
+
+
+        api.post(apiBaseUrl, payload)
+            .then( function(response) {
+                setCurrUser(response.data.user)
+                if (response.data.user.role == "admin") {
+                    admin();
+                } else if (response.data.user.role == "escort") {
+                    escort();
+                } else {
+                    scaler();
+                }
+            })
+            .catch(function(error) {
+                console.log("Incorrect username and/or password");
+                createAlert();
+                setUser('');
+                setPass('');
+            })
+    };
 
     return (
-        <View style={styles.container}>
-            <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image.png')}>
+        <KeyboardAwareScrollView
+            style={{ backgroundColor: '#874c16' }}
+            resetScrollToCoords={{ x: 0, y: 0 }}
+            contentContainerStyle={styles.container}
+            scrollEnabled={false}>
+            <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image1.jpg')}>
             <Image
             style={styles.Logo}
             source={require('../../assets/almounds.png')}
             />
             <View style={styles.userpassword}>
                 <Card rounded style={styles.form}>
-                        <Form style={{position: 'absolute', width: "95%"}}>
-                            <Item floatingLabel style={styles.label}>
-                                <Label>Username</Label>
-                                <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
-                            </Item>
-                            <Item floatingLabel style={styles.label}>
-                                <Label>Password</Label>
-                                <Input returnKeyType="done" secureTextEntry={secureText} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} />     
-                                <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
-                            </Item>
-                            <View style={{alignItems: 'center', position: 'relative', width: "100%"}}>
+                    <Form style={styles.useForm}>
+                        <Item floatingLabel style={styles.label}>
+                             <Label style={styles.innerlabel}>Your Username</Label>
+                            <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
+                        </Item> 
+                         <Item floatingLabel style={styles.label}>
+                            <Label style={styles.innerlabel}>Password</Label>
+                            <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit(event)} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
+                            <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
+                        </Item>
+                        <View style={styles.buttonView}>
                             <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
                                 <Text style={styles.button}>Sign In</Text>
                             </Button>
                         </View>
-                        </Form>
-                    </Card>
-                </View>
-                </ImageBackground>
-        </View>
+                    </Form>
+                </Card>
+            </View>
+            </ImageBackground>
+        </KeyboardAwareScrollView>
     );
 }
+      
   
