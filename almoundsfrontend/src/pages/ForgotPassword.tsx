@@ -30,4 +30,3 @@ export default function ForgotPassword() {
         </View>
     );
 }
-//<TextInput style={styles.label2} placeholder="Username: 'johndoe'"/>

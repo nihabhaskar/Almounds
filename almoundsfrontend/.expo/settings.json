@@ -1,8 +1,8 @@
 {
-  "hostType": "lan",
+  "hostType": "tunnel",
   "lanType": "ip",
   "dev": true,
   "minify": false,
-  "urlRandomness": "vv-3v5",
-  "https": false
+  "urlRandomness": "3q-3ym",
+  "https": true
 }
