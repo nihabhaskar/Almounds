@@ -67,6 +67,14 @@ CREATE TABLE "LOAD_INFO" (
   OIDS=FALSE
 );
 
+CREATE TABLE "ADMIN" (
+	"id" serial NOT NULL,
+	"email" VARCHAR(255) NOT NULL,
+	CONSTRAINT "ADMIN_pk" PRIMARY KEY ("id")
+) WITH (
+  OIDS=FALSE
+);
+
 ALTER TABLE "GRID_CELL" ADD CONSTRAINT "GRID_CELL_fk0" FOREIGN KEY ("grid") REFERENCES "GRID"("id");
 ALTER TABLE "ELEVATOR" ADD CONSTRAINT "ELEVATOR_fk0" FOREIGN KEY ("grid_cell") REFERENCES "GRID_CELL"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk0" FOREIGN KEY ("assigned_to") REFERENCES "USER"("id");
@@ -79,3 +87,7 @@ INSERT INTO "USER" (username, password, first_name, last_name, role, language, l
 INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 0, 0, '08:00:00', '333333', '123456', TRUE, NULL, NULL);
 INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '12:03:22', '4G8I93262', '789123', FALSE, NULL, NULL);
 INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '12:03:22', 'd84mg83', '456789', FALSE, 1, NULL);
+
+INSERT INTO "ADMIN" (email) values ('sbalasa@ucsd.edu');
+INSERT INTO "ADMIN" (email) values ('tmeng@ucsd.edu');
+INSERT INTO "ADMIN" (email) values ('nmtaylor@ucsd.edu');
