@@ -8,8 +8,6 @@ services:
      command: python runner.py run -h 0.0.0.0
      env_file:
       - ./.env.dev
-     environment:
-             DATABASE_URL: db://postgres:developer@db:5234/almound_development
      ports:
        - 2020:5000
      volumes:

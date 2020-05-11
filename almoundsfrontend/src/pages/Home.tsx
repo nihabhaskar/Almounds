@@ -1,21 +1,34 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
-import { Button } from 'native-base';
+import {AuthContext} from '../navigation/context';
+import { Dropdown } from 'react-native-material-dropdown';
+import { Form } from 'native-base';
+import Header from '../components/Header';
+import { styles } from '../style/HomeStyle';
 
 export default function Home(props) { 
+    const { getCurrUser } = React.useContext(AuthContext);
+    const [grid, setGrid] = React.useState('');
+    let user = getCurrUser();
+    let gridData = [{
+        value: 'North',
+        }, {
+        value: 'South',
+        }, {
+        value: 'Haupt',
+        }];
+
     return (
-        <View style={styles.container}>
-            <Text>This is the Home Page</Text>
-            <Button onPress={() => {props.navigation.navigate('Load Info')}} >
-                <Text>Info about my cell</Text>
-            </Button>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Home" type="md-menu"/>
+            <View style={styles.container}>
+                <Text>hi {user.first_name}</Text>
+            </View>
         </View>
     );
 };
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
-    }
-});
+/*
+<Form style={styles.form}>
+                    <Dropdown style={styles.label} label='Grower' data={gridData} onChangeText={(value) => setGrid(value)} />
+                </Form>
+                */

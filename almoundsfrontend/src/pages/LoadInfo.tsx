@@ -1,6 +1,7 @@
 import React from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
 import { StyleSheet, View, Text } from 'react-native';
+import Header from '../components/Header';
 import { styles } from '../style/LoadInfoStyle';
 
 export default function LoadInfo(props) { 
@@ -25,33 +26,36 @@ export default function LoadInfo(props) {
     }
 
     return (
-        <View style={styles.container}>
-            <Form style={styles.form}>
-                <Label style={styles.titleLabel}>Stockpile {cellNumber}</Label>
-                <Text></Text>
-                <Text></Text>
-                <View style={styles.RowInput}>
-                    <Item FloatingLabel style={styles.label} disabled={true}>
-                        <Label>Grower:</Label>
-                        <Input placeholder={grower} disabled={true} />
-                    </Item>
-                    <Item FloatingLabel style={styles.label} disabled={true}>
-                        <Label>Almond Type:</Label>
-                        <Input placeholder={almondType} disabled={true} />
-                    </Item>
-                    <Item FloatingLabel style={styles.label} disabled={true}>
-                        <Label>Fullness:</Label>
-                        <Input placeholder={fullness} disabled={true} />
-                    </Item>
-                    <Item FloatingLabel style={styles.label} disabled={true}>
-                        <Label>Huller Ticket:</Label>
-                        <Input placeholder={hullerID} disabled={true} />
-                    </Item>
-                    <Button style={styles.buttonCont} onPress={() => confirmEmpty()} >
-                        <Text style={styles.button}>Confirm Empty Stockpile</Text>
-                    </Button>
-                </View>
-            </Form>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Load Info!" type="md-arrow-round-back"/>
+            <View style={styles.container}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Stockpile {cellNumber}</Label>
+                    <Text></Text>
+                    <Text></Text>
+                    <View style={styles.RowInput}>
+                        <Item FloatingLabel style={styles.label} disabled={true}>
+                            <Label>Grower:</Label>
+                            <Input placeholder={grower} disabled={true} />
+                        </Item>
+                        <Item FloatingLabel style={styles.label} disabled={true}>
+                            <Label>Almond Type:</Label>
+                            <Input placeholder={almondType} disabled={true} />
+                        </Item>
+                        <Item FloatingLabel style={styles.label} disabled={true}>
+                            <Label>Fullness:</Label>
+                            <Input placeholder={fullness} disabled={true} />
+                        </Item>
+                        <Item FloatingLabel style={styles.label} disabled={true}>
+                            <Label>Huller Ticket:</Label>
+                            <Input placeholder={hullerID} disabled={true} />
+                        </Item>
+                        <Button style={styles.buttonCont} onPress={() => confirmEmpty()} >
+                            <Text style={styles.button}>Confirm Empty Stockpile</Text>
+                        </Button>
+                    </View>
+                </Form>
+            </View>
         </View>
     );
 };
