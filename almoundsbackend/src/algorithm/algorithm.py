@@ -1,3 +1,5 @@
+# still missing queries from LOAD MODEL and 1 query from elevator block line 173
+
 from math import pow
 from numpy import inf
 import heapq
@@ -33,11 +35,11 @@ findGridCells: To fill the original list of grid cells from DB
 '''
 def findGridCells(field: str, grower: str, almond_type: str): 
 
-    # TODO QUERY: query gridcells table for cells that are same field, grower, and alondy type as passed in
-	list_of_cells += GridCell.query.filter_by(field=field, grower=grower, almond_type=almond_type)
+    # DONE! QUERY: query gridcells table for cells that are same field, grower, and alondy type as passed in
+	list_of_cells += gridCell.find_same_load_info(grower, almond_type, field)
 	
-    # TODO QUERY: query gridcells table for cells where fullness = 0
-    list_of_cells += GridCell.query.filter_by(fullness=0)
+    # DONE! QUERY: query gridcells table for cells where fullness = 0
+    list_of_cells += gridCell.get_empty_grid_cells()
 
 ''' 
 fillLists: To fill all the cell lists that will be used for all the cases
@@ -63,12 +65,14 @@ def distanceFromElevator(cellList: List[GridCell]):
          minDist = float(inf)
          currEl = Elevator('null',0 ,0 )
 
-         # TODO QUERY : query for available elevators
+         
          el1 = Elevator('el1', 5 ,6 )
          el2 = Cell('el2', 4 , 8)
          el3 = Cell('el3', 3 ,7)
 
          elevatorList = [ el1, el2, el3 ]
+         # DONE! QUERY : query for available elevators
+         elevatorList = elevator.find_all_available_elevators()
 
          for e in elevatorList:
              # will need to replace .x and .y calls with CELL MODEL CALLS
@@ -144,7 +148,8 @@ def distToCell(currCell : GridCell):
     return alCells
 
 def fillAlmondPQC3(almond_type: str):
-    sameAlmondTypeList = # TODO QUERY --> query for all cells with same almond type
+    # DONE! QUERY --> query for all cells with same almond type
+    sameAlmondTypeList = gridCell.find_same_almond(almond_type)
 
 ''' 
 case4: does not exist in grid, can place wherever (with constraints duh) --> "Block"
@@ -166,7 +171,10 @@ finds empty cells in the block of the elevator
 '''
 def findBlock(elevator: Elevator):
     
-    empty_elevator_cells = # TODO QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
+    elevatorBlock = #TODO QUERY get blocks of elevator passed in
+    
+    # DONE! QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
+    empty_elevator_cells =  get_empty_cells_in_same_block(elevatorBlock)
     
     return empty_elevator_cells
 
@@ -174,26 +182,33 @@ def findBlock(elevator: Elevator):
 MAIN --> 
 '''
 def findGridCell( load: Load ):
+    
+    # TODO QUERY: query for loads information
     findGridCells(load.field, load.grower, load.almond_type)
     fillLists(list_of_cells)
 
+
+
     '''
     CASE 1 --> exists in grid & is not full so should be added to that grid cell
-    TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
+    DONE! QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
     '''
-    if()
+    case1Cells = gridCell.get_non_full_cells_with_same_load(load.grower, load.almond_type, load.field)
+    if( len(case1Cells) == 0 )
         case1(perfectCells)
     '''
     CASE 2 --> exists in grid & is full so add to neighbor
-    TODO QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
+    DONE! QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
     '''
-    elif()
+    case2Cells = gridCell.get_full_cells_with_same_load(load.grower, load.almond_type, load.field)
+    elif( len(case2Cells) == 0 )
         case2(almostPCells)
     ''' 
     CASE 3 --> doesn’t exist in grid & almond type exists
-    TODO QUERY: Check if cells exit with same almond type 
+    DONE! QUERY: Check if cells exit with same almond type 
     '''
-    elif()
+    case3Cells = gridCell.find_same_almond(load.almond_type)
+    elif( len(case3Cells) == 0 )
         fillAlmondPQC3(load.almond_type)
         case3(almondPQ)
     ''' 
