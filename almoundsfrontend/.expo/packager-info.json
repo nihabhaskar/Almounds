@@ -1,10 +1,1 @@
-{
-  "devToolsPort": 19002,
-  "expoServerPort": 19000,
-  "packagerPort": 19001,
-  "packagerPid": 39,
-  "expoServerNgrokUrl": "https://6c-sni.anonymous.app.exp.direct",
-  "packagerNgrokUrl": "https://packager.6c-sni.anonymous.app.exp.direct",
-  "ngrokPid": 86,
-  "webpackServerPort": null
-}
+{}

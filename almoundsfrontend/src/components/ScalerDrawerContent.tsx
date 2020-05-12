@@ -4,14 +4,14 @@ import { Drawer } from 'react-native-paper';
 import { DrawerItem, DrawerContentScrollView } from '@react-navigation/drawer';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../navigation/context';
-import { styles } from '../style/NavigationStyle';
+import { styles } from '../style/DrawerStyle';
 
 export default function ScalerDrawerContent(props) {
     // signOut function from Navigation
     const { signOut } = React.useContext(AuthContext);
     // items in custom navigation drawer
     return (
-        <View style={{flex:1}}>
+        <View style={styles.drawer}>
             <DrawerContentScrollView {...props}>
                 <Drawer.Section style={styles.regularSection}>
                     <DrawerItem
@@ -70,7 +70,7 @@ export default function ScalerDrawerContent(props) {
                             size={size} />
                     )}
                     label="Log Out" 
-                    onPress={() => {signOut()}}/>
+                    onPress={() => {signOut(props)}}/>
             </Drawer.Section>
         </View>
     );
