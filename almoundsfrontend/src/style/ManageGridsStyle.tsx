@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
+    bottom: "50%",
   },
   button: {
     fontSize: 0.05 * width,
@@ -33,6 +34,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     borderRadius: .011 * height,
+    margin: "1%",
   },
   buttonRow: {
     flexDirection: 'column',

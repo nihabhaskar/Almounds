@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
 import { StyleSheet, View, Text, Picker } from 'react-native';
 import { styles } from '../style/AddGridStyle';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export default function TruckInfo(props) {
 
@@ -16,7 +17,11 @@ export default function TruckInfo(props) {
     }
 
     return (
-        <View style={styles.container}>
+        <KeyboardAwareScrollView 
+                style={{ backgroundColor: '#874c16' }}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={false}>
             <Form style={styles.form}>
                 <Label style={styles.titleLabel}>Enter New Grid Information</Label>
                 <Item floatingLabel style={styles.label}>
@@ -37,6 +42,6 @@ export default function TruckInfo(props) {
                 </Button>
             </View>
             </Form>
-        </View>
+        </KeyboardAwareScrollView>
     );
 }

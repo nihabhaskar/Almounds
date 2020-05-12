@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'absolute',
     justifyContent: 'center',
+    bottom: "30%",
   },
   button: {
     fontSize: 0.05 * width,

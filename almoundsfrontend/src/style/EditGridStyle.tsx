@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
     width: "90%",
     alignSelf: 'center',
     position: 'absolute',
+    bottom: "35%",
   },
   button: {
     fontSize: 0.05 * width,
@@ -47,5 +48,6 @@ export const styles = StyleSheet.create({
     fontFamily: "Optima",
     fontWeight: "500",
     textAlign: 'center',
+    bottom: "5%",
   }
 });

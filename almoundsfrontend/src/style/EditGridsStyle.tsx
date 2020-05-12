@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
       width: "90%",
       alignSelf: 'center',
       position: 'absolute',
+      bottom: "50%",
   },
   button: {
     fontSize: 0.05 * width,

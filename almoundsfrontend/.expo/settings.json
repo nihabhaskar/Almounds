@@ -4,5 +4,5 @@
   "dev": true,
   "minify": false,
   "urlRandomness": "8u-u6w",
-  "https": true
+  "https": false
 }

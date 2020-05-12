@@ -21,7 +21,6 @@ export default function ManageGrids(props) {
                     <Button style={styles.buttonCont} onPress={(event) => onAdd(event)} >
                         <Text style={styles.button}>Add Grid</Text>
                     </Button>
-                    <Text></Text>
                     <Button style={styles.buttonCont} onPress={(event) => onEdit(event)} >
                         <Text style={styles.button}>Edit Grids</Text>
                     </Button>

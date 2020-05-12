@@ -23,25 +23,18 @@ export default function EditGrid(props) {
         <View style={styles.container}>
             <Form style={styles.form}>
                 <Label style={styles.titleLabel}>Edit Grid {gridName}</Label>
-                <Text></Text>
-                <View style={styles.RowInput}>
-                    <Item FloatingLabel style={styles.label}>
-                        <Label>Grid Location:</Label>
-                        <Input placeholder={location} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
-                    </Item>
-                </View>
-                <View style={styles.RowInput}>
-                    <Item FloatingLabel style={styles.label}>
-                        <Label>Number of Rows:</Label>
-                        <Input placeholder={rows} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
-                    </Item>
-                </View>
-                <View style={styles.RowInput}>
-                    <Item FloatingLabel style={styles.label}>
-                        <Label>Number of Columns:</Label>
-                        <Input placeholder={columns} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
-                    </Item>
-                </View>
+                <Item FloatingLabel style={styles.label}>
+                    <Label>Grid Location:</Label>
+                    <Input placeholder={location} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
+                </Item>
+                <Item FloatingLabel style={styles.label}>
+                    <Label>Number of Rows:</Label>
+                    <Input placeholder={rows} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
+                </Item>
+                <Item FloatingLabel style={styles.label}>
+                    <Label>Number of Columns:</Label>
+                    <Input placeholder={columns} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
+                </Item>
                 <View style={styles.buttonRow}>
                     <Button style={styles.buttonCont} onPress={(event) => onUpdate(event)} >
                         <Text style={styles.button}>Update</Text>
