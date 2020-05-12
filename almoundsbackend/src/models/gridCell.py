@@ -64,7 +64,7 @@ class Grid_Cell(db.Model):
        block --> The block that the grid cell is located in\n
        '''
        grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
-                             curr_grower="NULL", curr_almond="NULL", curr_field="NULL", 
+                             curr_grower="None", curr_almond="None", curr_field="None", 
                              is_deleted=False) 
        db.session.add(grid_cell)
        grid_cell.save() 
