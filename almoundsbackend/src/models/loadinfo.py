@@ -3,6 +3,7 @@ from src.setup import db
 from datetime import datetime
 from typing import Dict, Optional, List
 import json
+from pytz import timezone
 
 from .user import User
 
@@ -12,17 +13,17 @@ class Load_Info(db.Model):
     Represents a load of almonds.
     Fields:
     id --> unique identifier of a load
-    license_plate --> plate number of a truck
-    date_entered --> date that load came to plantation
-    almond_type --> type of almond
     grower --> grower name
-    cell --> cell that this load gets dropped in
+    almond_type --> type of almond
     field --> back or front field
-    huller_ticket --> ticket ID
     initial_weight --> weight of truck with almonds
     final_weight --> weight of truck without almonds
-    is_assigned --> whether the load has been assigned to a grid cell???
+    date_entered --> date that load came to plantation
+    license_plate --> plate number of a truck
+    huller_ticket --> ticket ID
     is_dropped_off --> whether or not the load has been dropped at a stockpile
+    assigned_to --> a user that the load is assigned to
+    cell --> cell that this load gets dropped in
     @author s3yao
     """
 
@@ -39,7 +40,7 @@ class Load_Info(db.Model):
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
     assigned_to = db.Column(db.Integer, db.ForeignKey(User.id),
                             nullable=True)
-    cell = db.Column(db.Integer, nullable=True)  # needs foreign key
+    cell = db.Column(db.Integer, nullable=True)  # needs foreign key later
 
     def save(self):
         """
@@ -71,7 +72,8 @@ class Load_Info(db.Model):
 
     @staticmethod
     def create_load(license_plate: str, almond_type: str, grower: str,
-                    field: str, huller_ticket: str) -> None:
+                    field: str, huller_ticket: str,
+                    initial_weight: str) -> None:
         '''
         Function that sets the license plate, almond type, grower and huller
         ticket.
@@ -83,14 +85,47 @@ class Load_Info(db.Model):
         Returns: Nothing
         '''
 
+        now_utc = datetime.now(timezone('UTC'))
+
         load = Load_Info(grower=grower, almond_type=almond_type, field=field,
-                         initial_weight=0, final_weight=0,
-                         date_entered=datetime.now(),
+                         initial_weight=initial_weight, final_weight=0,
+                         date_entered=now_utc.astimezone(timezone('US/Arizona')),
                          license_plate=license_plate,
                          huller_ticket=huller_ticket, is_dropped_off=False,
                          assigned_to=None, cell=None)
         db.session.add(load)
         load.save()
+
+    def update_load(self, license_plate: str, almond_type: str, grower: str,
+                    field: str, huller_ticket: str,
+                    initial_weight: str, final_weight: str, user: int,
+                    is_dropped_off: bool) -> None:
+        '''
+        Function that changes all the fields of a load
+        Params:
+        license_plate --> plate number of a truck
+        date_entered --> date that load came to plantation
+        almond_type --> type of almond
+        grower --> grower name
+        cell --> cell that this load gets dropped in
+        field --> back or front field
+        huller_ticket --> ticket ID
+        initial_weight --> weight of truck with almonds
+        final_weight --> weight of truck without almonds
+        is_assigned --> whether the load has been assigned to a grid cell???
+        is_dropped_off --> whether or not the load has been dropped at a stockpile
+        Returns: Nothing
+        '''
+        self.grower = grower
+        self.almond_type = almond_type
+        self.field = field
+        self.initial_weight = initial_weight
+        self.final_weight = final_weight
+        self.license_plate = license_plate
+        self.huller_ticket = huller_ticket
+        self.is_dropped_off = is_dropped_off
+        self.assigned_to = user.id
+        self.save()
 
     def toggle_is_dropped_off(self) -> None:
         '''
@@ -125,15 +160,6 @@ class Load_Info(db.Model):
         '''
 
         self.assigned_to = user.id
-        self.save()
-
-    def set_initial_weight(self, weight: float) -> None:
-        '''
-        Function that sets the initial weight of almond load
-        Params:
-        weight --> initial weight of truck with almonds
-        '''
-        self.initial_weight = weight
         self.save()
 
     def set_final_weight(self, weight: float) -> None:
@@ -186,18 +212,3 @@ class Load_Info(db.Model):
         All users whose is_dropped_off field is false in a list
         '''
         return Load_Info.query.filter_by(is_dropped_off=False)
-
-    """ def distance_from_elevator(cell_list) -> PriorityQueue:
-        distances = PriorityQueue()
-        for cell in cell_list:
-            min = 500
-            elevator = None
-            for el in elevators:            # query for available elevators
-                distance = ((el.cell.row - cell.row)**2 +
-                (el.cell.col - cell.col)**2)**(1/2)
-                if distance < min:
-                    min = distance
-                    elevator = el
-            distances.put(cell,(elevator,min))
-        return distances
-    """

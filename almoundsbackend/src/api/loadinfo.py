@@ -3,12 +3,12 @@ from flask import Blueprint, request, jsonify
 from ..models.loadinfo import Load_Info
 from ..models.user import User
 
-load_bp = Blueprint('load', __name__)
+load_bp = Blueprint('loads', __name__)
 CORS(load_bp, supports_credentials=True)
 
 # TEST
-# 1. Call method with valid entries - pass
-# 2. Extra values in JSON request   - pass
+# 1. test valid input (correct timestamp??) - pass with weird timestamp
+# 2. invalid input (json was missing a field) - gave 500
 @load_bp.route("/createload", methods=['POST'])
 def create_load():
     '''
@@ -25,15 +25,18 @@ def create_load():
     grower = request.json['grower']
     field = request.json['field']
     huller_ticket = request.json['huller_ticket']
+    initial_weight = request.json['initial_weight']
+    # find cell method from algo
+    # need grid cell model
 
     Load_Info.create_load(license_plate, almond_type, grower, field,
-                          huller_ticket)
-    return jsonify({'reason': 'Load created'}), 201
+                          huller_ticket, initial_weight)
+    return jsonify({'reason': 'Load created'}), 200
 
-# TODO - need to have grid cell table to finish this method
 # TEST
-# 1. edit a valid existing load - not tested yet
-# 2. edit an invalid load       - not tested yet
+# 1. edit a valid existing load          - pass
+# 2. assign invalid user and return 400  - pass
+# 3. edit invalid load and return 400    - pass
 @load_bp.route("/updateload", methods=["PUT"])
 def update_load():
     '''
@@ -48,11 +51,12 @@ def update_load():
     license_plate = request.json['license_plate']
     almond_type = request.json['almond_type']
     grower = request.json['grower']
-    cell = request.json['cell']
+    # cell = request.json['cell']
     field = request.json['field']
     huller_ticket = request.json['huller_ticket']
     initial_weight = request.json['initial_weight']
     final_weight = request.json['final_weight']
+    is_dropped_off = request.json['is_dropped_off']
 
     user = User.find_user_by_id(request.json['user_id'])
     load = Load_Info.find_load_by_id(request.json['id'])
@@ -61,29 +65,11 @@ def update_load():
         return jsonify({'reason': 'User does not exist'}), 400
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
-    load.update_load(license_plate, almond_type, grower, cell, field,
-                     huller_ticket, initial_weight, final_weight, user)
+    load.update_load(license_plate, almond_type, grower, field,
+                     huller_ticket, initial_weight, final_weight, user,
+                     is_dropped_off)
     return jsonify({'reason': 'Load successfully updated',
                     'load': load.to_json()}), 200
-
-# TEST
-# 1. Enter in valid initial weight - pass
-# 2. Enter in invalid load id      - return 400 pass
-@load_bp.route("/enterinitweight", methods=["PUT"])
-def enter_initial_weight():
-    '''
-    Updates the load's initial weight in the DB
-    Params:\n
-    None\n
-    Return:\n
-    200 indicating that the weight was successfully set
-    400 for an error in finding the load
-    '''
-    load = Load_Info.find_load_by_id(request.json['id'])
-    if load is None:
-        return jsonify({'reason': 'Load does not exist'}), 400
-    load.set_initial_weight(request.json['initial_weight'])
-    return jsonify({'reason': 'Inital weight successfully entered'}), 200
 
 # TEST
 # 1. Enter in valid initial weight - pass
@@ -102,7 +88,8 @@ def enter_final_weight():
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_final_weight(request.json['final_weight'])
-    return jsonify({'reason': 'Final weight successfully entered'}), 200
+    return jsonify({'reason': 'Final weight successfully entered',
+                    'load': load.to_json()}), 200
 
 # TEST
 # 1. call on an valid load - pass
@@ -115,7 +102,7 @@ def get_load():
     None\n
     Return:\n
     400 if the load is not in the database\n
-    200 if the laod is in the database along with user in json format\n
+    200 if the load is in the database\n
     '''
     load = Load_Info.find_load_by_id(request.json['id'])
     if load is not None:
@@ -140,7 +127,7 @@ def get_all_loads():
         return jsonify({'reason': 'Loads exist in the database',
                         'loads': list(map(lambda load: load.to_json(),
                                       loads))}), 200
-    return jsonify({'reason': 'Users do not exist in the database'}), 400
+    return jsonify({'reason': 'Loads do not exist in the database'}), 400
 
 # TEST
 # 1. return 200 - pass
@@ -183,9 +170,7 @@ def get_active_loads():
            {'reason': 'Active loads do not exist in the database'}), 400
 
 # TEST
-# # 1. Enter a valid user                       - works but gives 500 error,
-#                                               something to do with foreign
-#                                               key
+# # 1. Enter a valid user and load            - pass
 # 2. Enter an invalid user, should return 400 - pass
 # 3. Enter an invalid load                    - pass
 @load_bp.route("/assignto", methods=["PUT"])
@@ -205,10 +190,12 @@ def assign_user():
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
     load.set_assigned_to(user)
+    return jsonify({'reason': 'Load has been assigned to a user',
+                    'load': load.to_json()}), 200
 
 # TEST
-# 1. test on valid load   - pass but gives 500 error?
-# 2. toggle again         - pass with 500????
+# 1. test on valid load   - pass
+# 2. toggle again         - pass
 # 3. test on invalid load - pass
 @load_bp.route("/toggledroppedoff", methods=["PUT"])
 def toggle_dropped_off():
@@ -225,3 +212,4 @@ def toggle_dropped_off():
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.toggle_is_dropped_off()
+    return jsonify({'reason': 'Toggle successful.'}), 200
