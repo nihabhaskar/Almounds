@@ -1,8 +1,9 @@
 import React from 'react';
-import { Form, Input, Item, Label, Button, KeyboardAwareScrollView } from 'native-base';
+import { Form, Input, Item, Label, Button } from 'native-base';
 import { StyleSheet, View, Text } from 'react-native';
 import Header from '../components/Header';
 import { styles } from '../style/LoadInfoStyle';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export default function LoadInfo(props) { 
 
@@ -26,13 +27,16 @@ export default function LoadInfo(props) {
     }
 
     return (
-        <KeyboardAwareScrollView style={styles.container} behavior="padding">
             <View style={{flex: 1}}>
                 <Header {...props} name="Load Info!" type="md-arrow-round-back"/>
-                <View style={styles.container}>
+                <KeyboardAwareScrollView 
+                    style={{ backgroundColor: '#874c16' }}
+                    resetScrollToCoords={{ x: 0, y: 0 }}
+                    contentContainerStyle={styles.container}
+                    scrollEnabled={false}>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>Stockpile {cellNumber}</Label>
-                        <View style={styles.RowInput}>
+                        <View>
                             <Item FloatingLabel style={styles.label} disabled={true}>
                                 <Label>Grower:</Label>
                                 <Input placeholder={grower} disabled={true} />
@@ -54,8 +58,7 @@ export default function LoadInfo(props) {
                             </Button>
                         </View>
                     </Form>
-                </View>
-            </View>
-        </KeyboardAwareScrollView>
+            </KeyboardAwareScrollView>
+        </View>
     );
 };
