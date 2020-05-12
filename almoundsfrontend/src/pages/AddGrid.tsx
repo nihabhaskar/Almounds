@@ -1,10 +1,14 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
+import Header from '../components/Header';
 
-export default function AddGrid({navigation}) { 
+export default function AddGrid(props) { 
     return (
-        <View style={styles.container}>
-            <Text>This is the Add Grid Page</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Add Grid" type="md-arrow-round-back"/>
+            <View style={styles.container}>
+                <Text>This is the Add Grid Page</Text>
+            </View>
         </View>
     );
 };

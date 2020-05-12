@@ -67,11 +67,23 @@ CREATE TABLE "LOAD_INFO" (
   OIDS=FALSE
 );
 
+CREATE TABLE "ADMIN" (
+	"id" serial NOT NULL,
+	"email" VARCHAR(255) NOT NULL,
+	CONSTRAINT "ADMIN_pk" PRIMARY KEY ("id")
+) WITH (
+  OIDS=FALSE
+);
+
 ALTER TABLE "GRID_CELL" ADD CONSTRAINT "GRID_CELL_fk0" FOREIGN KEY ("grid") REFERENCES "GRID"("id");
 ALTER TABLE "ELEVATOR" ADD CONSTRAINT "ELEVATOR_fk0" FOREIGN KEY ("grid_cell") REFERENCES "GRID_CELL"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk0" FOREIGN KEY ("assigned_to") REFERENCES "USER"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk1" FOREIGN KEY ("cell") REFERENCES "GRID_CELL"("id");
 
-INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'sravya', 'balasa', 'admin', 'spanish', FALSE);
-INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'nick', 'taylor', 'escort', 'english', FALSE);
-INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'simonne', 'contreras', 'scaler', 'spanish', FALSE);
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'Sravya', 'Balasa', 'admin', 'spanish', FALSE);
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'Nick', 'Taylor', 'escort', 'english', FALSE);
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'Simonne', 'Contreras', 'scaler', 'spanish', FALSE);
+
+INSERT INTO "ADMIN" (email) values ('sbalasa@ucsd.edu');
+INSERT INTO "ADMIN" (email) values ('tmeng@ucsd.edu');
+INSERT INTO "ADMIN" (email) values ('nmtaylor@ucsd.edu');
