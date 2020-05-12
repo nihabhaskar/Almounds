@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import { Form, Input, Item, Label, Button } from 'native-base';
+import { Form, Input, Item, Label, Button, KeyboardAwareScrollView } from 'native-base';
 import { StyleSheet, View, Text, Picker } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle';
 import { Dropdown } from 'react-native-material-dropdown';
@@ -45,29 +45,31 @@ export default function TruckInfo(props) {
     }
 
     return (
-        <View style={{flex: 1}}>
-            <Header {...props} name="Enter New Truck Info" type="md-menu"/>
-            <View style={styles.container}>
-                <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Enter New Truck Info</Label>
-                    <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
-                    <Dropdown style={styles.label} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
-                    <Dropdown style={styles.label} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
-                    <Item floatingLabel style={styles.label}>
-                        <Label>License Plate</Label>
-                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
-                    </Item>
-                    <Item floatingLabel style={styles.label}>
-                        <Label>Initial Weight</Label>
-                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
-                    </Item>
-                <View style={styles.buttonRow}>
-                    <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
-                        <Text style={styles.button}>Submit</Text>
-                    </Button>
+        <KeyboardAwareScrollView style={styles.container} behavior="padding">
+            <View style={{flex: 1}}>
+                <Header {...props} name="Enter New Truck Info" type="md-menu"/>
+                <View style={styles.container}>
+                    <Form style={styles.form}>
+                        <Label style={styles.titleLabel}>Enter New Truck Info</Label>
+                        <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
+                        <Dropdown style={styles.label} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
+                        <Dropdown style={styles.label} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                        <Item floatingLabel style={styles.label}>
+                            <Label>License Plate</Label>
+                            <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
+                        </Item>
+                        <Item floatingLabel style={styles.label}>
+                            <Label>Initial Weight</Label>
+                            <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
+                        </Item>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                            <Text style={styles.button}>Submit</Text>
+                        </Button>
+                    </View>
+                    </Form>
                 </View>
-                </Form>
             </View>
-        </View>
+        </KeyboardAwareScrollView>
     );
 }
