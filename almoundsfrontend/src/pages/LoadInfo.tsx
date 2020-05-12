@@ -28,8 +28,6 @@ export default function LoadInfo(props) {
         <View style={styles.container}>
             <Form style={styles.form}>
                 <Label style={styles.titleLabel}>Stockpile {cellNumber}</Label>
-                <Text></Text>
-                <Text></Text>
                 <View style={styles.RowInput}>
                     <Item FloatingLabel style={styles.label} disabled={true}>
                         <Label>Grower:</Label>

@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
       flexDirection: "row",
       justifyContent: "center",
       borderRadius: .011 * height,
+      margin: "1%",
   },
   buttonRow: {
     flexDirection: 'row',
@@ -45,5 +46,6 @@ export const styles = StyleSheet.create({
     fontSize: 0.13 * width,
     fontFamily: "Optima",
     fontWeight: "500",
+    bottom: "5%",
   }
 });

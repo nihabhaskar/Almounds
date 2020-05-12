@@ -69,8 +69,6 @@ export default function UserSettings(props) {
         <View style={styles.container}>
             <Form style={styles.form}>
                 <Label style={styles.titleLabel}>User Settings</Label>
-                <Text></Text>
-                <Text></Text>
                 <View style={styles.RowInput}>
                     <Item FloatingLabel style={styles.label} disabled={true}>
                         <Label>Name:</Label>
@@ -117,7 +115,6 @@ export default function UserSettings(props) {
                                                     <Label>New Password</Label>
                                                     <Input placeholder="at least 6 characters." returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} />
                                                 </Item>
-                                                <Text></Text>
                                                 <Item FloatingLabel style={styles.label} disabled={true}>
                                                     <Label>New Password</Label>
                                                     <Input placeholder="Please enter again." returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} />
@@ -125,7 +122,6 @@ export default function UserSettings(props) {
                                                 <Button style={styles.buttonCont} onPress={(event) => getNewPassword(event)} >
                                                     <Text style={styles.button}>Confirm</Text>
                                                 </Button>
-                                                <Text></Text>
                                                 <Button style={styles.buttonCont} onPress={(event) => onCancel(event)} >
                                                     <Text style={styles.button}>Cancel</Text>
                                                 </Button>
@@ -133,7 +129,6 @@ export default function UserSettings(props) {
                                         </View>
                                     </Modal>
                                 </View>
-                                <Text></Text>
                                 <Button style={styles.buttonCont} onPress={(event) => onCancel(event)} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
@@ -141,7 +136,6 @@ export default function UserSettings(props) {
                         </View>
                     </Modal>
                 </View>
-                <Text></Text>
                 <Button style={styles.buttonCont} onPress={(event) => onUpdate(event)} >
                         <Text style={styles.button}>Update</Text>
                 </Button>

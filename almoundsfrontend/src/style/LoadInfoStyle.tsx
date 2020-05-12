@@ -47,5 +47,6 @@ export const styles = StyleSheet.create({
     fontFamily: "Optima",
     fontWeight: "500",
     fontStyle: 'italic',
+    bottom: "5%",
   },
 });
