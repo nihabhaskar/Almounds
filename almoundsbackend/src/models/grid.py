@@ -1,6 +1,7 @@
+from __future__ import annotations
 from ..setup import db
 from typing import Dict
-from __future__ import annotations
+
 
 class Grid(db.Model):
     '''
