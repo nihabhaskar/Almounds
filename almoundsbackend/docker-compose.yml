@@ -15,6 +15,7 @@ services:
      depends_on:
        - db
      container_name: backend
+     
    db:
       build:
        context: ./db
