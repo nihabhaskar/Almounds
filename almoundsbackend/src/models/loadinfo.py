@@ -6,6 +6,7 @@ import json
 from pytz import timezone as tzone
 
 from .user import User
+from .gridCell import Grid_Cell
 
 
 class Load_Info(db.Model):
@@ -40,7 +41,8 @@ class Load_Info(db.Model):
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
     assigned_to = db.Column(db.Integer, db.ForeignKey(User.id),
                             nullable=True)
-    cell = db.Column(db.Integer, nullable=True)  # needs foreign key later
+    cell = db.Column(db.Integer, db.ForeignKey(Grid_Cell.id),
+                     nullable=True)
 
     def save(self):
         """
@@ -97,8 +99,8 @@ class Load_Info(db.Model):
 
     def update_load(self, license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
-                    initial_weight: str, final_weight: str, user: int,
-                    is_dropped_off: bool) -> None:
+                    initial_weight: str, final_weight: str, user: User,
+                    is_dropped_off: bool, cell: Grid_Cell) -> None:
         '''
         Function that changes all the fields of a load
         Params:
@@ -125,6 +127,7 @@ class Load_Info(db.Model):
         self.huller_ticket = huller_ticket
         self.is_dropped_off = is_dropped_off
         self.assigned_to = user.id
+        self.cell = cell.id
         self.save()
 
     def set_dropped_off(self, value: bool) -> None:
@@ -138,17 +141,15 @@ class Load_Info(db.Model):
         self.is_dropped_off = value
         self.save()
 
-    """
-    def set_cell(self, cell: gridcell) -> None:  # replace with db name
+    def set_cell(self, cell: Grid_Cell) -> None:  # replace with db name
         '''
         Function to set the gridcell that this load is assigned to
         Params: a grid cell
         Return: none
         '''
 
-        self.cell = cell
+        self.cell = cell.id
         self.save()
-         """
 
     def set_assigned_to(self, user: User) -> None:
         '''
@@ -159,7 +160,7 @@ class Load_Info(db.Model):
 
         self.assigned_to = user.id
         self.save()
-    
+
     def unassign_user(self) -> None:
         '''
         Function used to set the assigned_to field to None so user

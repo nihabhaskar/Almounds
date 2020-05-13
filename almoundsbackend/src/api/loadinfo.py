@@ -2,13 +2,14 @@ from flask_cors import CORS
 from flask import Blueprint, request, jsonify
 from ..models.loadinfo import Load_Info
 from ..models.user import User
+from ..models.gridCell import Grid_Cell
 
 load_bp = Blueprint('loads', __name__)
 CORS(load_bp, supports_credentials=True)
 
 # TEST
-# 1. test valid input (correct timestamp??) - pass with weird timestamp
-# 2. invalid input (json was missing a field) - gave 500
+# 1. test valid input                         - pass
+# 2. invalid input (json was missing a field) - pass gave 500
 @load_bp.route("/createload", methods=['POST'])
 def create_load():
     '''
@@ -33,10 +34,11 @@ def create_load():
                           huller_ticket, initial_weight)
     return jsonify({'reason': 'Load created'}), 200
 
-# TEST
+# TEST - TODO
 # 1. edit a valid existing load          - pass
 # 2. assign invalid user and return 400  - pass
 # 3. edit invalid load and return 400    - pass
+# 4. invalid cell                        - pass
 @load_bp.route("/updateload", methods=["PUT"])
 def update_load():
     '''
@@ -51,7 +53,6 @@ def update_load():
     license_plate = request.json['license_plate']
     almond_type = request.json['almond_type']
     grower = request.json['grower']
-    # cell = request.json['cell']
     field = request.json['field']
     huller_ticket = request.json['huller_ticket']
     initial_weight = request.json['initial_weight']
@@ -59,15 +60,18 @@ def update_load():
     is_dropped_off = request.json['is_dropped_off']
 
     user = User.find_user_by_id(request.json['user_id'])
-    load = Load_Info.find_load_by_id(request.json['id'])
+    load = Load_Info.find_load_by_id(request.json['load_id'])
+    cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
 
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
+    if cell is None:
+        return jsonify({'reason': 'Cell does not exist'}), 400
     load.update_load(license_plate, almond_type, grower, field,
                      huller_ticket, initial_weight, final_weight, user,
-                     is_dropped_off)
+                     is_dropped_off, cell)
     return jsonify({'reason': 'Load successfully updated',
                     'load': load.to_json()}), 200
 
@@ -191,6 +195,28 @@ def assign_user():
         return jsonify({'reason': 'User does not exist'}), 400
     load.set_assigned_to(user)
     return jsonify({'reason': 'Load has been assigned to a user',
+                    'load': load.to_json()}), 200
+
+# TEST
+# 1. valid load and valid cell (return 200) - pass
+# 2. invalid cell (return 400)              - pass
+@load_bp.route("/setcell", methods=["PUT"])
+def set_cell():
+    '''
+    Updates load's cell field to specified gridcell
+    Params: None
+    Return:
+    200 indicating that the load was successfully updated
+    400 for an error in finding the load or cell
+    '''
+    load = Load_Info.find_load_by_id(request.json['load_id'])
+    cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
+    if load is None:
+        return jsonify({'reason': 'Load does not exist'}), 400
+    if cell is None:
+        return jsonify({'reason': 'Cell does not exist'}), 400
+    load.set_cell(cell)
+    return jsonify({'reason': 'Load has been assigned to a cell',
                     'load': load.to_json()}), 200
 
 # TEST
