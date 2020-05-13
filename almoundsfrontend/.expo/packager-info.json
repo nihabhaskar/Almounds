@@ -1,19 +1,10 @@
 {
   "devToolsPort": 19002,
-<<<<<<< HEAD
   "expoServerPort": 19000,
   "packagerPort": 19001,
   "packagerPid": 38,
-  "expoServerNgrokUrl": "https://m7-9qg.anonymous.app.exp.direct",
-  "packagerNgrokUrl": "https://packager.8s-fd7.anonymous.app.exp.direct",
-  "ngrokPid": 96,
-=======
-  "expoServerPort": null,
-  "packagerPort": null,
-  "packagerPid": null,
-  "expoServerNgrokUrl": null,
-  "packagerNgrokUrl": null,
-  "ngrokPid": null,
->>>>>>> ffade46fe2f2b6f8bed0013e33295ee22bd83c63
+  "expoServerNgrokUrl": "https://by-psr.anonymous.app.exp.direct",
+  "packagerNgrokUrl": "https://packager.by-psr.anonymous.app.exp.direct",
+  "ngrokPid": 64,
   "webpackServerPort": null
 }

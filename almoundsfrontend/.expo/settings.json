@@ -1,15 +1,8 @@
 {
-  "hostType": "tunnel",
-  "lanType": "ip",
-<<<<<<< HEAD
   "dev": true,
   "minify": false,
-  "urlRandomness": "8s-fd7",
-  "https": true
-=======
-  "dev": false,
-  "minify": true,
-  "urlRandomness": "3q-3ym",
-  "https": false
->>>>>>> ffade46fe2f2b6f8bed0013e33295ee22bd83c63
+  "https": false,
+  "hostType": "lan",
+  "lanType": "ip",
+  "urlRandomness": "by-psr"
 }

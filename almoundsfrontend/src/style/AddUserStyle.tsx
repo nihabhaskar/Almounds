@@ -4,6 +4,12 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
+  topview: {
+    flex:1
+  },
+  keyboardscroll: {
+    backgroundColor: '#874c16'
+  },
   container: {
     flex: 1,
     backgroundColor: '#fff',
