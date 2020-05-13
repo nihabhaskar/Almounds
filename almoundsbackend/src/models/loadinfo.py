@@ -1,9 +1,9 @@
 from __future__ import annotations
 from src.setup import db
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Optional, List
 import json
-from pytz import timezone
+from pytz import timezone as tzone
 
 from .user import User
 
@@ -34,7 +34,7 @@ class Load_Info(db.Model):
     field = db.Column(db.String, nullable=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
-    date_entered = db.Column(db.DateTime, nullable=False)
+    date_entered = db.Column(db.String, nullable=False)
     license_plate = db.Column(db.String, nullable=False)
     huller_ticket = db.Column(db.String, nullable=False)
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
@@ -84,12 +84,11 @@ class Load_Info(db.Model):
         huller_ticket --> ticket id from the weigh station
         Returns: Nothing
         '''
-
-        now_utc = datetime.now(timezone('UTC'))
-
+        PST = tzone('US/Pacific')
+        utc_dt = datetime.now(timezone.utc)
         load = Load_Info(grower=grower, almond_type=almond_type, field=field,
                          initial_weight=initial_weight, final_weight=0,
-                         date_entered=now_utc.astimezone(timezone('US/Arizona')),
+                         date_entered=utc_dt.astimezone(PST).isoformat(),
                          license_plate=license_plate,
                          huller_ticket=huller_ticket, is_dropped_off=False,
                          assigned_to=None, cell=None)
@@ -112,8 +111,9 @@ class Load_Info(db.Model):
         huller_ticket --> ticket ID
         initial_weight --> weight of truck with almonds
         final_weight --> weight of truck without almonds
-        is_assigned --> whether the load has been assigned to a grid cell???
-        is_dropped_off --> whether or not the load has been dropped at a stockpile
+        is_assigned --> user that the load is assigned to
+        is_dropped_off --> whether or not the load has been dropped at a
+                           stockpile
         Returns: Nothing
         '''
         self.grower = grower
@@ -127,17 +127,15 @@ class Load_Info(db.Model):
         self.assigned_to = user.id
         self.save()
 
-    def toggle_is_dropped_off(self) -> None:
+    def set_dropped_off(self, value: bool) -> None:
         '''
-        Function that toggles the is_dropped_off field
-        Params: none
+        Function that sets the is_dropped_off field
+        Params:
+        value --> new value of is_dropped_off
         Return: none
         '''
 
-        if self.is_dropped_off is True:
-            self.is_dropped_off = False
-        else:
-            self.is_dropped_off = True
+        self.is_dropped_off = value
         self.save()
 
     """
@@ -212,3 +210,29 @@ class Load_Info(db.Model):
         All users whose is_dropped_off field is false in a list
         '''
         return Load_Info.query.filter_by(is_dropped_off=False)
+
+    # @staticmethod
+    # def compare(item1, item2):
+    #     if item1.second < item2.second:
+    #         return -1
+    #     elif item1.second > item2.second:
+    #         return 1
+    #     else:
+    #         return 0
+
+    # @staticmethod
+    # def obtain_next_load() -> Optional[Load_Info]:
+    #     '''
+    #     Find the next load that needs to be assigned
+    #     Params:
+    #     Return:
+    #     A load that hasnt been assigned
+    #     '''
+
+    #     loads = Load_Info.get_unassigned_loads()
+    #     loadtimes = []
+    #     for load in loads:
+    #         loadtimes.append((load, load.date_entered))
+    #     sorted(loadtimes, cmp=Load_Info.compare())
+    #     print(loadtimes)
+    #     return loadtimes[0].first

@@ -194,13 +194,11 @@ def assign_user():
                     'load': load.to_json()}), 200
 
 # TEST
-# 1. test on valid load   - pass
-# 2. toggle again         - pass
-# 3. test on invalid load - pass
-@load_bp.route("/toggledroppedoff", methods=["PUT"])
-def toggle_dropped_off():
+# 1. valid load - pass
+@load_bp.route("/confirmdropoff", methods=["PUT"])
+def confirm_drop_off():
     '''
-    Switches the load's is_dropped_off variable
+    Changes is_dropped_off field to true
     Params: None
     Return:
     200 for a successful update
@@ -211,5 +209,24 @@ def toggle_dropped_off():
 
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
-    load.toggle_is_dropped_off()
-    return jsonify({'reason': 'Toggle successful.'}), 200
+    load.set_dropped_off(True)
+    return jsonify({'reason': 'Drop off confirmed'}), 200
+
+# TEST
+# 1. valid load - pass
+@load_bp.route("/canceldropoff", methods=["PUT"])
+def cancel_drop_off():
+    '''
+    Changes load's is_dropped_off field to false
+    Params: None
+    Return:
+    200 for a successful update
+    400 for an invalid load
+    '''
+
+    load = Load_Info.find_load_by_id(request.json['id'])
+
+    if load is None:
+        return jsonify({'reason': 'Load does not exist'}), 400
+    load.set_dropped_off(False)
+    return jsonify({'reason': 'Drop off confirmed'}), 200

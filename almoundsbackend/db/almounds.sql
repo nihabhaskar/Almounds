@@ -56,7 +56,7 @@ CREATE TABLE "LOAD_INFO" (
 	"field" VARCHAR(255) NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
-	"date_entered" TIME NOT NULL,
+	"date_entered" VARCHAR(255) NOT NULL,
 	"license_plate" VARCHAR(255) NOT NULL,
 	"huller_ticket" VARCHAR(255) NOT NULL,
 	"is_dropped_off" BOOLEAN NOT NULL,
@@ -84,9 +84,9 @@ INSERT INTO "USER" (username, password, first_name, last_name, role, language, l
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'nick', 'taylor', 'escort', 'english', FALSE);
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'simonne', 'contreras', 'scaler', 'spanish', FALSE);
 
-INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 0, 0, '08:00:00', '333333', '123456', TRUE, NULL, NULL);
-INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '12:03:22', '4G8I93262', '789123', FALSE, NULL, NULL);
-INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '12:03:22', 'd84mg83', '456789', FALSE, 1, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 0, 0, '2020-05-12T16:14:44.336981-07:00', '333333', '123456', TRUE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '2020-05-12T17:15:44.336981-07:00', '4G8I93262', '789123', FALSE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '2020-05-12T18:16:44.336981-07:00', 'd84mg83', '456789', FALSE, 1, NULL);
 
 INSERT INTO "ADMIN" (email) values ('sbalasa@ucsd.edu');
 INSERT INTO "ADMIN" (email) values ('tmeng@ucsd.edu');
