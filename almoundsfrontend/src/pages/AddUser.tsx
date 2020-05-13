@@ -132,21 +132,21 @@ export default function AddUser(props) {
                     <Label style={styles.titleLabel}>Add User</Label>
                     <Text></Text>
                     <View>
-                    <Item FloatingLabel style={styles.label} disabled={true}>
+                    <Item style={styles.label} disabled={true}>
                             <Label>Username:</Label>
                             <Input value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
                         </Item>
-                        <Item FloatingLabel style={styles.label} disabled={true}>
+                        <Item style={styles.label} disabled={true}>
                             <Label>First Name:</Label>
                             <Input value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
                         </Item>
-                        <Item FloatingLabel style={styles.label} disabled={true}>
+                        <Item style={styles.label} disabled={true}>
                             <Label>Last Name:</Label>
                             <Input value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
                         </Item>
                     </View>
                     <View>
-                        <Item FloatingLabel style={styles.label} disabled={true}>
+                        <Item style={styles.label} disabled={true}>
                             <Label style={styles.label}>Role:</Label>
                             <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                         </Item>
@@ -170,7 +170,7 @@ export default function AddUser(props) {
                         </ListItem>
                     </View>
                     <View>
-                        <Item FloatingLabel style={styles.label} disabled={true}>
+                        <Item style={styles.label} disabled={true}>
                             <Label style={styles.label}>Language:</Label>
                             <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                         </Item>
@@ -190,7 +190,7 @@ export default function AddUser(props) {
                     <Button style={styles.buttonCont} onPress={(event) => generatePassword()} >
                             <Text style={styles.button}>Generate Password</Text>
                     </Button>
-                    <Item FloatingLabel style={styles.label} disabled={true}>
+                    <Item style={styles.label} disabled={true}>
                             <Label>Generated Password</Label>
                             <Input placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
                     </Item>
