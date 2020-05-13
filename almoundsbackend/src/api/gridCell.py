@@ -14,7 +14,8 @@ def get_grid_cell_by_id():
     None\n
     Return:\n
     400 if there is no matching grid cell in the database\n
-    200 if grid cell is found in the database and the grid cell in json format\n
+    200 if grid cell is found in the database and the grid cell in 
+    json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is not None:
@@ -30,7 +31,8 @@ def get_grid_cell_by_location():
     None\n
     Return:\n
     400 if there is no matching grid cell in the database\n
-    200 if grid cell is found in the database and the grid cell in json format\n
+    200 if grid cell is found in the database and the grid cell in 
+    json format\n
     '''
     row = request.json['row']
     col = request.json['col']
@@ -39,7 +41,8 @@ def get_grid_cell_by_location():
     if grid_cell is not None:
         return jsonify({'reason': 'grid cell exists in the database',
                         'grid_cell': grid_cell.to_json()}), 200
-    return jsonify({'reason': 'Grid cell does not exist in the database'}), 400
+    return jsonify({'reason': 
+                    'Grid cell does not exist in the database'}), 400
 
 @grid_cell_bp.route("/addgridcell", methods=['POST'])
 def create_grid_cell():
@@ -71,34 +74,42 @@ def get_same_load_info():
     None\n
     Return:\n
     400 if there are no matching grid cells\n
-    200 if matching grid cells are in the database and the grid cells in json format\n
+    200 if matching grid cells are in the database and the grid cells 
+    in json format\n
     '''
     curr_grower = request.json['curr_grower']
     curr_almond = request.json['curr_almond']
     curr_field = request.json['curr_field']
-    grid_cells = Grid_Cell.find_same_load_info(curr_grower, curr_almond, curr_field)
+    grid_cells = Grid_Cell.find_same_load_info(curr_grower, 
+                                                curr_almond, curr_field)
     if grid_cells is None:
-        return jsonify({'reason': 'Matching grid cell do not exist in the database'}), 400
+        return jsonify({'reason':  
+                'Matching grid cell do not exist in the database'}), 400
 
     return jsonify({'reason': 'Matching grid cells exist in the database', 
-                    'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
+                    'grid_cells': 
+                    list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
    
 @grid_cell_bp.route("/findsamealmond", methods=['GET'])
 def get_same_almond():
     '''
-    Returns all grid cells in the database in json format with the same almond type.\n
+    Returns all grid cells in the database in json format with the 
+    same almond type.\n
     Params:\n
     None\n
     Return:\n
     400 if there are no matching grid cells\n
-    200 if matching grid cells are in the database and the grid cells in json format\n
+    200 if matching grid cells are in the database and the grid cells 
+    in json format\n
     '''
     grid_cells = Grid_Cell.find_same_almond(request.json['curr_almond'])
     if grid_cells is None:
-        return jsonify({'reason': 'Matching grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching grid cell do not exist in the database'}), 400
         
     return jsonify({'reason': 'Matching grid cells exist in the database', 
-                    'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
 
 @grid_cell_bp.route("/findemptygridcells", methods=['GET'])
 def get_empty_grid_cells():
@@ -108,55 +119,70 @@ def get_empty_grid_cells():
     None\n
     Return:\n
     400 if there are no empty grid cells\n
-    200 if empty grid cells are in the database and the grid cells in json format\n
+    200 if empty grid cells are in the database and the grid cells 
+    in json format\n
     '''
     grid_cells = Grid_Cell.get_empty_grid_cells()
     if grid_cells is None:
-        return jsonify({'reason': 'Empty grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                    'Empty grid cell do not exist in the database'}), 400
         
     return jsonify({'reason': 'Empty grid cells exist in the database', 
-                    'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200    
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200    
 
 @grid_cell_bp.route("/findnonfullwithsameload", methods=['GET'])
 def get_non_full_same_load():
     '''
-    Returns all non full grid cells in the database in json format with the same 
+    Returns all non full grid cells in the database in 
+    json format with the same 
     type of grower, almond, and field \n
     Params:\n
     None\n
     Return:\n
     400 if there are no matching non full grid cells\n
-    200 if matching non full grid cells are in the database and the grid cells in json format\n
+    200 if matching non full grid cells are in the database and 
+    the grid cells in json format\n
     '''
     curr_grower = request.json['curr_grower']
     curr_almond = request.json['curr_almond']
     curr_field = request.json['curr_field']
-    grid_cells = Grid_Cell.get_non_full_cells_with_same_load(curr_grower, curr_almond, curr_field)
+    grid_cells = Grid_Cell.get_non_full_cells_with_same_load(curr_grower, 
+                                                            curr_almond, 
+                                                            curr_field)
     if grid_cells is None:
-        return jsonify({'reason': 'Matching non full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching non full grid cell do not exist in the database'}), 400
 
     return jsonify({'reason': 'Matching non full grid cells exist in the database', 
-                    'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
 
 @grid_cell_bp.route("/findfullwithsameload", methods=['GET'])
 def get_full_same_load():
     '''
-    Returns all full grid cells in the database in json format with the same type of grower, almond, and field \n
+    Returns all full grid cells in the database in json format 
+    with the same type of grower, almond, and field \n
     Params:\n
     None\n
     Return:\n
     400 if there are no matching full grid cells\n
-    200 if matching full grid cells are in the database and the grid cells in json format\n
+    200 if matching full grid cells are in the database and 
+    the grid cells in json format\n
     '''
     curr_grower = request.json['curr_grower']
     curr_almond = request.json['curr_almond']
     curr_field = request.json['curr_field']
-    grid_cells = Grid_Cell.get_full_cells_with_same_load(curr_grower, curr_almond, curr_field)
+    grid_cells = Grid_Cell.get_full_cells_with_same_load(curr_grower, 
+                                                        curr_almond, 
+                                                        curr_field)
     if grid_cells is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     return jsonify({'reason': 'Matching full grid cells exist in the database', 
-                    'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
 
 @grid_cell_bp.route("/deletegridcell", methods=["PUT"])
 def delete_grid_cell():
@@ -166,11 +192,13 @@ def delete_grid_cell():
     None:\n
     Return:\n
     400 indicating that the grid cell does not exists
-    200 indicating that the grid cell had been deleted and the grid cell in json format
+    200 indicating that the grid cell had been deleted and 
+    the grid cell in json format
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Grid cell does not exist in the database'}), 400
+        return jsonify({'reason': 
+                        'Grid cell does not exist in the database'}), 400
     grid_cell.delete_grid_cell()
     return jsonify({'reason': 'Grid cell was successfully deleted',
                     'grid_cell': grid_cell.to_json()}), 200
@@ -183,14 +211,17 @@ def get_fullness():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its fullness in json format\n
+    200 if there is a matching grid cell in the database and 
+    its fullness in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     fullness = grid_cell.get_fullness()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'fullness': fullness}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'fullness': fullness}), 200
 
 @grid_cell_bp.route("/getgrower", methods=['GET'])
 def get_grower():
@@ -200,14 +231,17 @@ def get_grower():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its grower in json format\n
+    200 if there is a matching grid cell in the database and 
+    its grower in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     grower = grid_cell.get_grower()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'grower': grower}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'grower': grower}), 200
 
 @grid_cell_bp.route("/getalmond", methods=['GET'])
 def get_almond():
@@ -217,14 +251,17 @@ def get_almond():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its almond in json format\n
+    200 if there is a matching grid cell in the database and 
+    its almond in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     almond = grid_cell.get_almond()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'almond': almond}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'almond': almond}), 200
 
 @grid_cell_bp.route("/getfield", methods=['GET'])
 def get_field():
@@ -234,14 +271,17 @@ def get_field():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its field in json format\n
+    200 if there is a matching grid cell in the database and 
+    its field in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     field = grid_cell.get_field()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'field': field}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'field': field}), 200
 
 @grid_cell_bp.route("/setfullness", methods=['PUT'])
 def set_fullness():
@@ -250,15 +290,18 @@ def set_fullness():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its new fullness in json format\n
+    200 if there is a matching grid cell in the database and 
+    its new fullness in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     grid_cell.update_fullness(request.json['fullness'])
     fullness = grid_cell.get_fullness()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'fullness': fullness}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'fullness': fullness}), 200
 
 @grid_cell_bp.route("/emptycell", methods=['PUT'])
 def empty_cell():
@@ -267,15 +310,18 @@ def empty_cell():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and the fullness being 0\n
+    200 if there is a matching grid cell in the database and 
+    the fullness being 0\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     grid_cell.update_fullness(0)
     fullness = grid_cell.get_fullness()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'fullness': fullness}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'fullness': fullness}), 200
 
 @grid_cell_bp.route("/setgrower", methods=['PUT'])
 def set_grower():
@@ -284,15 +330,18 @@ def set_grower():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its new grower in json format\n
+    200 if there is a matching grid cell in the database and 
+    its new grower in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     grid_cell.update_grower(request.json['curr_grower'])
     grower = grid_cell.get_grower()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'grower': grower}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'grower': grower}), 200
 
 @grid_cell_bp.route("/setalmond", methods=['PUT'])
 def set_almond():
@@ -301,15 +350,18 @@ def set_almond():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its new almond in json format\n
+    200 if there is a matching grid cell in the database and 
+    its new almond in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     grid_cell.update_almond(request.json['curr_almond'])
     almond = grid_cell.get_almond()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'almond': almond}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'almond': almond}), 200
 
 @grid_cell_bp.route("/setfield", methods=['PUT'])
 def set_field():
@@ -318,20 +370,24 @@ def set_field():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and its new field in json format\n
+    200 if there is a matching grid cell in the database and 
+    its new field in json format\n
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
-        return jsonify({'reason': 'Matching full grid cell do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Matching full grid cell do not exist in the database'}), 400
 
     grid_cell.update_field(request.json['curr_field'])
     field = grid_cell.get_field()
-    return jsonify({'reason': 'Matching grid cell exist in the database', 'field': field}), 200
+    return jsonify({'reason': 
+                'Matching grid cell exist in the database', 'field': field}), 200
 
 @grid_cell_bp.route("/getcellsinsameblock", methods=['GET'])
 def get_cells_within_block():
     '''
-    Returns all the grid cells that are in the same block as the given elevator
+    Returns all the grid cells that are in the same block as 
+    the given elevator
     Params:\n
     None\n
     Return:\n
@@ -345,9 +401,11 @@ def get_cells_within_block():
     grid_cells = Grid_Cell.get_empty_cells_in_same_block(block)
 
     if grid_cells is None:
-        return jsonify({'reason': 'Grid cells in that block do not exist in the database'}), 400
+        return jsonify({'reason': 
+                'Grid cells in that block do not exist in the database'}), 400
         
     return jsonify({'reason': 'Grid cells in that block exists in the database', 
-                    'grid_cells': list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
+                    'grid_cells': 
+                    list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
     
     

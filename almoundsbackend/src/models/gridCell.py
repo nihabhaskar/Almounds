@@ -64,7 +64,7 @@ class Grid_Cell(db.Model):
        block --> The block that the grid cell is located in\n
        '''
        grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
-                             curr_grower="None", curr_almond="None", curr_field="None", 
+                             curr_grower="", curr_almond="", curr_field="", 
                              is_deleted=False) 
        db.session.add(grid_cell)
        grid_cell.save() 
@@ -81,7 +81,8 @@ class Grid_Cell(db.Model):
       return Grid_Cell.query.filter_by(id=id).first()
     
     @staticmethod
-    def find_grid_cell_by_location(row:int, col:int, grid:int) -> Optional[Grid_Cell]:
+    def find_grid_cell_by_location(row:int, 
+                          col:int, grid:int) -> Optional[Grid_Cell]:
       ''' 
       Finds a grid cell in the database based on its location.\n
       Params:\n
@@ -94,17 +95,21 @@ class Grid_Cell(db.Model):
       return Grid_Cell.query.filter_by(row=row, col=col, grid=grid).first()
 
     @staticmethod
-    def find_same_load_info(curr_grower: str, curr_almond: str, curr_field: str) -> List[Grid_Cell]:
+    def find_same_load_info(curr_grower: str, 
+                      curr_almond: str, curr_field: str) -> List[Grid_Cell]:
       '''
-      Finds all the grid cells that match the given grower, almond, and field.\n
+      Finds all the grid cells that match the given grower, 
+      almond, and field.\n
       Params:\n
       curr_grower --> The given grower of the grid cell\n
       curr_almond --> The given almond type of the grid cell\n
       curr_field --> The given field of the grid cell\n
       Return:\n
-      Returns a list of all the grid cells that have the given grower, almond, and field.\n
+      Returns a list of all the grid cells that have the given 
+      grower, almond, and field.\n
       '''
-      return Grid_Cell.query.filter_by(curr_grower=curr_grower, curr_almond=curr_almond, curr_field=curr_field)
+      return Grid_Cell.query.filter_by(curr_grower=curr_grower, 
+                          curr_almond=curr_almond, curr_field=curr_field)
 
     @staticmethod
     def find_same_almond(curr_almond: str) -> List[Grid_Cell]:
@@ -113,7 +118,8 @@ class Grid_Cell(db.Model):
       Params:\n
       curr_almond --> The given almond type of the grid cell\n
       Return:\n
-      Returns a list of all the grid cells that have the given nalmond type.\n
+      Returns a list of all the grid cells that have the given 
+      nalmond type.\n
       '''
       return Grid_Cell.query.filter_by(curr_almond=curr_almond)
 
@@ -140,30 +146,41 @@ class Grid_Cell(db.Model):
       return Grid_Cell.query.filter_by(fullness=0, block=block)
 
     @staticmethod
-    def get_non_full_cells_with_same_load(curr_grower: str, curr_almond: str, curr_field: str) -> List[Grid_Cell]:
+    def get_non_full_cells_with_same_load(curr_grower: str, 
+                    curr_almond: str, curr_field: str) -> List[Grid_Cell]:
       '''
-      Finds all the non-full grid cells that match the given grower, almond, and field.\n
+      Finds all the non-full grid cells that match the given 
+      grower, almond, and field.\n
       Params:\n
       curr_grower --> The given grower of the grid cell\n
       curr_almond --> The given almond type of the grid cell\n
       curr_field --> The given field of the grid cell\n
       Return:\n
-      Returns a list of all the non-full grid cells that have the given grower, almond, and field.\n
+      Returns a list of all the non-full grid cells that have 
+      the given grower, almond, and field.\n
       '''
-      return Grid_Cell.query.filter(Grid_Cell.fullness < 4 , Grid_Cell.curr_grower==curr_grower, Grid_Cell.curr_almond==curr_almond, Grid_Cell.curr_field==curr_field) 
+      return Grid_Cell.query.filter(Grid_Cell.fullness < 4 , 
+              Grid_Cell.curr_grower==curr_grower, 
+              Grid_Cell.curr_almond==curr_almond, 
+              Grid_Cell.curr_field==curr_field) 
 
     @staticmethod
-    def get_full_cells_with_same_load(curr_grower: str, curr_almond: str, curr_field: str) -> List[Grid_Cell]:
+    def get_full_cells_with_same_load(curr_grower: str, 
+                    curr_almond: str, curr_field: str) -> List[Grid_Cell]:
       '''
-      Finds all the full grid cells that match the given grower, al:wmond, and field.\n
+      Finds all the full grid cells that match the given 
+      grower, al:wmond, and field.\n
       Params:\n
       curr_grower --> The given grower of the grid cell\n
       curr_almond --> The given almond type of the grid cell\n
       curr_field --> The given field of the grid cell\n
       Return:\n
-      Returns a list of all the full grid cells that have the given grower, almond, and field.\n
+      Returns a list of all the full grid cells that have the 
+      given grower, almond, and field.\n
       '''
-      return Grid_Cell.query.filter_by(fullness=4, curr_grower=curr_grower, curr_almond=curr_almond, curr_field=curr_field)
+      return Grid_Cell.query.filter_by(fullness=4, 
+                          curr_grower=curr_grower, curr_almond=curr_almond, 
+                          curr_field=curr_field)
 
     def delete_grid_cell(self) -> None:
       '''
