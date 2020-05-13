@@ -210,6 +210,7 @@ def confirm_drop_off():
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(True)
+    load.unassign_user()
     return jsonify({'reason': 'Drop off confirmed'}), 200
 
 # TEST
@@ -229,4 +230,5 @@ def cancel_drop_off():
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(False)
+    load.unassign_user()
     return jsonify({'reason': 'Drop off confirmed'}), 200

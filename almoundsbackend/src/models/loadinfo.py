@@ -159,6 +159,16 @@ class Load_Info(db.Model):
 
         self.assigned_to = user.id
         self.save()
+    
+    def unassign_user(self) -> None:
+        '''
+        Function used to set the assigned_to field to None so user
+        can move on to next load
+        Params: none
+        Return: none
+        '''
+        self.assigned_to = None
+        self.save()
 
     def set_final_weight(self, weight: float) -> None:
         '''
