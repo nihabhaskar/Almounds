@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import {StyleSheet, View, Text, FlatList, ActivityIndicator, TouchableHighlight, ListView} from 'react-native';
+import { View, FlatList } from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
-import { List, Separator } from 'native-base';
+import { List } from 'native-base';
 import { styles } from '../style/EditUsersStyle';
 import Header from '../components/Header';
 import api from '../conf';
