@@ -115,6 +115,29 @@ def get_load():
     return jsonify({'reason': 'Load does not exist'}), 400
 
 # TEST
+# 1. valid user who is assigned to load             - pass
+# 2. valid user not assigned to a load (return 400) - pass
+# 3. invalid user (return 400)                      - pass
+@load_bp.route("/findloadbyuser", methods=["GET"])
+def find_load_by_user():
+    '''
+    Finds a load assigned to a specified user
+    Params: none
+    Return:
+    200 if there is a load assigned to this user
+    400 if this load does not exist
+    '''
+    user = User.find_user_by_id(request.json['user_id'])
+    if user is None:
+        return jsonify({'reason': 'User does not exist'}), 400
+    load = Load_Info.find_load_by_user(user)
+    if load is not None:
+        return jsonify({'reason': 'Load exists and is returned',
+                        'load': load.to_json()}), 200
+    return jsonify({'reason': 'Load does not exist'}), 400
+
+
+# TEST
 # 1. return 200 - pass
 @load_bp.route("/getallloads", methods=["GET"])
 def get_all_loads():

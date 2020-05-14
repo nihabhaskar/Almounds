@@ -183,13 +183,24 @@ class Load_Info(db.Model):
     @staticmethod
     def find_load_by_id(load_id: int) -> Optional[Load_Info]:
         '''
-        Finds a load in the database based on their id/id\n
+        Finds a load in the database based on their id\n
         Params:\n
         load_id --> id of the load we are querying for
         Return:\n
-        User object with that load id
+        Load object with that load id
         '''
         return Load_Info.query.filter_by(id=load_id).first()
+
+    @staticmethod
+    def find_load_by_user(user: User) -> Optional[Load_Info]:
+        '''
+        Finds a load in the db that is assigned to a specified user
+        Params:
+        user --> user that should be queried for
+        Return:
+        Load object that is assigned to the user if any
+        '''
+        return Load_Info.query.filter_by(assigned_to=user.id).first()
 
     @staticmethod
     def get_all_loads() -> List[Load_Info]:
