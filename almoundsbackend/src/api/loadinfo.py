@@ -34,7 +34,7 @@ def create_load():
                           huller_ticket, initial_weight)
     return jsonify({'reason': 'Load created'}), 200
 
-# TEST - TODO
+# TEST
 # 1. edit a valid existing load          - pass
 # 2. assign invalid user and return 400  - pass
 # 3. edit invalid load and return 400    - pass
@@ -161,7 +161,7 @@ def get_all_loads():
 @load_bp.route("/getunassignedloads", methods=["GET"])
 def get_unassigned_loads():
     '''
-    Returns all loads that have not been assigned to a user
+    Returns all loads that have not been assigned to any user
     in json format
     Params: None
     Return:
@@ -260,7 +260,8 @@ def confirm_drop_off():
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(True)
     load.unassign_user()
-    return jsonify({'reason': 'Drop off confirmed'}), 200
+    return jsonify({'reason': 'Drop off confirmed',
+                    'load': load.to_json()}), 200
 
 # TEST
 # 1. valid load - pass
@@ -280,4 +281,5 @@ def cancel_drop_off():
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(False)
     load.unassign_user()
-    return jsonify({'reason': 'Drop off confirmed'}), 200
+    return jsonify({'reason': 'Drop off confirmed',
+                    'load': load.to_json()}), 200

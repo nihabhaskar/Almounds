@@ -19,7 +19,7 @@ class Load_Info(db.Model):
     field --> back or front field
     initial_weight --> weight of truck with almonds
     final_weight --> weight of truck without almonds
-    date_entered --> date that load came to plantation
+    date_entered --> date that load came in
     license_plate --> plate number of a truck
     huller_ticket --> ticket ID
     is_dropped_off --> whether or not the load has been dropped at a stockpile
@@ -83,7 +83,9 @@ class Load_Info(db.Model):
         license_plate --> license plate for this truck
         almond_type --> almond type that this truck is delivering
         grower --> grower that the truck is delivering for
+        field --> back or front field
         huller_ticket --> ticket id from the weigh station
+        initial_weight --> weight of truck with almonds
         Returns: Nothing
         '''
         PST = tzone('US/Pacific')
@@ -113,9 +115,10 @@ class Load_Info(db.Model):
         huller_ticket --> ticket ID
         initial_weight --> weight of truck with almonds
         final_weight --> weight of truck without almonds
-        is_assigned --> user that the load is assigned to
+        user --> user to assign this load to
         is_dropped_off --> whether or not the load has been dropped at a
                            stockpile
+        cell --> cell that this load will be dropped off at
         Returns: Nothing
         '''
         self.grower = grower
@@ -141,10 +144,11 @@ class Load_Info(db.Model):
         self.is_dropped_off = value
         self.save()
 
-    def set_cell(self, cell: Grid_Cell) -> None:  # replace with db name
+    def set_cell(self, cell: Grid_Cell) -> None:
         '''
         Function to set the gridcell that this load is assigned to
-        Params: a grid cell
+        Params:
+        cell --> grid_cell this load will be put in
         Return: none
         '''
 
@@ -154,7 +158,8 @@ class Load_Info(db.Model):
     def set_assigned_to(self, user: User) -> None:
         '''
         Function to set the user this load is assigned to
-        Params: user id
+        Params:
+        user --> a valid user to assign the load to
         Return: none
         '''
 
@@ -176,6 +181,7 @@ class Load_Info(db.Model):
         Function that sets the final weight of almond load
         Params:
         weight --> final weight of truck after being emptied
+        Return: None
         '''
         self.final_weight = weight
         self.save()
@@ -233,6 +239,7 @@ class Load_Info(db.Model):
         '''
         return Load_Info.query.filter_by(is_dropped_off=False)
 
+    # Some things that i might use for obtain_next_load might delete...
     # @staticmethod
     # def compare(item1, item2):
     #     if item1.second < item2.second:
