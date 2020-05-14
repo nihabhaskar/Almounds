@@ -40,6 +40,7 @@ CREATE TABLE "GRID_CELL" (
   OIDS=FALSE
 );
 
+
 CREATE TABLE "ELEVATOR" (
 	"id" serial NOT NULL,
 	"grid_cell" integer NOT NULL,
@@ -60,8 +61,8 @@ CREATE TABLE "LOAD_INFO" (
 	"license_plate" VARCHAR(255) NOT NULL,
 	"huller_ticket" VARCHAR(255) NOT NULL,
 	"is_dropped_off" BOOLEAN NOT NULL,
-	"assigned_to" integer NOT NULL,
-	"cell" integer NOT NULL,
+	"assigned_to" integer,
+	"cell" integer,
 	CONSTRAINT "LOAD_INFO_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
@@ -79,6 +80,11 @@ ALTER TABLE "GRID_CELL" ADD CONSTRAINT "GRID_CELL_fk0" FOREIGN KEY ("grid") REFE
 ALTER TABLE "ELEVATOR" ADD CONSTRAINT "ELEVATOR_fk0" FOREIGN KEY ("grid_cell") REFERENCES "GRID_CELL"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk0" FOREIGN KEY ("assigned_to") REFERENCES "USER"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk1" FOREIGN KEY ("cell") REFERENCES "GRID_CELL"("id");
+
+
+INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'north', 10, 10, FALSE);
+INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, is_deleted) values (1, 2, 3, 4,0, 'eric', 'almond', 'field', FALSE);
+INSERT INTO "ELEVATOR" (grid_cell, is_available) values (1, TRUE);
 
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'Sravya', 'Balasa', 'admin', 'spanish', FALSE);
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'Nick', 'Taylor', 'escort', 'english', FALSE);
