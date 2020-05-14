@@ -57,7 +57,7 @@ CREATE TABLE "LOAD_INFO" (
 	"field" VARCHAR(255) NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
-	"date_entered" TIME NOT NULL,
+	"date_entered" VARCHAR(255) NOT NULL,
 	"license_plate" VARCHAR(255) NOT NULL,
 	"huller_ticket" VARCHAR(255) NOT NULL,
 	"is_dropped_off" BOOLEAN NOT NULL,
@@ -81,14 +81,17 @@ ALTER TABLE "ELEVATOR" ADD CONSTRAINT "ELEVATOR_fk0" FOREIGN KEY ("grid_cell") R
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk0" FOREIGN KEY ("assigned_to") REFERENCES "USER"("id");
 ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk1" FOREIGN KEY ("cell") REFERENCES "GRID_CELL"("id");
 
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'sravya', 'balasa', 'admin', 'spanish', FALSE);
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'nick', 'taylor', 'escort', 'english', FALSE);
+INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'simonne', 'contreras', 'scaler', 'spanish', FALSE);
+
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 0, 0, '2020-05-12T16:14:44.336981-07:00', '333333', '123456', TRUE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '2020-05-12T17:15:44.336981-07:00', '4G8I93262', '789123', FALSE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '2020-05-12T18:16:44.336981-07:00', 'd84mg83', '456789', FALSE, 1, NULL);
 
 INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'north', 10, 10, FALSE);
 INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, is_deleted) values (1, 2, 3, 4,0, 'eric', 'almond', 'field', FALSE);
 INSERT INTO "ELEVATOR" (grid_cell, is_available) values (1, TRUE);
-
-INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'Sravya', 'Balasa', 'admin', 'spanish', FALSE);
-INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'Nick', 'Taylor', 'escort', 'english', FALSE);
-INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'Simonne', 'Contreras', 'scaler', 'spanish', FALSE);
 
 INSERT INTO "ADMIN" (email) values ('sbalasa@ucsd.edu');
 INSERT INTO "ADMIN" (email) values ('tmeng@ucsd.edu');
