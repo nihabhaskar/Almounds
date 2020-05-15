@@ -174,7 +174,7 @@ def findBlock(elevator: Elevator):
     elevatorBlock = gridCell.block
     
     # DONE! QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
-    empty_elevator_cells =  gridCell.get_empty_cells_in_same_block(elevatorBlock)
+    empty_elevator_cells = gridCell.get_empty_cells_in_same_block(elevatorBlock)
     
     return empty_elevator_cells
 
@@ -212,7 +212,7 @@ def findGridCell( load: Load ):
     ''' 
     CASE 4 --> doesn’t exist
     '''
-    else()
+    else
         case4()
 
 # TESTING!!!  DISTANCE FROM CELLS
@@ -224,8 +224,12 @@ print('---------------------------')
 cell11 = Cell('cell1', 1 ,1)
 cell22 = Cell('cell2', 0 , 0)
 cell33 = Cell('cell3', 2 ,2)
+cell32 = Cell('cell1', 3 ,2)
+cell44 = Cell('cell2', 4 , 4)
+cell34 = Cell('cell3', 3 ,4)
 
-cellList = [ cell11, cell22, cell33 ]
+
+cellList = [ cell11, cell22, cell33, cell32, cell44, cell34 ]
 
 q = distanceFromElevator(cellList)
 while q:
