@@ -9,7 +9,7 @@ export default function GetNewDropOff(props) {
     
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Get New Assignment" type="md-menu"/>
+            <Header {...props} name="Get New Drop Off" type="md-menu"/>
             <View style={styles.container}>
                 <Text>Get A Drop Off Location {user.last_name}</Text>
             </View>
