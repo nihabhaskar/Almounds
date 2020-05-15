@@ -10,6 +10,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  language: {
+    paddingLeft: 0.04 * width,
+  },
   form: {
       backgroundColor: "#fff",
       width: "90%",
@@ -26,13 +29,12 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: "10%",
+      marginTop: 20,
       width: "100%",
       backgroundColor: "#A8A8A8",
       flexDirection: "row",
       justifyContent: "center",
       borderRadius: .011 * height,
-      margin: "1%",
   },
   buttonRow: {
     flexDirection: 'row',

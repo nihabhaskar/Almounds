@@ -6,7 +6,7 @@ import Header from '../components/Header';
 export default function ManageElevators(props) { 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Manage Elevators!" type="md-menu"/>
+            <Header {...props} name="Manage Elevators" type="md-menu"/>
             <View style={styles.container}>
                 <Text>This is the Manage Elevators Page</Text>
                 <Button onPress={() => {props.navigation.navigate('Add Elevator')}} >

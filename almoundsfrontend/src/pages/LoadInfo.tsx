@@ -1,9 +1,8 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
-import { StyleSheet, View, Text } from 'react-native';
+import { View, Text, Modal } from 'react-native';
 import Header from '../components/Header';
 import { styles } from '../style/LoadInfoStyle';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 export default function LoadInfo(props) { 
 
@@ -20,45 +19,65 @@ export default function LoadInfo(props) {
     let fullness = "50%";
     let hullerID = "A562#13"
 
-    const confirmEmpty = () => {
-        // TODO: need to be completed for functionality
+    const [modal, setModal] = useState(false);
 
+    const showModal = () => {
+        // TODO: need to be completed for functionality
+        setModal(true);
+    }
+
+    const emptyPile = () => {
+        // TODO: need to be completed for functionality
+        setModal(false);
         props.navigation.navigate('Home');
     }
 
+    const hideModal = () => {
+        // TODO: need to be completed for functionality
+        setModal(false);
+    }
+
     return (
-            <View style={{flex: 1}}>
-                <Header {...props} name="Load Info!" type="md-arrow-round-back"/>
-                <KeyboardAwareScrollView 
-                    style={{ backgroundColor: '#874c16' }}
-                    resetScrollToCoords={{ x: 0, y: 0 }}
-                    contentContainerStyle={styles.container}
-                    scrollEnabled={false}>
-                    <Form style={styles.form}>
-                        <Label style={styles.titleLabel}>Stockpile {cellNumber}</Label>
-                        <View>
-                            <Item FloatingLabel style={styles.label} disabled={true}>
-                                <Label>Grower:</Label>
-                                <Input placeholder={grower} disabled={true} />
-                            </Item>
-                            <Item FloatingLabel style={styles.label} disabled={true}>
-                                <Label>Almond Type:</Label>
-                                <Input placeholder={almondType} disabled={true} />
-                            </Item>
-                            <Item FloatingLabel style={styles.label} disabled={true}>
-                                <Label>Fullness:</Label>
-                                <Input placeholder={fullness} disabled={true} />
-                            </Item>
-                            <Item FloatingLabel style={styles.label} disabled={true}>
-                                <Label>Huller Ticket:</Label>
-                                <Input placeholder={hullerID} disabled={true} />
-                            </Item>
-                            <Button style={styles.buttonCont} onPress={() => confirmEmpty()} >
-                                <Text style={styles.button}>Confirm Empty Stockpile</Text>
-                            </Button>
-                        </View>
-                    </Form>
-            </KeyboardAwareScrollView>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Load Info" type="md-arrow-round-back"/>
+            <View style={styles.container}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Stockpile {cellNumber}</Label>
+                    <View>
+                        <Item style={styles.label} disabled={true}>
+                            <Label style={styles.field}>Grower:</Label>
+                            <Input placeholder={grower} disabled={true} />
+                        </Item>
+                        <Item style={styles.label} disabled={true}>
+                            <Label style={styles.field}>Almond Type:</Label>
+                            <Input placeholder={almondType} disabled={true} />
+                        </Item>
+                        <Item style={styles.label} disabled={true}>
+                            <Label style={styles.field}>Fullness:</Label>
+                            <Input placeholder={fullness} disabled={true} />
+                        </Item>
+                        <Item style={styles.label} disabled={true}>
+                            <Label style={styles.field}>Huller Ticket:</Label>
+                            <Input placeholder={hullerID} disabled={true} />
+                        </Item>
+                        <Button style={styles.buttonCont} onPress={() => showModal()}>
+                            <Text style={styles.button}>Nothing At This Spot?</Text>
+                        </Button>
+                        <Modal visible={modal}>
+                            <View style={styles.container}>
+                                <Text style={styles.label1}>Pressing confirm will empty this stockpile so that this load is no longer on the grid.{"\n\n"}If you have clicked this by mistake, please click cancel and you can go back to viewing the information about this stockpile. </Text>
+                                <Button style={styles.buttonCont1} onPress={() => emptyPile()} >
+                                    <Text style={styles.button1}>Empty Stockpile!</Text>
+                                </Button>
+                                <Text></Text>
+                                <Button style={styles.buttonCont1} onPress={() => hideModal()} >
+                                    <Text style={styles.button1}>Cancel</Text>
+                                </Button>
+                            </View>
+                        </Modal>
+                    </View>
+                </Form>
+            </View>
         </View>
     );
 };
