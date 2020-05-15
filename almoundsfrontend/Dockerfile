@@ -10,7 +10,7 @@ EXPOSE 19001
 EXPOSE 19002
 
 COPY package.json /app/package.json
-RUN apt-get update && npm install expo-cli --global
+RUN apt-get update && npm install -g expo-cli
 RUN npm install
 
 CMD npm start
