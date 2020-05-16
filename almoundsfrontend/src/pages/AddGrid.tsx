@@ -5,7 +5,7 @@ import { styles } from '../style/AddGridStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
 
-export default function TruckInfo(props) {
+export default function AddGrid(props) {
     const [location, setLocation] = useState('');
     const [rows, setRows] = useState(0);
     const [columns, setColumns] = useState(0);

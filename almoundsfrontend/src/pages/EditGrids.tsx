@@ -5,7 +5,7 @@ import { styles } from '../style/EditGridsStyle';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
 
-export default function ManageGrids(props) {
+export default function EditGrids(props) {
 
     const [grid, setGrid] = useState("");
     const createAlert = () =>
