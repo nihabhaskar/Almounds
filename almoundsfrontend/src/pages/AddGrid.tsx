@@ -6,7 +6,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import Header from '../components/Header';
 
 export default function AddGrid(props) {
-
+     
     const [location, setLocation] = useState({});
     const [rows, setRows] = useState({});
     const [columns, setColumns] = useState({});
