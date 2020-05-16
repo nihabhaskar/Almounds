@@ -1,0 +1,22 @@
+import { StyleSheet, Dimensions } from 'react-native';
+
+let width = Dimensions.get('window').width
+let height = Dimensions.get('window').height
+
+export const styles = StyleSheet.create({
+    label: {
+        alignSelf: 'center',
+        width: "104%",
+    },
+    container: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center"
+    },
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+    },
+  });
