@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Label, Button, Text } from 'native-base';
-import { StyleSheet, View } from 'react-native';
+import { View, Alert } from 'react-native';
 import { styles } from '../style/EditGridsStyle';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
@@ -8,6 +8,15 @@ import Header from '../components/Header';
 export default function ManageGrids(props) {
 
     const [grid, setGrid] = useState("");
+    const createAlert = () =>
+    Alert.alert(
+        "Unselected Value",
+        "You have not selected a grid",
+      [
+        { text: "OK", onPress: () => console.log("OK Pressed") }
+      ],
+      { cancelable: false }
+    );
 
     /* TODO: calculate array values using queries to 
      * complete functionality */
@@ -23,7 +32,11 @@ export default function ManageGrids(props) {
         // TODO: set props/values that can be used for Edit Grids page
         // HELPFUL: look at editGrid.tsx for an idea of what values are needed
         // If grid not selected, produce some sort of error (look at selected index)
-        props.navigation.navigate('Edit Grid');
+        if (grid === "") {
+            createAlert();
+            return;
+        }
+        props.navigation.navigate('Edit Grid', {gridName: grid});
     }
 
     return (

@@ -1,18 +1,40 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
-import { View, Text, Modal } from 'react-native';
+import { View, Text, Modal, Alert } from 'react-native';
 import { styles } from '../style/AddGridStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
 
 export default function TruckInfo(props) {
-    const [location, setLocation] = useState({});
-    const [rows, setRows] = useState({});
-    const [columns, setColumns] = useState({});
+    const [location, setLocation] = useState('');
+    const [rows, setRows] = useState(0);
+    const [columns, setColumns] = useState(0);
     const [modal, setModal] = useState(false);
+
+    const createAlert = (title:string, body:string) =>
+    Alert.alert(
+      title,
+      body,
+      [
+        { text: "OK", onPress: () => console.log("OK Pressed") }
+      ],
+      { cancelable: false }
+    );
 
     const showModal = () => {
         // TODO: need to be completed for functionality
+        if (location === '') {
+            createAlert("Missing Location", "You cannot add a grid without a location");
+            return;
+        }
+        if (rows === 0) {
+            createAlert("Missing number of rows", "You cannot add a grid without specifying a number of rows");
+            return;
+        }
+        if (columns === 0) {
+            createAlert("Missing number of columns", "You cannot add a grid without specifying a number of columns");
+            return;
+        }
         setModal(true);
     }
 
