@@ -29,15 +29,13 @@ export default function Login(props) {
       { cancelable: false }
     );
 
-    function onSubmit (event) {
-        event.preventDefault();
+    function onSubmit () {
         let apiBaseUrl: string = '/api/users/login';
 
         let payload : object = {
             "username": user,
             "password": password
         };
-
 
         api.post(apiBaseUrl, payload)
             .then( function(response) {
@@ -50,7 +48,7 @@ export default function Login(props) {
                     scaler();
                 }
             })
-            .catch(function(error) {
+            .catch(function() {
                 console.log("Incorrect username and/or password");
                 createAlert();
                 setUser('');
@@ -70,7 +68,7 @@ export default function Login(props) {
             source={require('../../assets/almounds.png')}
             />
             <View style={styles.userpassword}>
-                <Card rounded style={styles.form}>
+                <Card style={styles.form}>
                     <Form style={styles.useForm}>
                         <Item floatingLabel style={styles.label}>
                              <Label style={styles.innerlabel}>Your Username</Label>
@@ -78,11 +76,11 @@ export default function Login(props) {
                         </Item> 
                          <Item floatingLabel style={styles.label}>
                             <Label style={styles.innerlabel}>Password</Label>
-                            <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit(event)} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
+                            <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit()} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
                         </Item>
                         <View style={styles.buttonView}>
-                            <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                            <Button style={styles.buttonCont} onPress={() => onSubmit()} >
                                 <Text style={styles.button}>Sign In</Text>
                             </Button>
                         </View>
