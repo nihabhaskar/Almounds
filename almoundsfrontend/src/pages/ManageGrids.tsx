@@ -1,11 +1,10 @@
 import React from 'react';
 import { Form, Label, Button } from 'native-base';
 import { View, Text } from 'react-native';
-import { styles } from '../style/ManageGridsStyle';
 import Header from '../components/Header';
+import { styles } from '../style/ManageGridsStyle';
 
 export default function ManageGrids(props) {
-
     const onEdit = () => {
         props.navigation.navigate('Edit Grids');
     }
@@ -21,10 +20,10 @@ export default function ManageGrids(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Manage Grids</Label>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => onAdd()} >
+                        <Button style={styles.buttonCont} onPress={() => onAdd()}>
                             <Text style={styles.button}>Add Grid</Text>
                         </Button>
-                        <Button style={styles.buttonCont} onPress={() => onEdit()} >
+                        <Button style={styles.buttonCont} onPress={() => onEdit()}>
                             <Text style={styles.button}>Edit Grids</Text>
                         </Button>
                     </View>

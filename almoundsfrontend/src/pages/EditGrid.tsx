@@ -27,15 +27,15 @@ export default function EditGrid(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Edit Grid {gridName}</Label>
                     <Item style={styles.label}>
-                        <Label>Grid Location:</Label>
+                        <Label style={styles.field}>Grid Location:</Label>
                         <Input placeholder={location} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
                     </Item>
                     <Item style={styles.label}>
-                        <Label>Number of Rows:</Label>
+                        <Label style={styles.field}>Number of Rows:</Label>
                         <Input placeholder={rows} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
                     </Item>
                     <Item style={styles.label}>
-                        <Label>Number of Columns:</Label>
+                        <Label style={styles.field}>Number of Columns:</Label>
                         <Input placeholder={columns} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
                     </Item>
                     <View style={styles.buttonRow}>

@@ -13,6 +13,9 @@ export const styles = StyleSheet.create({
   language: {
     paddingLeft: 0.04 * width,
   },
+  field: {
+    fontWeight: "bold",
+  },
   form: {
       backgroundColor: "#fff",
       width: "90%",

@@ -1,19 +1,28 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
-import { View, Text } from 'react-native';
+import { View, Text, Modal } from 'react-native';
 import { styles } from '../style/AddGridStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
 
 export default function TruckInfo(props) {
-
     const [location, setLocation] = useState({});
     const [rows, setRows] = useState({});
     const [columns, setColumns] = useState({});
+    const [modal, setModal] = useState(false);
+
+    const showModal = () => {
+        // TODO: need to be completed for functionality
+        setModal(true);
+    }
+
+    const hideModal = () => {
+        // TODO: need to be completed for functionality
+        setModal(false);
+    }
 
     const onSubmit = () => {
         // TODO: need to be completed for functionality
-
         props.navigation.navigate('Manage Grids');
     }
 
@@ -21,29 +30,41 @@ export default function TruckInfo(props) {
         <View style={{flex: 1}}>
             <Header {...props} name="Add Grid" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView 
-                    style={{ backgroundColor: '#874c16' }}
-                    resetScrollToCoords={{ x: 0, y: 0 }}
-                    contentContainerStyle={styles.container}
-                    scrollEnabled={false}>
+                style={{ backgroundColor: '#ffffff' }}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={true}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Enter New Grid Information</Label>
-                    <Item floatingLabel style={styles.label}>
-                        <Label>Location</Label>
-                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
+                    <Item style={styles.label}>
+                        <Label style={styles.field}>Location:</Label>
+                        <Input placeholder="South" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
                     </Item>
-                    <Item floatingLabel style={styles.label}>
-                        <Label>Number of Rows</Label>
-                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
+                    <Item style={styles.label}>
+                        <Label style={styles.field}>Number of Rows:</Label>
+                        <Input placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
                     </Item>
-                    <Item floatingLabel style={styles.label}>
-                        <Label>Number of Columns</Label>
-                        <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
+                    <Item style={styles.label}>
+                        <Label style={styles.field}>Number of Columns:</Label>
+                        <Input placeholder="10" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
                     </Item>
-                <View style={styles.buttonRow}>
-                    <Button style={styles.buttonCont} onPress={() => onSubmit()} >
-                        <Text style={styles.button}>Submit</Text>
-                    </Button>
-                </View>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={() => showModal()} >
+                            <Text style={styles.button}>Submit</Text>
+                        </Button>
+                    </View>
+                    <Modal visible={modal}>
+                            <View style={styles.container}>
+                                <Text style={styles.label1}>Are you sure that you want to create the {location} Grid with {rows} rows and {columns} columns? </Text>
+                                <Button style={styles.buttonCont1} onPress={() => onSubmit()} >
+                                    <Text style={styles.button1}>Add {location}</Text>
+                                </Button>
+                                <Text></Text>
+                                <Button style={styles.buttonCont1} onPress={() => hideModal()} >
+                                    <Text style={styles.button1}>Oops, that was a mistake!</Text>
+                                </Button>
+                            </View>
+                    </Modal>
                 </Form>
             </KeyboardAwareScrollView>
         </View>

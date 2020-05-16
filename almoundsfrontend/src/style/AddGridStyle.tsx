@@ -4,11 +4,53 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
+  button: {
+    fontSize: 0.05 * width,
+    fontFamily: "Optima",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+  },
+  button1: {
+    fontSize: 0.05 * width,
+    fontFamily: "Optima",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+    width: "90%",
+  },
+  buttonCont: {
+    top: "70%",
+    width: "100%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+  },
+  buttonCont1: {
+    top: "10%",
+    width: "80%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .011 * height,
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    width: "100%",
+    alignSelf: 'center',
+  },
   container: {
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  field: {
+    fontWeight: "bold",
   },
   form: {
     backgroundColor: "#fff",
@@ -19,30 +61,16 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     bottom: "30%",
   },
-  button: {
-    fontSize: 0.05 * width,
-    fontFamily: "Optima",
-    fontWeight: "500",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-  },
-  buttonCont: {
-    top: "70%",
-    width: "100%",
-    backgroundColor: "#A8A8A8",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-  },
-  buttonRow: {
-    flexDirection: 'row',
-    width: "100%",
-    alignSelf: 'center',
-  },
   label: {
     alignSelf: 'center',
     width: "104%",
+  },
+  label1: {
+    alignSelf: 'center',
+    width: "75%",
+    textAlign: "center",
+    fontSize: 0.06 * width,
+    fontFamily: "Optima",
   },
   titleLabel: {
     alignSelf: 'center',

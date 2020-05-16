@@ -10,6 +10,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  field: {
+    fontWeight: "bold",
+  },
   form: {
     backgroundColor: "#fff",
     width: "90%",

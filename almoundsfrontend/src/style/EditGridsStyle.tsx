@@ -4,19 +4,6 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  form: {
-      backgroundColor: "#fff",
-      width: "90%",
-      alignSelf: 'center',
-      position: 'absolute',
-      bottom: "50%",
-  },
   button: {
     fontSize: 0.05 * width,
     fontFamily: "Optima",
@@ -37,6 +24,19 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     width: "100%",
     alignSelf: 'center',
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  form: {
+      backgroundColor: "#fff",
+      width: "90%",
+      alignSelf: 'center',
+      position: 'absolute',
+      bottom: "50%",
   },
   label: {
     alignSelf: 'center',
