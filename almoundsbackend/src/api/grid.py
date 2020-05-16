@@ -1,10 +1,9 @@
 from flask_cors import CORS
 from flask import Blueprint, request, jsonify
 from ..models.grid import Grid
-# from ..models.gridCell import Grid_Cell
-# to be imported after gridcell is merged
 
-grid_api_bp = Blueprint('grid_api', __name__)
+
+grid_api_bp = Blueprint('grids', __name__)
 CORS(grid_api_bp, supports_credentials=True)
 
 # TESTS
@@ -45,9 +44,9 @@ def delete_grid():
     400 if the grid does not exist or is already deleted\n
     200 if the grid is deleted\n
     '''
-    id = request.json['id']
+    name = request.json['location']
 
-    g = Grid.find_by_id(id)
+    g = Grid.find_by_location_name(name)
     if g is None:
         return jsonify({'reason': 'grid does not exist'}), 400
     if g.is_deleted is True:
@@ -68,9 +67,9 @@ def restore_grid():
     400 if the grid does not exist or is not deleted\n
     200 if the grid is deleted\n
     '''
-    id = request.json['id']
+    name = request.json['location']
 
-    g = Grid.find_by_id(id)
+    g = Grid.find_by_location_name(name)
     if g is None:
         return jsonify({'reason': 'grid does not exist'}), 400
     if g.is_deleted is False:
@@ -90,12 +89,12 @@ def modify_grid_dimensions():
     400 if the grid does not exist.\n
     200 if the dimensions of the grid are modified.\n
     '''
-    id = request.json['id']
+    name = request.json['location']
     rows = request.json['rows']
     columns = request.json['columns']
     cells = request.json['cells']
 
-    g = Grid.find_by_id(id)
+    g = Grid.find_by_location_name(name)
     if g is None:
         return jsonify({'reason': 'grid does not exist'}), 400
     g.set_dimensions(rows, columns, cells)
@@ -116,7 +115,7 @@ def get_active_grids():
     grids = Grid.find_all_active_grids()
     if grids is None:
         return jsonify({'reason': 'no active grids found'}), 400
-    return ({'reason': 'active grids are found', 'grid': list(map(lambda grid:
+    return ({'reason': 'active grids are found', 'grids': list(map(lambda grid:
             grid.to_json(), grids))}), 200
 
 # TESTS
@@ -134,27 +133,23 @@ def get_deleted_grids():
     grids = Grid.find_all_deleted_grids()
     if grids is None:
         return jsonify({'reason': 'no deleted grids found'}), 400
-    return ({'reason': 'deleted grids are found', 'grid': list(map(lambda grid:
-            grid.to_json(), grids))}), 200
+    return ({'reason': 'deleted grids are found', 'grids': list(map(lambda
+             grid: grid.to_json(), grids))}), 200
 
-
-'''
-@grid_api_bp.route('/getallgridcellsforgrid', methods=['GET'])
-def get_grid_cells_for_grid():
-
-    Gets all grid cells within a grid.\n
+# TESTS
+# 1. grid does not exist - pass, 400
+# 2. grid exists - pass, 200 + grid info in json
+@grid_api_bp.route('/getgrid', methods=['GET'])
+def get_grid():
+    '''
+    Gets the information for a grid in the databse based on the passed in name.\n
     Params: None.\n
     Returns:\n
-    400 if the grid does not exist\n
-    200 if the grid is in the database, grid cells returned in json format\n
-    TODO: wait until grid cell is merged
-
-    id = request.json['id']
-    g = Grid.find_by_id(id)
-    if g is None:
+    400 if the grid does not exist
+    200 if the grid exists, grid information in json format
+    '''
+    name = request.json['location']
+    grid = Grid.find_by_location_name(name)
+    if grid is None:
         return jsonify({'reason': 'grid does not exist'}), 400
-
-    gcells = Grid.find_all_grid_cells_for_grid(id)
-    return ({'reason': 'grid cells found', 'gridcells': list(map(lambda cell:
-            cell.to_json(), gcells))}), 200
-'''
+    return ({'reason': 'grid found', 'grid': grid.to_json()}), 200

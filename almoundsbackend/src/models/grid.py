@@ -1,7 +1,5 @@
 from __future__ import annotations
 from ..setup import db
-# from ..models.gridCell import Grid_Cell
-# to be imported after gridcell is merged
 from typing import Optional, Dict
 
 
@@ -189,17 +187,3 @@ class Grid(db.Model):
         '''
         grids = Grid.query.filter_by(is_deleted=True).all()
         return grids if grids else None
-
-
-'''
-@staticmethod
-    def find_all_grid_cells_for_grid(grid_id: int) -> List[Grid_Cell]:
-
-        Finds all grid cells that are in a passed in grid and returns them as
-        a list.\n
-        Params: grid_id - the id of the grid that the cells belong to\n
-        Returns: A list of grid cells in the passed in grid.\n
-        TODO: wait until grid cell is merged
-
-        return Grid_Cell.query.filter_by(grid=grid_id).all()
-'''
