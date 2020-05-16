@@ -2,7 +2,7 @@ from src.api.loadinfo import load_bp
 from src.api.user import user_bp
 from src.api.elevator import elevator_bp
 from src.api.gridCell import grid_cell_bp
-from .api.grid import grid_api_bp as grid_bp
+from src.api.grid import grid_bp
 from .setup import app
 
 # app = Flask(__name__)

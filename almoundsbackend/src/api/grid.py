@@ -3,14 +3,14 @@ from flask import Blueprint, request, jsonify
 from ..models.grid import Grid
 
 
-grid_api_bp = Blueprint('grids', __name__)
-CORS(grid_api_bp, supports_credentials=True)
+grid_bp = Blueprint('grids', __name__)
+CORS(grid_bp, supports_credentials=True)
 
 # TESTS
 # 1. create a grid with valid input -- pass, 201
 # 2. create a grid with repeat name -- pass, 301
 # 3. create a grid with invalid input -- 500
-@grid_api_bp.route('/creategrid', methods=['POST'])
+@grid_bp.route('/creategrid', methods=['POST'])
 def create_grid():
     '''
     Creates a new grid based on the passed in information and adds it to the
@@ -35,7 +35,7 @@ def create_grid():
 # 1. delete grid that does not exist - pass, 400
 # 2. delete grid that has already been deleted - pass, 400
 # 3. delete valid grid - pass, 200
-@grid_api_bp.route('/deletegrid', methods=['PUT'])
+@grid_bp.route('/deletegrid', methods=['PUT'])
 def delete_grid():
     '''
     Deletes a grid in the database based on an id.\n
@@ -58,7 +58,7 @@ def delete_grid():
 # 1. restore valid grid - pass, 200
 # 2. restore grid that is not deleted - pass, 400
 # 2. restore grid that does not exist - pass, 400
-@grid_api_bp.route('/restoregrid', methods=['PUT'])
+@grid_bp.route('/restoregrid', methods=['PUT'])
 def restore_grid():
     '''
     Deletes a grid in the database based on an id.\n
@@ -80,7 +80,7 @@ def restore_grid():
 # TESTS
 # 1. modify dimensions with valid arguments - pass, 200
 # 2. modify dimensions with nonexistent grid - pass, 400
-@grid_api_bp.route('/editgriddimensions', methods=['PUT'])
+@grid_bp.route('/editgriddimensions', methods=['PUT'])
 def modify_grid_dimensions():
     '''
     Edits the number of rows and columns of a grid.\n
@@ -103,7 +103,7 @@ def modify_grid_dimensions():
 # TESTS
 # 1. active grids exist - pass, 200 + list of active grids
 # 2. no active grids - pass, 400
-@grid_api_bp.route('/getallactivegrids', methods=['GET'])
+@grid_bp.route('/getallactivegrids', methods=['GET'])
 def get_active_grids():
     '''
     Gets all grids in the database that have not been deleted.\n
@@ -121,7 +121,7 @@ def get_active_grids():
 # TESTS
 # 1. deleted grids exist - pass, 200 + list of deleted grids
 # 2. no deleted grids exist - pass, 400
-@grid_api_bp.route('/getalldeletedgrids', methods=['GET'])
+@grid_bp.route('/getalldeletedgrids', methods=['GET'])
 def get_deleted_grids():
     '''
     Gets all grids in the database that have been deleted.\n
@@ -139,7 +139,7 @@ def get_deleted_grids():
 # TESTS
 # 1. grid does not exist - pass, 400
 # 2. grid exists - pass, 200 + grid info in json
-@grid_api_bp.route('/getgrid', methods=['GET'])
+@grid_bp.route('/getgrid', methods=['GET'])
 def get_grid():
     '''
     Gets the information for a grid in the databse based on the passed in name.\n
