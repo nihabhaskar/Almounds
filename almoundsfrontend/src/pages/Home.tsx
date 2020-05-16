@@ -22,7 +22,7 @@ export default function Home(props) {
         <View style={{flex: 1}}>
             <Header {...props} name="Home" type="md-menu"/>
             <View style={styles.container}>
-                <Text>hi {user.first_name}</Text>
+                <Text>hi {user.name}</Text>
             </View>
         </View>
     );
