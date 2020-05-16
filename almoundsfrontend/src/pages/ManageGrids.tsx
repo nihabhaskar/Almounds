@@ -6,7 +6,7 @@ import Header from '../components/Header';
 export default function ManageGrids(props) {
     return(
         <View style={{flex: 1}}>
-            <Header {...props} name="Manage Grids!" type="md-menu"/>
+            <Header {...props} name="Manage Grids" type="md-menu"/>
             <View style={styles.container}>
                 <Text>This is the Manage Grids Page</Text>
                 <Button onPress={() => {props.navigation.navigate('Add Grid')}} >

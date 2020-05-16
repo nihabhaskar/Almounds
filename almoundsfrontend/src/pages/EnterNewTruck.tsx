@@ -1,8 +1,9 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
-import { StyleSheet, View, Text, Picker } from 'react-native';
+import { View, Text } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle';
 import { Dropdown } from 'react-native-material-dropdown';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
 
 export default function TruckInfo(props) {
@@ -39,16 +40,19 @@ export default function TruckInfo(props) {
         value: 'Haupt',
         }];
 
-    const onSubmit = (event) => {
+    const onSubmit = () => {
         // TODO: need to be completed for functionality
-
-        props.navigation.navigate('Home');
+       props.navigation.navigate('Home');
     }
 
     return (
         <View style={{flex: 1}}>
             <Header {...props} name="Enter New Truck Info" type="md-menu"/>
-            <View style={styles.container}>
+            <KeyboardAwareScrollView
+                style={{ backgroundColor: '#ffffff' }}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={false}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Enter New Truck Info</Label>
                     <Dropdown style={styles.label} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
@@ -62,13 +66,13 @@ export default function TruckInfo(props) {
                         <Label>Initial Weight</Label>
                         <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setWeight(text)} />
                     </Item>
-                <View style={styles.buttonRow}>
-                    <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
-                        <Text style={styles.button}>Submit</Text>
-                    </Button>
-                </View>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={() => onSubmit()} >
+                            <Text style={styles.button}>Submit</Text>
+                        </Button>
+                    </View>
                 </Form>
-            </View>
+            </KeyboardAwareScrollView>
         </View>
     );
 }
