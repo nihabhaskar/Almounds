@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { styles } from '../style/EditGridsStyle';
 import { Dropdown } from 'react-native-material-dropdown'
 
-export default function ManageGrids(props) {
+export default function EditGrids(props) {
 
     const [grid, setGrid] = useState("");
 
