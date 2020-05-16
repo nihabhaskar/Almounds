@@ -5,7 +5,7 @@ import Header from '../components/Header';
 export default function ManualOverride(props) { 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Manual Override!" type="md-menu"/>
+            <Header {...props} name="Manual Override" type="md-menu"/>
             <View style={styles.container}>
                 <Text>This is the Manual Override Page</Text>
             </View>

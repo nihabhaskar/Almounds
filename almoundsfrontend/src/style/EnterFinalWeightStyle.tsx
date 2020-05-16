@@ -7,13 +7,25 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
+    //alignItems: 'center',
     justifyContent: 'center',
+    //padding: 5, 
+    //paddingTop: 70
+  },
+
+  head: { height: 40, backgroundColor: '#fff' },
+
+
+  text: { margin: 6,
+          fontFamily: "Optima",
+          fontWeight: "500",
+          alignSelf: 'center'
   },
   form: {
       backgroundColor: "#fff",
       width: "90%",
       alignSelf: 'center',
+      //top:"20%",
       position: 'absolute',
   },
   button: {
@@ -43,6 +55,7 @@ export const styles = StyleSheet.create({
   },
   titleLabel: {
     alignSelf: 'center',
+    bottom:"30%",
     fontSize: 0.13 * width,
     fontFamily: "Optima",
     fontWeight: "500",

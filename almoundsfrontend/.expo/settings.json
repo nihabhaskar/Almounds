@@ -1,8 +1,8 @@
 {
-  "hostType": "tunnel",
-  "lanType": "ip",
   "dev": true,
   "minify": false,
-  "urlRandomness": "64-gjb",
-  "https": false
+  "https": false,
+  "hostType": "tunnel",
+  "lanType": "ip",
+  "urlRandomness": "z6-aku"
 }

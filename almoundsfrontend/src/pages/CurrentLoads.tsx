@@ -2,6 +2,8 @@ import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
 import { Button } from 'native-base';
 import Header from '../components/Header';
+import { Table, TableWrapper, Row, Rows, Col, Cols, Cell } from 'react-native-table-component';
+
 
 export default function CurrentLoads(props) { 
     return (
@@ -23,4 +25,5 @@ const styles = StyleSheet.create({
         alignItems: "center"
     }
 });
+
 
