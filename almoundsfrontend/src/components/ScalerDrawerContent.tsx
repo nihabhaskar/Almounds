@@ -49,7 +49,7 @@ export default function ScalerDrawerContent(props) {
                                 size={size} />
                         )}
                         label="Enter Final Weight" 
-                        onPress={() => {props.navigation.navigate('Enter Final Weight')}}/>
+                        onPress={() => {props.navigation.navigate('Enter Final Weight Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 

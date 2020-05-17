@@ -31,6 +31,7 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import CurrentLoads from '../pages/CurrentLoads';
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -49,6 +50,15 @@ const EditLoadsNavScreen = () => (
         <EditLoadsNav.Screen name="Edit Prior Loads" component={EditPriorLoads}/>
         <EditLoadsNav.Screen name="Edit Load" component={EditLoad}/>
     </EditLoadsNav.Navigator>
+);
+
+// Final Weight Stack
+const FinalWeightNav = createStackNavigator();
+const FinalWeightNavScreen = () => (
+    <FinalWeightNav.Navigator initialRouteName="Current Loads" headerMode="none">
+        <FinalWeightNav.Screen name="Current Loads" component={CurrentLoads}/>
+        <FinalWeightNav.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+    </FinalWeightNav.Navigator>
 );
 
 // Manage Elevators Stack
@@ -105,7 +115,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
-        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+        <AdminDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
     </AdminDrawer.Navigator> 
 );
@@ -117,7 +127,7 @@ const ScalerDrawerScreen = () => (
         <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
         <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
         <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
-        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+        <ScalerDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen}/>
         <ScalerDrawer.Screen name="User Settings" component={UserSettings}/>
     </ScalerDrawer.Navigator> 
 );
