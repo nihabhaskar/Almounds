@@ -62,11 +62,11 @@ export default function UserSettings(props) {
                     <Label style={styles.titleLabel}>User Settings</Label>
                     <Item style={styles.label} disabled={true}>
                         <Label style={styles.field}>First Name:</Label>
-                        <Input placeholder="Current First Name" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                        <Input style={styles.text} placeholder="Current First Name" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
                     </Item>
                     <Item style={styles.label} disabled={true}>
                         <Label style={styles.field}>Last Name:</Label>
-                        <Input placeholder="Current Last Name" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                        <Input style={styles.text} placeholder="Current Last Name" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
                     </Item>
                     <Item style={styles.label} disabled={true}>
                         <Label style={styles.field}>Language:</Label>

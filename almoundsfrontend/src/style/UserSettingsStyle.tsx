@@ -12,9 +12,11 @@ export const styles = StyleSheet.create({
   },
   language: {
     paddingLeft: 0.04 * width,
+    fontFamily: "Optima",
   },
   field: {
     fontWeight: "bold",
+    fontFamily: "Optima",
   },
   form: {
       backgroundColor: "#fff",
@@ -45,6 +47,9 @@ export const styles = StyleSheet.create({
   },
   label: {
     alignSelf: 'center',
+  },
+  text: {
+    fontFamily: "Optima",
   },
   titleLabel: {
     alignSelf: 'center',

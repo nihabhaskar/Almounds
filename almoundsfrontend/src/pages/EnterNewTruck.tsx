@@ -4,7 +4,6 @@ import { View, Text, Alert } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle';
 import { Dropdown } from 'react-native-material-dropdown';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import {Picker} from '@react-native-community/picker';
 import Header from '../components/Header';
 
 export default function TruckInfo(props) {
@@ -25,16 +24,6 @@ export default function TruckInfo(props) {
       ],
       { cancelable: false }
     );
-
-    useEffect(() => {
-        console.log("I'm using again");
-        setGrower('');
-        setAlmondType('');
-        setField('');
-        setLicense('');
-        setWeight(0);
-        setTextWeight('');
-    }, []);
 
     /* TODO: calculate array values using queries to 
      * complete functionality */
