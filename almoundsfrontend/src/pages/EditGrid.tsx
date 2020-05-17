@@ -45,15 +45,15 @@ export default function EditGrid(props) {
                     <Label style={styles.titleLabel}>Edit {gridName} Grid</Label>
                     <Item style={styles.label}>
                         <Label style={styles.field}>Grid Location:</Label>
-                        <Input placeholder={location} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
+                        <Input style={styles.text} placeholder={location} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
                     </Item>
                     <Item style={styles.label}>
                         <Label style={styles.field}>Number of Rows:</Label>
-                        <Input placeholder={rows} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
+                        <Input style={styles.text} placeholder={rows} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
                     </Item>
                     <Item style={styles.label}>
                         <Label style={styles.field}>Number of Columns:</Label>
-                        <Input placeholder={columns} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
+                        <Input style={styles.text} placeholder={columns} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
                     </Item>
                     <View style={styles.buttonRow}>
                         <Button style={styles.buttonCont} onPress={() => onUpdate()} >

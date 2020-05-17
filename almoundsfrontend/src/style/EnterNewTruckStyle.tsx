@@ -40,9 +40,29 @@ export const styles = StyleSheet.create({
     width: "100%",
     alignSelf: 'center',
   },
+  field: {
+    fontWeight: "bold",
+  },
+  input: {
+    alignSelf: 'center',
+    height: '20%',
+  },
   label: {
     alignSelf: 'center',
-    width: "104%",
+    width: '100%',
+    height: '12%',
+  },
+  label1: {
+    marginTop: 0.03 * height,
+    alignSelf: 'center',
+    width: "100%",
+  },
+  label2: {
+    alignSelf: 'center',
+    width: "100%",
+  },
+  overlay: {
+    marginTop:'11%',
   },
   titleLabel: {
     alignSelf: 'center',
