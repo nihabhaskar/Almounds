@@ -1,17 +1,101 @@
-import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
+import React, {useState} from 'react';
+import { Form, Input, Item, Label, Button } from 'native-base';
+import { View, Text, Modal, Alert } from 'react-native';
+import { styles } from '../style/AddElevatorStyle';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import Header from '../components/Header';
 
-export default function AddElevator({navigation}) { 
+export default function AddElevator(props) {
+
+    const [name, setName] = useState("");
+    const [row, setRows] = useState(0);
+    const [column, setColumns] = useState(0);
+    const [tempRows, setTempRows] = useState('');
+    const [tempColumns, setTempColumns] = useState('');
+    const [modal, setModal] = useState(false);
+
+    const createAlert = (title:string, body:string) =>
+    Alert.alert(
+      title,
+      body,
+      [
+        { text: "OK", onPress: () => console.log("OK Pressed") }
+      ],
+      { cancelable: false }
+    );
+
+    const showModal = () => {
+        // TODO: need to be completed for functionality
+        if (name === '' || tempRows === '' || tempColumns === '') {
+            createAlert("Incomplete fields", "Make sure to enter values for all fields that are required for an elevator");
+            return;
+        }
+        if (isNaN(parseInt(tempRows, 10))){
+            createAlert("Grid Row Location is not a number", "Your row location must be a number!");
+            return;
+        } else {
+            setRows(parseInt(tempRows, 10));
+        }
+        if (isNaN(parseInt(tempColumns, 10))){
+            createAlert("Grid Column Location is not a number", "Your column location must be a number!");
+            return;
+        } else {
+            setColumns(parseInt(tempColumns, 10));
+        }
+        setModal(true);
+    }
+
+    const onSubmit = () => {
+        // TODO: need to be completed for functionality
+        props.navigation.navigate('Manage Elevators');
+    }
+
+    const hideModal = () => {
+        // TODO: need to be completed for functionality
+        setModal(false);
+    }
+
     return (
-        <View style={styles.container}>
-            <Text>This is the Add Elevator Page</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Add Elevator" type="md-arrow-round-back"/>
+            <KeyboardAwareScrollView 
+                style={{ backgroundColor: '#874c16' }}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={false}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Enter Elevator Information</Label>
+                    <Item style={styles.label}>
+                        <Label style={styles.field}>Name:</Label>
+                        <Input style={styles.text} placeholder="Num1" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setName(text)} />
+                    </Item>
+                    <Item style={styles.label}>
+                        <Label style={styles.field}>Grid Row Location:</Label>
+                        <Input style={styles.text} placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempRows(text)} />
+                    </Item>
+                    <Item style={styles.label}>
+                        <Label style={styles.field}>Grid Column Location:</Label>
+                        <Input style={styles.text} placeholder="3" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempColumns(text)} />
+                    </Item>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={() => showModal()} >
+                            <Text style={styles.button}>Submit</Text>
+                        </Button>
+                    </View>
+                    <Modal visible={modal}>
+                            <View style={styles.container}>
+                                <Text style={styles.label1}>Are you sure that you want to create the {name} Elevator with {tempRows} rows and {tempColumns} columns? </Text>
+                                <Button style={styles.buttonCont1} onPress={() => onSubmit()} >
+                                    <Text style={styles.button1}>Add {name}</Text>
+                                </Button>
+                                <Text></Text>
+                                <Button style={styles.buttonCont1} onPress={() => hideModal()} >
+                                    <Text style={styles.button1}>Oops, that was a mistake!</Text>
+                                </Button>
+                            </View>
+                    </Modal>
+                </Form>
+            </KeyboardAwareScrollView>
         </View>
     );
-};
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
-    }
-});
+}

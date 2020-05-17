@@ -1,10 +1,14 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
+import Header from '../components/Header';
 
-export default function EditUser({navigation}) { 
+export default function EditUser(props) { 
     return (
-        <View style={styles.container}>
-            <Text>This is the Edit User Page</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Edit User" type="md-arrow-round-back"/>
+            <View style={styles.container}>
+                <Text>{props.route.params.userToEdit.first_name}</Text>
+            </View>
         </View>
     );
 };

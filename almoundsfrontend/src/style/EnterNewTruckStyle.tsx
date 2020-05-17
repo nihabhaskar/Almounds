@@ -8,13 +8,13 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    marginTop: '15%',
   },
   form: {
-      backgroundColor: "#fff",
-      width: "90%",
-      alignSelf: 'center',
-      position: 'absolute',
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
   },
   button: {
     fontSize: 0.05 * width,
@@ -25,21 +25,47 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: "70%",
-      width: "100%",
-      backgroundColor: "#A8A8A8",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
+    top: "70%",
+    width: "100%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
   },
   buttonRow: {
     flexDirection: 'row',
     width: "100%",
     alignSelf: 'center',
   },
+  field: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
+  },
+  input: {
+    alignSelf: 'center',
+    height: '20%',
+  },
   label: {
     alignSelf: 'center',
-    width: "104%",
+    width: '100%',
+    height: '12%',
+  },
+  label1: {
+    marginTop: 0.03 * height,
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+  },
+  label2: {
+    alignSelf: 'flex-end',
+    width: "100%",
+    fontFamily: "Optima",
+  },
+  overlay: {
+    marginTop:'11%',
+  },
+  text: {
+    fontFamily: "Optima",
   },
   titleLabel: {
     alignSelf: 'center',

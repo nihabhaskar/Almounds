@@ -1,7 +1,13 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
+
+let width = Dimensions.get('window').width
+let height = Dimensions.get('window').height
 
 export const styles = StyleSheet.create({
-    bottomSection: {
+    drawer: {
+        flex:1, 
+    },
+        bottomSection: {
         marginBottom: 15,
         borderTopWidth: 1,
         borderTopColor: '#f4f4f4',
@@ -12,4 +18,4 @@ export const styles = StyleSheet.create({
         borderTopColor: '#ffffff',
         borderBottomColor: '#ffffff',
     },
-});
+  });

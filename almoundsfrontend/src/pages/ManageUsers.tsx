@@ -1,24 +1,34 @@
 import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
-import { Button } from 'native-base';
+import { Form, Label, Button } from 'native-base';
+import { View, Text } from 'react-native';
+import Header from '../components/Header';
+import { styles } from '../style/ManageUsersStyle';
 
-export default function ManageUsers({navigation}) { 
-    return (
-        <View style={styles.container}>
-            <Text>This is the Manage Users Page</Text>
-            <Button onPress={() => {navigation.navigate('Add User')}} >
-                <Text>Add User</Text>
-            </Button>
-            <Button onPress={() => {navigation.navigate('Edit Users')}} >
-                <Text>Edit Users</Text>
-            </Button>
-        </View> 
-    );
-};
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
+export default function ManageUsers(props) {
+    const onEdit = () => {
+        props.navigation.navigate('Edit Users');
     }
-});
+
+    const onAdd = () => {
+        props.navigation.navigate('Add User');
+    }
+
+    return (
+        <View style={{flex: 1}}>
+            <Header {...props} name="Manage Users" type="md-menu"/>
+            <View style={styles.container}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Manage Users</Label>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={() => onAdd()}>
+                            <Text style={styles.button}>Add User</Text>
+                        </Button>
+                        <Button style={styles.buttonCont} onPress={() => onEdit()}>
+                            <Text style={styles.button}>Edit Users</Text>
+                        </Button>
+                    </View>
+                </Form>
+            </View>
+        </View>
+    );
+}

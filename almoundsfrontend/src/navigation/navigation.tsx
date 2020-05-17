@@ -9,31 +9,153 @@ import ForgotPassword from '../pages/ForgotPassword';
 import AdminDrawerContent from '../components/AdminDrawerContent';
 import ScalerDrawerContent from '../components/ScalerDrawerContent';
 import EscortDrawerContent from '../components/EscortDrawerContent';
-import HomeNav from './HomeNav';
-import ManageGridsNav from './ManageGridsNav';
-import ManageUsersNav from './ManageUsersNav';
-import ManageElevatorsNav from './ManageElevatorsNav';
 import ManualOverride from '../pages/ManualOverride';
 import GetNewDropOff from '../pages/GetNewDropOff';
 import EnterNewTruck from '../pages/EnterNewTruck';
-import EditPriorLoadsNav from './EditPriorLoadsNav';
 import EnterFinalWeight from '../pages/EnterFinalWeight';
 import UserSettings from '../pages/UserSettings';
+import LoadInfo from '../pages/LoadInfo';
+import EmptyCell from '../pages/EmptyCell';
+import Home from '../pages/Home';
+import EditLoad from '../pages/EditLoad';
+import EditPriorLoads from '../pages/EditPriorLoads';
+import ManageElevators from '../pages/ManageElevators';
+import AddElevator from '../pages/AddElevator';
+import EditElevator from '../pages/EditElevator';
+import EditElevators from '../pages/EditElevators';
+import ManageGrids from '../pages/ManageGrids';
+import AddGrid from '../pages/AddGrid';
+import EditGrid from '../pages/EditGrid';
+import EditGrids from '../pages/EditGrids';
+import ManageUsers from '../pages/ManageUsers';
+import AddUser from '../pages/AddUser';
+import EditUser from '../pages/EditUser';
+import EditUsers from '../pages/EditUsers';
 
+// Home Stack
+const HomeNav = createStackNavigator();
+const HomeNavScreen = () => (
+    <HomeNav.Navigator initialRouteName="Home" headerMode="none">
+        <HomeNav.Screen name="Home" component={Home}/>
+        <HomeNav.Screen name="Load Info" component={LoadInfo}/>
+        <HomeNav.Screen name="Empty Cell" component={EmptyCell}/>
+    </HomeNav.Navigator>
+);
 
+// Edit Prior Loads Stack
+const EditLoadsNav = createStackNavigator();
+const EditLoadsNavScreen = () => (
+    <EditLoadsNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
+        <EditLoadsNav.Screen name="Edit Prior Loads" component={EditPriorLoads}/>
+        <EditLoadsNav.Screen name="Edit Load" component={EditLoad}/>
+    </EditLoadsNav.Navigator>
+);
+
+// Manage Elevators Stack
+const ManageElevatorsNav = createStackNavigator();
+const ManageElevatorsNavScreen = () => (
+    <ManageElevatorsNav.Navigator initialRouteName="Manage Elevators" headerMode="none">
+        <ManageElevatorsNav.Screen name="Manage Elevators" component={ManageElevators}/>
+        <ManageElevatorsNav.Screen name="Add Elevator" component={AddElevator}/>
+        <ManageElevatorsNav.Screen name="Edit Elevators" component={EditElevators}/>
+        <ManageElevatorsNav.Screen name="Edit Elevator" component={EditElevator}/>
+    </ManageElevatorsNav.Navigator>
+);
+
+// Manage Grids Stack
+const ManageGridsNav = createStackNavigator();
+const ManageGridsNavScreen = () => (
+    <ManageGridsNav.Navigator initialRouteName="Manage Grids" headerMode="none">
+        <ManageGridsNav.Screen name="Manage Grids" component={ManageGrids}/>
+        <ManageGridsNav.Screen name="Add Grid" component={AddGrid}/>
+        <ManageGridsNav.Screen name="Edit Grids" component={EditGrids}/>
+        <ManageGridsNav.Screen name="Edit Grid" component={EditGrid}/>
+    </ManageGridsNav.Navigator>
+);
+
+// Manage Users Stack
+const ManageUsersNav = createStackNavigator();
+const ManageUsersNavScreen = () => (
+    <ManageUsersNav.Navigator initialRouteName="Manage Users" headerMode="none">
+        <ManageUsersNav.Screen name="Manage Users" component={ManageUsers}/>
+        <ManageUsersNav.Screen name="Add User" component={AddUser}/>
+        <ManageUsersNav.Screen name="Edit Users" component={EditUsers}/>
+        <ManageUsersNav.Screen name="Edit User" component={EditUser}/>
+    </ManageUsersNav.Navigator>
+);
+
+// Login Stack
+const AuthStack = createStackNavigator();
+const AuthStackScreen = () => (
+    <AuthStack.Navigator initialRouteName="Login" headerMode="none">
+        <AuthStack.Screen name="Login" component={Login} />
+        <AuthStack.Screen name="ForgotPassword" component={ForgotPassword}/>
+    </AuthStack.Navigator>
+);
+
+// Admin Drawer
+const AdminDrawer = createDrawerNavigator();
+const AdminDrawerScreen = () => (
+    <AdminDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <AdminDrawerContent{...props}/>}>
+        <AdminDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
+        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen}/>
+        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen}/>
+        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
+        <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
+        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
+        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
+        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+        <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
+    </AdminDrawer.Navigator> 
+);
+
+// Scaler Drawer
+const ScalerDrawer = createDrawerNavigator();
+const ScalerDrawerScreen = () => (
+    <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
+        <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
+        <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
+        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
+        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+        <ScalerDrawer.Screen name="User Settings" component={UserSettings}/>
+    </ScalerDrawer.Navigator> 
+);
+
+// Escort Drawer
+const EscortDrawer = createDrawerNavigator();
+const EscortDrawerScreen = () => (
+    <EscortDrawer.Navigator initialRouteName="Home Navigation" 
+        drawerContent={props => <EscortDrawerContent{...props} />}>
+        <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
+        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
+        <EscortDrawer.Screen name="User Settings" component={UserSettings}/>
+    </EscortDrawer.Navigator>
+);
+
+// Overall Stack
+const RootStack = createDrawerNavigator();
+const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
+    <RootStack.Navigator>
+        {adminToken? (
+            <RootStack.Screen name="Admin" component={AdminDrawerScreen}/>
+        ) : ( scalerToken? (
+            <RootStack.Screen name="Scaler" component={ScalerDrawerScreen}/>
+        ) : ( escortToken? (
+            <RootStack.Screen name="Escort" component={EscortDrawerScreen}/>
+        ) : (
+            <RootStack.Screen name="Auth" component={AuthStackScreen}/> 
+        )))}
+    </RootStack.Navigator>
+);
 
 export default function Navigation() {
-    // navigation containers
-    const AuthStack = createStackNavigator();
-    const AdminDrawer = createDrawerNavigator();
-    const ScalerDrawer = createDrawerNavigator();
-    const EscortDrawer = createDrawerNavigator();
-
     // loading, and user role tokens
     const [isLoading, setIsLoading] = React.useState(true);
     const [escortToken, setEscortToken] = React.useState(null);
     const [adminToken, setAdminToken] = React.useState(null);
     const [scalerToken, setScalerToken] = React.useState(null);
+    let currentUser = null;
 
     // functions that are called to change these variables
     const authContext = React.useMemo(() => {
@@ -55,7 +177,14 @@ export default function Navigation() {
                 setEscortToken(null);
                 setAdminToken(null);
                 setScalerToken(null);
+                currentUser = null;
             },
+            setCurrUser: (currUser) => {
+                currentUser = currUser;
+            },
+            getCurrUser: () => {
+                return currentUser;
+            }
         }
     }, [])
     
@@ -72,43 +201,12 @@ export default function Navigation() {
             <Splash/>
         );
     }
+    
     return (
-        // conditionally based navigation system
+        // Display the root stack, passing in the user tokens
         <AuthContext.Provider value={authContext}>
             <NavigationContainer>
-                {adminToken? (
-                    <AdminDrawer.Navigator initialRouteName='Home' drawerContent={props => <AdminDrawerContent{...props} />}>
-                        <AdminDrawer.Screen name="Home Navigation" component={HomeNav}/>
-                        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNav}/>
-                        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNav}/>
-                        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNav}/>
-                        <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
-                        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-                        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
-                        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditPriorLoadsNav}/>
-                        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-                        <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
-                    </AdminDrawer.Navigator> 
-                ) : ( scalerToken? (
-                    <ScalerDrawer.Navigator initialRouteName='Home' drawerContent={props => <ScalerDrawerContent{...props} />}>
-                        <ScalerDrawer.Screen name="Home Navigation" component={HomeNav}/>
-                        <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
-                        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditPriorLoadsNav}/>
-                        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-                        <ScalerDrawer.Screen name="User Settings" component={UserSettings}/>
-                    </ScalerDrawer.Navigator> 
-                ) : ( escortToken? (
-                    <EscortDrawer.Navigator initialRouteName='Home Navigation' drawerContent={props => <EscortDrawerContent{...props} />}>
-                        <EscortDrawer.Screen name="Home Navigation" component={HomeNav}/>
-                        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-                        <EscortDrawer.Screen name="User Settings" component={UserSettings}/>
-                    </EscortDrawer.Navigator>
-                ) : (
-                    <AuthStack.Navigator initialRouteName='Login'>
-                        <AuthStack.Screen name="Login" component={Login} options={{headerShown:false}}/>
-                        <AuthStack.Screen name="ForgotPassword" component={ForgotPassword}/>
-                    </AuthStack.Navigator>    
-                )))}
+                <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
             </NavigationContainer>
         </AuthContext.Provider>
     );

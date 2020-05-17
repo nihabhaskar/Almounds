@@ -1,10 +1,14 @@
 import React from 'react';
 import {StyleSheet, View, Text} from 'react-native';
+import Header from '../components/Header';
 
-export default function EnterFinalWeight({navigation}) { 
+export default function EnterFinalWeight(props) { 
     return (
-        <View style={styles.container}>
-            <Text>This is the Enter Final Weight Page</Text>
+        <View style={{flex: 1}}>
+            <Header {...props} name="Enter Final Weight" type="md-menu"/>
+            <View style={styles.container}>
+                <Text>This is the Enter Final Weight Page</Text>
+            </View>
         </View>
     );
 };
