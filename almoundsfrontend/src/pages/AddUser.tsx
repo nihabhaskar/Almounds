@@ -13,8 +13,8 @@ export default function AddUser(props) {
     const [password, setPass] = useState("");
     const [firstname, setFirstName] = useState("");
     const [lastname, setLastName] = useState("");
-    const [language, setLanguage] = useState("english");
-    const [role, setRole] = useState("admin");
+    const [language, setLanguage] = useState("English");
+    const [role, setRole] = useState("Admin");
     const [isSelected, setSelection] = useState(false);
     const [isAdmin, setIsAdmin] = useState(true);
     const [isSacler, setIsScaler] = useState(false);
@@ -22,11 +22,11 @@ export default function AddUser(props) {
     const [showModal, setModal] = useState(false);
 
     function changeRole(role) {
-        if (role === "admin") {
+        if (role === "Admin") {
             setIsAdmin(true);
             setIsScaler(false);
             setIsEscort(false);
-        } else if (role == "scaler") {
+        } else if (role == "Scaler") {
             setIsAdmin(false);
             setIsScaler(true);
             setIsEscort(false);
@@ -69,12 +69,12 @@ export default function AddUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("spanish")
+        setLanguage("Spanish")
     }
 
     function changeToEnglish () {
         setSelection(false);
-        setLanguage("english");
+        setLanguage("English");
     }
 
     function openModal() {
@@ -123,75 +123,76 @@ export default function AddUser(props) {
         <View style={styles.topview}>
             <Header {...props} name="Add User" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
-            style={styles.keyboardscroll}
-            resetScrollToCoords={{ x: 0, y: 0 }}
-            contentContainerStyle={styles.container}
-            scrollEnabled={false}>
+                style={styles.keyboardscroll}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={true}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Add User</Label>
-                    <Text></Text>
                     <View>
                     <Item style={styles.label} disabled={true}>
-                            <Label>Username:</Label>
-                            <Input value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
+                            <Label style={styles.field}>Username:</Label>
+                            <Input style={styles.text} value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
-                            <Label>First Name:</Label>
-                            <Input value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
+                            <Label style={styles.field}>First Name:</Label>
+                            <Input style={styles.text} value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
-                            <Label>Last Name:</Label>
-                            <Input value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
+                            <Label style={styles.field}>Last Name:</Label>
+                            <Input style={styles.text} value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
                         </Item>
                     </View>
-                    <View>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.label}>Role:</Label>
-                            <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
-                        </Item>
-                        <ListItem>
-                        <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
-                            <Body>
-                                <Label>    Admin</Label>
-                            </Body>
-                        </ListItem>
-                        <ListItem>
-                            <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
-                            <Body>
-                                <Label>    Escort</Label>
-                            </Body>
-                        </ListItem>
-                        <ListItem>
-                            <CheckBox checked={isSacler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
-                            <Body>
-                                <Label>    Scaler</Label>
-                            </Body>
-                        </ListItem>
-                    </View>
-                    <View>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.label}>Language:</Label>
-                            <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
-                        </Item>
-                        <ListItem>
-                        <CheckBox checked={isSelected} onPress={(event) => changeToSpanish()} color="#00BFFF"/>
-                            <Body>
-                                <Label>    Spanish</Label>
-                            </Body>
-                        </ListItem>
-                        <ListItem>
-                            <CheckBox checked={!isSelected} onPress={(event) => changeToEnglish()} color="#00BFFF"/>
-                            <Body>
-                                <Label>    English</Label>
-                            </Body>
-                        </ListItem>
+                    <View style={styles.outer}>
+                        <View style={styles.pane}>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Role:</Label>
+                                <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
+                            </Item>
+                            <ListItem>
+                            <CheckBox checked={isAdmin} onPress={(event) => changeRole("Admin")} color="#00BFFF"/>
+                                <Body>
+                                    <Label style={styles.language}>Admin</Label>
+                                </Body>
+                            </ListItem>
+                            <ListItem>
+                                <CheckBox checked={isEscort} onPress={(event) => changeRole("Escort")} color="#00BFFF"/>
+                                <Body>
+                                    <Label style={styles.language}>Escort</Label>
+                                </Body>
+                            </ListItem>
+                            <ListItem>
+                                <CheckBox checked={isSacler} onPress={(event) => changeRole("Scaler")} color="#00BFFF"/>
+                                <Body>
+                                    <Label style={styles.language}>Scaler</Label>
+                                </Body>
+                            </ListItem>
+                        </View>
+                        <View style={styles.pane1}>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Language:</Label>
+                                <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
+                            </Item>
+                            <ListItem>
+                                <CheckBox checked={!isSelected} onPress={(event) => changeToEnglish()} color="#00BFFF"/>
+                                <Body>
+                                    <Label style={styles.language}>English</Label>
+                                </Body>
+                            </ListItem>
+                            <ListItem>
+                            <CheckBox checked={isSelected} onPress={(event) => changeToSpanish()} color="#00BFFF"/>
+                                <Body>
+                                    <Label style={styles.language}>Spanish</Label>
+                                </Body>
+                            </ListItem>
+                        </View>
                     </View>
                     <Button style={styles.buttonCont} onPress={() => generatePassword()} >
                             <Text style={styles.button}>Generate Password</Text>
                     </Button>
                     <Item style={styles.label} disabled={true}>
-                            <Label>Generated Password</Label>
-                            <Input placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
+                            <Label style={styles.field}>Generated Password:</Label>
+                            <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
                     </Item>
                     <Button style={styles.buttonCont} onPress={() => openModal()} >
                             <Text style={styles.button}>Add User</Text>
@@ -203,12 +204,12 @@ export default function AddUser(props) {
                             <Form style={styles.form}>
                                 <View>
                                     <Label style={styles.modalLabel}>Confirm Add User</Label>
-                                    <Text style={styles.modalText}>First Name: {firstname}</Text>
-                                    <Text style={styles.modalText}>Last Name: {lastname}</Text>
-                                    <Text style={styles.modalText}>Username:  {user}</Text>
-                                    <Text style={styles.modalText}>Password:  {password}</Text>
-                                    <Text style={styles.modalText}>Language:  {language}</Text>
-                                    <Text style={styles.modalText}>Role: {role}</Text>
+                                    <Text style={styles.modalText}>Username: <Text style={styles.text}>{user}</Text></Text>
+                                    <Text style={styles.modalText}>First Name: <Text style={styles.text}>{firstname}</Text></Text>
+                                    <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
+                                    <Text style={styles.modalText}>Password: <Text style={styles.text}>{password}</Text></Text>
+                                    <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
+                                    <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
                                     <Button style={styles.buttonCont} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>Submit</Text>
                                     </Button>

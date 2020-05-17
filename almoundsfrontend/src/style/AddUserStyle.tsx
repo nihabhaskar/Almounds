@@ -15,13 +15,18 @@ export const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop: '-5%',
+  },
+  field: {
+    fontWeight: "bold",
+    fontFamily: 'Optima',
   },
   form: {
-      backgroundColor: "#fff",
-      width: "90%",
-      alignSelf: 'center',
-      position: 'absolute',
-      justifyContent: 'space-between'
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
+    justifyContent: 'space-between'
   },
   button: {
     fontSize: 0.05 * width,
@@ -38,12 +43,14 @@ export const styles = StyleSheet.create({
       flexDirection: "row",
       justifyContent: "center",
       borderRadius: .011 * height,
+      marginBottom: '1%',
+      marginTop: '1%',
   },
   modalText: {
     alignSelf: 'center',
     fontSize: 0.05 * width,
     fontFamily: "Optima",
-    fontWeight: "500",
+    fontWeight: "bold",
     bottom: "2%"
   },
   modalLabel: {
@@ -58,7 +65,27 @@ export const styles = StyleSheet.create({
     width: "50%",
   },
   label: {
-    alignSelf: 'center',
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+  },
+  language: {
+    paddingLeft: 0.04 * width,
+    fontFamily: "Optima",
+  },
+  outer: {
+    flexDirection: 'row',
+    paddingBottom: '5%',
+  },
+  pane: {
+    width: '50%',
+  },
+  pane1: {
+    width: '50%',
+  },
+  text: {
+    fontFamily: 'Optima',
+    fontWeight: 'normal',
   },
   titleLabel: {
     alignSelf: 'center',
