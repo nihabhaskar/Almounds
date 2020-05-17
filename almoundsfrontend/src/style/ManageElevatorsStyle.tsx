@@ -4,6 +4,30 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
+  button: {
+    fontSize: 0.05 * width,
+    fontFamily: "Optima",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+  },
+  buttonCont: {
+    top: "10%",
+    width: "100%",
+    height: "40%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    margin: "1%",
+  },
+  buttonRow: {
+    flexDirection: 'column',
+    width: "100%",
+    alignSelf: 'center',
+    justifyContent: "space-between",
+  },
   container: {
     flex: 1,
     backgroundColor: '#fff',
@@ -18,37 +42,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     bottom: "50%",
   },
-  button: {
-    fontSize: 0.05 * width,
-    fontFamily: "Optima",
-    fontWeight: "500",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-  },
-  buttonCont: {
-    top: "10%",
-    width: "100%",
-    height: "50%",
-    backgroundColor: "#A8A8A8",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    margin: "1%",
-  },
-  buttonRow: {
-    flexDirection: 'column',
-    width: "100%",
-    alignSelf: 'center',
-    justifyContent: "space-between",
-  },
   label: {
     alignSelf: 'center',
     width: "104%",
   },
   titleLabel: {
     alignSelf: 'center',
-    fontSize: 0.1 * width,
+    fontSize: 0.11 * width,
     fontFamily: "Optima",
     fontWeight: "500",
     textAlign: 'center',

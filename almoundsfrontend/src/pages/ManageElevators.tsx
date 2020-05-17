@@ -21,10 +21,10 @@ export default function ManageElevators(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Manage Elevators</Label>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => onAdd()} >
+                        <Button style={styles.buttonCont} onPress={() => onAdd()}>
                             <Text style={styles.button}>Add Elevator</Text>
                         </Button>
-                        <Button style={styles.buttonCont} onPress={() => onEdit()} >
+                        <Button style={styles.buttonCont} onPress={() => onEdit()}>
                             <Text style={styles.button}>Edit Elevators</Text>
                         </Button>
                     </View>

@@ -38,9 +38,16 @@ export const styles = StyleSheet.create({
     width: "100%",
     alignSelf: 'center',
   },
+  field: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
+  },
   label: {
     alignSelf: 'center',
     width: "104%",
+  },
+  text: {
+    fontFamily: 'Optima',
   },
   titleLabel: {
     alignSelf: 'center',
