@@ -10,8 +10,8 @@ export default function EditGrids(props) {
     const [grid, setGrid] = useState("");
     const createAlert = () =>
     Alert.alert(
-        "Unselected Value",
-        "You have not selected a grid",
+        "No Grid Selected",
+        "Please select a grid in order to edit one!",
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -45,7 +45,7 @@ export default function EditGrids(props) {
             <View style={styles.container}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Select a Grid</Label>
-                    <Dropdown style={styles.label} label='Grid Selection' data={gridsData} onChangeText={(value) => setGrid(value)} />
+                    <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridsData} onChangeText={(value) => setGrid(value)} />
                     <View style={styles.buttonRow}>
                         <Button style={styles.buttonCont} onPress={() => onConfirm()} >
                             <Text style={styles.button}>Confirm</Text>

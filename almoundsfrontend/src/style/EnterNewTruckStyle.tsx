@@ -8,10 +8,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
-  },
-  field: {
-    fontWeight: "bold",
+    marginTop: '15%',
   },
   form: {
     backgroundColor: "#fff",
@@ -42,6 +39,7 @@ export const styles = StyleSheet.create({
   },
   field: {
     fontWeight: "bold",
+    fontFamily: "Optima",
   },
   input: {
     alignSelf: 'center',
@@ -54,15 +52,20 @@ export const styles = StyleSheet.create({
   },
   label1: {
     marginTop: 0.03 * height,
-    alignSelf: 'center',
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
     width: "100%",
   },
   label2: {
-    alignSelf: 'center',
+    alignSelf: 'flex-end',
     width: "100%",
+    fontFamily: "Optima",
   },
   overlay: {
     marginTop:'11%',
+  },
+  text: {
+    fontFamily: "Optima",
   },
   titleLabel: {
     alignSelf: 'center',

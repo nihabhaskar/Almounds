@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
-import { View, Text, Modal, Alert } from 'react-native';
+import { View, Text, Modal, Alert, TextInput } from 'react-native';
 import { styles } from '../style/AddGridStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
@@ -9,6 +9,8 @@ export default function AddGrid(props) {
     const [location, setLocation] = useState('');
     const [rows, setRows] = useState(0);
     const [columns, setColumns] = useState(0);
+    const [tempRows, setTempRows] = useState('');
+    const [tempColumns, setTempColumns] = useState('');
     const [modal, setModal] = useState(false);
 
     const createAlert = (title:string, body:string) =>
@@ -24,16 +26,28 @@ export default function AddGrid(props) {
     const showModal = () => {
         // TODO: need to be completed for functionality
         if (location === '') {
-            createAlert("Missing Location", "You cannot add a grid without a location");
+            createAlert("Missing Location", "You can't add a grid without specifying a location!");
             return;
         }
-        if (rows === 0) {
-            createAlert("Missing number of rows", "You cannot add a grid without specifying a number of rows");
+        if (tempRows === '') {
+            createAlert("Missing Rows", "You can't add a grid without specifying a number of rows!");
             return;
         }
-        if (columns === 0) {
-            createAlert("Missing number of columns", "You cannot add a grid without specifying a number of columns");
+        if (tempColumns ==='') {
+            createAlert("Missing Columns", "You can't add a grid without specifying a number of columns!");
             return;
+        }
+        if (isNaN(parseInt(tempRows, 10))){
+            createAlert("Rows is not a number", "Your number of rows must be a number!");
+            return;
+        } else {
+            setRows(parseInt(tempRows, 10));
+        }
+        if (isNaN(parseInt(tempColumns, 10))){
+            createAlert("Columns is not a number", "Your number of columns must be a number!");
+            return;
+        } else {
+            setColumns(parseInt(tempColumns, 10));
         }
         setModal(true);
     }
@@ -60,15 +74,15 @@ export default function AddGrid(props) {
                     <Label style={styles.titleLabel}>Enter New Grid Information</Label>
                     <Item style={styles.label}>
                         <Label style={styles.field}>Location:</Label>
-                        <Input placeholder="South" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
+                        <Input style={styles.text} placeholder="South" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
                     </Item>
                     <Item style={styles.label}>
                         <Label style={styles.field}>Number of Rows:</Label>
-                        <Input placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setRows(text)} />
+                        <Input style={styles.text} placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempRows(text)} />
                     </Item>
                     <Item style={styles.label}>
                         <Label style={styles.field}>Number of Columns:</Label>
-                        <Input placeholder="10" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setColumns(text)} />
+                        <Input style={styles.text} placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempColumns(text)} />
                     </Item>
                     <View style={styles.buttonRow}>
                         <Button style={styles.buttonCont} onPress={() => showModal()} >

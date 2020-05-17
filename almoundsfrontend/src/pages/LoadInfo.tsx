@@ -46,19 +46,19 @@ export default function LoadInfo(props) {
                     <View>
                         <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>Grower:</Label>
-                            <Input placeholder={grower} disabled={true} />
+                            <Input style={styles.text} placeholder={grower} disabled={true} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>Almond Type:</Label>
-                            <Input placeholder={almondType} disabled={true} />
+                            <Input style={styles.text} placeholder={almondType} disabled={true} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>Fullness:</Label>
-                            <Input placeholder={fullness} disabled={true} />
+                            <Input style={styles.text} placeholder={fullness} disabled={true} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>Huller Ticket:</Label>
-                            <Input placeholder={hullerID} disabled={true} />
+                            <Input style={styles.text} placeholder={hullerID} disabled={true} />
                         </Item>
                         <Button style={styles.buttonCont} onPress={() => showModal()}>
                             <Text style={styles.button}>Nothing At This Spot?</Text>

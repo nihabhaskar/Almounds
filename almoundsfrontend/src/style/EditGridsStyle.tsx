@@ -41,6 +41,10 @@ export const styles = StyleSheet.create({
   label: {
     alignSelf: 'center',
     width: "104%",
+    fontFamily: "Optima",
+  },
+  overlay: {
+    marginTop:'11%',
   },
   titleLabel: {
     alignSelf: 'center',

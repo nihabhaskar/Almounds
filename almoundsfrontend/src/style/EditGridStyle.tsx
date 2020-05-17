@@ -43,8 +43,8 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   label: {
-    alignSelf: 'center',
-    width: "104%",
+    alignSelf: 'flex-end',
+    width: "100%",
   },
   text: {
     fontFamily: 'Optima',
