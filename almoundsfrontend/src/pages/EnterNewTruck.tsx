@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
 import { View, Text, Alert } from 'react-native';
 import { styles } from '../style/EnterNewTruckStyle';
@@ -8,7 +8,7 @@ import {Picker} from '@react-native-community/picker';
 import Header from '../components/Header';
 
 export default function TruckInfo(props) {
-
+    
     const [grower, setGrower] = useState('');
     const [almondType, setAlmondType] = useState('');
     const [field, setField] = useState('');
@@ -25,6 +25,16 @@ export default function TruckInfo(props) {
       ],
       { cancelable: false }
     );
+
+    useEffect(() => {
+        console.log("I'm using again");
+        setGrower('');
+        setAlmondType('');
+        setField('');
+        setLicense('');
+        setWeight(0);
+        setTextWeight('');
+    }, []);
 
     /* TODO: calculate array values using queries to 
      * complete functionality */
@@ -74,7 +84,7 @@ export default function TruckInfo(props) {
                 setWeight(parseInt(textWeight, 10));
             }
         }
-       props.navigation.navigate('Home');
+        props.navigation.navigate('Home Navigation');
     }
 
     return (
