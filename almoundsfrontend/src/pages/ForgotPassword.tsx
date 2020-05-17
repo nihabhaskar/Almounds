@@ -11,7 +11,6 @@ export default function ForgotPassword(props) {
         props.navigation.navigate('Login');
     }
 
-
     const createErrorAlert = () =>
         Alert.alert(
         "Incorrect Information",
@@ -58,10 +57,10 @@ export default function ForgotPassword(props) {
                 <Text style={styles.label}>Forgot Your Password?</Text>
                 <View style={styles.fieldbox}>  
                         <Form style={styles.formView}>
-                            <Card rounded style={styles.form}>
+                            <Card style={styles.form}>
                                 <Item floatingLabel style={styles.label}>
                                     <Label style={styles.label2}>Username</Label>
-                                    <Input style={styles.input} returnKeyType="done" onChangeText={(text) => setUsername(text)} autoCapitalize="none" onSubmitEditing={(event) => onSubmit()} autoCorrect={false} value={username}/>
+                                    <Input style={styles.input} returnKeyType="done" onChangeText={(text) => setUsername(text)} autoCapitalize="none" onSubmitEditing={() => onSubmit()} autoCorrect={false} value={username}/>
                                 </Item>
                             </Card>
                             <View style={styles.buttonView} >

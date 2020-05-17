@@ -5,9 +5,10 @@ let height = Dimensions.get('window').height
 export const styles = StyleSheet.create({
     
     lock: {
-         width: '20%',
-        height: '10%',
+        width: '20%',
+        height: '12%',
         alignSelf: 'center',
+        marginBottom:'6%',
     },
     backgroundImage:{
         flex: 1,
