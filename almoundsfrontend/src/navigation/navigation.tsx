@@ -103,7 +103,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
         <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
+        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
         <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings}/>

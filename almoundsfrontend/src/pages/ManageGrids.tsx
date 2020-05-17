@@ -1,29 +1,34 @@
 import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
-import { Button } from 'native-base';
+import { Form, Label, Button } from 'native-base';
+import { View, Text } from 'react-native';
 import Header from '../components/Header';
+import { styles } from '../style/ManageGridsStyle';
 
 export default function ManageGrids(props) {
-    return(
-        <View style={{flex: 1}}>
-            <Header {...props} name="Manage Grids!" type="md-menu"/>
-            <View style={styles.container}>
-                <Text>This is the Manage Grids Page</Text>
-                <Button onPress={() => {props.navigation.navigate('Add Grid')}} >
-                    <Text>Add Grid</Text>
-                </Button>
-                <Button onPress={() => {props.navigation.navigate('Edit Grids')}} >
-                    <Text>Edit Grids</Text>
-                </Button>
-            </View> 
-        </View>
-    )
-}
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
+    const onEdit = () => {
+        props.navigation.navigate('Edit Grids');
     }
-});
+
+    const onAdd = () => {
+        props.navigation.navigate('Add Grid');
+    }
+
+    return (
+        <View style={{flex: 1}}>
+            <Header {...props} name="Manage Grids" type="md-menu"/>
+            <View style={styles.container}>
+                <Form style={styles.form}>
+                    <Label style={styles.titleLabel}>Manage Grids</Label>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={() => onAdd()}>
+                            <Text style={styles.button}>Add Grid</Text>
+                        </Button>
+                        <Button style={styles.buttonCont} onPress={() => onEdit()}>
+                            <Text style={styles.button}>Edit Grids</Text>
+                        </Button>
+                    </View>
+                </Form>
+            </View>
+        </View>
+    );
+}

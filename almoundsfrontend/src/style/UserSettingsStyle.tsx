@@ -10,6 +10,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  language: {
+    paddingLeft: 0.04 * width,
+    fontFamily: "Optima",
+  },
+  field: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
+  },
   form: {
       backgroundColor: "#fff",
       width: "90%",
@@ -26,7 +34,7 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: "10%",
+      marginTop: 20,
       width: "100%",
       backgroundColor: "#A8A8A8",
       flexDirection: "row",
@@ -40,10 +48,14 @@ export const styles = StyleSheet.create({
   label: {
     alignSelf: 'center',
   },
+  text: {
+    fontFamily: "Optima",
+  },
   titleLabel: {
     alignSelf: 'center',
     fontSize: 0.13 * width,
     fontFamily: "Optima",
     fontWeight: "500",
+    bottom: "5%",
   }
 });
