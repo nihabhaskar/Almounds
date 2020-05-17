@@ -1,10 +1,10 @@
 {
   "devToolsPort": 19002,
   "expoServerPort": 19000,
-  "packagerPort": 19001,
-  "packagerPid": 22884,
-  "expoServerNgrokUrl": "https://ev-p6b.anonymous.almoundsfrontend.exp.direct",
-  "packagerNgrokUrl": "https://packager.ev-p6b.anonymous.almoundsfrontend.exp.direct",
-  "ngrokPid": 22898,
+  "packagerPort": 19003,
+  "packagerPid": 46949,
+  "expoServerNgrokUrl": "https://cc-v9y.anonymous.almoundsfrontend.exp.direct",
+  "packagerNgrokUrl": "https://packager.cc-v9y.anonymous.almoundsfrontend.exp.direct",
+  "ngrokPid": 46962,
   "webpackServerPort": null
 }
