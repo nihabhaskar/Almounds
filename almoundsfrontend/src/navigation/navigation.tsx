@@ -88,7 +88,7 @@ const ManageUsersNavScreen = () => (
 const AuthStack = createStackNavigator();
 const AuthStackScreen = () => (
     <AuthStack.Navigator initialRouteName="Login" headerMode="none">
-        <AuthStack.Screen name="Login" component={Login} options={{headerShown:false}}/>
+        <AuthStack.Screen name="Login" component={Login} />
         <AuthStack.Screen name="ForgotPassword" component={ForgotPassword}/>
     </AuthStack.Navigator>
 );

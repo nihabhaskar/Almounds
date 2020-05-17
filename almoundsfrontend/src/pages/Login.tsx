@@ -5,7 +5,6 @@ import {styles} from '../style/LoginStyle';
 import {AuthContext} from '../navigation/context';
 import api from '../conf';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import DropdownAlert from 'react-native-dropdownalert';
 
 export default function Login(props) {
     // user, password, and hidden text tokens
@@ -28,6 +27,10 @@ export default function Login(props) {
       ],
       { cancelable: false }
     );
+
+    const forgotPassword = () => {
+        props.navigation.navigate('ForgotPassword');
+    }
 
     function onSubmit () {
         let apiBaseUrl: string = '/api/users/login';
@@ -82,6 +85,9 @@ export default function Login(props) {
                         <View style={styles.buttonView}>
                             <Button style={styles.buttonCont} onPress={() => onSubmit()} >
                                 <Text style={styles.button}>Sign In</Text>
+                            </Button>
+                            <Button style={styles.passButton} onPress={() => forgotPassword()} >
+                                <Text style={styles.button}>Forgot Password</Text>
                             </Button>
                         </View>
                     </Form>
