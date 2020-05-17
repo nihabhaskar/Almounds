@@ -2,9 +2,9 @@
   "devToolsPort": 19002,
   "expoServerPort": 19000,
   "packagerPort": 19001,
-  "packagerPid": 22884,
-  "expoServerNgrokUrl": "https://ev-p6b.anonymous.almoundsfrontend.exp.direct",
-  "packagerNgrokUrl": "https://packager.ev-p6b.anonymous.almoundsfrontend.exp.direct",
-  "ngrokPid": 22898,
+  "packagerPid": 39,
+  "expoServerNgrokUrl": "https://me-st7.anonymous.app.exp.direct",
+  "packagerNgrokUrl": "https://packager.me-st7.anonymous.app.exp.direct",
+  "ngrokPid": 66,
   "webpackServerPort": null
 }

@@ -1,10 +1,12 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
+let width = Dimensions.get('window').width
+let height = Dimensions.get('window').height
 
 export const styles = StyleSheet.create({
     
     lock: {
-        width: 100,
-        height: 100,
+         width: '20%',
+        height: '10%',
         alignSelf: 'center',
     },
     backgroundImage:{
@@ -21,7 +23,7 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
       },
-      fieldbox: {
+    fieldbox: {
         flex: 1, 
         alignItems: 'center', 
         maxHeight: "25%", 
@@ -37,29 +39,36 @@ export const styles = StyleSheet.create({
         height: "100%",
         alignSelf: 'center',
         position: 'relative',
-        borderRadius: 5,
     },
     label: {
         textShadowColor: 'white',
         textShadowOffset: {width: -1, height: 1},
         textShadowRadius: 4,
-        fontSize: 30,
-        fontFamily: "AmericanTypewriter",
+        fontSize: 0.07 * width,
+        fontFamily: "Optima",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
         color: "#000",
     },
-    button: {
-        fontSize: 17,
-        fontFamily: "AmericanTypewriter",
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Optima",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
     },
-    buttonCont: {
-        top: 25,
+    button: {
+        top: 0.05 * height,
+        width: "50%",
+        backgroundColor: "#00BFFF",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius : 10,
+    },
+    cancelbutton: {
+        top: 0.06 * height,
         width: "50%",
         backgroundColor: "#00BFFF",
         flexDirection: "row",
@@ -67,10 +76,21 @@ export const styles = StyleSheet.create({
         borderRadius : 10,
     },
     label2: {
-        fontSize: 20,
-        fontFamily: "AmericanTypewriter",
-        paddingLeft: 5,
+        fontSize: 0.05 * width,
+        fontFamily: "Optima-Bold",
         top: "20%",
+    },
+    input: {
+        fontFamily: "Optima",
+    },
+    buttonView: {
+        alignItems: 'center', 
+        position: 'relative', 
+        width: "100%",
+    },
+    formView: {
+        position: 'absolute',
+        width: "95%",
     },
 
   });

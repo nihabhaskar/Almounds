@@ -29,6 +29,10 @@ export default function Login(props) {
       { cancelable: false }
     );
 
+    const forgotPassword = () => {
+        props.navigation.navigate('ForgotPassword');
+    }
+
     function onSubmit () {
         let apiBaseUrl: string = '/api/users/login';
 
@@ -82,6 +86,9 @@ export default function Login(props) {
                         <View style={styles.buttonView}>
                             <Button style={styles.buttonCont} onPress={() => onSubmit()} >
                                 <Text style={styles.button}>Sign In</Text>
+                            </Button>
+                            <Button style={styles.passButton} onPress={() => forgotPassword()} >
+                                <Text style={styles.button}>Forgot Password</Text>
                             </Button>
                         </View>
                     </Form>
