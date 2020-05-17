@@ -8,3 +8,6 @@ almoundsfrontend/.expo/*
 almoundsfrontend/package-lock.json
 almoundsfrontend/.idea/*
 almoundsfrontend/web-build/
+.DS_Store
+almoundsfrontend/.DS_Store/
+almoundsfrontend/yarn.lock/

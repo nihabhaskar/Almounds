@@ -9,12 +9,14 @@
   "dependencies": {
     "@expo/vector-icons": "^10.2.0",
     "@react-native-community/masked-view": "^0.1.6",
+    "@react-native-community/picker": "^1.5.0",
     "@react-navigation/drawer": "^5.7.1",
     "@react-navigation/native": "^5.2.6",
     "@react-navigation/stack": "^5.3.1",
-    "ajv": "5.0.0",
+    "ajv": "6.9.1",
     "axios": "^0.19.2",
-    "expo": "~37.0.3",
+    "eslint": "3.14.1",
+    "expo": "37.0.3",
     "expo-cli": "^3.20.3",
     "native-base": "2.13.8",
     "react": "~16.9.0",
@@ -34,6 +36,7 @@
     "react-native-svg": "^11.0.1",
     "react-native-swiper": "^1.6.0-rc.3",
     "react-native-vector-icons": "^6.6.0",
+    "react-navigation": "4.1.1",
     "react-navigation-drawer": "^2.4.13"
   },
   "devDependencies": {

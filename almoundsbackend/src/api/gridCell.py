@@ -129,7 +129,27 @@ def get_empty_grid_cells():
         
     return jsonify({'reason': 'Empty grid cells exist in the database', 
                 'grid_cells': 
-                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200    
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200  
+
+@grid_cell_bp.route("/findallcellsofgrid", methods=['GET'])
+def get_all_cells_in_grid():
+    '''
+    Returns all grid cells in the database in json format that belong to a grid.\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if there are no grid cells belonging to that grid\n
+    200 if cells of the specified grid are in the database and 
+    the grid cells in json format\n
+    '''
+    grid_cells = Grid_Cell.get_all_cells_in_grid(request.json['grid'])
+    if grid_cells is None:
+        return jsonify({'reason': 
+                    'Grid cells in the grid do not exist in the database'}), 400
+        
+    return jsonify({'reason': 'Grid cells of that grid exist in the database', 
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200                      
 
 @grid_cell_bp.route("/findnonfullwithsameload", methods=['GET'])
 def get_non_full_same_load():

@@ -1,11 +1,10 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
 import { View, Image, ImageBackground, Text, Alert } from 'react-native';
-import {styles} from '../style/LoginStyle';
-import {AuthContext} from '../navigation/context';
+import { styles } from '../style/LoginStyle';
+import { AuthContext } from '../navigation/context';
 import api from '../conf';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import DropdownAlert from 'react-native-dropdownalert';
 
 export default function Login(props) {
     // user, password, and hidden text tokens
@@ -29,6 +28,10 @@ export default function Login(props) {
       { cancelable: false }
     );
 
+    const forgotPassword = () => {
+        props.navigation.navigate('ForgotPassword');
+    }
+
     function onSubmit () {
         let apiBaseUrl: string = '/api/users/login';
 
@@ -40,9 +43,9 @@ export default function Login(props) {
         api.post(apiBaseUrl, payload)
             .then( function(response) {
                 setCurrUser(response.data.user)
-                if (response.data.user.role == "admin") {
+                if (response.data.user.role === "admin") {
                     admin();
-                } else if (response.data.user.role == "escort") {
+                } else if (response.data.user.role === "escort") {
                     escort();
                 } else {
                     scaler();
@@ -58,7 +61,7 @@ export default function Login(props) {
 
     return (
         <KeyboardAwareScrollView
-            style={{ backgroundColor: '#874c16' }}
+            style={{ backgroundColor: '#b18d68' }}
             resetScrollToCoords={{ x: 0, y: 0 }}
             contentContainerStyle={styles.container}
             scrollEnabled={false}>
@@ -82,6 +85,9 @@ export default function Login(props) {
                         <View style={styles.buttonView}>
                             <Button style={styles.buttonCont} onPress={() => onSubmit()} >
                                 <Text style={styles.button}>Sign In</Text>
+                            </Button>
+                            <Button style={styles.passButton} onPress={() => forgotPassword()} >
+                                <Text style={styles.button}>Forgot Password</Text>
                             </Button>
                         </View>
                     </Form>

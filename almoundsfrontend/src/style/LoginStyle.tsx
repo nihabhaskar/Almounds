@@ -65,10 +65,19 @@ export const styles = StyleSheet.create({
         borderRadius: .011 * height,
         left: .025 * width
     },
+    passButton: {
+        top: .04 * height,
+        width: "90%",
+        backgroundColor: "#00BFFF",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        left: .025 * width
+    },
     userpassword: {
         flex: 1, 
         alignItems: 'center', 
-        maxHeight: "30%", 
+        maxHeight: "35%", 
         height: "20%", 
         position: 'relative', 
         width: "90%", 

@@ -51,7 +51,6 @@ def login():
     '''
     password = request.json['password'] if 'password' in request.json else None
     username = request.json['username'] if 'username' in request.json else None
-    print(username, password)
     user = User.find_user_by_username(username)
     if user is None:
         return({'reason': 'User information is incorrect'}), 400
@@ -206,8 +205,8 @@ def forgot_password():
     user = User.find_user_by_username(request.json['username'])
     if user is not None:
         email_admin(user)
-        return jsonify({'reason': 'Password was sent to admin'})
-    return jsonify({'reason': 'User does not exist'})
+        return jsonify({'reason': 'Password was sent to admin'}), 200
+    return jsonify({'reason': 'User does not exist'}), 400
 
 
 @user_bp.route("/updatelanguage", methods=["PUT"])
