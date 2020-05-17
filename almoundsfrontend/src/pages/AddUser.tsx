@@ -90,8 +90,7 @@ export default function AddUser(props) {
     }
 
 
-    function onSubmit (event) {
-        event.preventDefault();
+    function onSubmit () {
         setModal(false);
         let apiBaseUrl: string = '/api/users/createuser';
 
@@ -187,14 +186,14 @@ export default function AddUser(props) {
                             </Body>
                         </ListItem>
                     </View>
-                    <Button style={styles.buttonCont} onPress={(event) => generatePassword()} >
+                    <Button style={styles.buttonCont} onPress={() => generatePassword()} >
                             <Text style={styles.button}>Generate Password</Text>
                     </Button>
                     <Item style={styles.label} disabled={true}>
                             <Label>Generated Password</Label>
                             <Input placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
                     </Item>
-                    <Button style={styles.buttonCont} onPress={(event) => openModal()} >
+                    <Button style={styles.buttonCont} onPress={() => openModal()} >
                             <Text style={styles.button}>Add User</Text>
                     </Button>  
                 </Form>
@@ -210,12 +209,12 @@ export default function AddUser(props) {
                                     <Text style={styles.modalText}>Password:  {password}</Text>
                                     <Text style={styles.modalText}>Language:  {language}</Text>
                                     <Text style={styles.modalText}>Role: {role}</Text>
-                                    <Button style={styles.buttonCont} onPress={(event) => onSubmit(event)} >
+                                    <Button style={styles.buttonCont} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>Submit</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={(event) => closeModal()} >
+                                <Button style={styles.buttonCont} onPress={() => closeModal()} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>

@@ -5,7 +5,6 @@ import { styles } from '../style/LoginStyle';
 import { AuthContext } from '../navigation/context';
 import api from '../conf';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import DropdownAlert from 'react-native-dropdownalert';
 
 export default function Login(props) {
     // user, password, and hidden text tokens
