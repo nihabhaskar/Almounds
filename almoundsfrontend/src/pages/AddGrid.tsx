@@ -25,16 +25,8 @@ export default function AddGrid(props) {
 
     const showModal = () => {
         // TODO: need to be completed for functionality
-        if (location === '') {
-            createAlert("Missing Location", "You can't add a grid without specifying a location!");
-            return;
-        }
-        if (tempRows === '') {
-            createAlert("Missing Rows", "You can't add a grid without specifying a number of rows!");
-            return;
-        }
-        if (tempColumns ==='') {
-            createAlert("Missing Columns", "You can't add a grid without specifying a number of columns!");
+        if (location === '' || tempRows === '' || tempColumns === '') {
+            createAlert("Incomplete fields", "Make sure to enter values for all fields that are required for a grid");
             return;
         }
         if (isNaN(parseInt(tempRows, 10))){

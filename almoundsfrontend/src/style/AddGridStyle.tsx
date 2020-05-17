@@ -63,8 +63,9 @@ export const styles = StyleSheet.create({
     bottom: "30%",
   },
   label: {
-    alignSelf: 'center',
-    width: "104%",
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
   },
   label1: {
     alignSelf: 'center',

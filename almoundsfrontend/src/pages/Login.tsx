@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
 import { View, Image, ImageBackground, Text, Alert } from 'react-native';
-import {styles} from '../style/LoginStyle';
-import {AuthContext} from '../navigation/context';
+import { styles } from '../style/LoginStyle';
+import { AuthContext } from '../navigation/context';
 import api from '../conf';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
@@ -43,9 +43,9 @@ export default function Login(props) {
         api.post(apiBaseUrl, payload)
             .then( function(response) {
                 setCurrUser(response.data.user)
-                if (response.data.user.role == "admin") {
+                if (response.data.user.role === "admin") {
                     admin();
-                } else if (response.data.user.role == "escort") {
+                } else if (response.data.user.role === "escort") {
                     escort();
                 } else {
                     scaler();
