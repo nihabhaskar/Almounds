@@ -62,7 +62,7 @@ export default function Login(props) {
 
     return (
         <KeyboardAwareScrollView
-            style={{ backgroundColor: '#874c16' }}
+            style={{ backgroundColor: '#b18d68' }}
             resetScrollToCoords={{ x: 0, y: 0 }}
             contentContainerStyle={styles.container}
             scrollEnabled={false}>
