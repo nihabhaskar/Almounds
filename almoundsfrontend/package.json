@@ -37,13 +37,8 @@
     "react-native-svg": "^11.0.1",
     "react-native-swiper": "^1.6.0-rc.3",
     "react-native-vector-icons": "^6.6.0",
-<<<<<<< HEAD
     "react-navigation-drawer": "^2.4.13",
     "react-native-table-component": "^1.2.1"
-=======
-    "react-navigation": "4.1.1",
-    "react-navigation-drawer": "^2.4.13"
->>>>>>> 53a1e2005c99005a81f3cad41052d7f1dd1ee3f0
   },
   "devDependencies": {
     "@babel/core": "^7.9.6",

@@ -2,13 +2,15 @@ import React from 'react';
 import {StyleSheet, View, Text, Alert, TouchableOpacity, ScrollView, FlatList } from 'react-native';
 import { Button, Form, Label, List, Item } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
-import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
+//import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
 import Header from '../components/Header';
 import { styles } from '../style/CurrentLoadsStyle'
 import { useState } from 'react';
 
 export default function CurrentLoads(props) { 
 
+
+    // Needs to be changed so that a row can be dynamically added everytime there is a new load
     // TODO: calculate using React.useEffect() for full functionality
     const [search, setSearch] = useState("");
     const [allLoads, setAllLoads] = useState([
@@ -23,7 +25,7 @@ export default function CurrentLoads(props) {
           time: '1026',
           almond: 'Marcona',
           field: 'South',
-          grower: 'Tifanny',
+          grower: 'Savannah',
           huller: '34567',
         },
         {
@@ -46,7 +48,7 @@ export default function CurrentLoads(props) {
           time: '1026',
           almond: 'Marcona',
           field: 'South',
-          grower: 'Tifanny',
+          grower: 'Savannah',
           huller: '34567',
         },
         {
@@ -60,7 +62,7 @@ export default function CurrentLoads(props) {
 
     // TODO: need to be completed for functionality
     const onSelect = (value) => {
-        props.navigation.navigate('Edit Load');
+        props.navigation.navigate('Enter Final Weight');
     };
 
     const FlatListItemSeparator = () => {
@@ -71,11 +73,12 @@ export default function CurrentLoads(props) {
             );
     }
 
+    // Search by the huller id
     const updateSearch = (text) => {
         setSearch(text);
         // TODO: change for complete functionality
         setPartialLoads(allLoads.filter(function(load){
-            const itemData = load.time.toString().toUpperCase();
+            const itemData = load.huller.toString().toUpperCase();
             const textData = text.trim().toUpperCase();
             return itemData.startsWith(textData);
         }))
