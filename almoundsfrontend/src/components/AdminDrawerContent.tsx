@@ -58,7 +58,7 @@ export default function AdminDrawerContent(props) {
                                 size={size} />
                         )}
                         label="Manual Override" 
-                        onPress={() => {props.navigation.navigate('Manual Override')}}/>
+                        onPress={() => {props.navigation.navigate('Manual Override Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 

@@ -31,6 +31,7 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import ChangeLocation from '../pages/ChangeLocation';
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -49,6 +50,15 @@ const EditLoadsNavScreen = () => (
         <EditLoadsNav.Screen name="Edit Prior Loads" component={EditPriorLoads}/>
         <EditLoadsNav.Screen name="Edit Load" component={EditLoad}/>
     </EditLoadsNav.Navigator>
+);
+
+// Manual Override Stack
+const ManualOverrideNav = createStackNavigator();
+const ManualOverrideNavScreen = () => (
+    <ManualOverrideNav.Navigator initialRouteName="Manual Override" headerMode="none">
+        <ManualOverrideNav.Screen name="Manual Override" component={ManualOverride}/>
+        <ManualOverrideNav.Screen name="Change Location" component={ChangeLocation}/>
+    </ManualOverrideNav.Navigator>
 );
 
 // Manage Elevators Stack
@@ -101,7 +111,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen}/>
         <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen}/>
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
-        <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
+        <AdminDrawer.Screen name="Manual Override Navigation" component={ManualOverrideNavScreen}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
