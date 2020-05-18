@@ -109,7 +109,7 @@ export default function CurrentLoads(props) {
                     <ListItem 
                         chevron={{color: 'black'}}
                         title={`Huller ID: ${item.huller}`} 
-                        subtitle={`Stockpile: ${item.stockpile}\nGrower: ${item.grower}\nField: ${item.field}\nAlmond: ${item.almond}`} 
+                        subtitle={`Stockpile: ${item.stockpile}\nGrower: ${item.grower}\nGrid: ${item.field}\nAlmond: ${item.almond}`} 
                         onPress={() => onSelect(item)} 
                     />)}
                 keyExtractor={item => item.huller}
