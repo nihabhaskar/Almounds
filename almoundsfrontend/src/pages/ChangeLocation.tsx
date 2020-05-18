@@ -27,7 +27,7 @@ export default function EnterFinalWeight(props) {
                     <Label style={styles.titleLabel}>Current Stockpile: 123 For Load with ID: {hullerid} </Label>
                     <Item style={styles.label}>
                         <Label style={styles.field}>New Stockpile:</Label>
-                        <Input placeholder={`${stocky} 'ex: 123'`} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFinalWeight(text)} />
+                        <Input style={styles.text} placeholder={`${stocky} 234`} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFinalWeight(text)} />
                     </Item>
                     <Button style={styles.buttonCont} onPress={() => onUpdate()} >
                         <Text style={styles.button}>Update Location</Text>
