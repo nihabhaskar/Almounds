@@ -9,12 +9,15 @@ import { useState } from 'react';
 
 export default function CurrentLoads(props) { 
 
+    //const [hull, setHuller] = useState("");
+
 
     // Needs to be changed so that a row can be dynamically added everytime there is a new load
     // TODO: calculate using React.useEffect() for full functionality
     const [search, setSearch] = useState("");
     const [allLoads, setAllLoads] = useState([
         {
+          stockpile: '123',
           time: '555',
           almond: 'Verdona',
           field: 'North',
@@ -22,6 +25,7 @@ export default function CurrentLoads(props) {
           huller: '234567',
         },
         {
+          stockpile: '58',
           time: '1026',
           almond: 'Marcona',
           field: 'South',
@@ -29,6 +33,7 @@ export default function CurrentLoads(props) {
           huller: '34567',
         },
         {
+            stockpile: '142',
             time: '1247',
             almond: 'Verdona',
             field: 'Haupt',
@@ -38,6 +43,7 @@ export default function CurrentLoads(props) {
       ]);
     const [partialLoads, setPartialLoads] = useState([
         {
+          stockpile: '123',
           time: '555',
           almond: 'Verdona',
           field: 'North',
@@ -45,6 +51,7 @@ export default function CurrentLoads(props) {
           huller: '234567',
         },
         {
+          stockpile: '58',
           time: '1026',
           almond: 'Marcona',
           field: 'South',
@@ -52,6 +59,7 @@ export default function CurrentLoads(props) {
           huller: '34567',
         },
         {
+            stockpile: '142',
             time: '1247',
             almond: 'Verdona',
             field: 'Haupt',
@@ -62,7 +70,13 @@ export default function CurrentLoads(props) {
 
     // TODO: need to be completed for functionality
     const onSelect = (value) => {
-        props.navigation.navigate('Enter Final Weight');
+        //setHuller(value.huller);
+        //console.log("value:")
+        //console.log(value.huller)
+        //console.log("hull:")
+       // console.log(hull)
+        props.navigation.navigate('Enter Final Weight', {hullerid: value.huller});
+
     };
 
     const FlatListItemSeparator = () => {
@@ -90,12 +104,12 @@ export default function CurrentLoads(props) {
             <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
             <List>
             <FlatList
-                data={partialLoads.sort((a,b) => a.time.toString().localeCompare(b.time.toString()))}
+                data={partialLoads.sort((a,b) => a.time.toString().localeCompare(b.huller.toString()))}
                 renderItem={({ item }) => ( 
                     <ListItem 
                         chevron={{color: 'black'}}
                         title={`Huller ID: ${item.huller}`} 
-                        subtitle={`Grower: ${item.grower}\nField: ${item.field}\nAlmond: ${item.almond}`} 
+                        subtitle={`Stockpile: ${item.stockpile}\nGrower: ${item.grower}\nField: ${item.field}\nAlmond: ${item.almond}`} 
                         onPress={() => onSelect(item)} 
                     />)}
                 keyExtractor={item => item.huller}

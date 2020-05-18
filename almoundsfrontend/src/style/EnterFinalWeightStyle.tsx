@@ -7,26 +7,19 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    //alignItems: 'center',
+    alignItems: 'center',
     justifyContent: 'center',
-    //padding: 5, 
-    //paddingTop: 70
   },
-
-  head: { height: 40, backgroundColor: '#fff' },
-
-
-  text: { margin: 6,
-          fontFamily: "Optima",
-          fontWeight: "500",
-          alignSelf: 'center'
+  field: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
   },
   form: {
-      backgroundColor: "#fff",
-      width: "90%",
-      alignSelf: 'center',
-      //top:"20%",
-      position: 'absolute',
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
+    justifyContent: 'space-between'
   },
   button: {
     fontSize: 0.05 * width,
@@ -37,27 +30,22 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-      top: "70%",
-      width: "100%",
-      backgroundColor: "#A8A8A8",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-  },
-  buttonRow: {
-    flexDirection: 'row',
+    marginTop: 20,
     width: "100%",
-    alignSelf: 'center',
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
   },
   label: {
     alignSelf: 'center',
-    width: "104%",
   },
   titleLabel: {
     alignSelf: 'center',
-    bottom:"30%",
-    fontSize: 0.13 * width,
+    fontSize: 0.10 * width,
     fontFamily: "Optima",
     fontWeight: "500",
+    bottom: "5%",
+    textAlign: 'center',
   }
 });
