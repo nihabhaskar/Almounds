@@ -46,6 +46,7 @@ export const styles = StyleSheet.create({
   },
   field: {
     fontWeight: "bold",
+    fontFamily: "Optima",
   },
   form: {
       backgroundColor: "#fff",
@@ -64,6 +65,9 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 0.06 * width,
     fontFamily: "Optima",
+  },
+  text: {
+    fontFamily: 'Optima',
   },
   titleLabel: {
     alignSelf: 'center',

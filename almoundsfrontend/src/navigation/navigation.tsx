@@ -98,7 +98,7 @@ const ManageUsersNavScreen = () => (
 const AuthStack = createStackNavigator();
 const AuthStackScreen = () => (
     <AuthStack.Navigator initialRouteName="Login" headerMode="none">
-        <AuthStack.Screen name="Login" component={Login} options={{headerShown:false}}/>
+        <AuthStack.Screen name="Login" component={Login} />
         <AuthStack.Screen name="ForgotPassword" component={ForgotPassword}/>
     </AuthStack.Navigator>
 );
@@ -113,7 +113,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
         <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
+        <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
         <AdminDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
