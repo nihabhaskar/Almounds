@@ -39,7 +39,6 @@ export default function Home(props) {
     const chooseGrid = (text) => {
         setGridSelected(true);
         setGrid(text);
-        console.log(menuRef.selectedItem());
     }
     const onSelect = () => {
         props.navigation.navigate('Load Info')
