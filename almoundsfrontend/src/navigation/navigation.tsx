@@ -97,7 +97,7 @@ const AuthStackScreen = () => (
 const AdminDrawer = createDrawerNavigator();
 const AdminDrawerScreen = () => (
     <AdminDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <AdminDrawerContent{...props}/>}>
-        <AdminDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
+        <AdminDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen}/>
         <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen}/>
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
@@ -114,8 +114,8 @@ const AdminDrawerScreen = () => (
 const ScalerDrawer = createDrawerNavigator();
 const ScalerDrawerScreen = () => (
     <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
-        <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
-        <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
+        <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
         <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
         <ScalerDrawer.Screen name="User Settings" component={UserSettings}/>
@@ -127,7 +127,7 @@ const EscortDrawer = createDrawerNavigator();
 const EscortDrawerScreen = () => (
     <EscortDrawer.Navigator initialRouteName="Home Navigation" 
         drawerContent={props => <EscortDrawerContent{...props} />}>
-        <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
+        <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
         <EscortDrawer.Screen name="User Settings" component={UserSettings}/>
     </EscortDrawer.Navigator>
