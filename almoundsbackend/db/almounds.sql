@@ -29,11 +29,12 @@ CREATE TABLE "GRID_CELL" (
 	"grid" integer NOT NULL,
 	"row" integer NOT NULL,
 	"col" integer NOT NULL,
-	"block" integer NOT NULL,
+	"block" VARCHAR(255) NOT NULL,
 	"fullness" integer NOT NULL,
 	"curr_grower" VARCHAR(255) NOT NULL,
 	"curr_almond" VARCHAR(255) NOT NULL,
 	"curr_field" VARCHAR(255) NOT NULL,
+	"in_shell" BOOLEAN NOT NULL,
 	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "GRID_CELL_pk" PRIMARY KEY ("id")
 ) WITH (
@@ -83,7 +84,7 @@ ALTER TABLE "LOAD_INFO" ADD CONSTRAINT "LOAD_INFO_fk1" FOREIGN KEY ("cell") REFE
 
 
 INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'north', 10, 10, FALSE);
-INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, is_deleted) values (1, 2, 3, 4,0, 'eric', 'almond', 'field', FALSE);
+INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, in_shell, is_deleted) values (1, 2, 3, '4',0, 'eric', 'almond', 'field',TRUE, FALSE);
 INSERT INTO "ELEVATOR" (grid_cell, is_available) values (1, TRUE);
 
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sbalasa', 'password', 'Sravya', 'Balasa', 'admin', 'spanish', FALSE);
