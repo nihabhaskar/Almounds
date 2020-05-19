@@ -9,7 +9,7 @@ CORS(load_bp, supports_credentials=True)
 
 # TEST
 # 1. test valid input                         - pass
-# 2. invalid input (json was missing a field) - pass gave 500
+# 2. invalid input (return 500)               - pass
 @load_bp.route("/createload", methods=['POST'])
 def create_load():
     '''
@@ -27,11 +27,12 @@ def create_load():
     field = request.json['field']
     huller_ticket = request.json['huller_ticket']
     initial_weight = request.json['initial_weight']
+    inshell = request.json['inshell']
     # find cell method from algo
     # need grid cell model
 
     Load_Info.create_load(license_plate, almond_type, grower, field,
-                          huller_ticket, initial_weight)
+                          huller_ticket, initial_weight, inshell)
     return jsonify({'reason': 'Load created'}), 200
 
 # TEST
@@ -58,6 +59,7 @@ def update_load():
     initial_weight = request.json['initial_weight']
     final_weight = request.json['final_weight']
     is_dropped_off = request.json['is_dropped_off']
+    inshell = request.json['inshell']
 
     user = User.find_user_by_id(request.json['user_id'])
     load = Load_Info.find_load_by_id(request.json['load_id'])
@@ -71,12 +73,12 @@ def update_load():
         return jsonify({'reason': 'Cell does not exist'}), 400
     load.update_load(license_plate, almond_type, grower, field,
                      huller_ticket, initial_weight, final_weight, user,
-                     is_dropped_off, cell)
+                     is_dropped_off, cell, inshell)
     return jsonify({'reason': 'Load successfully updated',
                     'load': load.to_json()}), 200
 
 # TEST
-# 1. Enter in valid initial weight - pass
+# 1. Enter in valid final weight - pass
 # 2. Enter in invalid load id      - return 400 pass
 @load_bp.route("/enterfinweight", methods=["PUT"])
 def enter_final_weight():
@@ -197,7 +199,7 @@ def get_active_loads():
            {'reason': 'Active loads do not exist in the database'}), 400
 
 # TEST
-# # 1. Enter a valid user and load            - pass
+# 1. Enter a valid user and load            - pass
 # 2. Enter an invalid user, should return 400 - pass
 # 3. Enter an invalid load                    - pass
 @load_bp.route("/assignto", methods=["PUT"])
