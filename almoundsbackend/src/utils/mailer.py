@@ -25,7 +25,7 @@ def email_admin(user: User) -> None:
     message.append("The following user has forgot their password, here are their login credentials:\n")
     message.append("Username: %s\n" % (user.username))
     message.append("Password: %s\n" % (user.password))
-    message.append("Cheers, The Almounds Team")
+    message.append("Best, The Almounds Team")
     to_send = ''.join(message)
 
     admins = Admin.get_all_admins()
