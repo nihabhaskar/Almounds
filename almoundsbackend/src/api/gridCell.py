@@ -83,11 +83,11 @@ def get_same_load_info():
     curr_almond = request.args.get('curr_almond')
     curr_field = request.args.get('curr_field')
     curr_handler = request.args.get('curr_handler')
-    in_shell = request.args.get('in_shell')
+    inshell = request.args.get('inshell')
     grid_cells = Grid_Cell.find_same_load_info(curr_grower, 
                                                 curr_almond, 
                                                 curr_field,
-                                                curr_handler, in_shell)
+                                                curr_handler, inshell)
     if grid_cells is None:
         return jsonify({'reason':  
                 'Matching grid cell do not exist in the database'}), 400
@@ -174,12 +174,12 @@ def get_non_full_same_load():
     curr_almond = request.args.get('curr_almond')
     curr_field = request.args.get('curr_field')
     curr_handler = request.args.get('curr_handler')
-    in_shell = request.args.get('in_shell')
+    inshell = request.args.get('inshell')
     grid_cells = Grid_Cell.get_non_full_cells_with_same_load(curr_grower, 
                                                             curr_almond, 
                                                             curr_field,
                                                             curr_handler,
-                                                            in_shell)
+                                                            inshell)
     if grid_cells is None:
         return jsonify({'reason': 
                 'Matching non full grid cell do not exist in the database'}), 400
@@ -204,12 +204,12 @@ def get_full_same_load():
     curr_almond = request.args.get('curr_almond')
     curr_field = request.args.get('curr_field')
     curr_handler = request.args.get('curr_handler')
-    in_shell = request.args.get('in_shell')
+    inshell = request.args.get('inshell')
     grid_cells = Grid_Cell.get_full_cells_with_same_load(curr_grower, 
                                                         curr_almond, 
                                                         curr_field,
                                                         curr_handler,
-                                                        in_shell)
+                                                        inshell)
     if grid_cells is None:
         return jsonify({'reason': 
                 'Matching full grid cell do not exist in the database'}), 400
@@ -318,7 +318,7 @@ def get_field():
                 'Matching grid cell exist in the database', 'field': field}), 200
 
 @grid_cell_bp.route("/getinshell", methods=['GET'])
-def get_in_shell():
+def get_inshell():
     '''
     Returns the in shell of a particular cell queried by id \n
     Params:\n
@@ -333,7 +333,7 @@ def get_in_shell():
         return jsonify({'reason': 
                 'Matching grid cell do not exist in the database'}), 400
 
-    shell = grid_cell.get_in_shell()
+    shell = grid_cell.get_inshell()
     return jsonify({'reason': 
                 'Matching grid cell exist in the database', 'in shell': shell}), 200
 
@@ -378,7 +378,7 @@ def set_handler():
                 'Matching grid cell exist in the database', 'curr_handler': handler}), 200  
 
 @grid_cell_bp.route("/setinshell", methods=['PUT'])
-def set_in_shell():
+def set_inshell():
     '''
     Params:\n
     None\n
@@ -392,10 +392,10 @@ def set_in_shell():
         return jsonify({'reason': 
                 'Matching grid cell do not exist in the database'}), 400
 
-    grid_cell.update_in_shell(request.args.get('in_shell'))
-    shell = grid_cell.get_in_shell()
+    grid_cell.update_inshell(request.args.get('inshell'))
+    shell = grid_cell.get_inshell()
     return jsonify({'reason': 
-                'Matching grid cell exist in the database', 'in_shell': shell}), 200  
+                'Matching grid cell exist in the database', 'inshell': shell}), 200  
 
 @grid_cell_bp.route("/setfullness", methods=['PUT'])
 def set_fullness():
