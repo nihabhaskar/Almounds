@@ -148,7 +148,7 @@ def get_grid():
     400 if the grid does not exist
     200 if the grid exists, grid information in json format
     '''
-    name = request.json['location']
+    name = request.args.get('location')
     grid = Grid.find_by_location_name(name)
     if grid is None:
         return jsonify({'reason': 'grid does not exist'}), 400
