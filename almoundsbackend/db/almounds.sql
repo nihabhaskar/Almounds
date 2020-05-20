@@ -34,6 +34,7 @@ CREATE TABLE "GRID_CELL" (
 	"curr_grower" VARCHAR(255) NOT NULL,
 	"curr_almond" VARCHAR(255) NOT NULL,
 	"curr_field" VARCHAR(255) NOT NULL,
+	"curr_handler" VARCHAR(255) NOT NULL,
 	"in_shell" BOOLEAN NOT NULL,
 	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "GRID_CELL_pk" PRIMARY KEY ("id")
