@@ -9,24 +9,23 @@ import Header from '../components/Header';
 
 export default function EditUser(props) { 
 
-    const [user, setUser] = useState("nmtaylor");
-    const [password, setPass] = useState("");
-    const [firstname, setFirstName] = useState("Nicholas");
-    const [lastname, setLastName] = useState("Taylor");
-    const [language, setLanguage] = useState("English");
-    const [role, setRole] = useState("Escort");
-    const [isSelected, setSelection] = useState(false);
-    const [isAdmin, setIsAdmin] = useState(true);
-    const [isSacler, setIsScaler] = useState(false);
-    const [isEscort, setIsEscort] = useState(false);
+    const [user, setUser] = useState(props.route.params.userToEdit.username);
+    const [firstname, setFirstName] = useState(props.route.params.userToEdit.first_name);
+    const [lastname, setLastName] = useState(props.route.params.userToEdit.last_name);
+    const [language, setLanguage] = useState(props.route.params.userToEdit.language);
+    const [role, setRole] = useState(props.route.params.userToEdit.role);
+    const [isSelected, setSelection] = useState((props.route.params.userToEdit.language === "spanish"));
+    const [isAdmin, setIsAdmin] = useState((props.route.params.userToEdit.role === "admin"));
+    const [isSacler, setIsScaler] = useState((props.route.params.userToEdit.role === "scaler"));
+    const [isEscort, setIsEscort] = useState((props.route.params.userToEdit.role === "escort"));
     const [showModal, setModal] = useState(false);
 
     function changeRole(role) {
-        if (role === "Admin") {
+        if (role === "admin") {
             setIsAdmin(true);
             setIsScaler(false);
             setIsEscort(false);
-        } else if (role == "Scaler") {
+        } else if (role == "scaler") {
             setIsAdmin(false);
             setIsScaler(true);
             setIsEscort(false);
@@ -40,33 +39,26 @@ export default function EditUser(props) {
     
     const createAlert = () =>
     Alert.alert(
-      "Incomplete fields",
-      "Make sure to enter values for all fields that are required for a user",
+      "Empty Fields",
+      "Please make sure all fields are filled in",
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
       { cancelable: false }
     );
 
-
-
-    function getRandomInt(min, max) {
-        return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("Spanish")
+        setLanguage("spanish")
     }
 
     function changeToEnglish () {
         setSelection(false);
-        setLanguage("English");
+        setLanguage("english");
     }
 
     function openModal() {
-        if (user === "" || password === "" || firstname === "" || lastname === "") {
+        if (user === "" || firstname === "" || lastname === "") {
             createAlert()
         } else {
             setModal(true);
@@ -78,35 +70,49 @@ export default function EditUser(props) {
     }
 
 
-    function onSubmit () {
-       // setModal(false);
+    async function onSubmit () {
+        setModal(false);
+        let apiBaseUrl: string = '/api/users/updateuser';
+        Alert.alert("Updating", "Please Wait");
 
         let payload : object = {
             "role": role,
-            "language": language,
-            "password": password,
             "first_name": firstname,
             "last_name": lastname,
-            "username": user
+            "username": user,
+            "id": props.route.params.userToEdit.id
         };
         
-     /*   api.post(apiBaseUrl, payload)
+        await api.put(apiBaseUrl, payload)
             .then( function(response) {
-                console.log("User is created");
+                console.log("User is updated");
             })
             .catch(function(error) {
-                console.log("User already exists");
-            }) */
+                console.log("User does not exist");
+            })
+
+        if (props.route.params.userToEdit.language !== language) {
+            let apiLanguageUrl: string = '/api/users/updatelanguage';
+            let languagePayload: object = {
+                "language": language,
+                "id": props.route.params.userToEdit.id
+            }
+            await api.put(apiLanguageUrl, languagePayload)
+                .then( function(response) {
+                    console.log("User's languag is updated");
+                })
+                .catch(function(error) {
+                    console.log("User does not exist");
+                })
+        }
 
         setUser('');
-        setPass('');
         setFirstName('');
         setLastName('');
         setLanguage('english');
         setRole('admin');
 
         props.navigation.navigate('Edit Users');
-
     }
 
     return (
@@ -140,19 +146,19 @@ export default function EditUser(props) {
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
-                            <CheckBox checked={isAdmin} onPress={(event) => changeRole("Admin")} color="#00BFFF"/>
+                            <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
                                 <Body>
                                     <Label style={styles.language}>Admin</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
-                                <CheckBox checked={isEscort} onPress={(event) => changeRole("Escort")} color="#00BFFF"/>
+                                <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
                                 <Body>
                                     <Label style={styles.language}>Escort</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
-                                <CheckBox checked={isSacler} onPress={(event) => changeRole("Scaler")} color="#00BFFF"/>
+                                <CheckBox checked={isSacler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
                                 <Body>
                                     <Label style={styles.language}>Scaler</Label>
                                 </Body>
@@ -177,7 +183,7 @@ export default function EditUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.buttonCont} onPress={() => onSubmit()} >
+                    <Button style={styles.buttonCont} onPress={() => openModal()} >
                             <Text style={styles.button}>Update</Text>
                     </Button> 
                 </Form>
@@ -186,11 +192,10 @@ export default function EditUser(props) {
                         <View style={styles.container}>
                             <Form style={styles.form}>
                                 <View>
-                                    <Label style={styles.modalLabel}>Confirm Add User</Label>
+                                    <Label style={styles.modalLabel}>Confirm New Info</Label>
                                     <Text style={styles.modalText}>Username: <Text style={styles.text}>{user}</Text></Text>
                                     <Text style={styles.modalText}>First Name: <Text style={styles.text}>{firstname}</Text></Text>
                                     <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
-                                    <Text style={styles.modalText}>Password: <Text style={styles.text}>{password}</Text></Text>
                                     <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
                                     <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
                                     <Button style={styles.buttonCont} onPress={() => onSubmit()} >
