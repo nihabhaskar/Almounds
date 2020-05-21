@@ -89,7 +89,7 @@ INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weigh
 INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '2020-05-12T17:15:44.336981-07:00', '4G8I93262', '789123', FALSE, NULL, NULL);
 INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '2020-05-12T18:16:44.336981-07:00', 'd84mg83', '456789', FALSE, 1, NULL);
 
-INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'north', 10, 10, FALSE);
+INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'North', 10, 10, FALSE);
 INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, is_deleted) values (1, 2, 3, 4,0, 'eric', 'almond', 'field', FALSE);
 INSERT INTO "ELEVATOR" (grid_cell, is_available) values (1, TRUE);
 

@@ -66,7 +66,7 @@ export default function AdminDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Get New Drop Off" 
+                        label="Get Drop Off" 
                         onPress={() => {props.navigation.navigate('Get New Drop Off')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
