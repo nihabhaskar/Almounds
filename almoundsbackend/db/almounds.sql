@@ -29,11 +29,13 @@ CREATE TABLE "GRID_CELL" (
 	"grid" integer NOT NULL,
 	"row" integer NOT NULL,
 	"col" integer NOT NULL,
-	"block" integer NOT NULL,
+	"block" VARCHAR(255) NOT NULL,
 	"fullness" integer NOT NULL,
 	"curr_grower" VARCHAR(255) NOT NULL,
 	"curr_almond" VARCHAR(255) NOT NULL,
 	"curr_field" VARCHAR(255) NOT NULL,
+	"curr_handler" VARCHAR(255) NOT NULL,
+	"inshell" BOOLEAN NOT NULL,
 	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "GRID_CELL_pk" PRIMARY KEY ("id")
 ) WITH (
@@ -55,6 +57,8 @@ CREATE TABLE "LOAD_INFO" (
 	"grower" VARCHAR(255) NOT NULL,
 	"almond_type" VARCHAR(255) NOT NULL,
 	"field" VARCHAR(255) NOT NULL,
+	"handler" VARCHAR(255) NOT NULL,
+	"inshell" BOOLEAN NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
 	"date_entered" VARCHAR(255) NOT NULL,
@@ -85,12 +89,12 @@ INSERT INTO "USER" (username, password, first_name, last_name, role, language, l
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('nmtaylor', 'password', 'nick', 'taylor', 'escort', 'english', FALSE);
 INSERT INTO "USER" (username, password, first_name, last_name, role, language, logged_in) values ('sccontre', 'password', 'simonne', 'contreras', 'scaler', 'spanish', FALSE);
 
-INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 0, 0, '2020-05-12T16:14:44.336981-07:00', '333333', '123456', TRUE, NULL, NULL);
-INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 0, 0, '2020-05-12T17:15:44.336981-07:00', '4G8I93262', '789123', FALSE, NULL, NULL);
-INSERT INTO "LOAD_INFO" (grower, almond_type, field, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 0, 0, '2020-05-12T18:16:44.336981-07:00', 'd84mg83', '456789', FALSE, 1, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, handler, inshell, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('shaeli', 'blue', 'front', 'Blue Diamond', FALSE, 0, 0, '2020-05-12T16:14:44.336981-07:00', '333333', '123456', TRUE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, handler, inshell, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('ur mom', 'red', 'back', 'Blue Diamond', FALSE, 0, 0, '2020-05-12T17:15:44.336981-07:00', '4G8I93262', '789123', FALSE, NULL, NULL);
+INSERT INTO "LOAD_INFO" (grower, almond_type, field, handler, inshell, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off,assigned_to, cell) values ('edward', 'blue', 'back', 'Red Diamond', TRUE, 0, 0, '2020-05-12T18:16:44.336981-07:00', 'd84mg83', '456789', FALSE, 1, NULL);
 
-INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'North', 10, 10, FALSE);
-INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, is_deleted) values (1, 2, 3, 4,0, 'eric', 'almond', 'field', FALSE);
+INSERT INTO "GRID" (cells, location, rows, columns, is_deleted) values (100, 'north', 10, 10, FALSE);
+INSERT INTO "GRID_CELL" (grid, row, col,block, fullness, curr_grower, curr_almond, curr_field, curr_handler, inshell, is_deleted) values (1, 2, 3, '4',0, 'eric', 'almond', 'field', 'handler',TRUE, FALSE);
 INSERT INTO "ELEVATOR" (grid_cell, is_available) values (1, TRUE);
 
 INSERT INTO "ADMIN" (email) values ('sbalasa@ucsd.edu');
