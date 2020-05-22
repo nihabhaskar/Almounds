@@ -224,7 +224,7 @@ def findGridCell( load: Load ):
         return case3(almondPQ)
     ''' 
     CASE 4 --> doesn’t exist but block empty
-    CASE 
+    CASE 5 --> doesn't exist but block fuull
     '''
     else:
         CellNeighbor = case4()
