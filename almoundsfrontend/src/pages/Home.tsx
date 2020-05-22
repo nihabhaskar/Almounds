@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useFonts } from '@use-expo/font';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView } from 'react-native';
 import { AuthContext } from '../navigation/context';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
@@ -31,39 +31,55 @@ const styles = StyleSheet.create({
     overlay: {
         marginTop:'11%',
     },
-    item1: {
-        backgroundColor: '#15C60C',
+    item0: {
+        backgroundColor: '#00E509',
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
         margin: 1,
-        height: (width - (0.03 * width)) / 9, // approximate a square
+        height: (width - (0.03 * width)) / 10, // approximate a square
+    },
+    item1: {
+        backgroundColor: '#98E700',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, // approximate a square
     },
     item2: {
-        backgroundColor: '#F8C80F',
+        backgroundColor: '#E8C300',
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
         margin: 1,
-        height: (width - (0.03 * width)) / 9, // approximate a square
+        height: (width - (0.03 * width)) / 10, // approximate a square
     },
     item3: {
-        backgroundColor: '#F8820F',
+        backgroundColor: '#E97900',
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
         margin: 1,
-        height: (width - (0.03 * width)) / 9, // approximate a square
+        height: (width - (0.03 * width)) / 10, // approximate a square
     },
     item4: {
-        backgroundColor: '#F22019',
+        backgroundColor: '#EB2E00',
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
         margin: 1,
-        height: (width - (0.03 * width)) / 9, // approximate a square
+        height: (width - (0.03 * width)) / 10, // approximate a square
     },
-    itemInvisible: {
+    invisible: {
+        backgroundColor: '#B3B3B3',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, // approximate a square
+    },
+    invisibleReal: {
         backgroundColor: 'transparent',
     },
     itemText: {
@@ -102,6 +118,17 @@ export default function Home(props) {
     // Font
     const [isLoaded] = useFonts(customFonts);
     
+    // Alert if incorrect information
+    const createAlert = () =>
+    Alert.alert(
+        "Invalid Stockpile",
+        "This stockpile does not exist!\nPlease check another!",
+        [
+        { text: "OK", onPress: () => console.log("OK Pressed") }
+        ],
+        { cancelable: false }
+    );
+
     // User Information
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
@@ -109,80 +136,83 @@ export default function Home(props) {
     // Grid Information
     const [gridOptions, setGridOptions] = useState([]);
     const [gridSelected, setGridSelected] = useState(false);
+    const [gridCells, setGridCells] = useState([]);
     const [grid, setGrid] = useState({});
     const [gridName, setGridName] = useState('');
+    const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
     const [cols, setCols] = useState(0);
+    const [data, setData] = useState([]);
 
     // Rerender when we navigate to the page
     useEffect(() => {
         let apiBaseUrl: string = '/api/grids/getallactivegrids';
         async function getGrid () {
-            api.get(apiBaseUrl)
+            await api.get(apiBaseUrl)
             .then( function(response) {
                 setGridOptions([]);
                 console.log(response.data.grids);
                 for (let i = 0; i < response.data.grids.length; i++) {
-                    setGridOptions(gridOptions.concat({value: response.data.grids[i].location, rows: response.data.grids[i].rows, cols: response.data.grids[i].columns}));
+                    setGridOptions(gridOptions.concat({value: response.data.grids[i].location, rows: response.data.grids[i].rows, cols: response.data.grids[i].columns, id: response.data.grids[i].id}));
                 }
-                console.log("Got correct grids");
+                console.log("Found grids");
             })
             .catch(function(error) {
                 console.log("No existing grids");
             })
-        } ;
+        };
         getGrid();  
     }, []);
 
-    function chooseGrid (value, index, data) {
-        setGridSelected(value);
+    // Choosing a grid from the selection
+    async function chooseGrid (value, index, data) {
+        setGrid(value);
         setRows(data[index].rows);
         setCols(data[index].cols);
-        let apiBaseUrl = '/api/gridCell/findallcellsofgrid';
-        async function getCells() {
-            api.get(apiBaseUrl)
+        setId(data[index].id); 
+        let payload = {
+            params: {
+                grid: data[index].id
+            }
+        }
+        let apiBaseUrl = '/api/grid_cells/findallcellsofgrid';
+        await api.get(apiBaseUrl, payload)
             .then ( function(response) {
-                console.log(response.data);
-                console.log("here");
+                console.log("Found cells");
+                let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
+                console.log(tempCells);
+                setGridCells(tempCells);
+                setData(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted})));
             })
             .catch ( function(error) {
-                console.log("sad");
-            })
-        };
-        getCells();
+                console.log("No cells in this grid");
+            }
+        );
+        setGridSelected(true);
     }
 
-    const onSelect = () => {
-        props.navigation.navigate('Load Info', {row: 9, col: 10})
+    const onSelect = (cellId) => {
+        props.navigation.navigate('Load Info', {id: cellId});
     };
 
-    // all from the database
-    const data = [
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 1}, {full: 2}, {full: 2}, {full: 2}, 
-        {full: 2}, {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 1}, {full: 2}, {full: 2}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 4}, {full: 2}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 1}, {full: 2}, {full: 2}, {full: 2}, 
-        {full: 2}, {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 1}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 4}, {full: 2}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 1}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 4}, 
-        {full: 2}, {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 4}, {full: 2}, {full: 4}, {full: 1}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 3}, 
-        {full: 2}, {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 1}, {full: 2}, {full: 2}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 3}, {full: 2}, {full: 4}, {full: 4}, 
-        {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, 
-        {full: 2}, {full: 1}, {full: 4}, {full: 4}, {full: 3}, {full: 2}, {full: 2}, {full: 2}, {full: 2}, {full: 3}, 
-    ];
+    const onSelectEmpty = () => {
+        createAlert();
+    };
 
     const renderItem = ({item}) => {
-        let picker = (item.full == 1 ? (styles.item1) : 
-            (item.full == 2 ? (styles.item2) : 
+        let picker = (item.blocked ? (styles.invisible) : 
+            (item.full == 0 ? (styles.item0) :
+            (item.full == 1 || item.full == 2 ? (styles.item2) :  
             (item.full == 3 ? (styles.item3) :
-            ((styles.item4)))) 
+            ((styles.item4))))) 
         );
-        return (
-            <TouchableOpacity style={picker} onPress={() => onSelect()}></TouchableOpacity>
-        );
+        if (item.blocked) {
+            return <TouchableOpacity style={picker} onPress={() => onSelectEmpty()}></TouchableOpacity>
+        } else {
+            return (
+                <TouchableOpacity style={picker} onPress={() => onSelect(item.key)}></TouchableOpacity>
+            );
+        }
     }
     if (!isLoaded) {
         return <AppLoading/>
@@ -208,7 +238,7 @@ export default function Home(props) {
                     </View>
                     <View style={styles.container}>
                         <FlatList data={data} style={styles.container} key={cols} numColumns={cols} renderItem={renderItem}/>
-                    </View>  
+                    </View>
                 </View>
             );
         }

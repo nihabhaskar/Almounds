@@ -155,7 +155,7 @@ class Grid_Cell(db.Model):
       Return:\n
       Returns a list of all the grid cells in the specified grid.\n
       '''
-      return Grid_Cell.query.filter_by(grid=grid, is_deleted=False)
+      return Grid_Cell.query.filter_by(grid=grid)
 
     @staticmethod
     def get_empty_cells_in_same_block(block:str) -> List[Grid_Cell]:
