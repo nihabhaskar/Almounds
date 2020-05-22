@@ -17,6 +17,7 @@ class Load_Info(db.Model):
     grower --> grower name
     almond_type --> type of almond
     field --> back or front field
+    handler --> contractor for almonds
     inshell --> whether or not the almonds have been shelled
     initial_weight --> weight of truck with almonds
     final_weight --> weight of truck without almonds
@@ -34,6 +35,7 @@ class Load_Info(db.Model):
     grower = db.Column(db.String, nullable=False)
     almond_type = db.Column(db.String, nullable=False)
     field = db.Column(db.String, nullable=False)
+    handler = db.Column(db.String, nullable=False)
     inshell = db.Column(db.Boolean, nullable=False, default=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
@@ -67,6 +69,7 @@ class Load_Info(db.Model):
         ret['grower'] = self.grower
         ret['cell'] = self.cell
         ret['field'] = self.field
+        ret['handler'] = self.handler
         ret['inshell'] = self.inshell
         ret['huller_ticket'] = self.huller_ticket
         ret['initial_weight'] = self.initial_weight
@@ -78,7 +81,7 @@ class Load_Info(db.Model):
     @staticmethod
     def create_load(license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
-                    initial_weight: str, inshell: bool) -> None:
+                    initial_weight: str, inshell: bool, handler: str) -> None:
         '''
         Function that sets the license plate, almond type, grower and huller
         ticket.
@@ -90,11 +93,13 @@ class Load_Info(db.Model):
         huller_ticket --> ticket id from the weigh station
         initial_weight --> weight of truck with almonds
         inshell --> whether or not the almonds are in the shell
+        handler --> name of handler
         Returns: Nothing
         '''
         PST = tzone('US/Pacific')
         utc_dt = datetime.now(timezone.utc)
         load = Load_Info(grower=grower, almond_type=almond_type, field=field,
+                         handler=handler,
                          initial_weight=initial_weight, final_weight=0,
                          inshell=inshell,
                          date_entered=utc_dt.astimezone(PST).isoformat(),
@@ -108,7 +113,7 @@ class Load_Info(db.Model):
                     field: str, huller_ticket: str,
                     initial_weight: str, final_weight: str, user: User,
                     is_dropped_off: bool, cell: Grid_Cell,
-                    inshell: bool) -> None:
+                    inshell: bool, handler: str) -> None:
         '''
         Function that changes all the fields of a load
         Params:
@@ -118,6 +123,7 @@ class Load_Info(db.Model):
         grower --> grower name
         cell --> cell that this load gets dropped in
         field --> back or front field
+        handler --> handler for the almonds
         inshell --> whether or not the almonds are in the shell
         huller_ticket --> ticket ID
         initial_weight --> weight of truck with almonds
@@ -139,6 +145,7 @@ class Load_Info(db.Model):
         self.assigned_to = user.id
         self.cell = cell.id
         self.inshell = inshell
+        self.handler = handler
         self.save()
 
     def set_dropped_off(self, value: bool) -> None:
