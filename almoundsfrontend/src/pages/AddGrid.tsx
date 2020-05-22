@@ -13,6 +13,8 @@ export default function AddGrid(props) {
     const [tempRows, setTempRows] = useState('');
     const [tempColumns, setTempColumns] = useState('');
     const [modal, setModal] = useState(false);
+    const [reModal, setReModal] = useState(false);
+    const [grid, setGrid] = useState(null);
 
     const createAlert = (title:string, body:string) =>
     Alert.alert(
@@ -58,6 +60,7 @@ export default function AddGrid(props) {
             "location": location,
             "cells": (rows * columns)
         };
+        setModal(false);
         await api.post(apiBaseUrl, payload)
             .then(async function() {
                 let apiGridURl: string = '/api/grids/getgrid';
@@ -66,7 +69,6 @@ export default function AddGrid(props) {
                         location: location
                     }
                 }).then(function(response) {
-        
                         grid = response.data.grid
                     })
                     .catch(function(){
@@ -82,10 +84,9 @@ export default function AddGrid(props) {
                 for(var j = 0; j < columns; j++) {
                     let cellBaseURL: string = '/api/grid_cells/addgridcell';
                     let cellPayload : object = {
-                        "block": 0,
                         "grid": grid.id,
                         "col": j,
-                        "row": i
+                        "row": i,
                     };
                     await api.post(cellBaseURL, cellPayload)
                     .then(function() {
@@ -99,10 +100,43 @@ export default function AddGrid(props) {
             setModal(false);
             props.navigation.navigate('Edit Grid Cells', {currentGrid: grid, screenFrom: "addgrid"});
         } else {
-            setModal(false);
-            createAlert("Sorry", "That grid was already created, navigate to edit grids to modify it.")
+            let apiGridURl: string = '/api/grids/getgrid'; 
+            await api.get(apiGridURl, {
+                params: {
+                    location: location
+                }
+            }).then(function(response) {
+                    grid = response.data.grid
+                    setGrid(grid);
+                })
+                .catch(function(){
+                    console.log("failed get")
+            });
+            if (grid.is_deleted) {
+                setReModal(true);
+            } else {
+                createAlert("Sorry", "That grid was already created, navigate to edit grids to modify it.")
+            }
         }
 
+    }
+
+    const reAdd = async () => {
+        if (grid) {
+            let apiBaseUrl: string = '/api/grids/deletegrid'    
+            let payload : object = {
+                "location": grid.location
+            };
+            await api.put(apiBaseUrl, payload)
+            .then( function(response) {
+                console.log("Grid is restored");
+            })
+            .catch(function(error) {
+                console.log("Grid is not restored");
+            })
+            setReModal(false);
+            props.navigation.navigate("Manage Grids")
+        }
     }
 
     return (
@@ -140,6 +174,18 @@ export default function AddGrid(props) {
                                 </Button>
                                 <Text></Text>
                                 <Button style={styles.buttonCont1} onPress={() => hideModal()} >
+                                    <Text style={styles.button1}>Oops, that was a mistake!</Text>
+                                </Button>
+                            </View>
+                    </Modal>
+                    <Modal visible={reModal}>
+                            <View style={styles.container}>
+                                <Text style={styles.label1}>Grid {location} with {grid ? grid.rows : 0} rows and {grid ? grid.columns : 0} columns is currently deleted do you want to want to undo that?</Text>
+                                <Button style={styles.buttonCont1} onPress={() => reAdd()} >
+                                    <Text style={styles.button1}>Re-add {location}</Text>
+                                </Button>
+                                <Text></Text>
+                                <Button style={styles.buttonCont1} onPress={() => setReModal(false)} >
                                     <Text style={styles.button1}>Oops, that was a mistake!</Text>
                                 </Button>
                             </View>

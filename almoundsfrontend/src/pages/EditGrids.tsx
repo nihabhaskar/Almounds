@@ -4,10 +4,27 @@ import { View, Alert } from 'react-native';
 import { styles } from '../style/EditGridsStyle';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
+import api from '../conf'
 
 export default function EditGrids(props) {
 
     const [grid, setGrid] = useState("");
+    const [allGrids, setAllGrids] = useState([])
+
+    React.useEffect(() => {
+        let newgrids = []
+        let apiBaseUrl: string = '/api/grids/getallactivegrids';
+        api.get(apiBaseUrl)
+        .then(
+            function(response) {
+                for (var i = 0; i < response.data.grids.length; i++) {
+                    newgrids.push({value: response.data.grids[i].location, rows: response.data.grids[i].rows, cols: response.data.grids[i].columns, id: response.data.grids[i].id})
+                }
+                setAllGrids(newgrids.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())))
+            }
+        )
+    }, [])
+
     const createAlert = () =>
     Alert.alert(
         "No Grid Selected",
@@ -17,16 +34,6 @@ export default function EditGrids(props) {
       ],
       { cancelable: false }
     );
-
-    /* TODO: calculate array values using queries to 
-     * complete functionality */
-    let gridsData = [{
-        value: 'Grid #1',
-        }, {
-        value: 'Grid #2',
-        }, {
-        value: 'Grid #3',
-        }];
 
     const onConfirm = () => {
         // TODO: set props/values that can be used for Edit Grids page
@@ -45,7 +52,7 @@ export default function EditGrids(props) {
             <View style={styles.container}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Select a Grid</Label>
-                    <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridsData} onChangeText={(value) => setGrid(value)} />
+                    <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={allGrids} onChangeText={(value) => setGrid(value)} />
                     <View style={styles.buttonRow}>
                         <Button style={styles.buttonCont} onPress={() => onConfirm()} >
                             <Text style={styles.button}>Confirm</Text>

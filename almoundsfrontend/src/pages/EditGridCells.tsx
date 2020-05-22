@@ -13,6 +13,8 @@ export default function EditGridCells(props) {
     const [grid, currentGrid] = useState(props.route.params.currentGrid)
     const [gridCells, setGridsCells] = useState([]);
     const [cols, setCols] = useState(grid.columns);
+    const [deleteCell, setDeleteCell] = useState([]);
+    const [restoreCell, setRestoreCell] = useState([]);
 
     const createAlert = () =>
     Alert.alert(
@@ -34,20 +36,31 @@ export default function EditGridCells(props) {
         })
         .then(
             function(response) {
-                setGridsCells(response.data.grid_cells)
-            }
+                setGridsCells(response.data.grid_cells.sort(
+                    function (a, b) { 
+                        if (a.row !== b.row) {
+                            return a.row > b.row;
+                        } else {
+                            return a.col > b.col
+                        }
+                }))}
         ).catch(function() {
-            console.log("No existing grids");
+            console.log("No existing grid cells");
         })
     }, []);
 
     const onSelect = (item) => {
+        let cellToRestore = restoreCell
+        let cellToDelete = deleteCell;
         setGridsCells(gridCells.filter(function(cells) {
             if (cells.id === item.id) {
                 if (cells.is_deleted) {
                     cells.is_deleted = false;
                     grid.cells = grid.cells + 1;
                     currentGrid(grid)
+                    if ((deleteCell.find(element => element === cells)) === undefined) {
+                        cellToRestore.push(cells);
+                    } 
                 } else {
                     if (cells.fullness !== 0) {
                         createAlert();
@@ -55,13 +68,18 @@ export default function EditGridCells(props) {
                         cells.is_deleted = true;
                         grid.cells = grid.cells - 1;
                         currentGrid(grid)
+                        if ((restoreCell.find(element => element === cells)) === undefined) {
+                            cellToDelete.push(cells);
+                        }
                     }
                 }
                 return cells;
             } else {
                 return cells;
             }
-        })); 
+        }));
+        setDeleteCell(cellToDelete); 
+        setRestoreCell(cellToRestore);
     };
     const cancelGrid = () => {
         if (props.route.params.screenFrom === "addgrid") {
@@ -71,8 +89,18 @@ export default function EditGridCells(props) {
         }
     }
 
-    const onDelete = () => {
-        // delete all grid cells and grid
+    const onDelete = async () => {
+        let apiBaseUrl: string = '/api/grids/deletegrid'    
+        let payload : object = {
+            "location": grid.location
+        };
+        await api.put(apiBaseUrl, payload)
+            .then( function(response) {
+                console.log("Grid is deleted");
+            })
+            .catch(function(error) {
+                console.log("Grid is not deleted");
+            })
         props.navigation.navigate("Manage Grids")
     }
     const renderItem = ({item}) => {
@@ -93,6 +121,57 @@ export default function EditGridCells(props) {
         );
     };
 
+    const onSubmit = async () => {
+        let apiBaseUrl: string = '/api/grids/editgriddimensions';
+        let payload : object = {
+            "cells": grid.cells,
+            "columns": grid.columns,
+            "rows": grid.rows,
+            "location": grid.location
+        };
+
+        await api.put(apiBaseUrl, payload)
+            .then( function(response) {
+                console.log("Grid is updated");
+            })
+            .catch(function(error) {
+                console.log("Grid is not updated");
+            })
+
+        var i = 0;
+        let apiCellUrl: string = '/api/grid_cells/deletegridcell';
+        let apiRestoreUrl: string = 'api/grid_cells/restoregridcell'
+        for (i = 0; i < deleteCell.length; i++) {
+            if (deleteCell[i].is_deleted) {
+                let cellPayload: object = {
+                    "id": deleteCell[i].id
+                }
+                await api.put(apiCellUrl, cellPayload)
+                .then( function(response) {
+                    console.log("Grid Cell is deleted");
+                })
+                .catch(function(error) {
+                    console.log("Grid Cell failed to delete");
+                })
+            }
+        }
+        for (i = 0; i < restoreCell.length; i++) {
+            if (!restoreCell[i].is_deleted) {
+                let cellPayload: object = {
+                    "id": restoreCell[i].id
+                }
+                await api.put(apiRestoreUrl, cellPayload)
+                .then( function(response) {
+                    console.log("Grid Cell is restored");
+                })
+                .catch(function(error) {
+                    console.log("Grid Cell failed to restore");
+                })
+            }
+        }
+        props.navigation.navigate("Manage Grids")
+    }
+
     return (
         <View style={{flex: 1}}>
             <Header name="Edit Grid Cells"/>
@@ -110,26 +189,26 @@ export default function EditGridCells(props) {
                 </Button>
             </View>
             <Modal visible={modal}>
-                <View style={styles.container}>
-                    <Text style={styles.label1}>Are you sure that you want to update the {grid.location} Grid with {grid.cells} cells?</Text>
-                    <Button style={styles.buttonCont1} onPress={() => onSubmit()} >
-                        <Text style={styles.button1}>Add {location}</Text>
+                <View style={styles.container1}>
+                    <Text style={styles.label1}>Are you sure that you want to update the {grid.location} Grid with {grid.cells} active cells?</Text>
+                    <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
+                        <Text style={styles.buttonModal}>Update {grid.location}</Text>
                     </Button>
                     <Text></Text>
-                    <Button style={styles.buttonCont1} onPress={() => setModal(false)} >
-                        <Text style={styles.button1}>Oops, that was a mistake!</Text>
+                    <Button style={styles.buttonContModal} onPress={() => setModal(false)} >
+                        <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                     </Button>
                 </View>
             </Modal>
             <Modal visible={deleteModal}>
-                <View style={styles.container}>
+                <View style={styles.container1}>
                     <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid.location} Grid?</Text>
-                    <Button style={styles.buttonCont1} onPress={() => onDelete()} >
-                        <Text style={styles.button1}>Delete {location}</Text>
+                    <Button style={styles.buttonContModal} onPress={() => onDelete()} >
+                        <Text style={styles.buttonModal}>Delete {grid.location}</Text>
                     </Button>
                     <Text></Text>
-                    <Button style={styles.buttonCont1} onPress={() => setDeleteModal(false)} >
-                        <Text style={styles.button1}>Oops, that was a mistake!</Text>
+                    <Button style={styles.buttonContModal} onPress={() => setDeleteModal(false)} >
+                        <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                     </Button>
                 </View>
             </Modal>

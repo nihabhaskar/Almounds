@@ -70,7 +70,7 @@ class Grid_Cell(db.Model):
        block --> The block that the grid cell is located in\n
        '''
        grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
-                             curr_grower="", curr_almond="", curr_field="", 
+                             curr_grower="", curr_almond="", curr_field="", curr_handler="",
                              is_deleted=False) 
        db.session.add(grid_cell)
        grid_cell.save() 
@@ -155,7 +155,7 @@ class Grid_Cell(db.Model):
       Return:\n
       Returns a list of all the grid cells in the specified grid.\n
       '''
-      return Grid_Cell.query.filter_by(grid=grid, is_deleted=False)
+      return Grid_Cell.query.filter_by(grid=grid)
 
     @staticmethod
     def get_empty_cells_in_same_block(block:str) -> List[Grid_Cell]:
@@ -228,6 +228,15 @@ class Grid_Cell(db.Model):
       None\n
       '''
       self.is_deleted = True
+      self.save()
+
+    def restore_grid_cell(self) -> None:
+      '''
+      Sets the deleted flag of the grid to false.\n
+      Params: None.\n
+      Returns: None.\n
+      '''
+      self.is_deleted = False
       self.save()
 
     def get_fullness(self) -> int:

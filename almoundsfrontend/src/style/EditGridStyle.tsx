@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
     borderRadius: .011 * height,
   },
   buttonRow: {
+    top:"5%",
     flexDirection: 'row',
     width: "100%",
     alignSelf: 'center',

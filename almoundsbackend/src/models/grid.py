@@ -51,6 +51,7 @@ class Grid(db.Model):
         ret['location'] = self.location
         ret['rows'] = self.rows
         ret['columns'] = self.columns
+        ret['is_deleted'] = self.is_deleted
         return ret
 
     def get_grid_location(self) -> str:
