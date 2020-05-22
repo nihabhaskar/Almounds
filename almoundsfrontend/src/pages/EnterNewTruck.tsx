@@ -91,7 +91,7 @@ export default function TruckInfo(props) {
                     <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
                     <Item style={styles.label1}>
                         <Label style={styles.field}>License Plate:</Label>
-                        <Input style={styles.text} placeholder="1234ABCD" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
+                        <Input style={styles.text} placeholder="1234ABCE" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
                     </Item>
                     <Item style={styles.label2}>
                         <Label style={styles.field}>Weight:</Label>
