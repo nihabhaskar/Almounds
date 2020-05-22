@@ -181,7 +181,7 @@ export default function Home(props) {
                     }
                 );
             }
-        }, [])
+        }, [gridSelected])
     )
 
     // Choosing a grid from the selection
