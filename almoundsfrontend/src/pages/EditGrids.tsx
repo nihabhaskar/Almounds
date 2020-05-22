@@ -36,14 +36,11 @@ export default function EditGrids(props) {
     );
 
     const onConfirm = () => {
-        // TODO: set props/values that can be used for Edit Grids page
-        // HELPFUL: look at editGrid.tsx for an idea of what values are needed
-        // If grid not selected, produce some sort of error (look at selected index)
         if (grid === "") {
             createAlert();
             return;
         }
-        props.navigation.navigate('Edit Grid', {gridName: grid});
+        props.navigation.navigate('Edit Grid', {gridName: grid})
     }
 
     return (

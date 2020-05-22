@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Label, Button, Text, Item, Input } from 'native-base';
-import { View, Alert } from 'react-native';
+import { View, Alert, Modal } from 'react-native';
 import { styles } from '../style/EditGridStyle';
 import Header from '../components/Header';
 import api from '../conf'
@@ -20,6 +20,7 @@ export default function EditGrid(props) {
     const [textCols, setTextCols] = useState("");
     const [rows, setRows] = useState(0);
     const [columns, setColumns] = useState(0);
+    const [modal, setModal] = useState(false);
 
     React.useEffect(function () {
         let apiBaseUrl: string = '/api/grids/getgrid';
@@ -53,7 +54,7 @@ export default function EditGrid(props) {
       { cancelable: false }
     );
 
-    const onUpdate = () => {
+    const onUpdate = async () => {
         if ((location === '' || originalLocationValue === location) && 
             (textRows == '' || originalRowsValue === textRows) && 
             (textCols == '' || originalColsValue === textCols)) {
@@ -74,13 +75,94 @@ export default function EditGrid(props) {
                 return;
             } else {
                 setColumns(parseInt(textCols, 10));
+
             }
         }
-        props.navigation.navigate('Manage Grids');
+        setModal(true);
     }
 
     const editCells = () => {
         props.navigation.navigate('Edit Grid Cells', {currentGrid: grid, screenFrom: "editgrid"});
+    }
+
+    const onSubmit = async() => {
+        let apiBaseUrl: string = '/api/grids/editgriddimensions';
+        let payload : object = {
+            "cells": (rows * columns),
+            "columns": columns,
+            "rows": rows,
+            "location": grid.location
+        };
+        createAlert("Updating", "Please wait for the grid to update")
+        await api.put(apiBaseUrl, payload) 
+            .then( function(response) {
+                console.log("Update Grid")
+            })
+            .catch(function(error) {
+                console.log("Grid is not updated");
+            })
+        
+        if (grid.rows < rows) {
+            for (var i = grid.rows; i < rows; i++) {
+                for (var j = 0; j < columns ; j++) {
+                    let cellBaseURL: string = '/api/grid_cells/addgridcell';
+                    let cellPayload : object = {
+                        "grid": grid.id,
+                        "col": j,
+                        "row": i,
+                    };
+                    await api.post(cellBaseURL, cellPayload)
+                    .then(function() {
+                        console.log(i);
+                        console.log(j);
+                    })
+                    .catch(function () {
+                        console.log("error on creation of grid cell")
+                    });
+                }
+            }
+        } else {
+            if (grid.columns < columns) {
+                for (var i = grid.columns; i < columns; i++) {
+                    for (var j = 0; j < rows; j++) {
+                        let cellBaseURL: string = '/api/grid_cells/addgridcell';
+                        let cellPayload : object = {
+                            "grid": grid.id,
+                            "col": i,
+                            "row": j,
+                        };
+                        await api.post(cellBaseURL, cellPayload)
+                        .then(function() {
+                            console.log(i);
+                            console.log(j);
+                        })
+                        .catch(function () {
+                            console.log("error on creation of grid cell")
+                        });
+                    }
+                }
+            }
+        }
+        let apiGridUrl: string = '/api/grids/getgrid';
+        await api.get(apiGridUrl, {
+            params: {
+                location: location
+            }
+        })
+        .then(
+            function(response) {
+                setOriginalLocationValue(response.data.grid.location);
+                setOriginalRowsValue(response.data.grid.rows.toString());
+                setOriginalColsValue(response.data.grid.columns.toString());
+                setLocation(response.data.grid.location);
+                setTextRows(response.data.grid.rows.toString());
+                setTextCols(response.data.grid.columns.toString());
+                setRows(response.data.grid.rows);
+                setColumns(response.data.grid.columns);
+                setGrid(response.data.grid);
+            }
+        )
+        setModal(false);
     }
 
     return (
@@ -113,6 +195,18 @@ export default function EditGrid(props) {
                         </Button>
                     </View>
                 </Form>
+                <Modal visible={modal}>
+                    <View style={styles.container}>
+                        <Text style={styles.label1}>Are you sure that you want to create the {location} Grid with {rows} rows and {columns} columns? </Text>
+                        <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
+                            <Text style={styles.buttonModal}>Update {location}</Text>
+                        </Button>
+                        <Text></Text>
+                        <Button style={styles.buttonContModal} onPress={() => setModal(false)} >
+                            <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
+                        </Button>
+                    </View>
+                </Modal>
             </View>
         </View>
     );

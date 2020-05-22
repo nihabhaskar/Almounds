@@ -57,5 +57,30 @@ export const styles = StyleSheet.create({
     fontWeight: "500",
     textAlign: 'center',
     bottom: "5%",
-  }
+  },
+  label1: {
+    alignSelf: 'center',
+    width: "75%",
+    textAlign: "center",
+    fontSize: 0.06 * width,
+    fontFamily: "Optima",
+  },
+  buttonContModal: {
+    top: "10%",
+    width: "80%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .011 * height,
+  },
+  buttonModal: {
+    fontSize: 0.05 * width,
+    fontFamily: "Optima",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+    width: "90%",
+  },
 });

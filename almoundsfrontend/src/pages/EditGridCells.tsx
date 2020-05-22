@@ -28,25 +28,36 @@ export default function EditGridCells(props) {
 
     // Rerender when we navigate to the page
     useEffect(() => {
-        let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
-        api.get(apiBaseUrl, {
-            params: {
-                grid: props.route.params.currentGrid.id
-            }
-        })
-        .then(
-            function(response) {
-                setGridsCells(response.data.grid_cells.sort(
-                    function (a, b) { 
-                        if (a.row !== b.row) {
-                            return a.row > b.row;
-                        } else {
-                            return a.col > b.col
+        async function getGrid () {
+            let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
+            api.get(apiBaseUrl, {
+                params: {
+                    grid: props.route.params.currentGrid.id
+                }
+            })
+            .then(
+                function(response) {
+                    setGridsCells(response.data.grid_cells.sort(
+                        function (a, b) { 
+                            if (a.row !== b.row) {
+                                return a.row > b.row;
+                            } else {
+                                return a.col > b.col
+                            }
+                    }).filter(
+                        function(cells) {
+                            if (cells.row < props.route.params.currentGrid.rows) {
+                                if (cells.col < props.route.params.currentGrid.columns) {
+                                    return cells
+                                }
+                            }
                         }
-                }))}
-        ).catch(function() {
-            console.log("No existing grid cells");
-        })
+                    ))}
+            ).catch(function() {
+                console.log("No existing grid cells");
+            })
+        }
+        getGrid();
     }, []);
 
     const onSelect = (item) => {

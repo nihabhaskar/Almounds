@@ -97,7 +97,7 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
       },
-      buttonContModal: {
+    buttonContModal: {
         top: "10%",
         width: "80%",
         backgroundColor: "#A8A8A8",
@@ -105,8 +105,8 @@ export const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .011 * height,
-      },
-      buttonModal: {
+    },
+    buttonModal: {
         fontSize: 0.05 * width,
         fontFamily: "Optima",
         fontWeight: "500",
@@ -114,5 +114,5 @@ export const styles = StyleSheet.create({
         textAlign: 'center',
         color: "#fff",
         width: "90%",
-      },
+    },
   });
