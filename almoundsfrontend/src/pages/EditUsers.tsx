@@ -1,21 +1,71 @@
-import React from 'react';
-import {StyleSheet, View, Text} from 'react-native';
-import { Button } from 'native-base';
+import React, { useState } from 'react';
+import { View, FlatList } from 'react-native';
+import { SearchBar, ListItem } from "react-native-elements";
+import { List } from 'native-base';
+import { styles } from '../style/EditUsersStyle';
+import Header from '../components/Header';
+import api from '../conf';
+import { AuthContext } from '../navigation/context';
 
-export default function EditUsers({navigation}) { 
+export default function EditUsers(props) {
+    const [partialUser, setPartialUsers] = useState([]);
+    const [allUsers, setAllUsers] = useState([]);
+    const [search, setSearch] = useState('');
+
+    const { getCurrUser } = React.useContext(AuthContext);
+
+    React.useEffect(() => {
+        let currentUser = getCurrUser();
+        let apiBaseUrl: string = '/api/users/getallusers';
+        api.get(apiBaseUrl)
+        .then(
+            function(response) {
+                setAllUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+                setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+            }
+        )
+    }, [])
+
+    const goToNextScreen = (item) => {
+        props.navigation.navigate('Edit User', {userToEdit: item})
+    }
+
+    const updateFilter = (text) => {
+        setSearch(text);
+        setPartialUsers(allUsers.filter(function(user){
+            const itemData = user.first_name.toUpperCase();
+            const lastData = user.last_name.toUpperCase();
+            const combinedData = itemData + ' ' + lastData;
+            const textData = text.trim().toUpperCase();
+            const combinedTextData = text.toUpperCase().trim();
+            return itemData.startsWith(textData) || lastData.startsWith(textData) || combinedData.startsWith(combinedTextData);
+        }))
+    }
+    const FlatListItemSeparator = () => {
+        return (
+              <View
+                style={styles.seperator}
+              />
+            );
+    }
+
     return (
-        <View style={styles.container}>
-            <Text>This is the Edit Users Page</Text>
-            <Button onPress={() => {navigation.navigate('Edit User')}} >
-                    <Text>Edit User (This should come after a choice)</Text>
-            </Button>
+        <View style={styles.topview}>
+            <Header {...props} name="Edit Users" type="md-arrow-round-back"/>
+            <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
+            <List>
+                <FlatList
+                    keyExtractor={item => item.first_name.toString()}
+                    data={partialUser.sort((a, b) => a.first_name.toLowerCase().toString().localeCompare(b.first_name.toLowerCase()))}
+                    renderItem={({ item }) => ( 
+                        <ListItem 
+                            chevron={{color: 'black'}}
+                            title={`${item.first_name} ${item.last_name}`} 
+                            onPress={() => goToNextScreen(item)} 
+                        />)}
+                    ItemSeparatorComponent = { FlatListItemSeparator }
+                />
+            </List>
         </View>
     );
 };
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center"
-    }
-});

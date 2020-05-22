@@ -3,6 +3,6 @@ import AlmoundsNavigator from './src/navigation/navigation';
 
 export default function App() {
   return (
-    <AlmoundsNavigator />
+    <AlmoundsNavigator/>
   );
 }
