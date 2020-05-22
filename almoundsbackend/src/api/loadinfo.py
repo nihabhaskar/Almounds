@@ -37,8 +37,9 @@ def create_load():
                           huller_ticket, initial_weight, inshell, handler)
     gridCell = findGridCell(load)
     load.set_cell(gridCell)
-    return jsonify({'reason': 'Load successfully updated',
-                    'load': load.to_json()}), 200
+    return jsonify({'reason': 'Load created',
+                    'load': load.to_json(),
+                    'grid_cell': gridCell.to_json()}), 200
 
 # TEST
 # 1. edit a valid existing load          - pass

@@ -18,8 +18,11 @@ class Elevator(db.Model):
     grid_cell = db.Column(db.Integer, unique=True, nullable=False) 
     is_available = db.Column(db.Boolean, nullable=False, default=True)
 
+    def __lt__(self, other):
+        return self.id < other.id
+
     def __repr__(self) -> str:
-        return "Elevator ID: %s, Location: %s, Availability: %s" % (self.id, self.grid_cell, self.username)
+        return "Elevator ID: %s, Location: %s, Availability: %s" % (self.id, self.grid_cell, self.is_available)
     
     def save(self) -> None:
         db.session.commit()

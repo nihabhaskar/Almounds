@@ -7,17 +7,16 @@ from ..models.loadinfo import Load_Info
 from typing import List
 
 # LISTS that need 'global' scope
-list_of_cells = List[Grid_Cell]
-empty_cells = List[Grid_Cell]
-perfectCells = List[Grid_Cell]
-almostPCells = List[Grid_Cell]
+list_of_cells = []
+empty_cells = []
+perfectCells = []
+almostPCells = []
 
-
-def findGridCell(field: str, grower: str, almond_type: str, handler: str, inshell: bool):
+def findTotalGridCells(field: str, grower: str, almond_type: str, handler: str, inshell: bool):
     '''
     findGrid_Cells: To fill the original list of grid cells from DB
     '''
-    global list_of_cells
+    global list_of_cells 
     # DONE! QUERY: query Grid_Cells table for cells that are same field, grower, and alondy type as passed in
     list_of_cells += Grid_Cell.find_same_load_info(grower, almond_type, field, handler, inshell)
 
@@ -35,11 +34,11 @@ def fillLists(list_of_cells):
 
     for cell in list_of_cells:
         if cell.fullness == 0:
-            empty_cells += cell
+            empty_cells.append(cell)
         elif cell.fullness < 4:
-            perfectCells += cell
+            perfectCells.append(cell)
         else:
-            almostPCells += cell
+            almostPCells.append(cell)
 
 
 def distanceFromElevator(cellList: List[Grid_Cell]):
@@ -58,12 +57,14 @@ def distanceFromElevator(cellList: List[Grid_Cell]):
         for e in elevatorList:
             # will need to replace .x and .y calls with CELL MODEL CALLS
             # need to abs here?
-            dist = abs(pow((e.x - cell.x), 2) - pow((e.y - cell.y), 2))
+            gridCell = Grid_Cell.find_grid_cell_by_id(e.grid_cell)
+            dist = abs(pow((gridCell.row - cell.row), 2) - pow((gridCell.col - cell.col), 2))
             if dist < minDist:
                 minDist = dist
                 currEl = e
         # push onto the PQ that we are returning
         heapq.heappush(q, (minDist, currEl, cell))
+        print(q)
 
     return q
 
@@ -72,11 +73,14 @@ def case1(perfectCells: List[Grid_Cell]):
     '''
     case1: exists in grid & is not full so should be added to that grid cell
     '''
+    print("here!!")
+    q = []
     q = distanceFromElevator(perfectCells)
     while q:
         next_item = heapq.heappop(q)
         # returning name for NOW
         # return next_item[2].name
+        print(next_item)
         return next_item[2]
 
 
@@ -85,6 +89,7 @@ def case2(almostPCells: List[Grid_Cell]):
     '''
     case2: exists in grid & is full so add to neighbor
     '''
+    q = []
     q = distanceFromElevator(almostPCells)
     while q:
         # pop the one with smallest dist to available elevator
@@ -96,13 +101,14 @@ def case2(almostPCells: List[Grid_Cell]):
         allECells = distToCell(cell)
         possibleFill = heapq.heappop(allECells)
 
-    return possibleFill
+    return possibleFill[1]
 
 
 def case3(sameAlmondTypeList: List[Grid_Cell]):
     '''
     case3: doesn’t exist in grid & almond type exists
     '''
+    q = []
     q = distanceFromElevator(sameAlmondTypeList)
     while q:
         # pop the one with smallest dist to available elevator
@@ -112,8 +118,9 @@ def case3(sameAlmondTypeList: List[Grid_Cell]):
 
         listPossible = distToCell(cell)
         possibleFill = heapq.heappop(listPossible)
-
-    return possibleFill
+    
+    print(possibleFill)
+    return possibleFill[1]
 
 
 def distToCell(currCell: Grid_Cell):
@@ -124,7 +131,7 @@ def distToCell(currCell: Grid_Cell):
     # FOR THIS Q --> 0 is dist, 1 is cell
     alECells = []
     for eCell in empty_cells:  # X AND Y will be cell MODEL calls
-        minDist = abs(pow((currCell.x - eCell.x), 2) - pow((currCell.y - eCell.y), 2))
+        minDist = abs(pow((currCell.row - eCell.row), 2) - pow((currCell.col - eCell.col), 2))
         heapq.heappush(alECells, (minDist, eCell))
     return alECells
 
@@ -139,6 +146,7 @@ def case4():
     '''
     case4: does not exist in grid, can place wherever (with constraints duh) --> "Block"
     '''
+    q = []
     elevators = Elevator.get_all_elevators()
     q = elevators
     while q:
@@ -169,8 +177,7 @@ def findBlock(elevator: Elevator):
     Helper for case 4 -->
     finds empty cells in the block of the elevator
     '''
-    elevatorCell = elevator.grid_cell
-    gridCell = Grid_Cell.find_grid_cell_by_id(elevatorCell)
+    gridCell = Grid_Cell.find_grid_cell_by_id(elevator.grid_cell)
     elevatorBlock = gridCell.block
 
     # DONE! QUERY: for elevator passed in query for all the cells that are empty and in same block as elevator
@@ -179,15 +186,26 @@ def findBlock(elevator: Elevator):
     return empty_elevator_cells
 
 
-def findGrid_Cell(load: Load_Info):
+def findGridCell(load: Load_Info):
     '''
     MAIN -->
     '''
+    global list_of_cells
+    global empty_cells
+    global perfectCells
+    global almostPCells
+
+    list_of_cells = []
+    empty_cells = []
+    perfectCells = []
+    almostPCells = []
+
     # TODO QUERY: query for loads information NOT SURE IF THIS IS RIGHT LOL
-    findGrid_Cells(load.field, load.grower, load.almond_type, load.handler, load.inshell)
+    findTotalGridCells(load.field, load.grower, load.almond_type, load.handler, load.inshell)
     fillLists(list_of_cells)
 
     case1Cells = Grid_Cell.get_non_full_cells_with_same_load(load.grower, load.almond_type, load.field, load.handler, load.inshell)
+    print(case1Cells)
     case2Cells = Grid_Cell.get_full_cells_with_same_load(load.grower, load.almond_type, load.field, load.handler, load.inshell)
     case3Cells = Grid_Cell.find_same_almond(load.almond_type)
 

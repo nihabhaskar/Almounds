@@ -1,7 +1,7 @@
 from __future__ import annotations
 from src.setup import db
 from typing import Dict, Optional, List
-
+from sqlalchemy import or_
 
 class Grid_Cell(db.Model):
     """
@@ -35,8 +35,11 @@ class Grid_Cell(db.Model):
     inshell = db.Column(db.Boolean, nullable=False, default=True)
     is_deleted = db.Column(db.Boolean, nullable=False, default=True)
 
+    def __lt__(self, other):
+        return self.id < other.id
+
     def __repr__(self) -> str:
-        return "Row: %s, Column %s, Fullness: %d" % (self.row, self.col, self.fullness)
+        return "%d" % (self.id)
     
     def save(self) -> None:
         db.session.commit()
@@ -120,7 +123,7 @@ class Grid_Cell(db.Model):
       return Grid_Cell.query.filter_by(curr_grower=curr_grower, 
                           curr_almond=curr_almond, curr_field=curr_field, 
                           curr_handler=curr_handler, 
-                          inshell=inshell, is_deleted=False)
+                          inshell=inshell, is_deleted=False).all()
 
     @staticmethod
     def find_same_almond(curr_almond: str) -> List[Grid_Cell]:
@@ -133,7 +136,7 @@ class Grid_Cell(db.Model):
       nalmond type.\n
       '''
       return Grid_Cell.query.filter_by(curr_almond=curr_almond,
-                                      is_deleted=False)
+                                      is_deleted=False).all()
 
     @staticmethod
     def get_empty_grid_cells() -> List[Grid_Cell]:
@@ -144,7 +147,7 @@ class Grid_Cell(db.Model):
       Return:\n
       Returns a list of all the empty grid cells.\n
       '''
-      return Grid_Cell.query.filter_by(fullness=0, is_deleted=False)
+      return Grid_Cell.query.filter_by(fullness=0, is_deleted=False).all()
 
     @staticmethod
     def get_all_cells_in_grid(grid:int) -> List[Grid_Cell]:
@@ -187,13 +190,15 @@ class Grid_Cell(db.Model):
       Returns a list of all the non-full grid cells that have 
       the given grower, almond, inshell type and field.\n
       '''
-      return Grid_Cell.query.filter(Grid_Cell.fullness < 4 , 
+
+      return Grid_Cell.query.filter(or_(Grid_Cell.fullness == 1, Grid_Cell.fullness == 2, Grid_Cell.fullness == 3), 
               Grid_Cell.curr_grower==curr_grower, 
               Grid_Cell.curr_almond==curr_almond, 
               Grid_Cell.curr_field==curr_field,
               Grid_Cell.curr_handler==curr_handler,
               Grid_Cell.inshell==inshell, 
-              Grid_Cell.is_deleted==False) 
+              Grid_Cell.is_deleted==False).all()
+
 
     @staticmethod
     def get_full_cells_with_same_load(curr_grower: str, 
@@ -217,7 +222,7 @@ class Grid_Cell(db.Model):
                           curr_grower=curr_grower, curr_almond=curr_almond, 
                           curr_field=curr_field, curr_handler=curr_handler,
                           inshell=inshell, 
-                          is_deleted=False)
+                          is_deleted=False).all()
 
     def delete_grid_cell(self) -> None:
       '''

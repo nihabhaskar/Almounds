@@ -169,6 +169,7 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
+        cell.update_fullness(cell.fullness + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
