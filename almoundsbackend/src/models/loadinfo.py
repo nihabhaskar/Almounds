@@ -81,7 +81,7 @@ class Load_Info(db.Model):
     @staticmethod
     def create_load(license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
-                    initial_weight: str, inshell: bool, handler: str) -> None:
+                    initial_weight: str, inshell: bool, handler: str) -> Load_Info:
         '''
         Function that sets the license plate, almond type, grower and huller
         ticket.
@@ -108,6 +108,7 @@ class Load_Info(db.Model):
                          assigned_to=None, cell=None)
         db.session.add(load)
         load.save()
+        return load
 
     def update_load(self, license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
