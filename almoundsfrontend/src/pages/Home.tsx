@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useFonts } from '@use-expo/font';
 import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions } from 'react-native';
 import { AuthContext } from '../navigation/context';
@@ -147,7 +147,7 @@ export default function Home(props) {
 
     useFocusEffect(
         React.useCallback(() => {
-            if (gridSelected === true) {
+            if (gridSelected == true) {
                 let apiBaseUrl = '/api/grid_cells/findallcellsofgrid';
                 let payload = {
                     params: {
@@ -160,7 +160,6 @@ export default function Home(props) {
                         let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
                         setGridCells(tempCells);
                         setData(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted})));
-                        setGridSelected(true);
                     })
                     .catch ( function(error) {
                         console.log("No cells in this grid");
