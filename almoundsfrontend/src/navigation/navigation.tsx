@@ -31,6 +31,7 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import EditGridCells from '../pages/EditGridCells'
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -70,6 +71,7 @@ const ManageGridsNavScreen = () => (
         <ManageGridsNav.Screen name="Add Grid" component={AddGrid}/>
         <ManageGridsNav.Screen name="Edit Grids" component={EditGrids}/>
         <ManageGridsNav.Screen name="Edit Grid" component={EditGrid}/>
+        <ManageGridsNav.Screen name= "Edit Grid Cells" component={EditGridCells}/>
     </ManageGridsNav.Navigator>
 );
 

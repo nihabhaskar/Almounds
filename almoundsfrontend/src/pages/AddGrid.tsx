@@ -4,6 +4,7 @@ import { View, Text, Modal, Alert, TextInput } from 'react-native';
 import { styles } from '../style/AddGridStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
+import api from '../conf'
 
 export default function AddGrid(props) {
     const [location, setLocation] = useState('');
@@ -24,7 +25,6 @@ export default function AddGrid(props) {
     );
 
     const showModal = () => {
-        // TODO: need to be completed for functionality
         if (location === '' || tempRows === '' || tempColumns === '') {
             createAlert("Incomplete fields", "Make sure to enter values for all fields that are required for a grid");
             return;
@@ -45,13 +45,64 @@ export default function AddGrid(props) {
     }
 
     const hideModal = () => {
-        // TODO: need to be completed for functionality
         setModal(false);
     }
 
-    const onSubmit = () => {
-        // TODO: need to be completed for functionality
-        props.navigation.navigate('Manage Grids');
+    const onSubmit = async () => {
+        let grid = null
+        let apiBaseUrl: string = '/api/grids/creategrid';
+
+        let payload : object = {
+            "columns": columns,
+            "rows": rows,
+            "location": location,
+            "cells": (rows * columns)
+        };
+        await api.post(apiBaseUrl, payload)
+            .then(async function() {
+                let apiGridURl: string = '/api/grids/getgrid';
+                await api.get(apiGridURl, {
+                    params: {
+                        location: location
+                    }
+                }).then(function(response) {
+        
+                        grid = response.data.grid
+                    })
+                    .catch(function(){
+                        console.log("failed get")
+                    });
+            })
+            .catch(function() {
+                console.log("failed adding grid")
+            });
+        if (grid !== null) {
+            createAlert("Creating Grid and Cells", "Please Wait")
+            for (var i = 0; i < rows; i++) {
+                for(var j = 0; j < columns; j++) {
+                    let cellBaseURL: string = '/api/grid_cells/addgridcell';
+                    let cellPayload : object = {
+                        "block": 0,
+                        "grid": grid.id,
+                        "col": j,
+                        "row": i
+                    };
+                    await api.post(cellBaseURL, cellPayload)
+                    .then(function() {
+                        console.log("created grid cell");
+                    })
+                    .catch(function () {
+                        console.log("error on creation of grid cell")
+                    });
+                }  
+            }
+            setModal(false);
+            props.navigation.navigate('Edit Grid Cells', {currentGrid: grid, screenFrom: "addgrid"});
+        } else {
+            setModal(false);
+            createAlert("Sorry", "That grid was already created, navigate to edit grids to modify it.")
+        }
+
     }
 
     return (
