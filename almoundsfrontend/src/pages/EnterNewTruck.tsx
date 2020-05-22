@@ -30,6 +30,17 @@ export default function TruckInfo(props) {
       { cancelable: false }
     );
 
+    React.useEffect(() => {
+        let apiBaseUrl: string = '/api/loads/getallloads';
+        api.get(apiBaseUrl)
+        .then(
+            function(response) {
+               // setAllUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+                //setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+            }
+        )
+    }, [])
+
     /* TODO: calculate array values using queries to 
      * complete functionality */
     let growerData = [{
@@ -56,13 +67,13 @@ export default function TruckInfo(props) {
         value: 'Haupt',
         }];
 
-        let handlerData = [{
-            value: 'Blue Diamond',
-            }, {
-            value: 'Applebees',
-            }, {
-            value: 'My One Friend',
-            }];
+    let handlerData = [{
+        value: 'Blue Diamond',
+        }, {
+        value: 'Applebees',
+        }, {
+        value: 'My One Friend',
+        }];
 
     const onSubmit = () => {
 
@@ -100,12 +111,11 @@ export default function TruckInfo(props) {
             "grower": grower,
             "field": field,
             "huller_ticket": hullerTicket,
-            "intital_weight": weight,
+            "initial_weight": weight,
             "inshell": inshell,
             "handler": handler
         };
 
-        // TODO: fix
         api.post(apiBaseUrl, payload)
             .then( function(response) {
                 console.log("Load is created");
@@ -170,12 +180,16 @@ export default function TruckInfo(props) {
                         </View>
                     </View>
                     <Item style={styles.label1}>
+                        <Label style={styles.field}>Huller ID:</Label>
+                        <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setHullerTicket(text)} />
+                    </Item>
+                    <Item style={styles.label1}>
                         <Label style={styles.field}>License Plate:</Label>
-                        <Input style={styles.text} placeholder="1234ABCD" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
+                        <Input style={styles.text} placeholder="2-7 characters long" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
                     </Item>
                     <Item style={styles.label2}>
                         <Label style={styles.field}>Weight:</Label>
-                        <Input style={styles.text} placeholder="12500" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextWeight(text)} />
+                        <Input style={styles.text} placeholder="lbs" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextWeight(text)} />
                     </Item>
                     <View style={styles.buttonRow}>
                         <Button style={styles.buttonCont} onPress={() => onSubmit()} >
