@@ -31,11 +31,11 @@ CREATE TABLE "GRID_CELL" (
 	"col" integer NOT NULL,
 	"block" VARCHAR(255) NOT NULL,
 	"fullness" integer NOT NULL,
-	"curr_grower" VARCHAR(255) NOT NULL,
-	"curr_almond" VARCHAR(255) NOT NULL,
-	"curr_field" VARCHAR(255) NOT NULL,
-	"curr_handler" VARCHAR(255) NOT NULL,
-	"inshell" BOOLEAN NOT NULL,
+	"curr_grower" VARCHAR(255),
+	"curr_almond" VARCHAR(255),
+	"curr_field" VARCHAR(255),
+	"curr_handler" VARCHAR(255),
+	"inshell" BOOLEAN,
 	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "GRID_CELL_pk" PRIMARY KEY ("id")
 ) WITH (
@@ -106,71 +106,247 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, curr_grower, curr_almon
 7	1	3	2	0	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	f
 8	1	4	1	0	4	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	t	f
 9	1	4	2	0	4	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	t	f
-10	1	5	1	0	4	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	t	f
+10	1	5	1	10	4	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	t	f
 11	1	5	2	10	3	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	f	f
 12	1	6	1	10	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
 13	1	6	2	10	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
 14	1	7	1	10	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
 15	1	7	2	10	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
 16	1	8	1	10	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
-17	1	8	2	11	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
-18	1	1	6	11	4	Burford Family Farming Co, LP	Ruby	10	NSENFJTS1	t	f
+17	1	8	2	10	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
+18	1	1	6	1	4	Burford Family Farming Co, LP	Ruby	10	NSENFJTS1	t	f
 19	1	1	7	1	4	Burford Family Farming Co, LP	Ruby	10	NSENFJTS1	t	f
-20	1	2	6	0	3	Burford Family Farming Co, LP	Ruby	10	NSENFJTS1	t	f
-21	1	23	1	0	4	Terra Linda Farms	Aldrich	4065- Davis	NSENFJTS1	t	f
+20	1	2	6	1	3	Burford Family Farming Co, LP	Ruby	10	NSENFJTS1	t	f
+21	1	23	1	40	4	Terra Linda Farms	Aldrich	4065- Davis	NSENFJTS1	t	f
 22	1	23	2	40	4	Terra Linda Farms	Aldrich	4065- Davis	NSENFJTS1	f	f
 23	1	24	1	40	4	Terra Linda Farms	Aldrich	4065- Davis	NSENFJTS1	f	f
 24	1	24	2	40	4	Terra Linda Farms	Aldrich	4065- Davis	NSENFJTS1	f	f
-25	1	25	1	40	4	Terra Linda Farms	Aldrich	3011-11-01 00:00:00	NSENFJTS1	t	f
+25	1	25	1	50	4	Terra Linda Farms	Aldrich	3011-11-01 00:00:00	NSENFJTS1	t	f
 26	1	25	2	50	4	Terra Linda Farms	Aldrich	3011-11-01 00:00:00	NSENFJTS1	f	f
 27	1	25	3	50	2	Terra Linda Farms	Aldrich	3011-11-01 00:00:00	NSENFJTS1	t	f
-28	1	24	3	50	3	Rodrigues Family Limited Partnership	Aldrich	Conejo	NSENFJTS1	f	f
-29	1	10	4	41	4	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	t	f
-30	1	10	5	20	4	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	t	f
-31	1	11	4	21	4	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	t	f
-32	1	11	5	20	1	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	f	f
-33	1	12	4	21	4	Hanumandla Reddy Family Trust	Butte/Padre	14	NSENFJTS1	t	f
-34	1	12	5	20	2	Hanumandla Reddy Family Trust	Butte/Padre	14	NSENFJTS1	t	f
-35	1	2	3	20	4	Motte Ranches Inc.	Monterey	319	NSENFJTS1	f	f
+28	1	24	3	40	3	Rodrigues Family Limited Partnership	Aldrich	Conejo	NSENFJTS1	f	f
+29	1	10	4	20	4	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	t	f
+30	1	10	5	21	4	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	t	f
+31	1	11	4	20	4	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	t	f
+32	1	11	5	21	1	DLM Partners	Butte/Padre	Brooks 67-B	NSENFJTS1	f	f
+33	1	12	4	20	4	Hanumandla Reddy Family Trust	Butte/Padre	14	NSENFJTS1	t	f
+34	1	12	5	21	2	Hanumandla Reddy Family Trust	Butte/Padre	14	NSENFJTS1	t	f
+35	1	2	3	0	4	Motte Ranches Inc.	Monterey	319	NSENFJTS1	f	f
 36	1	3	3	0	4	Motte Ranches Inc.	Monterey	319	NSENFJTS1	t	f
 37	1	2	4	0	4	Motte Ranches Inc.	Monterey	319	NSENFJTS1	f	f
 38	1	3	4	0	4	Motte Ranches Inc.	Monterey	319	NSENFJTS1	t	f
-39	1	1	4	1	3	Motte Ranches Inc.	Monterey	319	NSENFJTS1	f	f
-40	1	17	7	1	4	Samuelson, Ron	Wood Colony	westlawn # 2	NSENFJTS1	f	f
+39	1	1	4	0	3	Motte Ranches Inc.	Monterey	319	NSENFJTS1	f	f
+40	1	17	7	31	4	Samuelson, Ron	Wood Colony	westlawn # 2	NSENFJTS1	f	f
 41	1	17	8	31	4	Samuelson, Ron	Wood Colony	westlawn # 3	NSENFJTS1	f	f
 42	1	18	7	31	4	Samuelson, Ron	Wood Colony	westlawn # 4	NSENFJTS1	f	f
 43	1	18	8	31	4	Samuelson, Ron	Wood Colony	westlawn # 5	NSENFJTS1	f	f
 44	1	19	7	31	4	Samuelson, Ron	Wood Colony	westlawn # 6	NSENFJTS1	t	f
 45	1	19	8	31	2	Samuelson, Ron	Wood Colony	westlawn # 7	NSENFJTS1	t	f
-46	1	17	9	32	4	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	f	f
-47	1	17	10	31	4	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	f	f
-48	1	18	9	32	4	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	t	f
-49	1	18	10	31	1	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	t	f
-50	1	19	9	32	4	DeFreitas Farms, Inc.	Wood Colony	SP 60	NSENFJTS1	t	f
-51	1	19	10	31	4	DeFreitas Farms, Inc.	Wood Colony	SP 61	NSENFJTS1	f	f
-52	1	20	9	32	4	DeFreitas Farms, Inc.	Wood Colony	SP 62	NSENFJTS1	f	f
-53	1	20	10	41	4	DeFreitas Farms, Inc.	Wood Colony	SP 63	NSENFJTS1	t	f
-54	1	21	9	42	4	DeFreitas Farms, Inc.	Wood Colony	SP 64	NSENFJTS1	f	f
+46	1	17	9	31	4	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	f	f
+47	1	17	10	32	4	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	f	f
+48	1	18	9	31	4	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	t	f
+49	1	18	10	32	1	Harris, Greg or Denell	Wood Colony	Hanson Ranch	NSENFJTS1	t	f
+50	1	19	9	31	4	DeFreitas Farms, Inc.	Wood Colony	SP 60	NSENFJTS1	t	f
+51	1	19	10	32	4	DeFreitas Farms, Inc.	Wood Colony	SP 61	NSENFJTS1	f	f
+52	1	20	9	41	4	DeFreitas Farms, Inc.	Wood Colony	SP 62	NSENFJTS1	f	f
+53	1	20	10	42	4	DeFreitas Farms, Inc.	Wood Colony	SP 63	NSENFJTS1	t	f
+54	1	21	9	41	4	DeFreitas Farms, Inc.	Wood Colony	SP 64	NSENFJTS1	f	f
 55	1	21	10	42	4	DeFreitas Farms, Inc.	Wood Colony	SP 65	NSENFJTS1	f	f
-56	1	22	10	41	4	DeFreitas Farms, Inc.	Wood Colony	SP 66	NSENFJTS1	t	f
+56	1	22	10	42	4	DeFreitas Farms, Inc.	Wood Colony	SP 66	NSENFJTS1	t	f
 57	1	22	9	41	3	DeFreitas Farms, Inc.	Wood Colony	SP 67	NSENFJTS1	t	f
-58	1	13	5	41	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
+58	1	13	5	21	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
 59	1	13	6	21	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	t	f
 60	1	14	6	21	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	t	f
 61	1	14	5	21	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
-62	1	15	5	21	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
+62	1	15	5	31	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
 63	1	15	6	31	4	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
-64	1	16	6	30	2	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
-65	1	22	2	30	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f
+64	1	16	6	31	2	Terranova Ranch, Inc.	Carmel	33-2	NSENFJTS1	f	f
+65	1	22	2	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f
 66	1	22	1	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
 67	1	21	1	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f
 68	1	21	2	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f
 69	1	20	2	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
 70	1	20	1	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f
-71	1	19	1	40	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
+71	1	19	1	30	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
 72	1	19	2	30	1	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
 73	1	18	2	30	3	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	f
 74	1	18	1	30	2	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	f
+75	1	13	1	20	0	\N	\N	\N	\N	f	t
+76	1	14	1	20	0	\N	\N	\N	\N	f	t
+77	1	15	1	30	0	\N	\N	\N	\N	f	t
+78	1	1	8	1	0	\N	\N	\N	\N	f	t
+79	1	2	8	1	0	\N	\N	\N	\N	f	t
+80	1	1	9	1	0	\N	\N	\N	\N	f	t
+81	1	2	9	1	0	\N	\N	\N	\N	f	t
+82	1	3	9	1	0	\N	\N	\N	\N	f	t
+83	1	4	9	1	0	\N	\N	\N	\N	f	t
+84	1	1	10	2	0	\N	\N	\N	\N	f	t
+85	1	2	10	2	0	\N	\N	\N	\N	f	t
+86	1	3	10	2	0	\N	\N	\N	\N	f	t
+87	1	4	10	2	0	\N	\N	\N	\N	f	t
+88	1	23	7	41	0	\N	\N	\N	\N	f	t
+89	1	23	8	41	0	\N	\N	\N	\N	f	t
+90	1	23	9	41	0	\N	\N	\N	\N	f	t
+91	1	23	10	42	0	\N	\N	\N	\N	f	t
+92	1	24	7	41	0	\N	\N	\N	\N	f	t
+93	1	24	8	41	0	\N	\N	\N	\N	f	t
+94	1	24	9	41	0	\N	\N	\N	\N	f	t
+95	1	24	10	42	0	\N	\N	\N	\N	f	t
+96	1	25	6	51	0	\N	\N	\N	\N	f	t
+97	1	25	7	51	0	\N	\N	\N	\N	f	t
+98	1	25	8	51	0	\N	\N	\N	\N	f	t
+99	1	25	9	51	0	\N	\N	\N	\N	f	t
+100	1	25	10	52	0	\N	\N	\N	\N	f	t
+101	1	1	5	1	0	\N	\N	\N	\N	f	f
+102	1	2	5	1	0	\N	\N	\N	\N	f	f
+103	1	2	7	1	0	\N	\N	\N	\N	f	f
+104	1	3	5	1	0	\N	\N	\N	\N	f	f
+105	1	3	6	1	0	\N	\N	\N	\N	f	f
+106	1	3	7	1	0	\N	\N	\N	\N	f	f
+107	1	3	8	1	0	\N	\N	\N	\N	f	f
+108	1	4	3	0	0	\N	\N	\N	\N	f	f
+109	1	4	4	0	0	\N	\N	\N	\N	f	f
+110	1	4	5	1	0	\N	\N	\N	\N	f	f
+111	1	4	6	1	0	\N	\N	\N	\N	f	f
+112	1	4	7	1	0	\N	\N	\N	\N	f	f
+113	1	4	8	1	0	\N	\N	\N	\N	f	f
+114	1	5	3	10	0	\N	\N	\N	\N	f	f
+115	1	5	4	10	0	\N	\N	\N	\N	f	f
+116	1	5	5	11	0	\N	\N	\N	\N	f	f
+117	1	5	6	11	0	\N	\N	\N	\N	f	f
+118	1	5	7	11	0	\N	\N	\N	\N	f	f
+119	1	5	8	11	0	\N	\N	\N	\N	f	f
+120	1	5	9	11	0	\N	\N	\N	\N	f	f
+121	1	5	10	12	0	\N	\N	\N	\N	f	f
+122	1	6	3	10	0	\N	\N	\N	\N	f	f
+123	1	6	4	10	0	\N	\N	\N	\N	f	f
+124	1	6	5	11	0	\N	\N	\N	\N	f	f
+125	1	6	6	11	0	\N	\N	\N	\N	f	f
+126	1	6	7	11	0	\N	\N	\N	\N	f	f
+127	1	6	8	11	0	\N	\N	\N	\N	f	f
+128	1	6	9	11	0	\N	\N	\N	\N	f	f
+129	1	6	10	12	0	\N	\N	\N	\N	f	f
+130	1	7	3	10	0	\N	\N	\N	\N	f	f
+131	1	7	4	10	0	\N	\N	\N	\N	f	f
+132	1	7	5	11	0	\N	\N	\N	\N	f	f
+133	1	7	6	11	0	\N	\N	\N	\N	f	f
+134	1	7	7	11	0	\N	\N	\N	\N	f	f
+135	1	7	8	11	0	\N	\N	\N	\N	f	f
+136	1	7	9	11	0	\N	\N	\N	\N	f	f
+137	1	7	10	12	0	\N	\N	\N	\N	f	f
+138	1	8	3	10	0	\N	\N	\N	\N	f	f
+139	1	8	4	10	0	\N	\N	\N	\N	f	f
+140	1	8	5	11	0	\N	\N	\N	\N	f	f
+141	1	8	6	11	0	\N	\N	\N	\N	f	f
+142	1	8	7	11	0	\N	\N	\N	\N	f	f
+143	1	8	8	11	0	\N	\N	\N	\N	f	f
+144	1	8	9	11	0	\N	\N	\N	\N	f	f
+145	1	8	10	12	0	\N	\N	\N	\N	f	f
+146	1	9	1	10	0	\N	\N	\N	\N	f	f
+147	1	9	2	10	0	\N	\N	\N	\N	f	f
+148	1	9	3	10	0	\N	\N	\N	\N	f	f
+149	1	9	4	10	0	\N	\N	\N	\N	f	f
+150	1	9	5	11	0	\N	\N	\N	\N	f	f
+151	1	9	6	11	0	\N	\N	\N	\N	f	f
+152	1	9	7	11	0	\N	\N	\N	\N	f	f
+153	1	9	8	11	0	\N	\N	\N	\N	f	f
+154	1	9	9	11	0	\N	\N	\N	\N	f	f
+155	1	9	10	12	0	\N	\N	\N	\N	f	f
+156	1	10	1	20	0	\N	\N	\N	\N	f	f
+157	1	10	2	20	0	\N	\N	\N	\N	f	f
+158	1	10	3	20	0	\N	\N	\N	\N	f	f
+159	1	10	6	21	0	\N	\N	\N	\N	f	f
+160	1	10	7	21	0	\N	\N	\N	\N	f	f
+161	1	10	8	21	0	\N	\N	\N	\N	f	f
+162	1	10	9	21	0	\N	\N	\N	\N	f	f
+163	1	10	10	22	0	\N	\N	\N	\N	f	f
+164	1	11	1	20	0	\N	\N	\N	\N	f	f
+165	1	11	2	20	0	\N	\N	\N	\N	f	f
+166	1	11	3	20	0	\N	\N	\N	\N	f	f
+167	1	11	6	21	0	\N	\N	\N	\N	f	f
+168	1	11	7	21	0	\N	\N	\N	\N	f	f
+169	1	11	8	21	0	\N	\N	\N	\N	f	f
+170	1	11	9	21	0	\N	\N	\N	\N	f	f
+171	1	11	10	22	0	\N	\N	\N	\N	f	f
+172	1	12	1	20	0	\N	\N	\N	\N	f	f
+173	1	12	2	20	0	\N	\N	\N	\N	f	f
+174	1	12	3	20	0	\N	\N	\N	\N	f	f
+175	1	12	6	21	0	\N	\N	\N	\N	f	f
+176	1	12	7	21	0	\N	\N	\N	\N	f	f
+177	1	12	8	21	0	\N	\N	\N	\N	f	f
+178	1	12	9	21	0	\N	\N	\N	\N	f	f
+179	1	12	10	22	0	\N	\N	\N	\N	f	f
+180	1	13	2	20	0	\N	\N	\N	\N	f	f
+181	1	13	3	20	0	\N	\N	\N	\N	f	f
+182	1	13	4	20	0	\N	\N	\N	\N	f	f
+183	1	13	7	21	0	\N	\N	\N	\N	f	f
+184	1	13	8	21	0	\N	\N	\N	\N	f	f
+185	1	13	9	21	0	\N	\N	\N	\N	f	f
+186	1	13	10	22	0	\N	\N	\N	\N	f	f
+187	1	14	2	20	0	\N	\N	\N	\N	f	f
+188	1	14	3	20	0	\N	\N	\N	\N	f	f
+189	1	14	4	20	0	\N	\N	\N	\N	f	f
+190	1	14	7	21	0	\N	\N	\N	\N	f	f
+191	1	14	8	21	0	\N	\N	\N	\N	f	f
+192	1	14	9	21	0	\N	\N	\N	\N	f	f
+193	1	14	10	22	0	\N	\N	\N	\N	f	f
+194	1	15	2	30	0	\N	\N	\N	\N	f	f
+195	1	15	3	30	0	\N	\N	\N	\N	f	f
+196	1	15	4	30	0	\N	\N	\N	\N	f	f
+197	1	15	7	31	0	\N	\N	\N	\N	f	f
+198	1	15	8	31	0	\N	\N	\N	\N	f	f
+199	1	15	9	31	0	\N	\N	\N	\N	f	f
+200	1	15	10	32	0	\N	\N	\N	\N	f	f
+201	1	16	1	30	0	\N	\N	\N	\N	f	f
+202	1	16	2	30	0	\N	\N	\N	\N	f	f
+203	1	16	3	30	0	\N	\N	\N	\N	f	f
+204	1	16	4	30	0	\N	\N	\N	\N	f	f
+205	1	16	5	31	0	\N	\N	\N	\N	f	f
+206	1	16	7	31	0	\N	\N	\N	\N	f	f
+207	1	16	8	31	0	\N	\N	\N	\N	f	f
+208	1	16	9	31	0	\N	\N	\N	\N	f	f
+209	1	16	10	32	0	\N	\N	\N	\N	f	f
+210	1	17	1	30	0	\N	\N	\N	\N	f	f
+211	1	17	2	30	0	\N	\N	\N	\N	f	f
+212	1	17	3	30	0	\N	\N	\N	\N	f	f
+213	1	17	4	30	0	\N	\N	\N	\N	f	f
+214	1	17	5	31	0	\N	\N	\N	\N	f	f
+215	1	17	6	31	0	\N	\N	\N	\N	f	f
+216	1	18	3	30	0	\N	\N	\N	\N	f	f
+217	1	18	4	30	0	\N	\N	\N	\N	f	f
+218	1	18	5	31	0	\N	\N	\N	\N	f	f
+219	1	18	6	31	0	\N	\N	\N	\N	f	f
+220	1	19	3	30	0	\N	\N	\N	\N	f	f
+221	1	19	4	30	0	\N	\N	\N	\N	f	f
+222	1	19	5	31	0	\N	\N	\N	\N	f	f
+223	1	19	6	31	0	\N	\N	\N	\N	f	f
+224	1	20	3	40	0	\N	\N	\N	\N	f	f
+225	1	20	4	40	0	\N	\N	\N	\N	f	f
+226	1	20	5	41	0	\N	\N	\N	\N	f	f
+227	1	20	6	41	0	\N	\N	\N	\N	f	f
+228	1	20	7	41	0	\N	\N	\N	\N	f	f
+229	1	20	8	41	0	\N	\N	\N	\N	f	f
+230	1	21	3	40	0	\N	\N	\N	\N	f	f
+231	1	21	4	40	0	\N	\N	\N	\N	f	f
+232	1	21	5	41	0	\N	\N	\N	\N	f	f
+233	1	21	6	41	0	\N	\N	\N	\N	f	f
+234	1	21	7	41	0	\N	\N	\N	\N	f	f
+235	1	21	8	41	0	\N	\N	\N	\N	f	f
+236	1	22	3	40	0	\N	\N	\N	\N	f	f
+237	1	22	4	40	0	\N	\N	\N	\N	f	f
+238	1	22	5	41	0	\N	\N	\N	\N	f	f
+239	1	22	6	41	0	\N	\N	\N	\N	f	f
+240	1	22	7	41	0	\N	\N	\N	\N	f	f
+241	1	22	8	41	0	\N	\N	\N	\N	f	f
+242	1	23	3	40	0	\N	\N	\N	\N	f	f
+243	1	23	4	40	0	\N	\N	\N	\N	f	f
+244	1	23	5	41	0	\N	\N	\N	\N	f	f
+245	1	23	6	41	0	\N	\N	\N	\N	f	f
+246	1	24	4	40	0	\N	\N	\N	\N	f	f
+247	1	24	5	41	0	\N	\N	\N	\N	f	f
+248	1	24	6	41	0	\N	\N	\N	\N	f	f
+249	1	25	4	50	0	\N	\N	\N	\N	f	f
+250	1	25	5	51	0	\N	\N	\N	\N	f	f
 \.
 
 COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weight, final_weight, date_entered, license_plate, huller_ticket, is_dropped_off, assigned_to, cell) FROM stdin;
@@ -459,7 +635,7 @@ COPY "USER" (id, username, password, first_name, last_name, role, language, logg
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
-SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 75, false);
+SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 251, false);
 SELECT pg_catalog.setval('public."GRID_id_seq"', 2, false);
 SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 268, false);
 SELECT pg_catalog.setval('public."USER_id_seq"', 4, false);
