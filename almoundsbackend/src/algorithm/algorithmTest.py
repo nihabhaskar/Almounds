@@ -8,26 +8,6 @@ empty_cells = List[GridCell]
 perfectCells = List[GridCell]
 almostPCells = List[GridCell]
 
-class Elevator:
-    def __init__(self, name, x , y):
-        self.name = name
-        self.x = x
-        self.y = y
-    def __str__(self):
-        return "Elevator: %s" % \
-        (self.name)
-
-
-# CELL CLASS
-class Cell:
-    def __init__(self, name, x ,y ):
-        self.name = name
-        self.x = x
-        self.y = y
-    def __str__(self):
-        return "Elevator: %s" % \
-        (self.name)
-
 '''
 findGridCells: To fill the original list of grid cells from DB
 '''
@@ -128,7 +108,7 @@ def case3(sameAlmondTypeList: List[GridCell] ):
         cell = next_item[2]
 
         listPossible = disToCell(cell)
-        possibleFill = heapq.heappop(alEcells)
+        possibleFill = heapq.heappop(listPossible)
     
     return possibleFill
 

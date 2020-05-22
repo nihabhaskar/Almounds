@@ -13,7 +13,7 @@ perfectCells = List[Grid_Cell]
 almostPCells = List[Grid_Cell]
 
 
-def findGrid_Cells(field: str, grower: str, almond_type: str, handler: str, inshell: bool):
+def findGridCell(field: str, grower: str, almond_type: str, handler: str, inshell: bool):
     '''
     findGrid_Cells: To fill the original list of grid cells from DB
     '''
