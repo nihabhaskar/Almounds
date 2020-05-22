@@ -31,10 +31,10 @@ class Cell:
 '''
 findGridCells: To fill the original list of grid cells from DB
 '''
-def findGridCells(field: str, grower: str, almond_type: str): 
+def findGridCells(field: str, grower: str, almond_type: str, handler: str, inshell: bool): 
 
     # DONE! QUERY: query gridcells table for cells that are same field, grower, and alondy type as passed in
-	list_of_cells += gridCell.find_same_load_info(grower, almond_type, field)
+	list_of_cells += gridCell.find_same_load_info(grower, almond_type, field, handler, inshell)
 	
     # DONE! QUERY: query gridcells table for cells where fullness = 0
     list_of_cells += gridCell.get_empty_grid_cells()
@@ -43,12 +43,12 @@ def findGridCells(field: str, grower: str, almond_type: str):
 fillLists: To fill all the cell lists that will be used for all the cases
 '''
 def fillLists(list_of_cells):
-    for cell in list_of_cells
-        if cell.fullness == 0
+    for cell in list_of_cells:
+        if cell.fullness == 0:
             empty_cells += cell
-        elif cell.fullness < 4
+        elif cell.fullness < 4:
             perfectCells += cell
-        else 
+        else:
             almostPCells += cell
 
 ''' 
@@ -94,7 +94,7 @@ def case1(perfectCells: List[GridCell]):
         next_item = heapq.heappop(q)
             # returning name for NOW
             # return next_item[2].name
-        return next_item
+        return next_item[2]
 
 ''' 
 case2: exists in grid & is full so add to neighbor
@@ -139,11 +139,11 @@ organizes empty_cells from PQ in order of distances away from cell
 def distToCell(currCell : GridCell):
      # FOR THIS Q --> 0 is dist, 1 is cell
     alECells = []
-    for eCell in empty_cells # X AND Y will be cell MODEL calls
+    for eCell in empty_cells: # X AND Y will be cell MODEL calls
         minDist = abs(pow((currCell.x - eCell.x) , 2) - pow((currCell.y - eCell.y),2))
         heapq.heappush(alECells, ( minDist, eCell ))
 
-    return alCells
+    return alECells
 
 def fillAlmondPQC3(almond_type: str):
     # DONE! QUERY --> query for all cells with same almond type
@@ -158,10 +158,23 @@ def case4():
     while q:
         next_item = heapq.heappop(q)
         empty_cells_E = findBlock(next_item) # finds empty cells in block
-        if empty_cells_E not empty
-            CellNeigbor = heapq.heappop(empty_cells_E)
+        if empty_cells_E not empty:
+            CellNeigbor = empty_cells_E[0]
     
     return CellNeighbor
+
+def case5():
+    elevators = Elevator.get_all_elevators()
+    q = elevators
+     while q:
+        next_item = heapq.heappop(q)
+        # NEW METHOD cells that are empty and closest to nearest open elevator
+        # empty cells near 'q'
+        if empty_cells_E not empty:
+            CellNeigbor = empty_cells_E[0]
+    
+    return CellNeighbor
+
 
 '''
 Helper for case 4 -->
@@ -184,36 +197,40 @@ MAIN -->
 def findGridCell( load: Load ):
     
     # TODO QUERY: query for loads information NOT SURE IF THIS IS RIGHT LOL
-    findGridCells(load.field, load.grower, load.almond_type)
+    findGridCells(load.field, load.grower, load.almond_type, load.handler, load.inshell)
     fillLists(list_of_cells)
 
     '''
     CASE 1 --> exists in grid & is not full so should be added to that grid cell
     DONE! QUERY: check if cells exist in the grid with same almondType, Grower, Field, and NOT full
     '''
-    case1Cells = gridCell.get_non_full_cells_with_same_load(load.grower, load.almond_type, load.field)
-    if( len(case1Cells) != 0 )
-        case1(perfectCells)
+    case1Cells = gridCell.get_non_full_cells_with_same_load(load.grower, load.almond_type, load.field, load.handler, load.inshell)
+    if( len(case1Cells) != 0 ):
+        return case1(perfectCells)
     '''
     CASE 2 --> exists in grid & is full so add to neighbor
     DONE! QUERY: check if cells exist in the grid with same almondType, Grower, Field, and IS full
     '''
-    case2Cells = gridCell.get_full_cells_with_same_load(load.grower, load.almond_type, load.field)
-    elif( len(case2Cells) != 0 )
-        case2(almostPCells)
+    case2Cells = gridCell.get_full_cells_with_same_load(load.grower, load.almond_type, load.field, load.handler, load.inshell)
+    elif( len(case2Cells) != 0 ):
+        return case2(almostPCells)
     ''' 
     CASE 3 --> doesn’t exist in grid & almond type exists
     DONE! QUERY: Check if cells exit with same almond type 
     '''
     case3Cells = gridCell.find_same_almond(load.almond_type)
-    elif( len(case3Cells) != 0 )
+    elif( len(case3Cells) != 0 ):
         fillAlmondPQC3(load.almond_type)
-        case3(almondPQ)
+        return case3(almondPQ)
     ''' 
-    CASE 4 --> doesn’t exist
+    CASE 4 --> doesn’t exist but block empty
+    CASE 
     '''
-    else
-        case4()
+    else:
+        CellNeighbor = case4()
+        if CellNeighbor is None:
+            return case5()
+        return CellNeighbor
 
 # TESTING!!!  DISTANCE FROM CELLS
 
