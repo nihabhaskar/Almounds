@@ -71,55 +71,66 @@ export default function LoadInfo(props) {
         props.navigation.navigate('Home');
     };
 
-    return (
-        <View style={{flex: 1}}>
-            <Header {...props} name="Stockpile Information" type="md-arrow-round-back"/>
-            <View style={styles.container}>
-                <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Stockpile {pile}</Label>
-                    <View>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Grower:</Label>
-                            <Input style={styles.text} placeholder={grower} disabled={true} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Variety:</Label>
-                            <Input style={styles.text} placeholder={almondType} disabled={true} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Fullness:</Label>
-                            <Input style={styles.text} placeholder={fullness} disabled={true} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Shell Type:</Label>
-                            <Input style={styles.text} placeholder={shellType} disabled={true} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Handler:</Label>
-                            <Input style={styles.text} placeholder={handler} disabled={true} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Field:</Label>
-                            <Input style={styles.text} placeholder={field} disabled={true} />
-                        </Item>
-                        <Button style={styles.buttonCont} onPress={() => showModal()}>
-                            <Text style={styles.button}>Nothing At This Spot?</Text>
-                        </Button>
-                        <Modal visible={modal}>
-                            <View style={styles.container}>
-                                <Text style={styles.label1}>Pressing confirm will empty this stockpile so that this load is no longer on the grid.{"\n\n"}If you have clicked this by mistake, please click cancel and you can go back to viewing the information about this stockpile. </Text>
-                                <Button style={styles.buttonCont1} onPress={() => emptyPile()} >
-                                    <Text style={styles.button1}>Empty Stockpile</Text>
-                                </Button>
-                                <Text></Text>
-                                <Button style={styles.buttonCont1} onPress={() => hideModal()} >
-                                    <Text style={styles.button1}>Cancel</Text>
-                                </Button>
-                            </View>
-                        </Modal>
-                    </View>
-                </Form>
+    if (fullness === "0%") {
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Stockpile Information" type="md-arrow-round-back"/>
+                <View style={styles.container}>
+                    <Text>This cell is empty!</Text>
+                </View>
             </View>
-        </View>
-    );
+        )
+    } else {
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Stockpile Information" type="md-arrow-round-back"/>
+                <View style={styles.container}>
+                    <Form style={styles.form}>
+                        <Label style={styles.titleLabel}>Stockpile {pile}</Label>
+                        <View>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Grower:</Label>
+                                <Input style={styles.text} placeholder={grower} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Variety:</Label>
+                                <Input style={styles.text} placeholder={almondType} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Fullness:</Label>
+                                <Input style={styles.text} placeholder={fullness} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Shell Type:</Label>
+                                <Input style={styles.text} placeholder={shellType} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Handler:</Label>
+                                <Input style={styles.text} placeholder={handler} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Field:</Label>
+                                <Input style={styles.text} placeholder={field} disabled={true} />
+                            </Item>
+                            <Button style={styles.buttonCont} onPress={() => showModal()}>
+                                <Text style={styles.button}>Nothing At This Spot?</Text>
+                            </Button>
+                            <Modal visible={modal}>
+                                <View style={styles.container}>
+                                    <Text style={styles.label1}>Pressing confirm will empty this stockpile so that this load is no longer on the grid.{"\n\n"}If you have clicked this by mistake, please click cancel and you can go back to viewing the information about this stockpile. </Text>
+                                    <Button style={styles.buttonCont1} onPress={() => emptyPile()} >
+                                        <Text style={styles.button1}>Empty Stockpile</Text>
+                                    </Button>
+                                    <Text></Text>
+                                    <Button style={styles.buttonCont1} onPress={() => hideModal()} >
+                                        <Text style={styles.button1}>Cancel</Text>
+                                    </Button>
+                                </View>
+                            </Modal>
+                        </View>
+                    </Form>
+                </View>
+            </View>
+        );
+    };
 };

@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useFonts } from '@use-expo/font';
-import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView } from 'react-native';
+import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions } from 'react-native';
 import { AuthContext } from '../navigation/context';
 import { Dropdown } from 'react-native-material-dropdown';
+import { useFocusEffect } from '@react-navigation/native';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
@@ -144,25 +145,45 @@ export default function Home(props) {
     const [cols, setCols] = useState(0);
     const [data, setData] = useState([]);
 
-    // Rerender when we navigate to the page
-    useEffect(() => {
-        let apiBaseUrl: string = '/api/grids/getallactivegrids';
-        async function getGrid () {
-            await api.get(apiBaseUrl)
-            .then( function(response) {
-                setGridOptions([]);
-                console.log(response.data.grids);
-                for (let i = 0; i < response.data.grids.length; i++) {
-                    setGridOptions(gridOptions.concat({value: response.data.grids[i].location, rows: response.data.grids[i].rows, cols: response.data.grids[i].columns, id: response.data.grids[i].id}));
-                }
-                console.log("Found grids");
-            })
-            .catch(function(error) {
-                console.log("No existing grids");
-            })
-        };
-        getGrid();  
-    }, []);
+    useFocusEffect(
+        React.useCallback(() => {
+            if (gridSelected === true) {
+                let apiBaseUrl = '/api/grid_cells/findallcellsofgrid';
+                let payload = {
+                    params: {
+                        grid: ID
+                    }
+                };
+                api.get(apiBaseUrl, payload)
+                    .then ( function(response) {
+                        console.log("Found cells");
+                        let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
+                        setGridCells(tempCells);
+                        setData(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted})));
+                        setGridSelected(true);
+                    })
+                    .catch ( function(error) {
+                        console.log("No cells in this grid");
+                    }
+                );
+            } else {
+                let apiBaseUrl: string = '/api/grids/getallactivegrids';
+                api.get(apiBaseUrl)
+                    .then( function(response) {
+                        let newGridOptions = [];
+                        for (let i = 0; i < response.data.grids.length; i++) {
+                            newGridOptions.push({value: response.data.grids[i].location, rows: response.data.grids[i].rows, cols: response.data.grids[i].columns, id: response.data.grids[i].id});
+                        }
+                        setGridOptions(newGridOptions);
+                        console.log("Found grids");
+                    })
+                    .catch(function(error) {
+                        console.log("No existing grids");
+                    }
+                );
+            }
+        }, [])
+    )
 
     // Choosing a grid from the selection
     async function chooseGrid (value, index, data) {
@@ -180,15 +201,14 @@ export default function Home(props) {
             .then ( function(response) {
                 console.log("Found cells");
                 let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
-                console.log(tempCells);
                 setGridCells(tempCells);
                 setData(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted})));
+                setGridSelected(true);
             })
             .catch ( function(error) {
                 console.log("No cells in this grid");
             }
         );
-        setGridSelected(true);
     }
 
     const onSelect = (cellId) => {
