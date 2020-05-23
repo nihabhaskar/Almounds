@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     width: "90%",
     alignSelf: 'center',
     position: 'absolute',
-    bottom: "35%",
+    bottom: "25%",
   },
   button: {
     fontSize: 0.05 * width,
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     borderRadius: .011 * height,
   },
   buttonRow: {
-    top:"5%",
+    top:"10%",
     flexDirection: 'row',
     width: "100%",
     alignSelf: 'center',
