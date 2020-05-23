@@ -12,7 +12,7 @@ export default function EditGridCells(props) {
     const [deleteModal, setDeleteModal] = useState(false);
     const [grid, currentGrid] = useState(props.route.params.currentGrid)
     const [gridCells, setGridsCells] = useState([]);
-    const [cols, setCols] = useState(grid.columns);
+    const [cols, setCols] = useState(props.route.params.currentGrid.columns);
     const [deleteCell, setDeleteCell] = useState([]);
     const [restoreCell, setRestoreCell] = useState([]);
 
@@ -29,6 +29,8 @@ export default function EditGridCells(props) {
     // Rerender when we navigate to the page
     useEffect(() => {
         async function getGrid () {
+            grid.cells = (grid.rows * grid.columns);
+            currentGrid(grid);
             let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
             api.get(apiBaseUrl, {
                 params: {
@@ -48,6 +50,10 @@ export default function EditGridCells(props) {
                         function(cells) {
                             if (cells.row <= props.route.params.currentGrid.rows) {
                                 if (cells.col <= props.route.params.currentGrid.columns) {
+                                    if (cells.is_deleted) {
+                                        grid.cells = grid.cells - 1;
+                                        currentGrid(grid)
+                                    }
                                     return cells
                                 }
                             }
@@ -92,6 +98,7 @@ export default function EditGridCells(props) {
         setDeleteCell(cellToDelete); 
         setRestoreCell(cellToRestore);
     };
+
     const cancelGrid = () => {
         if (props.route.params.screenFrom === "addgrid") {
             setDeleteModal(true);

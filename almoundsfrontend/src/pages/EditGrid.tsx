@@ -118,7 +118,6 @@ export default function EditGrid(props) {
                 setLocation(grid.location);
             })
         }
-        console.log(locationUpdate);
         if (locationUpdate === 0) {
             if (grid.rows < rows) {
                 for (var i = grid.rows + 1; i <= rows; i++) {
@@ -134,28 +133,27 @@ export default function EditGrid(props) {
                             console.log("creation of grid cell");
                         })
                         .catch(function () {
-                            console.log("error on creation of grid cell")
+                            console.log("Grid cell is already created")
                         });
                     }
                 }
-            } else {
-                if (grid.columns < columns) {
-                    for (var i = grid.columns + 1; i <= columns; i++) {
-                        for (var j = 1; j <= rows; j++) {
-                            let cellBaseURL: string = '/api/grid_cells/addgridcell';
-                            let cellPayload : object = {
-                                "grid": grid.id,
-                                "col": i,
-                                "row": j,
-                            };
-                            await api.post(cellBaseURL, cellPayload)
-                            .then(function() {
-                                console.log("creation of grid cell");
-                            })
-                            .catch(function () {
-                                console.log("error on creation of grid cell")
-                            });
-                        }
+            } 
+            if (grid.columns < columns) {
+                for (var i = grid.columns + 1; i <= columns; i++) {
+                    for (var j = 1; j <= rows; j++) {
+                        let cellBaseURL: string = '/api/grid_cells/addgridcell';
+                        let cellPayload : object = {
+                            "grid": grid.id,
+                            "col": i,
+                            "row": j,
+                        };
+                        await api.post(cellBaseURL, cellPayload)
+                        .then(function() {
+                            console.log("creation of grid cell");
+                        })
+                        .catch(function () {
+                            console.log("Grid cell is already created")
+                        });
                     }
                 }
             }
@@ -238,7 +236,7 @@ export default function EditGrid(props) {
                 </Form>
                 <Modal visible={modal}>
                     <View style={styles.container}>
-                        <Text style={styles.label1}>Are you sure that you want to update the {location} Grid with {rows} rows and {columns} columns? </Text>
+                        <Text style={styles.label1}>Are you sure that you want to update the Grid to have the location {location} with {rows} rows and {columns} columns? </Text>
                         <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
                             <Text style={styles.buttonModal}>Update {location}</Text>
                         </Button>
@@ -250,7 +248,8 @@ export default function EditGrid(props) {
                 </Modal>
                 <Modal visible={deleteModal}>
                     <View style={styles.container}>
-                        <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid ? grid.location : "No Grid"} Grid?</Text>
+                        <Text style={styles.label1}>Are you sure that you want to delete {grid ? grid.location : "No Grid"} Grid? {}
+                            If you want to later re-add this grid go to add grid page and attempt to add this grid again.</Text>
                         <Button style={styles.buttonContModal} onPress={() => onDelete()} >
                             <Text style={styles.buttonModal}>Delete {grid ? grid.location : "No Grid"}</Text>
                         </Button>
