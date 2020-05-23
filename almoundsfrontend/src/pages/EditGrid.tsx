@@ -9,7 +9,6 @@ import api from '../conf'
 export default function EditGrid(props) { 
 
     const [ gridName, setGridName ] = useState(props.route.params.gridName);
-
     const [originalLocationValue, setOriginalLocationValue] = useState("");
     const [originalRowsValue, setOriginalRowsValue] = useState("");
     const [originalColsValue, setOriginalColsValue] = useState("");

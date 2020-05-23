@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button } from 'native-base';
-import { View, Text, Modal, Alert, TextInput } from 'react-native';
+import { View, Text, Modal, Alert } from 'react-native';
 import { styles } from '../style/AddGridStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
