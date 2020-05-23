@@ -111,7 +111,7 @@ class User(UserMixin, db.Model):
         return User.query.filter_by(is_deleted=False).all()
 
     def update_current_user(self, username: str, first_name: str,
-                            last_name: str, is_deleted: bool) -> None:
+                            last_name: str) -> None:
         '''
         User updates their own settings. Takes information from the frontend
         through axios and updates a user's information.\n
@@ -120,16 +120,14 @@ class User(UserMixin, db.Model):
         username --> User's username\n
         first_name --> User's first name\n
         last_name --> User's last name\n
-        is_deleted --> If user exists or not\n
         '''
         self.username = username
         self.first_name = first_name
         self.last_name = last_name
-        self.is_deleted = is_deleted
         self.save()
 
     def update_user(self, username: str, first_name: str,
-                    last_name: str, role: str, is_deleted: bool) -> None:
+                    last_name: str, role: str) -> None:
         '''
         Admin can update any user, including role. Takes information from
         the frontend through axios and updates a user's information.\n
@@ -139,13 +137,20 @@ class User(UserMixin, db.Model):
         first_name --> User's first name\n
         last_name --> User's last name\n
         role --> User's role\n
-        is_deleted --> If user exists or not\n
         '''
         self.username = username
         self.first_name = first_name
         self.last_name = last_name
         self.role = role
-        self.is_deleted = is_deleted
+        self.save()
+
+    def delete_user(self) -> None:
+        '''
+        Deletes the user from the database.
+        Params:\n
+        None
+        '''
+        self.is_deleted = True
         self.save()
 
     def update_language(self, language: str) -> None:

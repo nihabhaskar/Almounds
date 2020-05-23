@@ -114,12 +114,11 @@ def update_user():
     first_name = request.json['first_name']
     last_name = request.json['last_name']
     role = request.json['role']
-    is_deleted = request.json['is_deleted']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    user.update_user(username, first_name, last_name, role, is_deleted)
+    user.update_user(username, first_name, last_name, role)
     return jsonify({'reason': 'User successfully updated',
                     'user': user.to_json()}), 200
 
@@ -140,12 +139,11 @@ def update_current_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
-    is_deleted = request.json['is_deleted']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    user.update_current_user(username, first_name, last_name, is_deleted)
+    user.update_current_user(username, first_name, last_name)
     return jsonify({'reason': 'User successfully updated',
                     'user': user.to_json()}), 200
 
@@ -241,7 +239,7 @@ def get_all_users():
     None\n
     Return:\n
     400 if there are no users in the database\n
-    200 if users are iin the database along with all users in json format\n
+    200 if users are in the database along with all users in json format\n
     '''
     users = User.get_all_users()
     if users is not None:
@@ -250,3 +248,19 @@ def get_all_users():
     return jsonify({'reason': 'Users do not exist in the database'}), 400
 
 
+# DELETING USER
+@user_bp.route("/deleteuser", methods=["POST"])
+def delete_user():
+    '''
+    Deletes user from the database
+    Params: \n
+    id --> User ID\n
+    Return:\n
+    400 if the user is not in the database\n
+    200 if the user is successfully deleted from the database\n
+    '''
+    user = User.find_user_by_id(request.json['id'])
+    if user is not None:
+        user.delete_user()
+        return jsonify({'reason': 'User is deleted from the database'}), 200
+    return jsonify({'reason': 'User does not exist in the database'}), 400
