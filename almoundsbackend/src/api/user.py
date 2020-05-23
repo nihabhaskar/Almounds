@@ -159,8 +159,8 @@ def check_password():
     400 if the password does not match\n
     200 if the password matches\n
     '''
-    user = User.find_user_by_id(request.json['id'])
-    if user.check_password(request.json['password']):
+    user = User.find_user_by_id(request.args.get('id'))
+    if user.check_password(request.args.get('password')):
         return jsonify({'reason': 'Password matches'}), 200
     return jsonify({'reason': 'Password does not match'}), 400
 
