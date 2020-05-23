@@ -41,6 +41,24 @@ export default function EditGridCells(props) {
             })
             .then(
                 function(response) {
+                    for (var i = 0; i <= grid.rows; i++) {
+                        response.data.grid_cells.push({
+                            id: i * 1000000,
+                            row: i,
+                            col: 0,
+                            is_deleted: false,
+                            fullness: 5
+                        })
+                    }
+                    for (var j = 1; j <= grid.columns; j++) {
+                        response.data.grid_cells.push({
+                            id: j * 5000000,
+                            row: 0,
+                            col: j,
+                            is_deleted: false,
+                            fullness: 5
+                        })
+                    }
                     setGridsCells(response.data.grid_cells.sort(
                         function (a, b) { 
                             if (a.row !== b.row) {
@@ -133,14 +151,26 @@ export default function EditGridCells(props) {
             picker = (item.fullness == 0 ? (styles.item1) : 
             (item.fullness == 1 ? (styles.item2) : 
             (item.fullness == 2 ? (styles.item3) :
-            ((styles.item4))))
+            (item.fullness == 5 ? (styles.item5) :
+            ((styles.item4)))))
         )};
-        return (
-            <TouchableOpacity style={picker} onPress={() => onSelect(item)}>
-                <Text>{item.row}</Text>
-                <Text>{item.col}</Text>
-            </TouchableOpacity>
-        );
+        if (item.fullness == 5 ) {
+            if (item.row === 0 && item.col === 0) {
+                return (
+                    <Text style={picker}></Text>
+                );  
+            }
+            if (item.col === 0) {
+                return (
+                    <Text style={picker}>{item.row}</Text>
+                );
+            }
+        } else {
+            return (
+                <TouchableOpacity style={picker} onPress={() => onSelect(item)}>
+                </TouchableOpacity>
+            ); 
+        }
     };
 
     const onSubmit = async () => {
@@ -206,13 +236,38 @@ export default function EditGridCells(props) {
         setModal(false);
     }
 
+    const renderHeaderItem = ({item}) => {
+        if (item.col === 0) {
+            return (
+                <Text style={styles.item5}></Text>
+            );
+        }
+        if (item.row === 0) {
+            return (
+                <Text style={styles.item5}>{item.col}</Text>
+            );
+        }
+    }
+    const renderHeader = () => {
+        let firstRow = (gridCells.filter(function(cells) {
+            if (cells.row === 0) {
+                return cells
+            }
+        }))
+        console.log(firstRow);
+        return <FlatList data={firstRow} keyExtractor={item => item.col}
+            renderItem={renderHeaderItem} numColumns={cols + 1}/>
+    }
+
     return (
         <View style={{flex: 1}}>
             <Header name="Edit Grid Cells"/>
             <View style={styles.container}>
-            <Text style={styles.label}>Click on the cells which you want to enable (those in grey) or disable (those not in grey). {}
-                    Row value is on the top, Column value is on the bottom</Text>
-                <FlatList data={gridCells} style={styles.container2} renderItem={renderItem} numColumns={cols}/>
+            <Text style={styles.label}>Click on the cells which you want to enable (those in grey) or disable (those not in grey).</Text>
+                <FlatList data={gridCells.filter(function(cells) { if (cells.row !== 0) {return cells}})} style={styles.container2}
+                    ListHeaderComponent={renderHeader}
+                    renderItem={renderItem} numColumns={cols + 1}
+                    stickyHeaderIndices={[0]}/>
             </View>
             <View style={styles.buttonCont}>
                 <Button style={styles.buttonCont1} onPress={() => setModal(true)} >

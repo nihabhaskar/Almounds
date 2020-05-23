@@ -75,6 +75,15 @@ export const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 9, // approximate a square
         },
+    item5: {
+        backgroundColor: '#F2F2F2',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 9, // approximate a square
+    },
     container: {
         flex: 1,
         marginVertical: 0.03 * width,
