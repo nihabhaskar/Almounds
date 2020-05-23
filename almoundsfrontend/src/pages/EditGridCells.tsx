@@ -143,6 +143,7 @@ export default function EditGridCells(props) {
             })
         props.navigation.navigate("Manage Grids")
     }
+    
     const renderItem = ({item}) => {
         let picker;
         if (item.is_deleted) {
