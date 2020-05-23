@@ -236,7 +236,8 @@ export default function EditGrid(props) {
                 </Form>
                 <Modal visible={modal}>
                     <View style={styles.container}>
-                        <Text style={styles.label1}>Are you sure that you want to update the Grid to have the location {location} with {rows} rows and {columns} columns? </Text>
+                        <Text style={styles.label1}>Are you sure that you want to update the {grid ? grid.location : "No Grid"} {}
+                            Grid to have the location {location} with {rows} rows and {columns} columns? </Text>
                         <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
                             <Text style={styles.buttonModal}>Update {location}</Text>
                         </Button>
