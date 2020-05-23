@@ -20,6 +20,8 @@ export default function EditGrid(props) {
     const [columns, setColumns] = useState(0);
     const [modal, setModal] = useState(false);
     const [deleteModal, setDeleteModal] = useState(false);
+    const [deleteButton, setDeleteButton] = useState(false);
+    const [confirmButton, setConfirmButton] = useState(false);
 
 
     React.useEffect(function () {
@@ -86,6 +88,8 @@ export default function EditGrid(props) {
     }
 
     const onSubmit = async() => {
+        createAlert("Grid is updating", "Please Wait")
+        setConfirmButton(true);
         let locationUpdate = 0;
         let apiBaseUrl: string = '/api/grids/editgriddimensions';
         let payload : object = {
@@ -178,12 +182,16 @@ export default function EditGrid(props) {
                 }
             )
             setModal(false);
+            setConfirmButton(false);
         } else {
             createAlert("Invalid Location", "A grid with that name has already been created");
+            setConfirmButton(false);
         }
     }
 
     const onDelete = async () => {
+        createAlert("Grid is being deleted", "Please Wait")
+        setDeleteButton(true);
         let apiBaseUrl: string = '/api/grids/deletegrid'    
         let payload : object = {
             "location": grid.location
@@ -195,6 +203,7 @@ export default function EditGrid(props) {
             .catch(function(error) {
                 console.log("Grid is not deleted");
             })
+        setDeleteButton(false);
         props.navigation.navigate("Edit Grids")
     }
 
@@ -238,11 +247,11 @@ export default function EditGrid(props) {
                     <View style={styles.container}>
                         <Text style={styles.label1}>Are you sure that you want to update the {grid ? grid.location : "No Grid"} {}
                             Grid to have the location {location} with {rows} rows and {columns} columns? </Text>
-                        <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
+                        <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => onSubmit()} >
                             <Text style={styles.buttonModal}>Update {location}</Text>
                         </Button>
                         <Text></Text>
-                        <Button style={styles.buttonContModal} onPress={() => setModal(false)} >
+                        <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => setModal(false)} >
                             <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                         </Button>
                     </View>
@@ -251,11 +260,11 @@ export default function EditGrid(props) {
                     <View style={styles.container}>
                         <Text style={styles.label1}>Are you sure that you want to delete {grid ? grid.location : "No Grid"} Grid? {}
                             If you want to later re-add this grid go to add grid page and attempt to add this grid again.</Text>
-                        <Button style={styles.buttonContModal} onPress={() => onDelete()} >
+                        <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => onDelete()} >
                             <Text style={styles.buttonModal}>Delete {grid ? grid.location : "No Grid"}</Text>
                         </Button>
                         <Text></Text>
-                        <Button style={styles.buttonContModal} onPress={() => setDeleteModal(false)} >
+                        <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
                             <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                         </Button>
                     </View>

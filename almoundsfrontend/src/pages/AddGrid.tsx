@@ -15,6 +15,7 @@ export default function AddGrid(props) {
     const [modal, setModal] = useState(false);
     const [reModal, setReModal] = useState(false);
     const [grid, setGrid] = useState(null);
+    const [confirmButton, setConfirmButton] = useState(false);
 
     const createAlert = (title:string, body:string) =>
     Alert.alert(
@@ -48,9 +49,11 @@ export default function AddGrid(props) {
 
     const hideModal = () => {
         setModal(false);
+        setConfirmButton(false);
     }
 
     const onSubmit = async () => {
+        setConfirmButton(true);
         let grid = null
         let apiBaseUrl: string = '/api/grids/creategrid';
 
@@ -162,18 +165,18 @@ export default function AddGrid(props) {
                         <Input style={styles.text} placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempColumns(text)} />
                     </Item>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => showModal()} >
+                        <Button style={styles.buttonCont} disabled={confirmButton} onPress={() => showModal()} >
                             <Text style={styles.button}>Submit</Text>
                         </Button>
                     </View>
                     <Modal visible={modal}>
                             <View style={styles.container}>
                                 <Text style={styles.label1}>Are you sure that you want to create the {location} Grid with {rows} rows and {columns} columns? </Text>
-                                <Button style={styles.buttonCont1} onPress={() => onSubmit()} >
+                                <Button style={styles.buttonCont1} disabled={confirmButton} onPress={() => onSubmit()} >
                                     <Text style={styles.button1}>Add {location}</Text>
                                 </Button>
                                 <Text></Text>
-                                <Button style={styles.buttonCont1} onPress={() => hideModal()} >
+                                <Button style={styles.buttonCont1} disabled={confirmButton} onPress={() => hideModal()} >
                                     <Text style={styles.button1}>Oops, that was a mistake!</Text>
                                 </Button>
                             </View>

@@ -15,6 +15,8 @@ export default function EditGridCells(props) {
     const [cols, setCols] = useState(props.route.params.currentGrid.columns);
     const [deleteCell, setDeleteCell] = useState([]);
     const [restoreCell, setRestoreCell] = useState([]);
+    const [deleteButton, setDeleteButton] = useState(false);
+    const [confirmButton, setConfirmButton] = useState(false);
 
     const createAlert = () =>
     Alert.alert(
@@ -108,6 +110,8 @@ export default function EditGridCells(props) {
     }
 
     const onDelete = async () => {
+        setDeleteButton(true);
+        Alert.alert("Grid is deleting", "Please Wait");
         let apiBaseUrl: string = '/api/grids/deletegrid'    
         let payload : object = {
             "location": grid.location
@@ -140,6 +144,8 @@ export default function EditGridCells(props) {
     };
 
     const onSubmit = async () => {
+        setConfirmButton(true);
+        Alert.alert("Grid is updating", "Please Wait");
         let apiBaseUrl: string = '/api/grids/editgriddimensions';
         let payload : object = {
             "cells": grid.cells,
@@ -190,6 +196,16 @@ export default function EditGridCells(props) {
         props.navigation.navigate("Manage Grids")
     }
 
+    const closeSubmitModal = () => {
+        setConfirmButton(false);
+        setModal(false);
+    }
+
+    const closeDeleteModal = () => {
+        setDeleteButton(false);
+        setModal(false);
+    }
+
     return (
         <View style={{flex: 1}}>
             <Header name="Edit Grid Cells"/>
@@ -210,11 +226,11 @@ export default function EditGridCells(props) {
             <Modal visible={modal}>
                 <View style={styles.container1}>
                     <Text style={styles.label1}>Are you sure that you want to update the {grid.location} Grid with {grid.cells} active cells?</Text>
-                    <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
+                    <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => onSubmit()} >
                         <Text style={styles.buttonModal}>Update {grid.location}</Text>
                     </Button>
                     <Text></Text>
-                    <Button style={styles.buttonContModal} onPress={() => setModal(false)} >
+                    <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => closeSubmitModal()} >
                         <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                     </Button>
                 </View>
@@ -222,11 +238,11 @@ export default function EditGridCells(props) {
             <Modal visible={deleteModal}>
                 <View style={styles.container1}>
                     <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid.location} Grid?</Text>
-                    <Button style={styles.buttonContModal} onPress={() => onDelete()} >
+                    <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => onDelete()} >
                         <Text style={styles.buttonModal}>Delete {grid.location}</Text>
                     </Button>
                     <Text></Text>
-                    <Button style={styles.buttonContModal} onPress={() => setDeleteModal(false)} >
+                    <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => closeDeleteModal()} >
                         <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                     </Button>
                 </View>
