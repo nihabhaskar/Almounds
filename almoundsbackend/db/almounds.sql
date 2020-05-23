@@ -7,6 +7,7 @@ CREATE TABLE "USER" (
 	"role" VARCHAR(255) NOT NULL,
 	"language" VARCHAR(255) NOT NULL,
 	"logged_in" BOOLEAN NOT NULL,
+	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "USER_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
@@ -628,10 +629,10 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 5	40	t	f
 \.
 
-COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	spanish	f
-2	nmtaylor	password	Nick	Taylor	escort	english	f
-3	sccontre	password	Simonne	Contreras	scaler	spanish	f
+COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
+1	sbalasa	password	Sravya	Balasa	admin	spanish	f	f
+2	nmtaylor	password	Nick	Taylor	escort	english	f	f
+3	sccontre	password	Simonne	Contreras	scaler	spanish	f	f
 \.
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
