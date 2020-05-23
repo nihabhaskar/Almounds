@@ -170,8 +170,8 @@ def check_password():
     400 if the password does not match\n
     200 if the password matches\n
     '''
-    user = User.find_user_by_id(request.json['id'])
-    if user.check_password(request.json['password']):
+    user = User.find_user_by_id(request.args.get('id'))
+    if user.check_password(request.args.get('password')):
         return jsonify({'reason': 'Password matches'}), 200
     return jsonify({'reason': 'Password does not match'}), 400
 
@@ -243,6 +243,25 @@ def get_user():
         return jsonify({'reason': 'User exists and is returned',
                         'user': user.to_json()}), 200
     return jsonify({'reason': 'User does not exist'}), 400
+
+
+@user_bp.route("/getuserbyusername", methods=["GET"])
+# @login_required
+def get_user_by_username():
+    '''
+    Returns a specific user in json format based on passed in username\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if the user is not in the database\n
+    200 if the user is in the database along with user in json format\n
+    '''
+    name = request.args.get('username')
+    user = User.find_user_by_username(name)
+    if user is not None:
+        return jsonify({'reason': 'Username exists and user is returned',
+                        'user': user.to_json()}), 200
+    return jsonify({'reason': 'Username does not exist'}), 400
 
 
 @user_bp.route("/getallusers", methods=["GET"])
