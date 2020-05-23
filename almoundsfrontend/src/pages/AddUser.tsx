@@ -109,6 +109,7 @@ export default function AddUser(props) {
             })
             .catch(function(error) {
                 console.log("User already exists");
+                Alert.alert("Username already used", "Please pick a new username")
             })
 
         setUser('');

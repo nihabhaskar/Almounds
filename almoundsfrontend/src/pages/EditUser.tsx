@@ -10,6 +10,7 @@ import Header from '../components/Header';
 export default function EditUser(props) { 
 
     const [user, setUser] = useState(props.route.params.userToEdit.username);
+    const [originalName, setOriginalName] = useState(props.route.params.userToEdit.first_name + " " + props.route.params.userToEdit.last_name);
     const [firstname, setFirstName] = useState(props.route.params.userToEdit.first_name);
     const [lastname, setLastName] = useState(props.route.params.userToEdit.last_name);
     const [language, setLanguage] = useState(props.route.params.userToEdit.language);
@@ -19,6 +20,7 @@ export default function EditUser(props) {
     const [isSacler, setIsScaler] = useState((props.route.params.userToEdit.role === "scaler"));
     const [isEscort, setIsEscort] = useState((props.route.params.userToEdit.role === "escort"));
     const [showModal, setModal] = useState(false);
+    const [showDelete, setDelete] = useState(false);
 
     function changeRole(role) {
         if (role === "admin") {
@@ -115,6 +117,46 @@ export default function EditUser(props) {
         props.navigation.navigate('Edit Users');
     }
 
+    const onDelete = () => {
+        setDelete(true);
+    }
+
+    const deleteUser = async () => {
+        let apiBaseUrl: string = '/api/users/deleteuser';
+        let payload : object = {
+            "id": props.route.params.userToEdit.id
+        };
+        await api.post(apiBaseUrl, payload)
+        .then(async function () {
+            console.log("user deleted")
+            let apiLoadUrl: string = '/api/loads/findloadbyuser';
+            await api.get(apiLoadUrl, {
+                params:{
+                    user_id: props.route.params.userToEdit.id
+                }
+            })
+            .then(async function(response) {
+                let apiDeleteUrl: string = '/api/loads/canceldropoff';
+                let deletePayload : object = {
+                    "id": response.data.load.loadinfo_id
+                };
+                await api.put(apiDeleteUrl, deletePayload)
+                .then(function() {
+                    console.log("User is unassigned from loads");
+                })
+                .catch(function() {
+                    console.log("Failed unassign");
+                })
+            })
+            .catch(function() {
+                console.log("User is unassigned from loads")
+            })
+        }).catch(function() {
+            console.log("user is not deleted")
+        })
+        props.navigation.navigate('Edit Users');
+    }
+
     return (
         <View style={styles.topview}>
             <Header {...props} name="Edit User" type="md-arrow-round-back"/>
@@ -186,6 +228,9 @@ export default function EditUser(props) {
                     <Button style={styles.buttonCont} onPress={() => openModal()} >
                             <Text style={styles.button}>Update</Text>
                     </Button> 
+                    <Button style={styles.buttonCont} onPress={() => onDelete()} >
+                            <Text style={styles.button}>Delete</Text>
+                    </Button> 
                 </Form>
                 <View style={styles.container}>
                     <Modal visible={showModal}>
@@ -204,6 +249,24 @@ export default function EditUser(props) {
                                 </View>
                                 <Text></Text>
                                 <Button style={styles.buttonCont} onPress={() => closeModal()} >
+                                    <Text style={styles.button}>Cancel</Text>
+                                </Button>
+                            </Form>
+                        </View>
+                    </Modal>
+                </View>
+                <View style={styles.container}>
+                    <Modal visible={showDelete}>
+                        <View style={styles.container}>
+                            <Form style={styles.form}>
+                                <View>
+                                    <Label style={styles.modalLabel}>Do you want to delete {originalName}?</Label>
+                                    <Button style={styles.buttonCont} onPress={() => deleteUser()} >
+                                        <Text style={styles.button}>Delete</Text>
+                                    </Button>
+                                </View>
+                                <Text></Text>
+                                <Button style={styles.buttonCont} onPress={() => setDelete(false)} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>
