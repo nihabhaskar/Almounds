@@ -181,7 +181,7 @@ export default function AddGrid(props) {
                     <Modal visible={reModal}>
                             <View style={styles.container}>
                                 <Text style={styles.label1}>Grid {location} with {grid ? grid.rows : 0} rows and {grid ? grid.columns : 0} {}
-                                    columns is currently deleted do you want to want to re-add the grid? If you would like different dimensions please go to the edit grid page.</Text>
+                                    columns is currently deleted do you want to want to re-add the grid? If you would like different dimensions please go to the edit grids page.</Text>
                                 <Button style={styles.buttonCont1} onPress={() => reAdd()} >
                                     <Text style={styles.button1}>Re-add {location}</Text>
                                 </Button>
