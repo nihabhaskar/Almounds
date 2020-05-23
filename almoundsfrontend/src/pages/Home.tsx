@@ -80,8 +80,13 @@ const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 10, // approximate a square
     },
-    invisibleReal: {
-        backgroundColor: 'transparent',
+    header: {
+        backgroundColor: '#F2F2F2',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, // approximate a square
     },
     itemText: {
         color: '#fff',
@@ -120,10 +125,9 @@ export default function Home(props) {
     const [isLoaded] = useFonts(customFonts);
     
     // Alert if incorrect information
-    const createAlert = () =>
+    const createAlert = (title, body) =>
     Alert.alert(
-        "Invalid Stockpile",
-        "This stockpile does not exist!\nPlease check another!",
+        title, body,
         [
         { text: "OK", onPress: () => console.log("OK Pressed") }
         ],
@@ -159,7 +163,12 @@ export default function Home(props) {
                         console.log("Found cells");
                         let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
                         setGridCells(tempCells);
-                        setData(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted})));
+                        let header = []
+                        for (let i = 1; i < cols + 1; i++){
+                            header.push({key: parseInt("" + 0 + i), full: 5, blocked: true })
+                        }
+                        setData(header.concat(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted}))));
+                        setGridSelected(true);
                     })
                     .catch ( function(error) {
                         console.log("No cells in this grid");
@@ -181,7 +190,7 @@ export default function Home(props) {
                     }
                 );
             }
-        }, [gridSelected])
+        }, [gridSelected, cols])
     )
 
     // Choosing a grid from the selection
@@ -201,7 +210,11 @@ export default function Home(props) {
                 console.log("Found cells");
                 let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
                 setGridCells(tempCells);
-                setData(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted})));
+                let header = []
+                for (let i = 1; i < data[index].cols + 1; i++){
+                    header.push({key: parseInt("" + 0 + i), full: 5, blocked: true })
+                }
+                setData(header.concat(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted}))));
                 setGridSelected(true);
             })
             .catch ( function(error) {
@@ -214,18 +227,33 @@ export default function Home(props) {
         props.navigation.navigate('Load Info', {id: cellId});
     };
 
+    const onSelectInvalid = () => {
+        createAlert("Invalid Stockpile",  "This stockpile does not exist.\nPlease check another.");
+    };
+
     const onSelectEmpty = () => {
-        createAlert();
+        createAlert("Empty Stockpile", "This stockpile doesn't currently have any loads.\nPlease check another.");
     };
 
     const renderItem = ({item}) => {
-        let picker = (item.blocked ? (styles.invisible) : 
+        let picker = (item.full == 5 ? (styles.header) : 
+            (item.blocked ? (styles.invisible) :
             (item.full == 0 ? (styles.item0) :
             (item.full == 1 || item.full == 2 ? (styles.item2) :  
             (item.full == 3 ? (styles.item3) :
-            ((styles.item4))))) 
+            ((styles.item4)))))) 
         );
-        if (item.blocked) {
+        if (item.full == 5) {
+            return (
+                <View style={picker}>
+                    <Text>
+                        A
+                    </Text>
+                </View>
+            );
+        } else if (item.blocked) {
+            return <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}></TouchableOpacity>
+        } else if (item.full == 0) {
             return <TouchableOpacity style={picker} onPress={() => onSelectEmpty()}></TouchableOpacity>
         } else {
             return (
@@ -256,7 +284,7 @@ export default function Home(props) {
                         <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
                     </View>
                     <View style={styles.container}>
-                        <FlatList data={data} style={styles.container} key={cols} numColumns={cols} renderItem={renderItem}/>
+                        <FlatList data={data} stickyHeaderIndices={[0]} style={styles.container} key={cols} numColumns={cols} renderItem={renderItem}/>
                     </View>
                 </View>
             );
