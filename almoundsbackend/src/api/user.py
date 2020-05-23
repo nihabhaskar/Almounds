@@ -1,6 +1,6 @@
 from flask_cors import CORS
 from flask import Blueprint, request, jsonify
-from flask_login import login_user, logout_user  # , login_required
+from flask_login import login_user, logout_user
 from ..models.user import User
 from ..utils.mailer import email_admin
 
@@ -28,13 +28,7 @@ TESTS COMPLETED:
 - Get user --> Doesn't exist
 - Get all Users --> Does exist
 - Get all Users --> Doesn't exist
-
-TODO:
-
-- @login_required security check through Flask
-- test logout
 '''
-
 # LOGIN AND AUTHENTICATION
 
 
@@ -54,7 +48,7 @@ def login():
     user = User.find_user_by_username(username)
     if user is None:
         return({'reason': 'User information is incorrect'}), 400
-    elif user.check_password(password) is False:
+    elif user.check_password(password) is False or user.is_deleted is True:
         return({'reason': 'User information is incorrect'}), 400
 
     login_user(user)
@@ -64,7 +58,6 @@ def login():
 
 
 @user_bp.route("/logout", methods=['POST'])
-# @login_required
 def logout():
     '''
     Logs the user out of the application\n
@@ -82,7 +75,6 @@ def logout():
 
 
 @user_bp.route("/createuser", methods=['POST'])
-# @login_required
 def create_user():
     '''
     Creates a new user in the database\n
@@ -108,7 +100,6 @@ def create_user():
 
 
 @user_bp.route("/updateuser", methods=["PUT"])
-# @login_required
 def update_user():
     '''
     Updating the user settings, but by another user/admin (Edit User)\n
@@ -123,11 +114,12 @@ def update_user():
     first_name = request.json['first_name']
     last_name = request.json['last_name']
     role = request.json['role']
+    is_deleted = request.json['is_deleted']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    user.update_user(username, first_name, last_name, role)
+    user.update_user(username, first_name, last_name, role, is_deleted)
     return jsonify({'reason': 'User successfully updated',
                     'user': user.to_json()}), 200
 
@@ -135,7 +127,6 @@ def update_user():
 
 
 @user_bp.route("/updatecurrentuser", methods=["PUT"])
-# @login_required
 def update_current_user():
     '''
     Updates the user currently using the application (User Settings)\n
@@ -149,17 +140,17 @@ def update_current_user():
     username = request.json['username']
     first_name = request.json['first_name']
     last_name = request.json['last_name']
+    is_deleted = request.json['is_deleted']
 
     user = User.find_user_by_id(request.json['id'])
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    user.update_current_user(username, first_name, last_name)
+    user.update_current_user(username, first_name, last_name, is_deleted)
     return jsonify({'reason': 'User successfully updated',
                     'user': user.to_json()}), 200
 
 
 @user_bp.route("/checkpassword", methods=["GET"])
-# @login_required
 def check_password():
     '''
     Checks if the user's password is same as the one in DB (Editing password
@@ -177,7 +168,6 @@ def check_password():
 
 
 @user_bp.route("/updatepassword", methods=["PUT"])
-# @login_required
 def update_password():
     '''
     Updates the user's password in the DB (Editing password by user/admin)\n
@@ -210,7 +200,6 @@ def forgot_password():
 
 
 @user_bp.route("/updatelanguage", methods=["PUT"])
-# @login_required
 def update_language():
     '''
     Updates the user's language in the DB (Editing language by user/admin)
@@ -228,7 +217,6 @@ def update_language():
 
 
 @user_bp.route("/getuser", methods=["GET"])
-# @login_required
 def get_user():
     '''
     Returns a specific user in json format\n
@@ -260,4 +248,5 @@ def get_all_users():
         return jsonify({'reason': 'Users exist in the database',
                         'users': list(map(lambda user: user.to_json(), users))}), 200
     return jsonify({'reason': 'Users do not exist in the database'}), 400
+
 
