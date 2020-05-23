@@ -46,8 +46,8 @@ export default function EditGridCells(props) {
                             }
                     }).filter(
                         function(cells) {
-                            if (cells.row < props.route.params.currentGrid.rows) {
-                                if (cells.col < props.route.params.currentGrid.columns) {
+                            if (cells.row <= props.route.params.currentGrid.rows) {
+                                if (cells.col <= props.route.params.currentGrid.columns) {
                                     return cells
                                 }
                             }
@@ -126,8 +126,8 @@ export default function EditGridCells(props) {
         )};
         return (
             <TouchableOpacity style={picker} onPress={() => onSelect(item)}>
-                <Text>{item.row + 1}</Text>
-                <Text>{item.col + 1}</Text>
+                <Text>{item.row}</Text>
+                <Text>{item.col}</Text>
             </TouchableOpacity>
         );
     };
@@ -187,7 +187,8 @@ export default function EditGridCells(props) {
         <View style={{flex: 1}}>
             <Header name="Edit Grid Cells"/>
             <View style={styles.container}>
-                <Text style={styles.label}>Click on the cells which are unwanted</Text>
+            <Text style={styles.label}>Click on the cells which you want to enable (those in grey) or disable (those not in grey). {}
+                    Row value is on the top, Column value is on the bottom</Text>
                 <FlatList data={gridCells} style={styles.container2} renderItem={renderItem} numColumns={cols}/>
             </View>
             <View style={styles.buttonCont}>

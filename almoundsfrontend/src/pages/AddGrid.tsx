@@ -80,8 +80,8 @@ export default function AddGrid(props) {
             });
         if (grid !== null) {
             createAlert("Creating Grid and Cells", "Please Wait")
-            for (var i = 0; i < rows; i++) {
-                for(var j = 0; j < columns; j++) {
+            for (var i = 1; i <= rows; i++) {
+                for(var j = 1; j <= columns; j++) {
                     let cellBaseURL: string = '/api/grid_cells/addgridcell';
                     let cellPayload : object = {
                         "grid": grid.id,
@@ -123,7 +123,7 @@ export default function AddGrid(props) {
 
     const reAdd = async () => {
         if (grid) {
-            let apiBaseUrl: string = '/api/grids/deletegrid'    
+            let apiBaseUrl: string = '/api/grids/restoregrid'    
             let payload : object = {
                 "location": grid.location
             };
@@ -180,7 +180,8 @@ export default function AddGrid(props) {
                     </Modal>
                     <Modal visible={reModal}>
                             <View style={styles.container}>
-                                <Text style={styles.label1}>Grid {location} with {grid ? grid.rows : 0} rows and {grid ? grid.columns : 0} columns is currently deleted do you want to want to undo that?</Text>
+                                <Text style={styles.label1}>Grid {location} with {grid ? grid.rows : 0} rows and {grid ? grid.columns : 0} {}
+                                    columns is currently deleted do you want to want to re-add the grid? If you would like different dimensions please go to the edit grid page.</Text>
                                 <Button style={styles.buttonCont1} onPress={() => reAdd()} >
                                     <Text style={styles.button1}>Re-add {location}</Text>
                                 </Button>

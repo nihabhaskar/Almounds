@@ -21,6 +21,8 @@ export default function EditGrid(props) {
     const [rows, setRows] = useState(0);
     const [columns, setColumns] = useState(0);
     const [modal, setModal] = useState(false);
+    const [deleteModal, setDeleteModal] = useState(false);
+
 
     React.useEffect(function () {
         let apiBaseUrl: string = '/api/grids/getgrid';
@@ -86,6 +88,7 @@ export default function EditGrid(props) {
     }
 
     const onSubmit = async() => {
+        let locationUpdate = 0;
         let apiBaseUrl: string = '/api/grids/editgriddimensions';
         let payload : object = {
             "cells": (rows * columns),
@@ -93,43 +96,40 @@ export default function EditGrid(props) {
             "rows": rows,
             "location": grid.location
         };
-        createAlert("Updating", "Please wait for the grid to update")
         await api.put(apiBaseUrl, payload) 
             .then( function(response) {
-                console.log("Update Grid")
+                console.log("Updated Grid")
             })
             .catch(function(error) {
                 console.log("Grid is not updated");
             })
         
-        if (grid.rows < rows) {
-            for (var i = grid.rows; i < rows; i++) {
-                for (var j = 0; j < columns ; j++) {
-                    let cellBaseURL: string = '/api/grid_cells/addgridcell';
-                    let cellPayload : object = {
-                        "grid": grid.id,
-                        "col": j,
-                        "row": i,
-                    };
-                    await api.post(cellBaseURL, cellPayload)
-                    .then(function() {
-                        console.log(i);
-                        console.log(j);
-                    })
-                    .catch(function () {
-                        console.log("error on creation of grid cell")
-                    });
-                }
-            }
-        } else {
-            if (grid.columns < columns) {
-                for (var i = grid.columns; i < columns; i++) {
-                    for (var j = 0; j < rows; j++) {
+        if (location !== grid.location) {
+            let apiGridLoc: string = '/api/grids/editgridlocation';
+            let locPayload : object = {
+                "location": location,
+                "id": grid.id
+            };
+            await api.put(apiGridLoc, locPayload) 
+            .then( function(response) {
+                console.log("Updated Grid")
+            })
+            .catch(function(error) {
+                console.log("Grid is not updated");
+                locationUpdate = 1;
+                setLocation(grid.location);
+            })
+        }
+        console.log(locationUpdate);
+        if (locationUpdate === 0) {
+            if (grid.rows < rows) {
+                for (var i = grid.rows + 1; i <= rows; i++) {
+                    for (var j = 1; j <= columns ; j++) {
                         let cellBaseURL: string = '/api/grid_cells/addgridcell';
                         let cellPayload : object = {
                             "grid": grid.id,
-                            "col": i,
-                            "row": j,
+                            "col": j,
+                            "row": i,
                         };
                         await api.post(cellBaseURL, cellPayload)
                         .then(function() {
@@ -141,28 +141,66 @@ export default function EditGrid(props) {
                         });
                     }
                 }
+            } else {
+                if (grid.columns < columns) {
+                    for (var i = grid.columns + 1; i <= columns; i++) {
+                        for (var j = 1; j <= rows; j++) {
+                            let cellBaseURL: string = '/api/grid_cells/addgridcell';
+                            let cellPayload : object = {
+                                "grid": grid.id,
+                                "col": i,
+                                "row": j,
+                            };
+                            await api.post(cellBaseURL, cellPayload)
+                            .then(function() {
+                                console.log(i);
+                                console.log(j);
+                            })
+                            .catch(function () {
+                                console.log("error on creation of grid cell")
+                            });
+                        }
+                    }
+                }
             }
+            let apiGridUrl: string = '/api/grids/getgrid';
+            await api.get(apiGridUrl, {
+                params: {
+                    location: location
+                }
+            })
+            .then(
+                function(response) {
+                    setOriginalLocationValue(response.data.grid.location);
+                    setOriginalRowsValue(response.data.grid.rows.toString());
+                    setOriginalColsValue(response.data.grid.columns.toString());
+                    setLocation(response.data.grid.location);
+                    setTextRows(response.data.grid.rows.toString());
+                    setTextCols(response.data.grid.columns.toString());
+                    setRows(response.data.grid.rows);
+                    setColumns(response.data.grid.columns);
+                    setGrid(response.data.grid);
+                }
+            )
+            setModal(false);
+        } else {
+            createAlert("Invalid Location", "A grid with that name has already been created");
         }
-        let apiGridUrl: string = '/api/grids/getgrid';
-        await api.get(apiGridUrl, {
-            params: {
-                location: location
-            }
-        })
-        .then(
-            function(response) {
-                setOriginalLocationValue(response.data.grid.location);
-                setOriginalRowsValue(response.data.grid.rows.toString());
-                setOriginalColsValue(response.data.grid.columns.toString());
-                setLocation(response.data.grid.location);
-                setTextRows(response.data.grid.rows.toString());
-                setTextCols(response.data.grid.columns.toString());
-                setRows(response.data.grid.rows);
-                setColumns(response.data.grid.columns);
-                setGrid(response.data.grid);
-            }
-        )
-        setModal(false);
+    }
+
+    const onDelete = async () => {
+        let apiBaseUrl: string = '/api/grids/deletegrid'    
+        let payload : object = {
+            "location": grid.location
+        };
+        await api.put(apiBaseUrl, payload)
+            .then( function(response) {
+                console.log("Grid is deleted");
+            })
+            .catch(function(error) {
+                console.log("Grid is not deleted");
+            })
+        props.navigation.navigate("Edit Grids")
     }
 
     return (
@@ -194,6 +232,12 @@ export default function EditGrid(props) {
                             <Text style={styles.button}>Edit Grid Cells</Text>
                         </Button>
                     </View>
+                    <Text></Text>
+                    <View style={styles.buttonRow}>
+                        <Button style={styles.buttonCont} onPress={() => setDeleteModal(true)} >
+                            <Text style={styles.button}>Delete Grid</Text>
+                        </Button>
+                    </View>
                 </Form>
                 <Modal visible={modal}>
                     <View style={styles.container}>
@@ -207,6 +251,18 @@ export default function EditGrid(props) {
                         </Button>
                     </View>
                 </Modal>
+                <Modal visible={deleteModal}>
+                    <View style={styles.container}>
+                        <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid ? grid.location : "No Grid"} Grid?</Text>
+                        <Button style={styles.buttonContModal} onPress={() => onDelete()} >
+                            <Text style={styles.buttonModal}>Delete {grid ? grid.location : "No Grid"}</Text>
+                        </Button>
+                        <Text></Text>
+                        <Button style={styles.buttonContModal} onPress={() => setDeleteModal(false)} >
+                            <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
+                        </Button>
+                    </View>
+            </Modal>
             </View>
         </View>
     );

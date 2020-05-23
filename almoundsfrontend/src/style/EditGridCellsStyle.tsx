@@ -82,7 +82,8 @@ export const styles = StyleSheet.create({
     },
     container2: {
         flex: 1,
-        marginVertical: 0.1 * width,
+        marginVertical: 0.03 * width,
+        marginBottom: 0.15 * width,
     },
     label1: {
         alignSelf: 'center',
