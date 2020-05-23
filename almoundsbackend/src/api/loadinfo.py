@@ -28,11 +28,12 @@ def create_load():
     huller_ticket = request.json['huller_ticket']
     initial_weight = request.json['initial_weight']
     inshell = request.json['inshell']
+    handler = request.json['handler']
     # find cell method from algo
     # need grid cell model
 
     Load_Info.create_load(license_plate, almond_type, grower, field,
-                          huller_ticket, initial_weight, inshell)
+                          huller_ticket, initial_weight, inshell, handler)
     return jsonify({'reason': 'Load created'}), 200
 
 # TEST
@@ -60,6 +61,7 @@ def update_load():
     final_weight = request.json['final_weight']
     is_dropped_off = request.json['is_dropped_off']
     inshell = request.json['inshell']
+    handler = request.json['handler']
 
     user = User.find_user_by_id(request.json['user_id'])
     load = Load_Info.find_load_by_id(request.json['load_id'])
@@ -73,7 +75,7 @@ def update_load():
         return jsonify({'reason': 'Cell does not exist'}), 400
     load.update_load(license_plate, almond_type, grower, field,
                      huller_ticket, initial_weight, final_weight, user,
-                     is_dropped_off, cell, inshell)
+                     is_dropped_off, cell, inshell, handler)
     return jsonify({'reason': 'Load successfully updated',
                     'load': load.to_json()}), 200
 
@@ -110,7 +112,8 @@ def get_load():
     400 if the load is not in the database\n
     200 if the load is in the database\n
     '''
-    load = Load_Info.find_load_by_id(request.json['id'])
+    print(request.args['id'])
+    load = Load_Info.find_load_by_id(request.args.get('id'))
     if load is not None:
         return jsonify({'reason': 'Load exists and is returned',
                         'load': load.to_json()}), 200
@@ -129,7 +132,7 @@ def find_load_by_user():
     200 if there is a load assigned to this user
     400 if this load does not exist
     '''
-    user = User.find_user_by_id(request.json['user_id'])
+    user = User.find_user_by_id(request.args.get('user_id'))
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
     load = Load_Info.find_load_by_user(user)
