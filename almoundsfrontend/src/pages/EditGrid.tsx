@@ -8,8 +8,7 @@ import api from '../conf'
 
 export default function EditGrid(props) { 
 
-    // TODO: set value using props passed in
-    const { gridName } = props.route.params;
+    const [ gridName, setGridName ] = useState(props.route.params.gridName);
 
     const [originalLocationValue, setOriginalLocationValue] = useState("");
     const [originalRowsValue, setOriginalRowsValue] = useState("");
@@ -133,8 +132,7 @@ export default function EditGrid(props) {
                         };
                         await api.post(cellBaseURL, cellPayload)
                         .then(function() {
-                            console.log(i);
-                            console.log(j);
+                            console.log("creation of grid cell");
                         })
                         .catch(function () {
                             console.log("error on creation of grid cell")
@@ -153,8 +151,7 @@ export default function EditGrid(props) {
                             };
                             await api.post(cellBaseURL, cellPayload)
                             .then(function() {
-                                console.log(i);
-                                console.log(j);
+                                console.log("creation of grid cell");
                             })
                             .catch(function () {
                                 console.log("error on creation of grid cell")
@@ -180,6 +177,7 @@ export default function EditGrid(props) {
                     setRows(response.data.grid.rows);
                     setColumns(response.data.grid.columns);
                     setGrid(response.data.grid);
+                    setGridName(response.data.grid.location)
                 }
             )
             setModal(false);
@@ -241,7 +239,7 @@ export default function EditGrid(props) {
                 </Form>
                 <Modal visible={modal}>
                     <View style={styles.container}>
-                        <Text style={styles.label1}>Are you sure that you want to create the {location} Grid with {rows} rows and {columns} columns? </Text>
+                        <Text style={styles.label1}>Are you sure that you want to update the {location} Grid with {rows} rows and {columns} columns? </Text>
                         <Button style={styles.buttonContModal} onPress={() => onSubmit()} >
                             <Text style={styles.buttonModal}>Update {location}</Text>
                         </Button>
