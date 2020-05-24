@@ -71,6 +71,7 @@ class Grid_Cell(db.Model):
        '''
        grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
                              curr_grower="", curr_almond="", curr_field="", 
+                             curr_handler="",inshell=False,
                              is_deleted=False) 
        db.session.add(grid_cell)
        grid_cell.save() 
@@ -84,7 +85,7 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding id\n
       '''
-      return Grid_Cell.query.filter_by(id=id).first()
+      return Grid_Cell.query.filter_by(id=id, is_deleted=False).first()
     
     @staticmethod
     def find_grid_cell_by_location(row:int, 
@@ -98,7 +99,8 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding location\n
       '''
-      return Grid_Cell.query.filter_by(row=row, col=col, grid=grid).first()
+      return Grid_Cell.query.filter_by(row=row, col=col, 
+                                      grid=grid, is_deleted=False).first()
 
     @staticmethod
     def find_same_load_info(curr_grower: str, curr_almond: str, 
