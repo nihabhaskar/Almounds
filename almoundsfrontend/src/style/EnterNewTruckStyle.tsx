@@ -8,12 +8,12 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
+    marginTop: "15%",
   },
   form: {
     backgroundColor: "#fff",
     width: "90%",
     alignSelf: 'center',
-    position: 'absolute',
   },
   button: {
     fontSize: 0.05 * width,
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     color: "#fff",
   },
   buttonCont: {
-    top: "70%",
+    top: "2%",
     width: "100%",
     backgroundColor: "#A8A8A8",
     flexDirection: "row",
@@ -32,9 +32,10 @@ export const styles = StyleSheet.create({
     borderRadius: .011 * height,
   },
   buttonRow: {
-    flexDirection: 'row',
+    top: "2%",
     width: "100%",
     alignSelf: 'center',
+    marginBottom: "35%",
   },
   field: {
     fontWeight: "bold",
