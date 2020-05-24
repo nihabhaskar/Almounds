@@ -262,7 +262,6 @@ export default function EditGridCells(props) {
                 return cells
             }
         }))
-        console.log(firstRow);
         return <FlatList data={firstRow} keyExtractor={item => item.col}
             renderItem={renderHeaderItem} numColumns={cols + 1}/>
     }
