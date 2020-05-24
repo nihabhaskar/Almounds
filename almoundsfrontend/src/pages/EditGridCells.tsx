@@ -19,6 +19,7 @@ export default function EditGridCells(props) {
     const [confirmButton, setConfirmButton] = useState(false);
 
     let charList = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    charList += "abcdefghijklmnopqrstuvwxyz";
 
     const createAlert = () =>
     Alert.alert(
