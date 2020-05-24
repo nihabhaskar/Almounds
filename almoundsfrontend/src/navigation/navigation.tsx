@@ -159,6 +159,8 @@ export default function Navigation() {
     const [scalerToken, setScalerToken] = React.useState(null);
     let currentUser = null;
 
+    console.disableYellowBox = true;
+
     // functions that are called to change these variables
     const authContext = React.useMemo(() => {
         return {

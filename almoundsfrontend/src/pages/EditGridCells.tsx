@@ -18,6 +18,8 @@ export default function EditGridCells(props) {
     const [deleteButton, setDeleteButton] = useState(false);
     const [confirmButton, setConfirmButton] = useState(false);
 
+    let charList = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
     const createAlert = () =>
     Alert.alert(
       "Invalid Deletion",
@@ -243,9 +245,14 @@ export default function EditGridCells(props) {
                 <Text style={styles.item5}></Text>
             );
         }
+        if (item.col >= 9) {
+            return (
+                <Text style={styles.item5}>{charList[item.col]}</Text>
+            );
+        }
         if (item.row === 0) {
             return (
-                <Text style={styles.item5}>{item.col}</Text>
+                <Text style={styles.item5}>{charList[item.col-1]}</Text>
             );
         }
     }
