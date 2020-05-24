@@ -137,7 +137,18 @@ export default function EditGridCells(props) {
             "location": grid.location
         };
         await api.put(apiBaseUrl, payload)
-            .then( function(response) {
+            .then( async function(response) {
+                let apiDeleteUrl: string = '/api/grid_cells/deleteallcellsofgrid'
+                let deletePayload : object = {
+                    "grid": grid.id
+                };
+                await api.put(apiDeleteUrl, deletePayload)
+                .then(function() {
+                    console.log("deleted grid cells");
+                })
+                .catch(function() {
+                    console.log("didn't delete cells");
+                })
                 console.log("Grid is deleted");
             })
             .catch(function(error) {
