@@ -77,14 +77,14 @@ def case1(perfectCells: List[Grid_Cell]):
     '''
     case1: exists in grid & is not full so should be added to that grid cell
     '''
-
+    print(perfectCells)
     q = []
     q = distanceFromElevator(perfectCells)
     while q:
         next_item = heapq.heappop(q)
         # returning name for NOW
         # return next_item[2].name
-        return (next_item[1], next_item[2])
+        return next_item[2]
 
 
 # case 2 and 3 reuse same logic, what changes is what lists (from DB are
@@ -106,7 +106,7 @@ def case2(almostPCells: List[Grid_Cell]):
     allECells = distToCell(cell)
     possibleFill = heapq.heappop(allECells)
 
-    return (next_item[1], possibleFill[1])
+    return possibleFill[1]
 
 
 def case3(sameAlmondTypeList: List[Grid_Cell]):
@@ -124,7 +124,7 @@ def case3(sameAlmondTypeList: List[Grid_Cell]):
     listPossible = distToCell(cell)
     possibleFill = heapq.heappop(listPossible)
 
-    return (next_item[1], possibleFill[1])
+    return possibleFill[1]
 
 
 def distToCell(currCell: Grid_Cell):
@@ -161,7 +161,7 @@ def case4():
     empty_cells_E = findBlock(next_item)  # finds empty cells in block
     if empty_cells_E is not None:
         CellNeighbor = empty_cells_E[0]
-    return (next_item[0], CellNeighbor)
+    return CellNeighbor
 
 
 def case5():
@@ -170,7 +170,7 @@ def case5():
     cell = Grid_Cell.find_grid_cell_by_id(q[0].grid_cell)
 
     list_possible = distToCell(cell)
-    return (elevators[0], list_possible[0])
+    return list_possible[0]
 
 
 def findBlock(elevator: Elevator):

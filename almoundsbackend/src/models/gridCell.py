@@ -3,6 +3,7 @@ from src.setup import db
 from typing import Dict, Optional, List
 from sqlalchemy import or_
 
+
 class Grid_Cell(db.Model):
     """
     Represents a grid cell in the database with relevant attributes\n
@@ -17,7 +18,8 @@ class Grid_Cell(db.Model):
     curr_almond --> The current almond type of the load in this grid cell\n
     curr_field --> The currend field of the load in the grid cell\n
     curr_handler --> The current handler of the load in the grid cell\n
-    is_deleted --> Determines whether a specific grid cell still exists in the graph\n
+    is_deleted --> Determines whether a specific grid cell still exists in the 
+                   graph\n
     @author ericnguyen
     """
 
@@ -40,7 +42,7 @@ class Grid_Cell(db.Model):
 
     def __repr__(self) -> str:
         return "ID %d, Row %d, Column %d" % (self.id, self.row, self.col)
-    
+
     def save(self) -> None:
         db.session.commit()
 
@@ -56,309 +58,313 @@ class Grid_Cell(db.Model):
         ret['curr_almond'] = self.curr_almond
         ret['curr_field'] = self.curr_field
         ret['curr_handler'] = self.curr_handler
-        ret['inshell'] = self.inshell 
+        ret['inshell'] = self.inshell
         ret['is_deleted'] = self.is_deleted
         ret['fullness'] = self.fullness
-        
+
         return ret
 
     @staticmethod
-    def create_grid_cell(row:int, col:int, grid:int, block:str) -> None:
-       '''
-       Adds a grid cell to the database with the corresponding information.\n
-       Params:\n
-       row --> The row that the grid cell is located in\n
-       col --> The column that the grid cell is located in\n
-       grid --> The grid that the grid cell is located in\n
-       block --> The block that the grid cell is located in\n
-       '''
-       grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
-                             curr_grower="", curr_almond="", curr_field="", 
-                             is_deleted=False) 
-       db.session.add(grid_cell)
-       grid_cell.save() 
-    
-    @staticmethod
-    def find_grid_cell_by_id(id:int) -> Optional[Grid_Cell]:
-      ''' 
-      Finds a grid cell in the database based on its id.\n
-      Params:\n
-      id --> The id of a specific grid cell\n
-      Returns:\n
-      Returns a grid cell with the corresponding id\n
-      '''
-      return Grid_Cell.query.filter_by(id=id).first()
-    
-    @staticmethod
-    def find_grid_cell_by_location(row:int, 
-                          col:int, grid:int) -> Optional[Grid_Cell]:
-      ''' 
-      Finds a grid cell in the database based on its location.\n
-      Params:\n
-      row --> The row that the grid cell is located in\n
-      col --> The column that the grid cell is located in\n
-      grid --> The grid that the grid cell is located in\n
-      Returns:\n
-      Returns a grid cell with the corresponding location\n
-      '''
-      return Grid_Cell.query.filter_by(row=row, col=col, grid=grid).first()
+    def create_grid_cell(row: int, col: int, grid: int, block: str) -> None:
+        '''
+        Adds a grid cell to the database with the corresponding information.\n
+        Params:\n
+        row --> The row that the grid cell is located in\n
+        col --> The column that the grid cell is located in\n
+        grid --> The grid that the grid cell is located in\n
+        block --> The block that the grid cell is located in\n
+        '''
+        grid_cell = Grid_Cell(grid=grid, row=row, col=col, block=block,
+                              fullness=0, curr_grower="", curr_almond="",
+                              curr_field="", is_deleted=False)
+        db.session.add(grid_cell)
+        grid_cell.save()
 
     @staticmethod
-    def find_same_load_info(curr_grower: str, curr_almond: str, 
-                      curr_field: str, curr_handler: str, 
-                      inshell: bool) -> List[Grid_Cell]:
-      '''
-      Finds all the grid cells that match the given grower, 
-      almond, and field.\n
-      Params:\n
-      curr_grower --> The given grower of the grid cell\n
-      curr_almond --> The given almond type of the grid cell\n
-      curr_field --> The given field of the grid cell\n
-      curr_handler --> The handler of a given grid cell\n
-      inshell --> Determines if an almond type is in shell or not\n
-      Return:\n
-      Returns a list of all the grid cells that have the given 
-      grower, almond, inshell type, and field.\n
-      '''
-      return Grid_Cell.query.filter_by(curr_grower=curr_grower, 
-                          curr_almond=curr_almond, curr_field=curr_field, 
-                          curr_handler=curr_handler, 
-                          inshell=inshell, is_deleted=False).all()
+    def find_grid_cell_by_id(id: int) -> Optional[Grid_Cell]:
+        '''
+        Finds a grid cell in the database based on its id.\n
+        Params:\n
+        id --> The id of a specific grid cell\n
+        Returns:\n
+        Returns a grid cell with the corresponding id\n
+        '''
+        return Grid_Cell.query.filter_by(id=id).first()
+
+    @staticmethod
+    def find_grid_cell_by_location(row: int, col: int,
+                                   grid: int) -> Optional[Grid_Cell]:
+        '''
+        Finds a grid cell in the database based on its location.\n
+        Params:\n
+        row --> The row that the grid cell is located in\n
+        col --> The column that the grid cell is located in\n
+        grid --> The grid that the grid cell is located in\n
+        Returns:\n
+        Returns a grid cell with the corresponding location\n
+        '''
+        return Grid_Cell.query.filter_by(row=row, col=col, grid=grid).first()
+
+    @staticmethod
+    def find_same_load_info(curr_grower: str, curr_almond: str,
+                            curr_field: str, curr_handler: str,
+                            inshell: bool) -> List[Grid_Cell]:
+        '''
+        Finds all the grid cells that match the given grower,
+        almond, and field.\n
+        Params:\n
+        curr_grower --> The given grower of the grid cell\n
+        curr_almond --> The given almond type of the grid cell\n
+        curr_field --> The given field of the grid cell\n
+        curr_handler --> The handler of a given grid cell\n
+        inshell --> Determines if an almond type is in shell or not\n
+        Return:\n
+        Returns a list of all the grid cells that have the given
+        grower, almond, inshell type, and field.\n
+        '''
+        return Grid_Cell.query.filter_by(curr_grower=curr_grower,
+                                         curr_almond=curr_almond,
+                                         curr_field=curr_field,
+                                         curr_handler=curr_handler,
+                                         inshell=inshell, 
+                                         is_deleted=False).all()
 
     @staticmethod
     def find_same_almond(curr_almond: str) -> List[Grid_Cell]:
-      '''
-      Finds all the grid cells that match the given almond type.\n
-      Params:\n
-      curr_almond --> The given almond type of the grid cell\n
-      Return:\n
-      Returns a list of all the grid cells that have the given 
-      nalmond type.\n
-      '''
-      return Grid_Cell.query.filter_by(curr_almond=curr_almond,
-                                      is_deleted=False).all()
+        '''
+        Finds all the grid cells that match the given almond type.\n
+        Params:\n
+        curr_almond --> The given almond type of the grid cell\n
+        Return:\n
+        Returns a list of all the grid cells that have the given
+        nalmond type.\n
+        '''
+        return Grid_Cell.query.filter_by(curr_almond=curr_almond,
+                                         is_deleted=False).all()
 
     @staticmethod
     def get_empty_grid_cells() -> List[Grid_Cell]:
-      '''
-      Finds all the grid cells where fullness is zero.\n
-      Params:\n
-      None\n
-      Return:\n
-      Returns a list of all the empty grid cells.\n
-      '''
-      return Grid_Cell.query.filter_by(fullness=0, is_deleted=False).all()
+        '''
+        Finds all the grid cells where fullness is zero.\n
+        Params:\n
+        None\n
+        Return:\n
+        Returns a list of all the empty grid cells.\n
+        '''
+        return Grid_Cell.query.filter_by(fullness=0, is_deleted=False).all()
 
     @staticmethod
-    def get_all_cells_in_grid(grid:int) -> List[Grid_Cell]:
-      '''
-      Finds all the grid cells that are in a specified grid.\n
-      Params:\n
-      None\n
-      Return:\n
-      Returns a list of all the grid cells in the specified grid.\n
-      '''
-      return Grid_Cell.query.filter_by(grid=grid, is_deleted=False)
+    def get_all_cells_in_grid(grid: int) -> List[Grid_Cell]:
+        '''
+        Finds all the grid cells that are in a specified grid.\n
+        Params:\n
+        None\n
+        Return:\n
+        Returns a list of all the grid cells in the specified grid.\n
+        '''
+        return Grid_Cell.query.filter_by(grid=grid, is_deleted=False).all()
 
     @staticmethod
-    def get_empty_cells_in_same_block(block:str) -> List[Grid_Cell]:
-      '''
-      Finds all the grid cells that are in the same block.\n
-      Params:\n
-      block --> The block which we need to find grid cells in
-      Return:\n
-      Returns a list of all the empty grid cells that are in a given block.\n
-      '''
-      return Grid_Cell.query.filter_by(fullness=0, block=block, 
-                                        is_deleted=False)
+    def get_empty_cells_in_same_block(block: str) -> List[Grid_Cell]:
+        '''
+        Finds all the grid cells that are in the same block.\n
+        Params:\n
+        block --> The block which we need to find grid cells in
+        Return:\n
+        Returns a list of all the empty grid cells that are in a given block.\n
+        '''
+        return Grid_Cell.query.filter_by(fullness=0, block=block,
+                                         is_deleted=False)
 
     @staticmethod
-    def get_non_full_cells_with_same_load(curr_grower: str, 
-                    curr_almond: str, curr_field: str,
-                    curr_handler: str,
-                    inshell: bool) -> List[Grid_Cell]:
-      '''
-      Finds all the non-full grid cells that match the given 
-      grower, almond, and field.\n
-      Params:\n
-      curr_grower --> The given grower of the grid cell\n
-      curr_almond --> The given almond type of the grid cell\n
-      curr_field --> The given field of the grid cell\n
-      curr_handler --> The handler of a given grid cell\n
-      inshell --> Determines if an almond type is in shell or not\n
-      Return:\n
-      Returns a list of all the non-full grid cells that have 
-      the given grower, almond, inshell type and field.\n
-      '''
+    def get_non_full_cells_with_same_load(curr_grower: str,
+                                          curr_almond: str,
+                                          curr_field: str,
+                                          curr_handler: str,
+                                          inshell: bool) -> List[Grid_Cell]:
+        '''
+        Finds all the non-full grid cells that match the given
+        grower, almond, and field.\n
+        Params:\n
+        curr_grower --> The given grower of the grid cell\n
+        curr_almond --> The given almond type of the grid cell\n
+        curr_field --> The given field of the grid cell\n
+        curr_handler --> The handler of a given grid cell\n
+        inshell --> Determines if an almond type is in shell or not\n
+        Return:\n
+        Returns a list of all the non-full grid cells that have
+        the given grower, almond, inshell type and field.\n
+        '''
 
-      return Grid_Cell.query.filter(or_(Grid_Cell.fullness == 1, Grid_Cell.fullness == 2, Grid_Cell.fullness == 3), 
-              Grid_Cell.curr_grower==curr_grower, 
-              Grid_Cell.curr_almond==curr_almond, 
-              Grid_Cell.curr_field==curr_field,
-              Grid_Cell.curr_handler==curr_handler,
-              Grid_Cell.inshell==inshell, 
-              Grid_Cell.is_deleted==False).all()
-
+        return Grid_Cell.query.filter(or_(Grid_Cell.fullness == 1,
+                                      Grid_Cell.fullness == 2,
+                                      Grid_Cell.fullness == 3),
+                                      Grid_Cell.curr_grower == curr_grower,
+                                      Grid_Cell.curr_almond == curr_almond,
+                                      Grid_Cell.curr_field == curr_field,
+                                      Grid_Cell.curr_handler == curr_handler,
+                                      Grid_Cell.inshell == inshell,
+                                      Grid_Cell.is_deleted == False).all()
 
     @staticmethod
-    def get_full_cells_with_same_load(curr_grower: str, 
-                    curr_almond: str, curr_field: str,
-                    curr_handler: str,
-                    inshell: bool) -> List[Grid_Cell]:
-      '''
-      Finds all the full grid cells that match the given 
-      grower, al:wmond, and field.\n
-      Params:\n
-      curr_grower --> The given grower of the grid cell\n
-      curr_almond --> The given almond type of the grid cell\n
-      curr_field --> The given field of the grid cell\n
-      curr_handler --> The handler of a given grid cell\n
-      inshell --> Determines if an almond type is in shell or not\n
-      Return:\n
-      Returns a list of all the full grid cells that have the 
-      given grower, almond, shell type, and field.\n
-      '''
-      return Grid_Cell.query.filter_by(fullness=4, 
-                          curr_grower=curr_grower, curr_almond=curr_almond, 
-                          curr_field=curr_field, curr_handler=curr_handler,
-                          inshell=inshell, 
-                          is_deleted=False).all()
+    def get_full_cells_with_same_load(curr_grower: str,
+                                      curr_almond: str, curr_field: str,
+                                      curr_handler: str,
+                                      inshell: bool) -> List[Grid_Cell]:
+        '''
+        Finds all the full grid cells that match the given
+        grower, al:wmond, and field.\n
+        Params:\n
+        curr_grower --> The given grower of the grid cell\n
+        curr_almond --> The given almond type of the grid cell\n
+        curr_field --> The given field of the grid cell\n
+        curr_handler --> The handler of a given grid cell\n
+        inshell --> Determines if an almond type is in shell or not\n
+        Return:\n
+        Returns a list of all the full grid cells that have the
+        given grower, almond, shell type, and field.\n
+        '''
+        return Grid_Cell.query.filter_by(fullness=4,
+                                         curr_grower=curr_grower,
+                                         curr_almond=curr_almond,
+                                         curr_field=curr_field,
+                                         curr_handler=curr_handler,
+                                         inshell=inshell,
+                                         is_deleted=False).all()
 
     def delete_grid_cell(self) -> None:
-      '''
-      Deletes a grid cell in the database.\n
-      Params:\n
-      None\n
-      Return:\n
-      None\n
-      '''
-      self.is_deleted = True
-      self.save()
+        '''
+        Deletes a grid cell in the database.\n
+        Params:\n
+        None\n
+        Return:\n
+        None\n
+        '''
+        self.is_deleted = True
+        self.save()
 
     def get_fullness(self) -> int:
-      ''' 
-      Gets the fullness of a grid cell in the database.\n
-      Params:\n
-      None\n
-      Returns:\n
-      Returns an int representing the fullness\n
-      '''
-      return self.fullness
-    
-    def update_fullness(self, fullness:int) -> None:
-      '''
-      Updates the fullness of a grid cell in the database.\n
-      Params:\n
-      fullness --> The new fullness of the grid cell\n
-      Return:\n
-      None\n
-      '''
-      self.fullness = fullness
-      self.save()
-   
+        ''' 
+        Gets the fullness of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns an int representing the fullness\n
+        '''
+        return self.fullness
+
+    def update_fullness(self, fullness: int) -> None:
+        '''
+        Updates the fullness of a grid cell in the database.\n
+        Params:\n
+        fullness --> The new fullness of the grid cell\n
+        Return:\n
+        None\n
+        '''
+        self.fullness = fullness
+        self.save()
+
     def get_grower(self) -> str:
-      '''
-      Gets the grower of a grid cell in the database.\n
-      Params:\n
-      None\n
-      Returns:\n
-      Returns a string representing the grower.\n
-      '''
-      return self.curr_grower
+        '''
+        Gets the grower of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns a string representing the grower.\n
+        '''
+        return self.curr_grower
 
     def update_grower(self, curr_grower: str) -> str:
-      ''' 
-      Updates the grower of a grid cell in the database.\n
-      Params:\n
-      curr_grower --> The new grower of the grid cell\n
-      Returns:\n
-      Returns a string representing the grower.\n
-      '''
-      self.curr_grower = curr_grower
-      self.save()
-    
+        ''' 
+        Updates the grower of a grid cell in the database.\n
+        Params:\n
+        curr_grower --> The new grower of the grid cell\n
+        Returns:\n
+        Returns a string representing the grower.\n
+        '''
+        self.curr_grower = curr_grower
+        self.save()
+
     def get_almond(self) -> str:
-      '''
-      Gets the almond type of a grid cell in the database.\n
-      Params:\n
-      None\n
-      Returns:\n
-      Returns a string representing the almond type.\n
-      '''
-      return self.curr_almond
+        '''
+        Gets the almond type of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns a string representing the almond type.\n
+        '''
+        return self.curr_almond
 
     def update_almond(self, curr_almond: str) -> None:
-      '''
-      Updates the almond type of a grid cell in the database.\n
-      Params:\n
-      curr_almond --> The new almond type of the grid cell\n
-      Return:\n
-      None\n
-      '''
-      self.curr_almond = curr_almond
-      self.save()
-   
-    def get_field(self) -> str:
-      '''
-      Gets the field of a grid cell in the database.\n
-      Params:\n
-      None\n
-      Returns:\n
-      Returns a string representing the field.\n
-      '''
-      return self.curr_field
+        '''
+        Updates the almond type of a grid cell in the database.\n
+        Params:\n
+        curr_almond --> The new almond type of the grid cell\n
+        Return:\n
+        None\n
+        '''
+        self.curr_almond = curr_almond
+        self.save()
 
-    def update_field(self, curr_field:str) -> None:
-      '''
-      Updates the field of a grid cell in the database.\n
-      Params:\n
-      curr_field --> The new field of the grid cell\n
-      Return:\n
-      None\n
-      '''
-      self.curr_field = curr_field
-      self.save()
+    def get_field(self) -> str:
+        '''
+        Gets the field of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns a string representing the field.\n
+        '''
+        return self.curr_field
+
+    def update_field(self, curr_field: str) -> None:
+        '''
+        Updates the field of a grid cell in the database.\n
+        Params:\n
+        curr_field --> The new field of the grid cell\n
+        Return:\n
+        None\n
+        '''
+        self.curr_field = curr_field
+        self.save()
 
     def get_handler(self) -> str:
-      '''
-      Gets the handler of a grid cell in the database.\n
-      Params:\n
-      None\n
-      Returns:\n
-      Returns a string representing the handler.\n
-      '''
-      return self.curr_handler
+        '''
+        Gets the handler of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns a string representing the handler.\n
+        '''
+        return self.curr_handler
 
-    def update_handler(self, curr_handler:str) -> None:
-      '''
-      Updates the handler of a grid cell in the database.\n
-      Params:\n
-      curr_handler --> The new handler of the grid cell\n
-      Return:\n
-      None\n
-      '''
-      self.curr_handler = curr_handler
-      self.save()
+    def update_handler(self, curr_handler: str) -> None:
+        '''
+        Updates the handler of a grid cell in the database.\n
+        Params:\n
+        curr_handler --> The new handler of the grid cell\n
+        Return:\n
+        None\n
+        '''
+        self.curr_handler = curr_handler
+        self.save()
 
     def get_inshell(self) -> str:
-      '''
-      Gets the shell type of a grid cell in the database.\n
-      Params:\n
-      None\n
-      Returns:\n
-      Returns a bool representing whether a nut is in shell or not.\n
-      '''
-      return self.inshell
+        '''
+        Gets the shell type of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns a bool representing whether a nut is in shell or not.\n
+        '''
+        return self.inshell
 
-    def update_inshell(self, inshell:bool) -> None:
-      '''
-      Updates the shell type of a grid cell in the database.\n
-      Params:\n
-      inshell --> Determines if an almond type is in shell or not\n
-      Return:\n
-      None\n
-      '''
-      self.inshell = inshell
-      self.save()
-  
-  
+    def update_inshell(self, inshell: bool) -> None:
+        '''
+        Updates the shell type of a grid cell in the database.\n
+        Params:\n
+        inshell --> Determines if an almond type is in shell or not\n
+        Return:\n
+        None\n
+        '''
+        self.inshell = inshell
+        self.save()

@@ -34,14 +34,13 @@ def create_load():
     # need grid cell model
 
     load = Load_Info.create_load(license_plate, almond_type, grower, field,
-                                 huller_ticket, initial_weight, inshell, handler)
+                                 huller_ticket, initial_weight, inshell,
+                                 handler)
     item = findGridCell(load)
-    load.set_cell(item[1])
-    item[0].move_elevator(item[1])
+    load.set_cell(item)
     return jsonify({'reason': 'Load created',
                     'load': load.to_json(),
-                    'grid_cell': item[1].to_json(),
-                    'elevator': item[0].to_json()}), 200
+                    'grid_cell': item.to_json()}), 200
 
 # TEST
 # 1. edit a valid existing load          - pass
