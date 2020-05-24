@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useFonts } from '@use-expo/font';
-import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions } from 'react-native';
-import { AuthContext } from '../navigation/context';
-import { Dropdown } from 'react-native-material-dropdown';
 import { useFocusEffect } from '@react-navigation/native';
+import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
+import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
 
@@ -87,14 +87,17 @@ const styles = StyleSheet.create({
         flex: 1,
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
-        fontFamily: 'Quicksand-Medium',
+        fontFamily: 'Quicksand-Bold',
     },
     itemText: {
         color: '#fff',
     },
+    headerlabel: {
+        fontFamily: 'Quicksand-Bold',
+    },
     container: {
         flex: 10,
-        marginVertical: 0.03 * width,
+        marginVertical: 0.04 * width,
         marginHorizontal: 0.03 * width,
     },
     container4: {
@@ -132,7 +135,6 @@ export default function Home(props) {
     // Grid Information
     const [gridOptions, setGridOptions] = useState([]);
     const [gridSelected, setGridSelected] = useState(false);
-    const [gridCells, setGridCells] = useState([]);
     const [grid, setGrid] = useState({});
     const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
@@ -153,7 +155,7 @@ export default function Home(props) {
     useFocusEffect(
         React.useCallback(() => {
             if (gridSelected == true) {
-                loadGrid(ID, cols);
+                loadGrid(ID, cols, rows);
             } else {
                 findGrids();
             }
@@ -163,7 +165,7 @@ export default function Home(props) {
     // Find all possible grids
     async function findGrids() {
         let apiBaseUrl: string = '/api/grids/getallactivegrids';
-        api.get(apiBaseUrl)
+        await api.get(apiBaseUrl)
             .then( function(response) {
                 let newGridOptions = [];
                 for (let i = 0; i < response.data.grids.length; i++) {
@@ -178,25 +180,39 @@ export default function Home(props) {
         );
     }
 
-    // Loading some grid
-    async function loadGrid (ID, cols) {
+    // Loading a grid
+    async function loadGrid (ID: number, cols: number, rows: number) {
         let apiBaseUrl = '/api/grid_cells/findallcellsofgrid';
         let payload = {
             params: {
                 grid: ID
             }
         };
-        api.get(apiBaseUrl, payload)
+        await api.get(apiBaseUrl, payload)
             .then ( function(response) {
-                console.log("Found cells");
-                let tempCells = ((response.data.grid_cells).sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
-                setGridCells(tempCells);
-                let header = []
-                for (let i = 1; i < cols + 1; i++){
-                    header.push({key: parseInt("" + 0 + i), full: 5, blocked: true })
+                // Adding row labels
+                let cells = response.data.grid_cells;
+                for (let i = 1; i < rows + 1; i++) {
+                    cells.push({id: i.toString(10), fullness: 5, blocked: true, row: i, col: 0 });
                 }
-                setData(header.concat(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted}))));
+                // Sorting the cells by row and column
+                let tempCells = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
+                
+                // Adding column labels
+                let header = [];
+                header.push({key: 0, full:5, blocked: true, label: ""});
+                for (let i = 1; i < cols + 1; i++){
+                    let colLabel = (String.fromCharCode("A".charCodeAt(0) + i - 1));
+                    if (colLabel >= 'I') {
+                        colLabel = String.fromCharCode("A".charCodeAt(0) + i)
+                    }
+                    header.push({key: parseInt("" + 0 + i), full: 5, blocked: true, label: colLabel});
+                }
+
+                // Set the data for the grid and mark it as selected
+                setData(header.concat(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted, label: cell.id}))));
                 setGridSelected(true);
+                console.log("Found cells");
             })
             .catch ( function(error) {
                 console.log("No cells in this grid");
@@ -205,12 +221,15 @@ export default function Home(props) {
     }
 
     // Choosing a grid from the selection
-    async function chooseGrid (value, index, data) {
+    async function chooseGrid (value:string, index:number, data: any) {
+        // Load the grid using the defined function
+        loadGrid(data[index].id, data[index].cols, data[index].rows);
+
+        // Set the state variables so that we have data about the grid
         setGrid(value);
         setRows(data[index].rows);
         setCols(data[index].cols);
         setId(data[index].id); 
-        loadGrid(data[index].id, data[index].cols);
     }
 
     // Select a cell methods - real cell
@@ -230,33 +249,38 @@ export default function Home(props) {
 
     // View of a cell
     const renderItem = ({item}) => {
-        let picker = (item.full == 5 ? (styles.header) : 
+        // Setting the color of the cell
+        let picker = 
+            (item.full == 5 ? (styles.header) : 
             (item.blocked ? (styles.invisible) :
             (item.full == 0 ? (styles.item0) :
-            (item.full == 1 || item.full == 2 ? (styles.item2) :  
+            (item.full == 1 ? (styles.item2) :
+            (item.full == 2 ? (styles.item2) : 
             (item.full == 3 ? (styles.item3) :
-            ((styles.item4)))))) 
-        );
+            ((styles.item4))))))));
+
+        // For row and column labels
         if (item.full == 5) {
             return (
                 <View style={picker}>
-                    <Text>
-                        A
+                    <Text style={styles.headerlabel}>
+                        {item.label}
                     </Text>
                 </View>
             );
+        // Cells that don't exist
         } else if (item.blocked) {
             return <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}></TouchableOpacity>
+        // Cells that are empty
         } else if (item.full == 0) {
             return <TouchableOpacity style={picker} onPress={() => onSelectEmpty()}></TouchableOpacity>
+        // All real cells
         } else {
-            return (
-                <TouchableOpacity style={picker} onPress={() => onSelect(item.key)}></TouchableOpacity>
-            );
+            return <TouchableOpacity style={picker} onPress={() => onSelect(item.key)}></TouchableOpacity>
         }
     }
 
-    // Returned flatlist with picker - no flatlist if the user hasn't selected a grid
+    // Render flatlist with picker - no flatlist if the user hasn't selected a grid
     if (!isLoaded) {
         return <AppLoading/>
     } else {
@@ -280,7 +304,7 @@ export default function Home(props) {
                         <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
                     </View>
                     <View style={styles.container}>
-                        <FlatList data={data} stickyHeaderIndices={[0]} style={styles.container} key={cols} numColumns={cols} renderItem={renderItem}/>
+                        <FlatList data={data} stickyHeaderIndices={[0]} style={styles.container} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
                     </View>
                 </View>
             );
