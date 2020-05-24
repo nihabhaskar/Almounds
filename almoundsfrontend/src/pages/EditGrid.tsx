@@ -197,7 +197,18 @@ export default function EditGrid(props) {
             "location": grid.location
         };
         await api.put(apiBaseUrl, payload)
-            .then( function(response) {
+            .then( async function(response) {
+                let apiDeleteUrl: string = '/api/grid_cells/deleteallcellsofgrid'
+                let deletePayload : object = {
+                    "grid": grid.id
+                };
+                await api.put(apiDeleteUrl, deletePayload)
+                .then(function() {
+                    console.log("deleted grid cells");
+                })
+                .catch(function() {
+                    console.log("didn't delete cells");
+                })
                 console.log("Grid is deleted");
             })
             .catch(function(error) {
@@ -268,7 +279,7 @@ export default function EditGrid(props) {
                             <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
                         </Button>
                     </View>
-            </Modal>
+                </Modal>
             </View>
         </View>
     );
