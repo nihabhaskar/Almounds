@@ -192,7 +192,7 @@ export default function Home(props) {
         await api.get(apiBaseUrl)
             .then(function(response) {
                 let apiBaseUrl1: string = '/api/grid_cells/findgridcellbyid';
-                var tempElevators = [];
+                //Try separating into two functions
                 for (let i = 0; i < response.data.elevators.length; i++) {
                     let payload = {
                         params: {
@@ -200,14 +200,19 @@ export default function Home(props) {
                         }
                     };
                     api.get(apiBaseUrl1, payload)
-                        .then(function(response1){
-                            if (response1.data.grid_cell.grid == ID) {
-                                tempElevators.push({data: response1.data.grid_cell, id: response.data.elevators[i].id});
-                                setElevators(tempElevators);
+                        .then(function(response1) {
+                            if (response1.data.grid_cell.grid === ID) {
+                                let elevatorCell = data.findIndex(function(item) {
+                                    return item.key === response1.data.grid_cell.id
+                                })
+                                data[elevatorCell].elevator = true;
+                                data[elevatorCell].elevatorId = response.data.elevators[i];
+                                setData(data);
+                                console.log("setting")
                             }
                         })
                         .catch(function(error){
-                            console.log("Cell not here");
+                            console.log("Didn't find the cell");
                         }
                     );
                 }
@@ -216,7 +221,7 @@ export default function Home(props) {
                 console.log("Oops we got an error");
             }
         );
-        console.log("Ending this function")
+        console.log("Finshing Find Elevators")
     }
 
     // Find all possible grids
@@ -250,24 +255,24 @@ export default function Home(props) {
                 // Adding row labels
                 let cells = response.data.grid_cells;
                 for (let i = 1; i < rows + 1; i++) {
-                    cells.push({id: i, fullness: 5, blocked: true, row: i, col: 0 });
+                    cells.push({id: 0, fullness: 5, blocked: true, row: i, col: 0 });
                 }
                 // Sorting the cells by row and column
                 let tempCells = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
                 
                 // Adding column labels
                 let header = [];
-                header.push({key: 0, full:5, blocked: true, label: ""});
+                header.push({key: 0, full:5, blocked: true, label: "", elevator: false, elevatorId: 0});
                 for (let i = 1; i < cols + 1; i++){
                     let colLabel = (String.fromCharCode("A".charCodeAt(0) + i - 1));
                     if (colLabel >= 'I') {
                         colLabel = String.fromCharCode("A".charCodeAt(0) + i)
                     }
-                    header.push({key: 0, full: 5, blocked: true, label: colLabel});
+                    header.push({key: 0, full: 5, blocked: true, label: colLabel, elevator: false, elevatorId: 0});
                 }
 
                 // Set the data for the grid and mark it as selected
-                setData(header.concat(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted, label: cell.id}))));
+                setData(header.concat(tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevator: false, elevatorId: 0}))));
                 setGridSelected(true);
                 console.log("Found cells");
             })
@@ -281,7 +286,7 @@ export default function Home(props) {
     // Choosing a grid from the selection
     async function chooseGrid (value:string, index:number, data: any) {
         // Load the grid using the defined function
-        console.log("choose grid")
+        console.log("Choose grid")
         loadGrid(data[index].id, data[index].cols, data[index].rows, findElevators);
 
         // Set the state variables so that we have data about the grid
@@ -325,15 +330,8 @@ export default function Home(props) {
             (item.full == 2 ? (styles.item2) : 
             (item.full == 3 ? (styles.item3) :
             ((styles.item4))))))));
-        // 
-        let name = "";
-        let elevatorId = 0;
-        for (let i = 0; i < elevators.length; i++) {
-            if (elevators[i].data.id == item.key) {
-                console.log("confused", i, item.key)
-                name = "alpha-e-circle-outline";
-                elevatorId = elevators[i].id;
-            }
+        if (item.elevator) {
+            console.log(item.full)
         }
         // For row and column labels
         if (item.full == 5) {
@@ -346,46 +344,37 @@ export default function Home(props) {
             );
         // Cells that don't exist
         } else if (item.blocked) {
-            if (name != "") {
-                console.log("el")
-                return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}>
-                        <Icon name={name} size={width * 0.07}/>
-                    </TouchableOpacity>
-                );
-            } else {
-                return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}>
-                    </TouchableOpacity>
-                );
-            }
+            return (
+                <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}>
+                </TouchableOpacity>
+            );
         // Cells that are empty
         } else if (item.full == 0) {
-            if (name != "") {
-                console.log("el")
+            if (item.elevator) {
+                //console.log(1)
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(elevatorId, true)}>
-                        <Icon name={name} size={width * 0.07}/>
+                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(item.elevatorId, true)}>
+                        <Icon name="alpha-e-circle-outline" size={width * 0.07}/>
                     </TouchableOpacity>
                 );
             } else {
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(1, false)}>
+                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(0, false)}>
                     </TouchableOpacity>
                 );
             }
         // All real cells
         } else {
-            if (name != "") {
-                console.log("el")
+            if (item.elevator) {
+                //console.log(2)
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelect(elevatorId, item.key, true)}>
-                        <Icon name={name} size={width * 0.07}/>
+                    <TouchableOpacity style={picker} onPress={() => onSelect(item.elevatorId, item.key, true)}>
+                        <Icon name="alpha-e-circle-outline" size={width * 0.07}/>
                     </TouchableOpacity>
                 );
             } else {
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelect(1, item.key, false)}>
+                    <TouchableOpacity style={picker} onPress={() => onSelect(0, item.key, false)}>
                     </TouchableOpacity>
                 );
             }
