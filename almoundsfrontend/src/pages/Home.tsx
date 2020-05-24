@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useFonts } from '@use-expo/font';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, NavigationContainer } from '@react-navigation/native';
 import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -135,6 +136,7 @@ export default function Home(props) {
     // Grid Information
     const [gridOptions, setGridOptions] = useState([]);
     const [gridSelected, setGridSelected] = useState(false);
+    const [elevators, setElevators] = useState([]);
     const [grid, setGrid] = useState({});
     const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
@@ -151,16 +153,71 @@ export default function Home(props) {
         { cancelable: false }
     );
 
+    // Alert if there is an elevator
+    const createElevatorAlert = (elevatorId: number, cellId: number) =>
+    Alert.alert(
+        "There is an elevator at this cell", "Would you like to move the elevator?",
+        [
+        { text: "Yes", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "No", onPress: () => (props.navigation.navigate("Load Info", {id: cellId}))}
+        ],
+        { cancelable: false }
+    );
+
+    // Alert if there is an elevator
+    const createElevatorAlertEmpty = (elevatorId: number) =>
+    Alert.alert(
+        "There is an elevator at this cell", "Would you like to move the elevator?",
+        [
+            { text: "Yes", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "No", onPress: () => console.log("No pressed") }
+        ],
+        { cancelable: false }
+    );
+
     // Reload on refocus
     useFocusEffect(
         React.useCallback(() => {
+            console.log("UseFocusEffect Statement");
             if (gridSelected == true) {
-                loadGrid(ID, cols, rows);
+                loadGrid(ID, cols, rows, findElevators);
             } else {
                 findGrids();
             }
-        }, [gridSelected, cols, ID])
+        }, [gridSelected])
     )
+
+    // Find elevators within grid 
+    async function findElevators() {
+        let apiBaseUrl: string = '/api/elevators/getavailableelevators';
+        console.log("Finding elevators");
+        await api.get(apiBaseUrl)
+            .then(function(response) {
+                let apiBaseUrl1: string = '/api/grid_cells/findgridcellbyid';
+                var tempElevators = [];
+                for (let i = 0; i < response.data.elevators.length; i++) {
+                    let payload = {
+                        params: {
+                            id: response.data.elevators[i].grid_cell,
+                        }
+                    };
+                    api.get(apiBaseUrl1, payload)
+                        .then(function(response1){
+                            if (response1.data.grid_cell.grid == ID) {
+                                tempElevators.push({data: response1.data.grid_cell, id: response.data.elevators[i].id});
+                                setElevators(tempElevators);
+                            }
+                        })
+                        .catch(function(error){
+                            console.log("Cell not here");
+                        }
+                    );
+                }
+            })
+            .catch(function(error){
+                console.log("Oops we got an error");
+            }
+        );
+        console.log("Ending this function")
+    }
 
     // Find all possible grids
     async function findGrids() {
@@ -181,7 +238,7 @@ export default function Home(props) {
     }
 
     // Loading a grid
-    async function loadGrid (ID: number, cols: number, rows: number) {
+    async function loadGrid (ID: number, cols: number, rows: number, callback: any) {
         let apiBaseUrl = '/api/grid_cells/findallcellsofgrid';
         let payload = {
             params: {
@@ -193,7 +250,7 @@ export default function Home(props) {
                 // Adding row labels
                 let cells = response.data.grid_cells;
                 for (let i = 1; i < rows + 1; i++) {
-                    cells.push({id: i.toString(10), fullness: 5, blocked: true, row: i, col: 0 });
+                    cells.push({id: i, fullness: 5, blocked: true, row: i, col: 0 });
                 }
                 // Sorting the cells by row and column
                 let tempCells = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
@@ -206,7 +263,7 @@ export default function Home(props) {
                     if (colLabel >= 'I') {
                         colLabel = String.fromCharCode("A".charCodeAt(0) + i)
                     }
-                    header.push({key: parseInt("" + 0 + i), full: 5, blocked: true, label: colLabel});
+                    header.push({key: 0, full: 5, blocked: true, label: colLabel});
                 }
 
                 // Set the data for the grid and mark it as selected
@@ -218,12 +275,14 @@ export default function Home(props) {
                 console.log("No cells in this grid");
             }
         );
+        callback();
     }
 
     // Choosing a grid from the selection
     async function chooseGrid (value:string, index:number, data: any) {
         // Load the grid using the defined function
-        loadGrid(data[index].id, data[index].cols, data[index].rows);
+        console.log("choose grid")
+        loadGrid(data[index].id, data[index].cols, data[index].rows, findElevators);
 
         // Set the state variables so that we have data about the grid
         setGrid(value);
@@ -233,8 +292,12 @@ export default function Home(props) {
     }
 
     // Select a cell methods - real cell
-    const onSelect = (cellId) => {
-        props.navigation.navigate('Load Info', {id: cellId});
+    const onSelect = (elevatorId: number, cellId: number, elevator: boolean) => {
+        if (!elevator) {
+            props.navigation.navigate('Load Info', {id: cellId});
+        } else {
+            createElevatorAlert(elevatorId, cellId);
+        }
     };
 
     // Select a cell methods - invalid cell
@@ -243,8 +306,12 @@ export default function Home(props) {
     };
 
     // Select a cell methods - empty cell
-    const onSelectEmpty = () => {
-        createAlert("Empty Stockpile", "This stockpile doesn't currently have any loads.\nPlease check another.");
+    const onSelectEmpty = (elevatorId: number, elevator: boolean) => {
+        if (!elevator) {
+            createAlert("Empty Stockpile", "This stockpile doesn't currently have any loads.\nPlease check another.");
+        } else {
+            createElevatorAlertEmpty(elevatorId);
+        }
     };
 
     // View of a cell
@@ -258,7 +325,16 @@ export default function Home(props) {
             (item.full == 2 ? (styles.item2) : 
             (item.full == 3 ? (styles.item3) :
             ((styles.item4))))))));
-
+        // 
+        let name = "";
+        let elevatorId = 0;
+        for (let i = 0; i < elevators.length; i++) {
+            if (elevators[i].data.id == item.key) {
+                console.log("confused", i, item.key)
+                name = "alpha-e-circle-outline";
+                elevatorId = elevators[i].id;
+            }
+        }
         // For row and column labels
         if (item.full == 5) {
             return (
@@ -270,13 +346,49 @@ export default function Home(props) {
             );
         // Cells that don't exist
         } else if (item.blocked) {
-            return <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}></TouchableOpacity>
+            if (name != "") {
+                console.log("el")
+                return (
+                    <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}>
+                        <Icon name={name} size={width * 0.07}/>
+                    </TouchableOpacity>
+                );
+            } else {
+                return (
+                    <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}>
+                    </TouchableOpacity>
+                );
+            }
         // Cells that are empty
         } else if (item.full == 0) {
-            return <TouchableOpacity style={picker} onPress={() => onSelectEmpty()}></TouchableOpacity>
+            if (name != "") {
+                console.log("el")
+                return (
+                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(elevatorId, true)}>
+                        <Icon name={name} size={width * 0.07}/>
+                    </TouchableOpacity>
+                );
+            } else {
+                return (
+                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(1, false)}>
+                    </TouchableOpacity>
+                );
+            }
         // All real cells
         } else {
-            return <TouchableOpacity style={picker} onPress={() => onSelect(item.key)}></TouchableOpacity>
+            if (name != "") {
+                console.log("el")
+                return (
+                    <TouchableOpacity style={picker} onPress={() => onSelect(elevatorId, item.key, true)}>
+                        <Icon name={name} size={width * 0.07}/>
+                    </TouchableOpacity>
+                );
+            } else {
+                return (
+                    <TouchableOpacity style={picker} onPress={() => onSelect(1, item.key, false)}>
+                    </TouchableOpacity>
+                );
+            }
         }
     }
 
