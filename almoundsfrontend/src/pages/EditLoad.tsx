@@ -15,9 +15,9 @@ export default function EditLoad(props) {
     const [field, setField] = useState(props.route.params.loadToEdit.field);
     const [handler, setHandler] = useState(props.route.params.loadToEdit.handler);
     const [license, setLicense] = useState(props.route.params.loadToEdit.license_plate);
-    const [initialWeight, setInitialWeight] = useState(props.route.params.loadToEdit.initial_weight);
+    const [initialWeight, setInitialWeight] = useState(0);
     const [textInitialWeight, setTextInitialWeight] = useState(props.route.params.loadToEdit.initial_weight.toString());
-    const [finalWeight, setFinalWeight] = useState(props.route.params.loadToEdit.final_weight);
+    const [finalWeight, setFinalWeight] = useState(0);
     const [textFinalWeight, setTextFinalWeight] = useState(props.route.params.loadToEdit.final_weight.toString());
     const [inshell, setInshell] = useState(props.route.params.loadToEdit.inshell);
     const [outshell, setOutshell] = useState(!inshell);
@@ -73,10 +73,15 @@ export default function EditLoad(props) {
         title, 
         body,
       [
-        { text: "OK", onPress: () => console.log("OK Pressed") }
+        { text: "OK", onPress: () => alerted() }
       ],
       { cancelable: false }
     );
+
+    const alerted = () => {
+        console.log("OK Pressed");
+        setModal(false);
+    }
 
     async function onUpdate () {
         if (grower === "" || almondType === "" || field === "" || handler === "") {
@@ -104,7 +109,10 @@ export default function EditLoad(props) {
                 createAlert("Weight is not a number", "The truck weight must be a number.");
                 return;
             } else {
+                console.log(textInitialWeight);
+                console.log(parseInt(textInitialWeight, 10));
                 setInitialWeight(parseInt(textInitialWeight, 10));
+                console.log(initialWeight);
             }
         }
 

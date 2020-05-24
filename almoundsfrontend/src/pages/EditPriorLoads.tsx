@@ -29,7 +29,6 @@ export default function EditPriorLoads(props) {
     const onSelect = (item) => {
         updateSearch("");
         setSearch("");
-        console.log(item.date_entered);
         props.navigation.navigate('Edit Load', {loadToEdit: item});
     };
 
