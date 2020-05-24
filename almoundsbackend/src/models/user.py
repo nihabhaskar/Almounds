@@ -36,6 +36,7 @@ class User(UserMixin, db.Model):
     language = db.Column(db.String, nullable=False)
     role = db.Column(db.String, nullable=False)
     logged_in = db.Column(db.Boolean, nullable=False, default=False)
+    is_deleted = db.Column(db.Boolean, nullable=False, default=False)
 
     def __repr__(self) -> str:
         return "%s %s: %s" % (self.first_name, self.last_name, self.username)
@@ -53,6 +54,7 @@ class User(UserMixin, db.Model):
         ret['language'] = self.language
         ret['role'] = self.role
         ret['logged_in'] = self.logged_in
+        ret['is_deleted'] = self.is_deleted
 
         return ret
 
@@ -100,13 +102,13 @@ class User(UserMixin, db.Model):
     @staticmethod
     def get_all_users() -> List[User]:
         '''
-        Returns all users in the database\n
+        Returns all users in the database that are NOT deleted\n
         Params:\n
         None\n
         Return:\n
         Returns all users in the database in a list\n
         '''
-        return User.query.all()
+        return User.query.filter_by(is_deleted=False).all()
 
     def update_current_user(self, username: str, first_name: str,
                             last_name: str) -> None:
@@ -140,6 +142,15 @@ class User(UserMixin, db.Model):
         self.first_name = first_name
         self.last_name = last_name
         self.role = role
+        self.save()
+
+    def delete_user(self) -> None:
+        '''
+        Deletes the user from the database.
+        Params:\n
+        None
+        '''
+        self.is_deleted = True
         self.save()
 
     def update_language(self, language: str) -> None:

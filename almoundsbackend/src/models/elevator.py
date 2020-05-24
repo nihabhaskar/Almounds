@@ -15,8 +15,9 @@ class Elevator(db.Model):
 
     __tablename__ = 'ELEVATOR'
     id = db.Column(db.Integer, primary_key=True)
-    grid_cell = db.Column(db.Integer, unique=True, nullable=False) 
+    grid_cell = db.Column(db.Integer, unique=True, nullable=False)
     is_available = db.Column(db.Boolean, nullable=False, default=True)
+    is_deleted = db.Column(db.Boolean, nullable=False, default=False)
 
     def __lt__(self, other):
         return self.id < other.id
@@ -32,7 +33,7 @@ class Elevator(db.Model):
         ret['id'] = self.id
         ret['grid_cell'] = self.grid_cell
         ret['is_available'] = self.is_available
-
+        ret['is_deleted'] = self.is_deleted
         return ret
 
     @staticmethod
@@ -75,17 +76,17 @@ class Elevator(db.Model):
     @staticmethod
     def find_all_available_elevators() -> List[Elevator]:
         '''
-        Finds all the elevators that are not in use.\n
+        Finds all the elevators that are not in use and NOT deleted.\n
         Params:\n
         None\n
         Return:
-        Returns a list of all the avaliable elevatos. 
+        Returns a list of all the available elevators. 
         '''
-        return Elevator.query.filter_by(is_available=True).all()
+        return Elevator.query.filter_by(is_available=True, is_deleted=False)
 
     def update_elevator_availability(self, is_available: bool) -> None:
         '''
-        Makes an elevator in the database avaliable based on its location.\n
+	    Makes an elevator in the database available based on its location.\n
         Params:\n
         is_avaliable --> The new availability of the elevator
         Returns:\n
@@ -96,11 +97,11 @@ class Elevator(db.Model):
 
     def get_elevator_availability(self) -> None:
         '''
-        Makes an elevator in the database unavaliable based on its location.\n
+	    Makes an elevator in the database unavailable based on its location.\n
         Params:\n
         None\n
         Returns:\n
-        Returns whether elevator is avaliable
+        Returns whether elevator is available
         '''
         return self.is_available
 
@@ -113,4 +114,15 @@ class Elevator(db.Model):
         None
         '''
         self.grid_cell = new_grid_cell.id
+        self.save()
+
+    def delete_elevator(self) -> None:
+        '''
+        Deletes an elevator from the db\n
+        Params:\n
+        None
+        Return:\n
+        None
+        '''
+        self.is_deleted = True
         self.save()

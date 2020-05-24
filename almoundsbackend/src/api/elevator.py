@@ -93,7 +93,7 @@ def move_elevator():
 @elevator_bp.route("/updateavailability", methods=["PUT"])
 def update_elevator_availability():
     '''
-    Updates the elevator's grid cell location
+    Updates the elevator's grid cell location\n
     Params:\n
     None:\n
     Return:\n
@@ -107,3 +107,20 @@ def update_elevator_availability():
     elevator.update_elevator_availability(request.args.get('is_available'))
     return jsonify({'reason': 'Elevators avaliability was successfully updated',
                     'elevator': elevator.to_json()}), 200
+
+
+@elevator_bp.route("/deleteelevator", methods=["POST"])
+def delete_elevator():
+    '''
+    Deletes the elevator from the database\n
+    Params:\n
+    None:\n
+    Return:\n
+    400 indicating that the elevator does not exist.\n
+    200 indicating that the elevator was successfully deleted from the database.\n
+    '''
+    elevator = Elevator.find_elevator_by_id(request.json['id'])
+    if elevator is not None:
+        elevator.delete_elevator()
+        return jsonify({'reason': 'Elevator is deleted from the database'}), 200
+    return jsonify({'reason': 'Elevator does not exist in the database'}), 400

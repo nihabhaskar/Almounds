@@ -65,45 +65,47 @@ class Grid_Cell(db.Model):
         return ret
 
     @staticmethod
-    def create_grid_cell(row: int, col: int, grid: int, block: str) -> None:
-        '''
-        Adds a grid cell to the database with the corresponding information.\n
-        Params:\n
-        row --> The row that the grid cell is located in\n
-        col --> The column that the grid cell is located in\n
-        grid --> The grid that the grid cell is located in\n
-        block --> The block that the grid cell is located in\n
-        '''
-        grid_cell = Grid_Cell(grid=grid, row=row, col=col, block=block,
-                              fullness=0, curr_grower="", curr_almond="",
-                              curr_field="", is_deleted=False)
-        db.session.add(grid_cell)
-        grid_cell.save()
-
+    def create_grid_cell(row:int, col:int, grid:int, block:str) -> None:
+       '''
+       Adds a grid cell to the database with the corresponding information.\n
+       Params:\n
+       row --> The row that the grid cell is located in\n
+       col --> The column that the grid cell is located in\n
+       grid --> The grid that the grid cell is located in\n
+       block --> The block that the grid cell is located in\n
+       '''
+       grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
+                             curr_grower="", curr_almond="", curr_field="", 
+                             curr_handler="",inshell=False,
+                             is_deleted=False) 
+       db.session.add(grid_cell)
+       grid_cell.save() 
+    
     @staticmethod
-    def find_grid_cell_by_id(id: int) -> Optional[Grid_Cell]:
-        '''
-        Finds a grid cell in the database based on its id.\n
-        Params:\n
-        id --> The id of a specific grid cell\n
-        Returns:\n
-        Returns a grid cell with the corresponding id\n
-        '''
-        return Grid_Cell.query.filter_by(id=id).first()
-
+    def find_grid_cell_by_id(id:int) -> Optional[Grid_Cell]:
+      ''' 
+      Finds a grid cell in the database based on its id.\n
+      Params:\n
+      id --> The id of a specific grid cell\n
+      Returns:\n
+      Returns a grid cell with the corresponding id\n
+      '''
+      return Grid_Cell.query.filter_by(id=id, is_deleted=False).first()
+    
     @staticmethod
-    def find_grid_cell_by_location(row: int, col: int,
-                                   grid: int) -> Optional[Grid_Cell]:
-        '''
-        Finds a grid cell in the database based on its location.\n
-        Params:\n
-        row --> The row that the grid cell is located in\n
-        col --> The column that the grid cell is located in\n
-        grid --> The grid that the grid cell is located in\n
-        Returns:\n
-        Returns a grid cell with the corresponding location\n
-        '''
-        return Grid_Cell.query.filter_by(row=row, col=col, grid=grid).first()
+    def find_grid_cell_by_location(row:int, 
+                          col:int, grid:int) -> Optional[Grid_Cell]:
+      ''' 
+      Finds a grid cell in the database based on its location.\n
+      Params:\n
+      row --> The row that the grid cell is located in\n
+      col --> The column that the grid cell is located in\n
+      grid --> The grid that the grid cell is located in\n
+      Returns:\n
+      Returns a grid cell with the corresponding location\n
+      '''
+      return Grid_Cell.query.filter_by(row=row, col=col, 
+                                      grid=grid, is_deleted=False).first()
 
     @staticmethod
     def find_same_load_info(curr_grower: str, curr_almond: str,
