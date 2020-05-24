@@ -7,6 +7,7 @@ CREATE TABLE "USER" (
 	"role" VARCHAR(255) NOT NULL,
 	"language" VARCHAR(255) NOT NULL,
 	"logged_in" BOOLEAN NOT NULL,
+	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "USER_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
@@ -47,6 +48,7 @@ CREATE TABLE "ELEVATOR" (
 	"id" serial NOT NULL,
 	"grid_cell" integer NOT NULL,
 	"is_available" BOOLEAN NOT NULL,
+	"is_deleted" BOOLEAN NOT NULL,
 	CONSTRAINT "ELEVATOR_pk" PRIMARY KEY ("id")
 ) WITH (
   OIDS=FALSE
@@ -619,18 +621,18 @@ COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weig
 267	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2020-05-17	RURVE483	FJ18RDN54	t	\N	74
 \.
 
-COPY "ELEVATOR" (id, grid_cell, is_available) FROM stdin;
-1	1	t
-2	25	t
-3	29	t
-4	18	t
-5	40	t
+COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
+1	1	t	f
+2	25	t	f
+3	29	t	f
+4	18	t	f
+5	40	t	f
 \.
 
-COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	spanish	f
-2	nmtaylor	password	Nick	Taylor	escort	english	f
-3	sccontre	password	Simonne	Contreras	scaler	spanish	f
+COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
+1	sbalasa	password	Sravya	Balasa	admin	spanish	f	f
+2	nmtaylor	password	Nick	Taylor	escort	english	f	f
+3	sccontre	password	Simonne	Contreras	scaler	spanish	f	f
 \.
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
