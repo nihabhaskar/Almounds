@@ -169,6 +169,12 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
+        if cell.fullness == 0:
+            cell.update_grower(self.grower)
+            cell.update_handler(self.handler)
+            cell.update_inshell(self.inshell)
+            cell.update_almond(self.almond_type)
+            cell.update_field(self.field)
         cell.update_fullness(cell.fullness + 1)
         self.save()
 

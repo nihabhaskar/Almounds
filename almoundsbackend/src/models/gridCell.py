@@ -39,7 +39,7 @@ class Grid_Cell(db.Model):
         return self.id < other.id
 
     def __repr__(self) -> str:
-        return "%d" % (self.id)
+        return "ID %d, Row %d, Column %d" % (self.id, self.row, self.col)
     
     def save(self) -> None:
         db.session.commit()

@@ -82,7 +82,7 @@ class Elevator(db.Model):
         Return:
         Returns a list of all the avaliable elevatos. 
         '''
-        return Elevator.query.filter_by(is_available=True)
+        return Elevator.query.filter_by(is_available=True).all()
 
     def update_elevator_availability(self, is_available: bool) -> None:
         '''
@@ -113,6 +113,6 @@ class Elevator(db.Model):
         Return:\n
         None
         '''
-        self.grid_cell = new_grid_cell
+        self.grid_cell = new_grid_cell.id
         self.save()
 

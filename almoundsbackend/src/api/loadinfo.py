@@ -34,12 +34,14 @@ def create_load():
     # need grid cell model
 
     load = Load_Info.create_load(license_plate, almond_type, grower, field,
-                          huller_ticket, initial_weight, inshell, handler)
-    gridCell = findGridCell(load)
-    load.set_cell(gridCell)
+                                 huller_ticket, initial_weight, inshell, handler)
+    item = findGridCell(load)
+    load.set_cell(item[1])
+    item[0].move_elevator(item[1])
     return jsonify({'reason': 'Load created',
                     'load': load.to_json(),
-                    'grid_cell': gridCell.to_json()}), 200
+                    'grid_cell': item[1].to_json(),
+                    'elevator': item[0].to_json()}), 200
 
 # TEST
 # 1. edit a valid existing load          - pass
@@ -117,7 +119,6 @@ def get_load():
     400 if the load is not in the database\n
     200 if the load is in the database\n
     '''
-    print(request.args['id'])
     load = Load_Info.find_load_by_id(request.args.get('id'))
     if load is not None:
         return jsonify({'reason': 'Load exists and is returned',
