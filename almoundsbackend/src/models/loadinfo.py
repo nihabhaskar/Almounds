@@ -81,7 +81,8 @@ class Load_Info(db.Model):
     @staticmethod
     def create_load(license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
-                    initial_weight: str, inshell: bool, handler: str) -> None:
+                    initial_weight: str, inshell: bool,
+                    handler: str) -> Load_Info:
         '''
         Function that sets the license plate, almond type, grower and huller
         ticket.
@@ -108,6 +109,7 @@ class Load_Info(db.Model):
                          assigned_to=None, cell=None)
         db.session.add(load)
         load.save()
+        return load
 
     def update_load(self, license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
@@ -142,10 +144,19 @@ class Load_Info(db.Model):
         self.license_plate = license_plate
         self.huller_ticket = huller_ticket
         self.is_dropped_off = is_dropped_off
-        self.assigned_to = user.id
-        self.cell = cell.id
         self.inshell = inshell
         self.handler = handler
+
+        if cell is None:
+            self.cell = None
+        else:
+            self.cell = cell.id
+
+        if user is None:
+            self.assigned_to = None
+        else:
+            self.assigned_to = user.id
+
         self.save()
 
     def set_dropped_off(self, value: bool) -> None:
@@ -168,6 +179,11 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
+        if cell.get_fullness == 0:
+            cell.update_almond(self.almond_type)
+            cell.update_field(self.field)
+            cell.update_grower(self.grower)
+        cell.update_fullness(cell.get_fullness + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
