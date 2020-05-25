@@ -437,7 +437,7 @@ export default function Home(props) {
                                 <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
                             </View>
                             <View style={styles.container}>
-                                <FlatList initialNumToRender={150} data={data} keyExtractor={item => item.key} style={styles.container} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
+                                <FlatList nestedScrollEnabled={true} stickyHeaderIndices={[0]} initialNumToRender={150} data={data} keyExtractor={item => item.key} style={styles.container} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
                             </View>
                         </ScrollView>
                     </SafeAreaView>
