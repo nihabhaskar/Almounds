@@ -91,6 +91,7 @@ export const styles = StyleSheet.create({
     bottom: "2%"
   },
   modalLabel: {
+    marginTop: "15%",
     alignSelf: 'center',
     fontSize: 0.10 * width,
     fontFamily: "Optima",

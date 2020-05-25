@@ -15,7 +15,6 @@ export default function TruckInfo(props) {
     const [field, setField] = useState('');
     const [handler, setHandler] = useState('');
     const [license, setLicense] = useState('');
-    const [weight, setWeight] = useState(0);
     const [textWeight, setTextWeight] = useState('');
     const [outshell, setOutshell] = useState(true);
     const [inshell, setInshell] = useState(false);
@@ -97,13 +96,9 @@ export default function TruckInfo(props) {
             createAlert("Load Weight Missing", "Please enter an intital weight.");
             return;
         }
-        else {
-            if (isNaN(parseInt(textWeight, 10))){
-                createAlert("Weight is not a number", "The truck weight must be a number.");
-                return;
-            } else {
-                setWeight(parseInt(textWeight, 10));
-            }
+        else if (isNaN(parseFloat(textWeight))){
+            createAlert("Weight is not a number", "The truck weight must be a number.");
+            return;
         }
         props.navigation.navigate('Home Navigation');
 
@@ -115,7 +110,7 @@ export default function TruckInfo(props) {
             "grower": grower,
             "field": field,
             "huller_ticket": hullerTicket,
-            "initial_weight": weight,
+            "initial_weight": parseFloat(textWeight),
             "inshell": inshell,
             "handler": handler
         };
@@ -134,7 +129,6 @@ export default function TruckInfo(props) {
         setField('')
         setHullerTicket('');
         setTextWeight('');
-        setWeight(0);
         setInshell(false);
         setOutshell(false);
         setHandler('');
@@ -150,7 +144,6 @@ export default function TruckInfo(props) {
         }
     }
 
-    // TODO: add scrolling
     return (
         <View style={{flex: 1}}>
             <Header {...props} name="Enter New Truck" type="md-menu"/>

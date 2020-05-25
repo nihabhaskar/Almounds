@@ -15,9 +15,7 @@ export default function EditLoad(props) {
     const [field, setField] = useState(props.route.params.loadToEdit.field);
     const [handler, setHandler] = useState(props.route.params.loadToEdit.handler);
     const [license, setLicense] = useState(props.route.params.loadToEdit.license_plate);
-    const [initialWeight, setInitialWeight] = useState(0);
     const [textInitialWeight, setTextInitialWeight] = useState(props.route.params.loadToEdit.initial_weight.toString());
-    const [finalWeight, setFinalWeight] = useState(0);
     const [textFinalWeight, setTextFinalWeight] = useState(props.route.params.loadToEdit.final_weight.toString());
     const [inshell, setInshell] = useState(props.route.params.loadToEdit.inshell);
     const [outshell, setOutshell] = useState(!inshell);
@@ -83,7 +81,7 @@ export default function EditLoad(props) {
         setModal(false);
     }
 
-    async function onUpdate () {
+    const onUpdate  = () => {
         if (grower === "" || almondType === "" || field === "" || handler === "") {
             createAlert("Missing Selection", "Please select a grower, handler, almond type, and field.");
             return;
@@ -96,39 +94,37 @@ export default function EditLoad(props) {
             createAlert("License Plate Missing", "Please enter a license plate.");
             return;
         }
-        if(license.length < 2 || license.length > 8) {
+        if(license.length < 2 || license.length > 9) {
             createAlert("License Plate Invalid", "Please make sure to enter a valid license plate.");
             return;
         }
+
         if (textInitialWeight === "") {
             createAlert("Load Initial Weight Missing", "Please enter the intitial weight.");
             return;
         }
-        else {
-            if (isNaN(parseInt(textInitialWeight, 10))){
+        else if (isNaN(parseInt(textInitialWeight, 10))){
                 createAlert("Weight is not a number", "The truck weight must be a number.");
                 return;
-            } else {
-                console.log(textInitialWeight);
-                console.log(parseInt(textInitialWeight, 10));
-                setInitialWeight(parseInt(textInitialWeight, 10));
-                console.log(initialWeight);
-            }
         }
-
         if (textFinalWeight === "") {
-            createAlert("Load Initial Weight Missing", "Please enter the intitial weight.");
+            createAlert("Load Final Weight Missing", "Please enter the final weight.");
             return;
         }
-        else {
-            if (isNaN(parseInt(textFinalWeight, 10))){
-                createAlert("Weight is not a number", "The truck weight must be a number.");
-                return;
-            } else {
-                setFinalWeight(parseInt(textFinalWeight, 10));
-            }
+        else if (isNaN(parseInt(textFinalWeight, 10))){
+            createAlert("Weight is not a number", "The truck weight must be a number.");
+            return;
+        }
+        if(parseInt(textFinalWeight, 10) > parseInt(textInitialWeight, 10)) {
+            createAlert("Final Weight > Initital Weight", "The final weight of a truck should be less than the initital weight.");
+            return;
         }
 
+        setModal(true);
+    }
+
+
+    async function update_load () {
         setModal(false);
         let apiBaseUrl: string = '/api/loads/updateload';
         Alert.alert("Updating", "Please Wait.");
@@ -139,14 +135,14 @@ export default function EditLoad(props) {
             "grower": grower,
             "field": field,
             "huller_ticket": hullerTicket,
-            "initial_weight": initialWeight,
-            "final_weight": finalWeight,
+            "initial_weight": parseFloat(textInitialWeight),
+            "final_weight": parseFloat(textFinalWeight),
             "is_dropped_off": props.route.params.loadToEdit.is_dropped_off,
             "inshell": inshell,
             "handler": handler,
-            "user_id": 1,
+            "user_id": props.route.params.loadToEdit.assigned_to,
             "load_id": props.route.params.loadToEdit.loadinfo_id,
-            "cell_id": 1,
+            "cell_id": props.route.params.loadToEdit.cell,
         };
 
         await api.put(apiBaseUrl, payload)
@@ -163,10 +159,8 @@ export default function EditLoad(props) {
         setGrower('');
         setField('')
         setHullerTicket('');
-        setTextInitialWeight
+        setTextInitialWeight('');
         setTextFinalWeight('');
-        setInitialWeight(0);
-        setFinalWeight(0);
         setInshell(false);
         setOutshell(false);
         setHandler('');
@@ -234,7 +228,7 @@ export default function EditLoad(props) {
                         <Input style={styles.text} value={textFinalWeight} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextFinalWeight(text)} />
                     </Item>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => setModal(true)} >
+                        <Button style={styles.buttonCont} onPress={() => onUpdate()} >
                             <Text style={styles.button}>Update</Text>
                         </Button>
                     </View>
@@ -255,7 +249,7 @@ export default function EditLoad(props) {
                                         <Text style={styles.modalText}>License: <Text style={styles.text}>{license}</Text></Text>
                                         <Text style={styles.modalText}>Initial Weight (lbs.): <Text style={styles.text}>{textInitialWeight}</Text></Text>
                                         <Text style={styles.modalText}>Final Weight (lbs.): <Text style={styles.text}>{textFinalWeight}</Text></Text>
-                                        <Button style={styles.buttonCont} onPress={() => onUpdate()} >
+                                        <Button style={styles.buttonCont} onPress={() => update_load()} >
                                             <Text style={styles.button}>Update</Text>
                                         </Button>
                                         <Text></Text>
