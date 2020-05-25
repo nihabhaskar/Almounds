@@ -2,7 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { AuthContext } from './context';
+import { AuthContext, LocalizationContext } from './context';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -31,6 +31,8 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import {locale, setLocale, localizationContext} from '../locales/translations'
+import { loadLocale } from '../locales/translations'
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -187,12 +189,16 @@ export default function Navigation() {
             }
         }
     }, [])
-    
+    const init = async () => {
+        await loadLocale()
+    }
+
     // load for a certain amount of time, never try to reset the isLoading variable
     React.useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
         }, 1000) 
+        init()
     }, [])
 
     // display splash screen before rendering
@@ -205,9 +211,9 @@ export default function Navigation() {
     return (
         // Display the root stack, passing in the user tokens
         <AuthContext.Provider value={authContext}>
-            <NavigationContainer>
-                <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
-            </NavigationContainer>
+                <NavigationContainer>
+                    <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
+                </NavigationContainer>
         </AuthContext.Provider>
     );
 }

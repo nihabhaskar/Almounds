@@ -18,6 +18,8 @@
     "eslint": "3.14.1",
     "expo": "37.0.3",
     "expo-cli": "^3.20.3",
+    "expo-localization": "8.1.0",
+    "i18n-js": "3.5.1",
     "native-base": "2.13.8",
     "react": "~16.9.0",
     "react-bootstrap": "1.0.1",

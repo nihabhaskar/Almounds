@@ -628,9 +628,9 @@ COPY "ELEVATOR" (id, grid_cell, is_available) FROM stdin;
 \.
 
 COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	spanish	f
-2	nmtaylor	password	Nick	Taylor	escort	english	f
-3	sccontre	password	Simonne	Contreras	scaler	spanish	f
+1	sbalasa	password	Sravya	Balasa	admin	sp	f
+2	nmtaylor	password	Nick	Taylor	admin	en	f
+3	sccontre	password	Simonne	Contreras	scaler	sp	f
 \.
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
