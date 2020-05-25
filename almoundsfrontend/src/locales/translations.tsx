@@ -1,5 +1,3 @@
-import * as React from 'react';
-import * as Localization from 'expo-localization'; // or whatever library you want
 import i18n from 'i18n-js';
 import en from './en';
 import sp from './sp';

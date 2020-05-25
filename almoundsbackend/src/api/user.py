@@ -231,6 +231,25 @@ def get_user():
     return jsonify({'reason': 'User does not exist'}), 400
 
 
+@user_bp.route("/getuserbyusername", methods=["GET"])
+# @login_required
+def get_user_by_username():
+    '''
+    Returns a specific user in json format based on passed in username\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if the user is not in the database\n
+    200 if the user is in the database along with user in json format\n
+    '''
+    name = request.args.get('username')
+    user = User.find_user_by_username(name)
+    if user is not None:
+        return jsonify({'reason': 'Username exists and user is returned',
+                        'user': user.to_json()}), 200
+    return jsonify({'reason': 'Username does not exist'}), 400
+
+
 @user_bp.route("/getallusers", methods=["GET"])
 def get_all_users():
     '''

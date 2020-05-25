@@ -62,5 +62,8 @@ export default {
         RowAlertBody: 'Your number of rows must be a number.',
         ColAlertTitle: 'Columns is not a number', 
         ColAlertBody: 'Your number of columns must be a number.',
+    }, 
+    ManageGrid: {
+        
     }
 }
