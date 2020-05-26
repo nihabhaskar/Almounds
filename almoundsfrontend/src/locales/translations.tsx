@@ -7,7 +7,6 @@ i18n.locale = 'sp'
 i18n.fallbacks = true
 
 export const loadLocale = async () => {
-    console.log(i18n.locale)
     switch (i18n.locale) {
     case 'en':
         i18n.translations = { en }

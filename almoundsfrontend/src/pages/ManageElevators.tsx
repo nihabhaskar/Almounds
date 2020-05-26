@@ -4,6 +4,7 @@ import { StyleSheet, View, Text } from 'react-native';
 import Header from '../components/Header';
 import {styles} from '../style/ManageElevatorsStyle';
 import { AuthContext } from '../navigation/context';
+import { useFocusEffect } from '@react-navigation/native';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 export default function ManageElevators(props) {

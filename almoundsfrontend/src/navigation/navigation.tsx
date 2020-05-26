@@ -31,7 +31,6 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
-import {locale, setLocale, localizationContext} from '../locales/translations'
 import { loadLocale } from '../locales/translations'
 
 // Home Stack
@@ -99,16 +98,16 @@ const AuthStackScreen = () => (
 const AdminDrawer = createDrawerNavigator();
 const AdminDrawerScreen = () => (
     <AdminDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <AdminDrawerContent{...props}/>}>
-        <AdminDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
-        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen}/>
-        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen}/>
-        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
-        <AdminDrawer.Screen name="Manual Override" component={ManualOverride}/>
-        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
+        <AdminDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
-        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-        <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
+        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </AdminDrawer.Navigator> 
 );
 
@@ -116,11 +115,11 @@ const AdminDrawerScreen = () => (
 const ScalerDrawer = createDrawerNavigator();
 const ScalerDrawerScreen = () => (
     <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
-        <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
-        <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck}/>
-        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
-        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-        <ScalerDrawer.Screen name="User Settings" component={UserSettings}/>
+        <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </ScalerDrawer.Navigator> 
 );
 
@@ -129,9 +128,9 @@ const EscortDrawer = createDrawerNavigator();
 const EscortDrawerScreen = () => (
     <EscortDrawer.Navigator initialRouteName="Home Navigation" 
         drawerContent={props => <EscortDrawerContent{...props} />}>
-        <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen}/>
-        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-        <EscortDrawer.Screen name="User Settings" component={UserSettings}/>
+        <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
+        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
+        <EscortDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </EscortDrawer.Navigator>
 );
 

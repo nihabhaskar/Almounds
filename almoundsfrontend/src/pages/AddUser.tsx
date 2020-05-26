@@ -5,15 +5,20 @@ import { styles } from '../style/AddUserStyle';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
-
+import { AuthContext } from '../navigation/context';
+import i18n, { changeLocaleLanguage } from '../locales/translations';
 
 export default function AddUser(props) { 
+    //current user information
+    const { getCurrUser } = React.useContext(AuthContext);
+    let curruser = getCurrUser();
+    changeLocaleLanguage(curruser.language);
 
     const [user, setUser] = useState("");
     const [password, setPass] = useState("");
     const [firstname, setFirstName] = useState("");
     const [lastname, setLastName] = useState("");
-    const [language, setLanguage] = useState("English");
+    const [language, setLanguage] = useState("en");
     const [role, setRole] = useState("Admin");
     const [isSelected, setSelection] = useState(false);
     const [isAdmin, setIsAdmin] = useState(true);
@@ -40,8 +45,8 @@ export default function AddUser(props) {
     
     const createAlert = () =>
     Alert.alert(
-      "Incomplete fields",
-      "Make sure to enter values for all fields that are required for a user",
+      i18n.t('AddUser.ErrorAlertTitle'),
+      i18n.t('AddUser.ErrorAlertBody'),
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -69,12 +74,12 @@ export default function AddUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("Spanish")
+        setLanguage("sp")
     }
 
     function changeToEnglish () {
         setSelection(false);
-        setLanguage("English");
+        setLanguage("en");
     }
 
     function openModal() {
@@ -115,38 +120,38 @@ export default function AddUser(props) {
         setPass('');
         setFirstName('');
         setLastName('');
-        setLanguage('english');
+        setLanguage('en');
         setRole('admin');
     }
 
     return (
         <View style={styles.topview}>
-            <Header {...props} name="Add User" type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t('AddUser.Header')} type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                 style={styles.keyboardscroll}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Add User</Label>
+                    <Label style={styles.titleLabel}>{i18n.t('AddUser.Header')}</Label>
                     <View>
                     <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Username:</Label>
+                            <Label style={styles.field}>{i18n.t('AddUser.Username')}</Label>
                             <Input style={styles.text} value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>First Name:</Label>
+                            <Label style={styles.field}>{i18n.t('AddUser.FName')}</Label>
                             <Input style={styles.text} value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
                         </Item>
                         <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Last Name:</Label>
+                            <Label style={styles.field}>{i18n.t('AddUser.LName')}</Label>
                             <Input style={styles.text} value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
                         </Item>
                     </View>
                     <View style={styles.outer}>
                         <View style={styles.pane}>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Role:</Label>
+                                <Label style={styles.field}>{i18n.t('AddUser.Role')}</Label>
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
@@ -170,32 +175,32 @@ export default function AddUser(props) {
                         </View>
                         <View style={styles.pane1}>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Language:</Label>
+                                <Label style={styles.field}>{i18n.t('AddUser.Language')}</Label>
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
                                 <CheckBox checked={!isSelected} onPress={(event) => changeToEnglish()} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>English</Label>
+                                    <Label style={styles.language}>{i18n.t('AddUser.English')}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                             <CheckBox checked={isSelected} onPress={(event) => changeToSpanish()} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Spanish</Label>
+                                    <Label style={styles.language}>{i18n.t('AddUser.Spanish')}</Label>
                                 </Body>
                             </ListItem>
                         </View>
                     </View>
                     <Button style={styles.buttonCont} onPress={() => generatePassword()} >
-                            <Text style={styles.button}>Generate Password</Text>
+                            <Text style={styles.button}>{i18n.t('AddUser.GenPass')}</Text>
                     </Button>
                     <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Generated Password:</Label>
+                            <Label style={styles.field}>{i18n.t('AddUser.GendPass')}</Label>
                             <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
                     </Item>
                     <Button style={styles.buttonCont} onPress={() => openModal()} >
-                            <Text style={styles.button}>Add User</Text>
+                            <Text style={styles.button}>{i18n.t('AddUser.AddUser')}</Text>
                     </Button>  
                 </Form>
                 <View style={styles.container}>
@@ -203,20 +208,20 @@ export default function AddUser(props) {
                         <View style={styles.container}>
                             <Form style={styles.form}>
                                 <View>
-                                    <Label style={styles.modalLabel}>Confirm Add User</Label>
-                                    <Text style={styles.modalText}>Username: <Text style={styles.text}>{user}</Text></Text>
-                                    <Text style={styles.modalText}>First Name: <Text style={styles.text}>{firstname}</Text></Text>
-                                    <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
-                                    <Text style={styles.modalText}>Password: <Text style={styles.text}>{password}</Text></Text>
-                                    <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
-                                    <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
+                                    <Label style={styles.modalLabel}>{i18n.t('AddUser.ConfirmTitle')}</Label>
+                                    <Text style={styles.modalText}>{i18n.t('AddUser.Username')} <Text style={styles.text}>{user}</Text></Text>
+                                    <Text style={styles.modalText}>{i18n.t('AddUser.FName')} <Text style={styles.text}>{firstname}</Text></Text>
+                                    <Text style={styles.modalText}>{i18n.t('AddUser.LName')} <Text style={styles.text}>{lastname}</Text></Text>
+                                    <Text style={styles.modalText}>{i18n.t('AddUser.Password')} <Text style={styles.text}>{password}</Text></Text>
+                                    <Text style={styles.modalText}>{i18n.t('AddUser.Language')} <Text style={styles.text}>{language}</Text></Text>
+                                    <Text style={styles.modalText}>{i18n.t('AddUser.Role')} <Text style={styles.text}>{role}</Text></Text>
                                     <Button style={styles.buttonCont} onPress={() => onSubmit()} >
-                                        <Text style={styles.button}>Submit</Text>
+                                        <Text style={styles.button}>{i18n.t('AddUser.Submit')}</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
                                 <Button style={styles.buttonCont} onPress={() => closeModal()} >
-                                    <Text style={styles.button}>Cancel</Text>
+                                    <Text style={styles.button}>{i18n.t('AddUser.Cancel')}</Text>
                                 </Button>
                             </Form>
                         </View>

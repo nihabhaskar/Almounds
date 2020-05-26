@@ -6,19 +6,21 @@ import { styles } from '../style/UserSettingsStyle';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
+import i18n, { changeLocaleLanguage } from '../locales/translations';
 
 export default function UserSettings(props) {
 
     //current user information
     const { getCurrUser, setCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
+    changeLocaleLanguage(user.language);
 
     const [usernm, setUsername] = useState(user.username);
     const [firstName, setFirstName] = useState(user.first_name);
     const [lastName, setLastName] = useState(user.last_name);
     const [language, setLanguage] = useState(user.language);
-    const [isEnglish, setIsEnglish] = useState(user.language === "english");
-    const [isSpanish, setIsSpanish] = useState(user.language === "spanish");
+    const [isEnglish, setIsEnglish] = useState(user.language === "en");
+    const [isSpanish, setIsSpanish] = useState(user.language === "sp");
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword1, setNewPassword1] = useState("");
     const [newPassword2, setNewPassword2] = useState("");
@@ -27,6 +29,10 @@ export default function UserSettings(props) {
     const [secureText, setSecureText] = useState(true);
     const [secureText2, setSecureText2] = useState(true);
     const [secureText3, setSecureText3] = useState(true);
+
+    //force update on page after language change
+    const [, updateState] = React.useState();
+    const forceUpdate = React.useCallback(() => updateState({}), []);
 
     //icon for password visibility
     const eye = (secureText ? "eye" : "eye-slash");
@@ -42,16 +48,16 @@ export default function UserSettings(props) {
             setFirstName(user.first_name);
             setLastName(user.last_name);
             setLanguage(user.language);
-            setIsEnglish(user.language === "english");
-            setIsSpanish(user.language == "spanish");
+            setIsEnglish(user.language === "en");
+            setIsSpanish(user.language == "sp");
         }, [])
     )
 
     //success alerts
-    function createUpdatedAlert(message: str) {
+    function createUpdatedAlert(title: str, body: str) {
         Alert.alert(
-        "Successful",
-        message,
+        title,
+        body,
         [
             { text: "OK", onPress: () => onCancel() }
         ],
@@ -59,10 +65,10 @@ export default function UserSettings(props) {
     )};
 
     //error allerts
-    function createErrorAlert (message: str) {
+    function createErrorAlert (title: str, body: str) {
         Alert.alert(
-        "Error",
-        message,
+        title,
+        body,
         [
             { text: "OK", onPress: () => console.log("OK Pressed") }
         ],
@@ -80,7 +86,7 @@ export default function UserSettings(props) {
             await api.get(apiCheckUrl, {params: {username: usernm } })
                 .then(function(response) {
                     console.log("username exists");
-                    createErrorAlert("Username already exists. Please enter a different username.");
+                    createErrorAlert(i18n.t('UserSettings.UsernameAlertTitle'), i18n.t('UserSettings.UsernameAlertBody'));
                     setUsername(user.username);
                     ifContinue = false;
                 })
@@ -107,7 +113,7 @@ export default function UserSettings(props) {
                 })
                 .catch(function(response) {
                     console.log("user cannot be updated");
-                    createErrorAlert("User does not exist");
+                    createErrorAlert(i18n.t('UserSettings.UserAlertTitle'), i18n.t('UserSettings.UserAlertBody'));
                     throw response;
                 })
                 
@@ -125,12 +131,14 @@ export default function UserSettings(props) {
                 })
                 .catch(function() {
                     console.log("user does not exist");
-                    createErrorAlert("User does not exist");
+                    createErrorAlert(i18n.t('UserSettings.UserAlertTitle'), i18n.t('UserSettings.UserAlertBody'));
                     return;
                 })
 
             //success message
-            await createUpdatedAlert("Your user settings have been updated."); 
+            await createUpdatedAlert(i18n.t('UserSettings.UpdatedAlertTitle'), i18n.t('UserSettings.UpdatedAlertBody')); 
+            await changeLocaleLanguage(language);
+            await forceUpdate();
         }   
     }
 
@@ -158,7 +166,7 @@ export default function UserSettings(props) {
             })
             .catch(function(response) {
                 console.log("Incorrect Password.");
-                createErrorAlert("Incorrect current password.");
+                createErrorAlert(i18n.t('UserSettings.PasswordAlertTitle'), i18n.t('UserSettings.PasswordAlertBody'));
                 setCurrentPassword("");
             })
     }
@@ -174,11 +182,11 @@ export default function UserSettings(props) {
 
             api.put(apiBaseURL, payload)
                 .then(function() {
-                    createUpdatedAlert("Your password has been changed.");
+                    createUpdatedAlert(i18n.t('UserSettings.SuccessPassAlertTitle'), i18n.t('UserSettings.SuccessPassAlertBody'));
                     
                 })
         } else {
-            createErrorAlert("New password inputs do not match. Please try again.");
+            createErrorAlert(i18n.t('UserSettings.MatchPassAlertTitle'), i18n.t('UserSettings.MatchPassAlertBody'));
             setNewPassword1("");
             setNewPassword2("");
         }
@@ -188,55 +196,55 @@ export default function UserSettings(props) {
     const changeToSpanish = () => {
         setIsSpanish(true);
         setIsEnglish(false);
-        setLanguage("spanish");
+        setLanguage("sp");
     }
 
     //change language to English
     const changeToEnglish = () => {
         setIsEnglish(true);
         setIsSpanish(false);
-        setLanguage("english");
+        setLanguage("en");
     }
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="User Settings" type="md-menu"/>
+            <Header {...props} name={i18n.t('UserSettings.Header')} type="md-menu"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>User Settings</Label>
+                    <Label style={styles.titleLabel}>{i18n.t('UserSettings.Header')}</Label>
                     <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>First Name:</Label>
+                        <Label style={styles.field}>{i18n.t('UserSettings.FName')}</Label>
                         <Input style={styles.text} value={firstName} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
                     </Item>
                     <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>Last Name:</Label>
+                        <Label style={styles.field}>{i18n.t('UserSettings.LName')}</Label>
                         <Input style={styles.text} value={lastName} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
                     </Item>
                     <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>Username:</Label>
+                        <Label style={styles.field}>{i18n.t('UserSettings.Username')}</Label>
                         <Input style={styles.text} value={usernm} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUsername(text)} />
                     </Item>
                     <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>Language:</Label>
+                        <Label style={styles.field}>{i18n.t('UserSettings.Language')}</Label>
                         <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                     </Item>
                     <ListItem>
                     <CheckBox checked={isSpanish} onPress={() => changeToSpanish()} color="#00BFFF"/>
                         <Body>
-                            <Label style={styles.language}>Spanish</Label>
+                            <Label style={styles.language}>{i18n.t('UserSettings.Spanish')}</Label>
                         </Body>
                     </ListItem>
                     <ListItem>
                         <CheckBox checked={isEnglish} onPress={() => changeToEnglish()} color="#00BFFF"/>
                         <Body>
-                            <Label style={styles.language}>English</Label>
+                            <Label style={styles.language}>{i18n.t('UserSettings.English')}</Label>
                         </Body>
                     </ListItem>
                     <Button style={styles.buttonCont} onPress={() => changePassword()} >
-                        <Text style={styles.button}>Change Password</Text>
+                        <Text style={styles.button}>{i18n.t('UserSettings.ChangePass')}</Text>
                     </Button>
                     <Button style={styles.buttonCont} onPress={() => onUpdate()} >
-                            <Text style={styles.button}>Update</Text>
+                            <Text style={styles.button}>{i18n.t('UserSettings.Update')}</Text>
                     </Button>
                     <View style={styles.container}>
                         <Modal visible={showModal}>
@@ -244,31 +252,31 @@ export default function UserSettings(props) {
                                 <Form style={styles.form}>
                                     <View>
                                         <Item style={styles.label} disabled={true}>
-                                            <Input placeholder="Current Password" secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
+                                            <Input placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
                                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} /> 
                                         </Item>
                                         <Button style={styles.buttonCont} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
-                                            <Text style={styles.button}>Submit</Text>
+                                            <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
                                         </Button>
                                         <Button style={styles.buttonCont} onPress={() => onCancel()} >
-                                            <Text style={styles.button}>Cancel</Text>
+                                            <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
                                         </Button>
                                         <Modal visible={showInnerModal}>
                                             <View style={styles.container}>
                                                 <Form style={styles.form}>
                                                     <Item style={styles.label} disabled={true}>
-                                                        <Input placeholder="New Password" secureTextEntry={secureText2} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} value={newPassword1} />
+                                                        <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText2} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} value={newPassword1} />
                                                         <Icon type="FontAwesome" name={eye2} onPress={() => setSecureText2(!secureText2)} /> 
                                                     </Item>
                                                     <Item style={styles.label} disabled={true}>
-                                                        <Input placeholder="New Password" secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
+                                                        <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
                                                         <Icon type="FontAwesome" name={eye3} onPress={() => setSecureText3(!secureText3)} /> 
                                                     </Item>
                                                     <Button style={styles.buttonCont} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
-                                                        <Text style={styles.button}>Confirm</Text>
+                                                        <Text style={styles.button}>{i18n.t('UserSettings.Confirm')}</Text>
                                                     </Button>
                                                     <Button style={styles.buttonCont} onPress={() => onCancel()} >
-                                                        <Text style={styles.button}>Cancel</Text>
+                                                        <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
                                                     </Button>
                                                 </Form>
                                             </View>

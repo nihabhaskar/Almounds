@@ -1,25 +1,4 @@
 export default {
-    SideBar: {
-        Home: 'Home',
-        Manage_Grids: 'Manage Grids',
-        Manage_Users: 'Manage Users',
-        Manage_Elevators: 'Manage Elevators',
-        Manual_Override: 'Manual Override',
-        Get_Drop_Off: 'Get New Drop Off',
-        Enter_Truck: 'Enter New Truck',
-        Edit_Prior_Loads: 'Edit Prior Loads',
-        Enter_Final_Weight: 'Enter Final Weight',
-        Settings: 'Settings',
-        Logout: 'Logout'
-    },
-    Home: {
-        Header: 'Home',
-    },
-    ManageElevators: {
-        Header: 'Manage Eelevators',
-        Add_Elevator: 'Add Elevator',
-        Edit_Elevators: 'Edit Elevators',
-    },
     AddElevator: {
         Header: 'Add Elevator',
         Form_Title: 'Enter Elevator Information',
@@ -40,13 +19,24 @@ export default {
         ColAlertTitle: 'Grid Column Location is not a number', 
         ColAlertBody: 'Your column location must be a number.'
     },
-    EditElevators: {
-        Header: 'Edit Elevators',
-        Select: 'Select an Elevator',
-        Dropdown: 'Elevator Selection',
-        Confirm: 'Confirm',
-        AlertTitle: 'No Elevator Selected',
-        AlertBody: 'Please select an elevator to edit one.'
+    AddUser: {
+        Header: 'Add User',
+        Username: 'Username:',
+        FName: 'First Name:',
+        LName: 'Last Name:',
+        Role: 'Role:',
+        Language: 'Language:',
+        Spanish: 'Spanish',
+        English: 'English',
+        GenPass: 'Generate Password',
+        GendPass: 'Generated Password:',
+        AddUser: 'Add User',
+        ErrorAlertTitle: 'Incomplete Fields',
+        ErrorAlertBody: 'Make sure to enter values for all fields that are required for a user.',
+        ConfirmTitle: 'Confirm Add User',
+        Password: 'Password:',
+        Submit: 'Submit',
+        Cancel: 'Cancel',
     },
     EditElevator: {
         Header: 'Edit Elevator',
@@ -62,8 +52,75 @@ export default {
         RowAlertBody: 'Your number of rows must be a number.',
         ColAlertTitle: 'Columns is not a number', 
         ColAlertBody: 'Your number of columns must be a number.',
+    },
+    EditElevators: {
+        Header: 'Edit Elevators',
+        Select: 'Select an Elevator',
+        Dropdown: 'Elevator Selection',
+        Confirm: 'Confirm',
+        AlertTitle: 'No Elevator Selected',
+        AlertBody: 'Please select an elevator to edit one.'
+    },
+    EditUsers: {
+        Header: 'Edit Users',
+    },
+    Home: {
+        Header: 'Home',
+    },
+    ManageElevators: {
+        Header: 'Manage Eelevators',
+        Add_Elevator: 'Add Elevator',
+        Edit_Elevators: 'Edit Elevators',
+    },
+    ManageGrids : {
+        Header: 'Manage Grids',
+        Add: 'Add Grid',
+        Edit: 'Edit Grids',
+    },
+    ManageUsers: {
+        Header: 'Manage Users',
+        Add: 'Add User',
+        Edit: 'Edit Users',
+    },
+    SideBar: {
+        Home: 'Home',
+        Manage_Grids: 'Manage Grids',
+        Manage_Users: 'Manage Users',
+        Manage_Elevators: 'Manage Elevators',
+        Manual_Override: 'Manual Override',
+        Get_Drop_Off: 'Get New Drop Off',
+        Enter_Truck: 'Enter New Truck',
+        Edit_Prior_Loads: 'Edit Prior Loads',
+        Enter_Final_Weight: 'Enter Final Weight',
+        Settings: 'Settings',
+        Logout: 'Logout'
+    },
+    UserSettings: {
+        Header: 'User Settings',
+        FName: 'First Name:',
+        LName: 'Last Name:',
+        Username: 'Username:',
+        Language: 'Language:',
+        Spanish: 'Spanish',
+        English: 'English',
+        ChangePass: 'Change Password',
+        Update: 'Update',
+        CurrentPass: 'Current Password',
+        Submit: 'Submit',
+        Cancel: 'Cancel',
+        NewPass: 'New Password',
+        Confirm: 'Confirm',
+        UsernameAlertTitle: 'Username already exists',
+        UsernameAlertBody: 'Please enter a different username.',
+        UserAlertTitle: 'Error',
+        UserAlertBody: 'User does not exist',
+        UpdatedAlertTitle: 'Sucessful Update',
+        UpdatedAlertBody: 'Your user settings have been updated.',
+        PasswordAlertTitle: 'Incorrect Password',
+        PasswordAlertBody: 'Please reenter your current password.',
+        SuccessPassAlertTitle: 'Successful Update',
+        SuccessPassAlertBody: 'Your password has been changed.',
+        MatchPassAlertTitle: 'Error Occured',
+        MatchPassAlertBody: 'New password inputs do not match. Please try again.'
     }, 
-    ManageGrid: {
-        
-    }
 }

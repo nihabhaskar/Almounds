@@ -629,18 +629,12 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 5	40	t	f
 \.
 
-<<<<<<< HEAD
-COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	sp	f
-2	nmtaylor	password	Nick	Taylor	admin	en	f
-3	sccontre	password	Simonne	Contreras	scaler	sp	f
-=======
 COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	spanish	f	f
-2	nmtaylor	password	Nick	Taylor	escort	english	f	f
-3	sccontre	password	Simonne	Contreras	scaler	spanish	f	f
->>>>>>> e09cb111280774b1fc74232bd90bf922fc11f54a
+1	sbalasa	password	Sravya	Balasa	admin	sp	f	f
+2	nmtaylor	password	Nick	Taylor	escort	en	f	f
+3	sccontre	password	Simonne	Contreras	scaler	sp	f	f
 \.
+
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
