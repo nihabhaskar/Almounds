@@ -7,7 +7,7 @@ import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+//import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -29,13 +29,6 @@ const styles = StyleSheet.create({
         width: "104%",
         fontFamily: "Quicksand-Medium",
     },
-    form: {
-        backgroundColor: "#fff",
-        width: "90%",
-        alignSelf: 'center',
-        position: 'absolute',
-        bottom: "50%",
-    },
     overlay: {
         marginTop:'11%',
     },
@@ -46,14 +39,6 @@ const styles = StyleSheet.create({
         flex: 1,
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
-    },
-    item1: {
-        backgroundColor: '#98E700',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flex: 1,
-        margin: 1,
-        height: (width - (0.03 * width)) / 10,
     },
     item2: {
         backgroundColor: '#E8C300',
@@ -79,7 +64,7 @@ const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
     },
-    invisible: {
+    invalid: {
         backgroundColor: '#B3B3B3',
         alignItems: 'center',
         justifyContent: 'center',
@@ -92,12 +77,10 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,
-        margin: 1,
+        marginLeft: 1,
+        marginRight: 1,
         height: (width - (0.03 * width)) / 10, 
         fontFamily: 'Quicksand-Bold',
-    },
-    itemText: {
-        color: '#fff',
     },
     headerlabel: {
         fontFamily: 'Quicksand-Bold',
@@ -105,37 +88,34 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 10,
-        marginVertical: 0.04 * width,
+        marginHorizontal: 0.03 * width,
+    },
+    container6: {
+        //paddingTop: 30,
+        marginHorizontal: 0.03 * width,
+        borderColor: "#F2F2F2",
+        borderTopWidth: 0.03 * height,
+    },
+    container7: {
         marginHorizontal: 0.03 * width,
     },
     container4: {
         flex: 1,
-        marginVertical: 0.03 * width,
-        marginHorizontal: 0.03 * width,
         justifyContent: 'center',
-        textAlign: 'center',
-        marginBottom: 0.2 * height,
+        marginTop: .25 * height,
     },
     container1: {
         flex: 1,
         width: "60%",
         alignSelf: 'center',
     },
-    flatheader: {
-        backgroundColor: "#FFFFFF",
-    },
     container2: {
-        flex: 1,
         width: "90%",
-        justifyContent: 'center',
         alignSelf: 'center',
         textAlign: 'center',
         fontFamily: 'Quicksand-Medium',
         fontSize: 0.1 * width,
     },
-    container3: {
-        marginBottom: 0.033 * height,
-    }
 });
 
 export default function Home(props) { 
@@ -162,7 +142,10 @@ export default function Home(props) {
     const [rows, setRows] = useState(0);
     const [cols, setCols] = useState(0);
     const [data, setData] = useState([]);
+    const [header, setHeader] = useState([]);
+    const [cell, setCell] = useState({});
     let tempArray = [];
+    let gridCell = {}
         
     // Alert if incorrect information
     const createAlert = (title, body) =>
@@ -269,8 +252,9 @@ export default function Home(props) {
                     }
                     header.push({key: colLabel, full: 5, blocked: true, label: colLabel, elevatorId: 0});
                 }
+                setHeader(header);
                 // Set the data for the grid and mark it as selected
-                tempArray = header.concat(tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
+                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
                 console.log("Found cells");
             })
             .catch ( function(error) {
@@ -315,11 +299,30 @@ export default function Home(props) {
         );
         setData(tempArray);
     }
+
+    // Find a load
+    async function findLoad(cellId) {
+        let apiBaseUrl: string = '/api/grid_cells/findgridcellbyid';
+        let payload = {
+            params: {
+                id: cellId,
+            }
+        }
+        await api.get(apiBaseUrl, payload)
+            .then( function(response) {
+                gridCell = response.data.grid_cell;
+                console.log("Grid cell found");
+            })
+            .catch( function(error) {
+                console.log("There is something seriously wrong lol");
+        });
+    }
     
     // Select a cell methods - real cell
-    const onSelect = (elevatorId: number, cellId: number, elevator: boolean) => {
+    async function onSelect (elevatorId: number, cellId: number, elevator: boolean) {
         if (!elevator) {
-            props.navigation.navigate('Load Info', {id: cellId});
+            await findLoad(cellId);
+            props.navigation.navigate('Load Info', {cell: gridCell});
         } else {
             createElevatorAlert(elevatorId, cellId);
         }
@@ -344,7 +347,7 @@ export default function Home(props) {
         // Setting the color of the cell
         let picker = 
             (item.full == 5 ? (styles.header) : 
-            (item.blocked ? (styles.invisible) :
+            (item.blocked ? (styles.invalid) :
             (item.full == 0 ? (styles.item0) :
             (item.full == 1 ? (styles.item2) :
             (item.full == 2 ? (styles.item2) : 
@@ -369,8 +372,12 @@ export default function Home(props) {
         // Cells that are empty
         } else if (item.full == 0) {
             if (item.elevatorId != 0) {
+                let elevator = 0;
+                if (user.role === "admin") {
+                    elevator = item.elevatorId;
+                }
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(item.elevatorId, true)}>
+                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(elevator, true)}>
                         <Text style={styles.headerlabel}>
                             {item.elevatorId}
                         </Text>
@@ -385,8 +392,12 @@ export default function Home(props) {
         // All real cells
         } else {
             if (item.elevatorId != 0) {
+                let elevator = 0;
+                if (user.role === "admin") {
+                    elevator = item.elevatorId;
+                }
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelect(item.elevatorId, item.key, true)}>
+                    <TouchableOpacity style={picker} onPress={() => onSelect(elevator, item.key, true)}>
                         <Text style={styles.headerlabel}>
                             {item.elevatorId}
                         </Text>
@@ -401,48 +412,54 @@ export default function Home(props) {
         }
     }
 
+    function Body1() {
+        if (!gridSelected) {
+            return (
+                <View style={styles.container4}>
+                    <Text style={styles.container2}>Hi, {user.first_name}!{"\n"}Please select a grid to proceed!</Text>
+                </View>  
+            )
+        } else {
+            return (
+                <View style={styles.container7}>
+                    <FlatList data={header} keyExtractor={item => item.key} style={styles.container6} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
+                </View>
+            );
+        }
+    }
+
+    function Body2() {
+        if (!gridSelected) {
+            return (<></>);
+        } else {
+            return (
+                <View style={styles.container}>
+                    <FlatList initialNumToRender={150} data={data} keyExtractor={item => item.key} style={styles.container} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
+                </View>
+            );
+        }
+    }
     // Render flatlist with picker - no flatlist if the user hasn't selected a grid
     if (!isLoaded) {
         return <AppLoading/>
     } else {
-        if (!gridSelected) {
-            return (
-                <View style={{flex: 1}}>
-                    <Header {...props} name="Home" type="md-menu"/>
-                    <SafeAreaView>
-                        <ScrollView
-                            refreshControl={
-                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                            }>
-                            <View style={styles.container1}>
-                                <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
-                            </View>
-                            <View style={styles.container4}>
-                                <Text style={styles.container2}>Hi, {user.first_name}!{"\n"}Please select a grid to proceed!</Text>
-                            </View>  
-                        </ScrollView>
-                    </SafeAreaView>
-                </View>
-            );
-        } else {
-            return (
-                <View style={{flex: 1}}>
-                    <Header {...props} name="Home" type="md-menu"/>
-                    <SafeAreaView>
-                        <ScrollView refreshControl={
-                                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-                            }
-                            style={styles.container3}>
-                            <View style={styles.container1}>
-                                <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
-                            </View>
-                            <View style={styles.container}>
-                                <FlatList nestedScrollEnabled={true} stickyHeaderIndices={[0]} initialNumToRender={150} data={data} keyExtractor={item => item.key} style={styles.container} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
-                            </View>
-                        </ScrollView>
-                    </SafeAreaView>
-                </View>
-            );
-        }
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Home" type="md-menu"/>
+                <SafeAreaView style={{flex:1}}>
+                    <ScrollView
+                        refreshControl={
+                            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                        }
+                        stickyHeaderIndices={[1]}>
+                        <View style={styles.container1}>
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
+                        </View>
+                        <Body1/>
+                        <Body2/>
+                    </ScrollView>
+                </SafeAreaView>
+            </View>
+        );
     };
 }

@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import { useFonts } from '@use-expo/font';
-import { View, Text, Modal, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, Modal, StyleSheet, Dimensions, ScrollView, RefreshControl } from 'react-native';
 import { Form, Input, Item, Label, Button } from 'native-base';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
@@ -13,6 +13,12 @@ const customFonts = {
 
 let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
+
+function wait(timeout) {
+    return new Promise(resolve => {
+      setTimeout(resolve, timeout);
+    });
+  }
 
 const styles = StyleSheet.create({
   button: {
@@ -50,8 +56,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'flex-start',
+  },
+  contentContainer: {
+    //marginTop: .1 * height,
     justifyContent: 'center',
+    flexGrow: 1,
   },
   field: {
     fontFamily: "Quicksand-Bold",
@@ -89,17 +98,26 @@ export default function LoadInfo(props) {
     // Font
     const [isLoaded] = useFonts(customFonts);
 
+    const [refreshing, setRefreshing] = React.useState(false);
+
+    const onRefresh = React.useCallback(() => {
+        setRefreshing(true);
+        getCellInfo();
+  
+        wait(2000).then(() => setRefreshing(false));
+    }, [refreshing])
+
     // Passed in ID
-    const {id} = props.route.params;
+    const {cell} = props.route.params;
 
     // Information we will take from the database
-    const [fullness, setFullness] = useState("");
-    const [shellType, setShellType] = useState("");
-    const [handler, setHandler] = useState("");
-    const [almondType, setAlmondType] = useState("");
-    const [field, setField] = useState("");
-    const [grower, setGrower] = useState("");
-    const [pile, setPile] = useState("");
+    const [fullness, setFullness] = useState((cell.fullness * 25) + "%");
+    const [shellType, setShellType] = useState(cell.inshell ? ("Inshell") : ("Meats"));
+    const [handler, setHandler] = useState(cell.curr_handler);
+    const [almondType, setAlmondType] = useState(cell.curr_almond);
+    const [field, setField] = useState(cell.curr_field);
+    const [grower, setGrower] = useState(cell.curr_grower);
+    const [pile, setPile] = useState(cell.col > 8 ? ((String.fromCharCode("A".charCodeAt(0) + cell.col)) + cell.row) : ((String.fromCharCode("A".charCodeAt(0) + cell.col - 1)) + cell.row));
 
     // Modal toggler and setters
     const [modal, setModal] = useState(false);
@@ -110,17 +128,12 @@ export default function LoadInfo(props) {
         setModal(false);
     };
 
-    // Get the cell info on initial render
-    useEffect(() => {
-        getCellInfo();
-    }, []);
-
     // Function to get cell information
     async function getCellInfo() {
         let apiBaseUrl: string = '/api/grid_cells/findgridcellbyid';
         let payload = {
             params: {
-                id: id,
+                id: cell.id,
             }
         }
         await api.get(apiBaseUrl, payload)
@@ -133,10 +146,7 @@ export default function LoadInfo(props) {
                 (response.data.grid_cell.col > 8) ? setPile((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col)) + response.data.grid_cell.row) :
                 setPile((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col - 1)) + response.data.grid_cell.row);
                 setShellType(response.data.grid_cell.inshell ? "Inshell" : "Meats");
-                setFullness(response.data.grid_cell.fullness === 0 ? "0%" :
-                (response.data.grid_cell.fullness === 1 ? "25%" :
-                (response.data.grid_cell.fullness === 2 ? "50%" :
-                (response.data.grid_cell.fullness === 3 ? "75%" : "100%" ))));
+                setFullness(response.data.grid_cell.fullness * 25 + "%");
             })
             .catch( function(error) {
                 console.log("There is something seriously wrong lol");
@@ -147,7 +157,7 @@ export default function LoadInfo(props) {
     async function emptyPile() {
         let apiBaseUrl: string = '/api/grid_cells/emptycell';
         let payload : object = {
-            id: id,
+            id: cell.id,
         }
         await api.put(apiBaseUrl, payload)
             .then( function(response) {
@@ -167,7 +177,10 @@ export default function LoadInfo(props) {
         return (
             <View style={{flex: 1}}>
                 <Header {...props} name="Stockpile Information" type="md-arrow-round-back"/>
-                <View style={styles.container}>
+                <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}
+                    refreshControl={
+                        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+                    }>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>Stockpile {pile}</Label>
                         <View>
@@ -196,13 +209,13 @@ export default function LoadInfo(props) {
                                 <Input style={styles.text} placeholder={field} disabled={true} />
                             </Item>
                             <Button style={styles.buttonCont} onPress={() => showModal()}>
-                                <Text style={styles.button}>Nothing At This Spot?</Text>
+                                <Text style={styles.button}>Empty Cell</Text>
                             </Button>
                             <Modal visible={modal}>
                                 <View style={styles.container}>
                                     <Text style={styles.label1}>Pressing confirm will empty this stockpile so that this load is no longer on the grid.{"\n\n"}If you have clicked this by mistake, please click cancel and you can go back to viewing the information about this stockpile. </Text>
                                     <Button style={styles.buttonCont1} onPress={() => emptyPile()} >
-                                        <Text style={styles.button1}>Empty Stockpile</Text>
+                                        <Text style={styles.button1}>Confirm</Text>
                                     </Button>
                                     <Text></Text>
                                     <Button style={styles.buttonCont1} onPress={() => hideModal()} >
@@ -212,7 +225,7 @@ export default function LoadInfo(props) {
                             </Modal>
                         </View>
                     </Form>
-                </View>
+                </ScrollView>
             </View>
         );
     };
