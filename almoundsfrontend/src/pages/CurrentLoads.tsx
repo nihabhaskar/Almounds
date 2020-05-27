@@ -6,6 +6,9 @@ import { SearchBar, ListItem } from "react-native-elements";
 import Header from '../components/Header';
 import { styles } from '../style/CurrentLoadsStyle'
 import { useState } from 'react';
+import api from '../conf';
+import { useFocusEffect } from '@react-navigation/native';
+
 
 export default function CurrentLoads(props) { 
 
@@ -15,67 +18,34 @@ export default function CurrentLoads(props) {
     // Needs to be changed so that a row can be dynamically added everytime there is a new load
     // TODO: calculate using React.useEffect() for full functionality
     const [search, setSearch] = useState("");
-    const [allLoads, setAllLoads] = useState([
-        {
-          stockpile: '123',
-          time: '555',
-          almond: 'Verdona',
-          field: 'North',
-          grower: 'Nick',
-          huller: '234567',
-        },
-        {
-          stockpile: '58',
-          time: '1026',
-          almond: 'Marcona',
-          field: 'South',
-          grower: 'Savannah',
-          huller: '34567',
-        },
-        {
-            stockpile: '142',
-            time: '1247',
-            almond: 'Verdona',
-            field: 'Haupt',
-            grower: 'Nandini',
-            huller: '1234567',
-        },
-      ]);
-    const [partialLoads, setPartialLoads] = useState([
-        {
-          stockpile: '123',
-          time: '555',
-          almond: 'Verdona',
-          field: 'North',
-          grower: 'Nick',
-          huller: '234567',
-        },
-        {
-          stockpile: '58',
-          time: '1026',
-          almond: 'Marcona',
-          field: 'South',
-          grower: 'Savannah',
-          huller: '34567',
-        },
-        {
-            stockpile: '142',
-            time: '1247',
-            almond: 'Verdona',
-            field: 'Haupt',
-            grower: 'Nandini',
-            huller: '1234567',
-        },
-      ]);
+    const [allLoads, setAllLoads] = useState([]);
+    const [partialLoads, setPartialLoads] = useState([]);
+
+
+    useFocusEffect(
+      React.useCallback(() => {
+          let apiBaseUrl: string = '/api/loads/getallloads';
+          api.get(apiBaseUrl)
+          .then(
+          function(response) {
+            for (var i = 0; i < response.data.loads.length; i++) {
+              if((response.data.load[i].is_dropped_off) && (response.data.load[i].final_weight == 0)) {
+                  allLoads.push({value: response.data.loads[i]});
+                  partialLoads.push(response.data.loads[i]);
+              }
+            }
+              //setAllLoads(response.data.loads);
+              //setPartialLoads(response.data.loads);
+          })
+      }, [])
+  );
+
 
     // TODO: need to be completed for functionality
-    const onSelect = (value) => {
-        //setHuller(value.huller);
-        //console.log("value:")
-        //console.log(value.huller)
-        //console.log("hull:")
-       // console.log(hull)
-        props.navigation.navigate('Enter Final Weight', {hullerid: value.huller});
+    const onSelect = (item) => {
+      updateSearch("");
+      setSearch("");
+      props.navigation.navigate('Enter Final Weigh', {loadToEdit: item});
 
     };
 
