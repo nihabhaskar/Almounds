@@ -121,6 +121,12 @@ export default {
         SuccessPassAlertTitle: 'Successful Update',
         SuccessPassAlertBody: 'Your password has been changed.',
         MatchPassAlertTitle: 'Error Occured',
-        MatchPassAlertBody: 'New password inputs do not match. Please try again.'
+        MatchPassAlertBody: 'New password inputs do not match. Please try again.',
+        PassPrompt: 'Please Enter Your Current Password',
+        NewPassPrompt: 'Please Enter a New Password',
+        FNameErrorTitle: 'First Name Missing',
+        FNameErrorBody: 'Please enter a first name.',
+        LNameErrorTitle: 'Last Name Missing',
+        LNameErrorBody: 'Please enter a last name.'
     }, 
 }

@@ -80,6 +80,16 @@ export default function UserSettings(props) {
 
         let ifContinue = true;
 
+        if(firstName === "") {
+            createErrorAlert(i18n.t('UserSettings.FNameErrorTitle'), i18n.t('UserSettings.FNameErrorBody'));
+            return;
+        }
+
+        if(lastName === "") {
+            createErrorAlert(i18n.t('UserSettings.LNameErrorTitle'), i18n.t('UserSettings.LNameErrorBody'));
+            return;
+        }
+
         //if username has been changed
         if(usernm !== user.username) {
             let apiCheckUrl: string = '/api/users/getuserbyusername';
@@ -251,6 +261,7 @@ export default function UserSettings(props) {
                             <View style={styles.container}>
                                 <Form style={styles.form}>
                                     <View>
+                                        <Label style={styles.promptLabel}>{i18n.t('UserSettings.PassPrompt')}</Label>
                                         <Item style={styles.label} disabled={true}>
                                             <Input placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
                                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} /> 
@@ -264,6 +275,7 @@ export default function UserSettings(props) {
                                         <Modal visible={showInnerModal}>
                                             <View style={styles.container}>
                                                 <Form style={styles.form}>
+                                                    <Label style={styles.promptLabel}>{i18n.t('UserSettings.NewPassPrompt')}</Label>
                                                     <Item style={styles.label} disabled={true}>
                                                         <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText2} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} value={newPassword1} />
                                                         <Icon type="FontAwesome" name={eye2} onPress={() => setSecureText2(!secureText2)} /> 

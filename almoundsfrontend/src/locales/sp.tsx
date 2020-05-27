@@ -121,6 +121,12 @@ export default {
         SuccessPassAlertTitle: 'Actualización Correcta',
         SuccessPassAlertBody: 'Su contraseña ha sido modificada.',
         MatchPassAlertTitle: 'Error',
-        MatchPassAlertBody: 'Las nuevas entradas de contraseña no coinciden. Por favor, inténtelo de nuevo.'
+        MatchPassAlertBody: 'Las nuevas entradas de contraseña no coinciden. Por favor, inténtelo de nuevo.',
+        PassPrompt: 'Por Favor Introduzca su Contraseña Actual',
+        NewPassPrompt: 'Introduzca una Nueva Contraseña',
+        FNameErrorTitle: 'Falta Nombre de Pila',
+        FNameErrorBody: 'Por favor, introduzca un nombre.',
+        LNameErrorTitle: 'Falta Apellido',
+        LNameErrorBody: 'Por favor ingrese un apellido.'
     },
 }
