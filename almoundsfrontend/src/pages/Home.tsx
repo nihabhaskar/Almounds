@@ -7,32 +7,28 @@ import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
-//import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
+// Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
 };
 
+// Wait for things to reload
 function wait(timeout) {
     return new Promise(resolve => {
       setTimeout(resolve, timeout);
     });
-  }
+}
 
+// Define height and width of screen for proportions
 let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
+// Styles throughout the file
 const styles = StyleSheet.create({
-    label: {
-        alignSelf: 'center',
-        width: "104%",
-        fontFamily: "Quicksand-Medium",
-    },
-    overlay: {
-        marginTop:'11%',
-    },
-    item0: {
+    // Grid cells
+    full0: {
         backgroundColor: '#00E509',
         alignItems: 'center',
         justifyContent: 'center',
@@ -40,7 +36,7 @@ const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
     },
-    item2: {
+    full2: {
         backgroundColor: '#E8C300',
         alignItems: 'center',
         justifyContent: 'center',
@@ -48,7 +44,7 @@ const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
     },
-    item3: {
+    full3: {
         backgroundColor: '#E97900',
         alignItems: 'center',
         justifyContent: 'center',
@@ -56,7 +52,7 @@ const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
     },
-    item4: {
+    full4: {
         backgroundColor: '#EB2E00',
         alignItems: 'center',
         justifyContent: 'center',
@@ -80,35 +76,32 @@ const styles = StyleSheet.create({
         marginLeft: 1,
         marginRight: 1,
         height: (width - (0.03 * width)) / 10, 
-        fontFamily: 'Quicksand-Bold',
     },
+    // Dropdown label
+    label: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Medium",
+    },
+    overlay: {
+        marginTop:'11%',
+    },
+    // Row/Col headers
     headerlabel: {
         fontFamily: 'Quicksand-Bold',
         fontSize: 0.045 * width,
     },
+    // Full screen
     container: {
-        flex: 10,
         marginHorizontal: 0.03 * width,
     },
-    container6: {
-        //paddingTop: 30,
-        marginHorizontal: 0.03 * width,
-        borderColor: "#F2F2F2",
-        borderTopWidth: 0.03 * height,
-    },
-    container7: {
-        marginHorizontal: 0.03 * width,
-    },
-    container4: {
-        flex: 1,
-        justifyContent: 'center',
-        marginTop: .25 * height,
-    },
+    // Dropdown menu
     container1: {
         flex: 1,
         width: "60%",
         alignSelf: 'center',
     },
+    // First prompt
     container2: {
         width: "90%",
         alignSelf: 'center',
@@ -116,25 +109,30 @@ const styles = StyleSheet.create({
         fontFamily: 'Quicksand-Medium',
         fontSize: 0.1 * width,
     },
+    // Header spacing
+    container3: {
+        marginHorizontal: 0.03 * width,
+    },
+    // Wrapper for prompt
+    container4: {
+        marginTop: .25 * height,
+    },
+    // Space above header
+    container5: {
+        marginHorizontal: 0.03 * width,
+        borderColor: "#F2F2F2",
+        borderTopWidth: 0.03 * height,
+    },
 });
 
+// Main function
 export default function Home(props) { 
-    // Refreshing logic
+    // Refreshing, Font, and User Information
     const [refreshing, setRefreshing] = React.useState(false);
-
-    const onRefresh = React.useCallback(() => {
-        setRefreshing(true);
-  
-        wait(2000).then(() => setRefreshing(false));
-    }, [refreshing])
-
-    // Font
     const [isLoaded] = useFonts(customFonts);
-
-    // User Information
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
-
+    
     // Grid Information
     const [gridOptions, setGridOptions] = useState([]);
     const [gridSelected, setGridSelected] = useState(false);
@@ -143,12 +141,17 @@ export default function Home(props) {
     const [cols, setCols] = useState(0);
     const [data, setData] = useState([]);
     const [header, setHeader] = useState([]);
-    const [cell, setCell] = useState({});
     let tempArray = [];
-    let gridCell = {}
+    let gridCell = {};
+   
+    // Refreshing Logic
+    const onRefresh = React.useCallback(() => {
+        setRefreshing(true);
+        wait(2000).then(() => setRefreshing(false));
+    }, [refreshing])
         
-    // Alert if incorrect information
-    const createAlert = (title, body) =>
+    // Generic Alert (OK Button only)
+    const createAlert = (title:string , body:string) =>
     Alert.alert(
         title, body,
         [
@@ -157,30 +160,31 @@ export default function Home(props) {
         { cancelable: false }
     );
 
-    // Alert if there is an elevator
-    const createElevatorAlert = (elevatorId: number, cellId: number) =>
+    // Alert admin user if there is an elevator on a cell with loads
+    const createElevatorAlert = (elevatorId: number, gridCell: object) =>
     Alert.alert(
-        "There is an elevator at this cell", "Would you like to move the elevator?",
+        "There is an elevator at this cell", "If this elevator is not currently here, please move it.\nYou can also see the information about the load you selected by pressing the second option.",
         [
-        { text: "Yes", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "No", onPress: () => (props.navigation.navigate("Load Info", {id: cellId}))}
+        { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+        { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
-        { cancelable: false }
+        { cancelable: true }
     );
 
-    // Alert if there is an elevator
+    // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "There is an elevator at this cell", "Would you like to move the elevator?",
+        "There is an elevator at this cell", "If this elevator is not currently here, please move it.\nThere is no load here currently.",
         [
-            { text: "Yes", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "No", onPress: () => console.log("No pressed") }
+            { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
-        { cancelable: false }
+        { cancelable: true }
     );
 
-    // Reload on refocus
+    // Reload grid cells if grid selected or grids if not on refocus
     useFocusEffect(
         React.useCallback(() => {
-            console.log("UseFocusEffect Statement");
+            console.log("Reloading");
             if (gridSelected) {
                 loadGrid(ID, cols, rows, findElevators);
             } else {
@@ -193,8 +197,8 @@ export default function Home(props) {
     async function findGrids() {
         let apiBaseUrl: string = '/api/grids/getallactivegrids';
         await api.get(apiBaseUrl)
-            .then( function(response) {
-                let newGridOptions = [];
+            .then(function(response) {
+                let newGridOptions: Array<any> = [];
                 for (let i = 0; i < response.data.grids.length; i++) {
                     newGridOptions.push({value: response.data.grids[i].location, rows: response.data.grids[i].rows, cols: response.data.grids[i].columns, id: response.data.grids[i].id});
                 }
@@ -207,15 +211,15 @@ export default function Home(props) {
         );
     }
 
-    // Choosing a grid from the selection
+    // Get information about chosen grid
     async function chooseGrid (value:string, index:number, data: any) {
-        // Load the grid using the defined function
-        console.log("Starting ChooseGrid")
+        console.log("Choose Grid Statement")
+        // Set the data about the grid
         setRows(data[index].rows);
         setCols(data[index].cols);
         setId(data[index].id); 
         
-        // Set the state variables so that we have data about the grid
+        // Load the grid and setGridSelected if necessary
         if (gridSelected) {
             loadGrid(data[index].id, data[index].cols, data[index].rows, findElevators);
         } else {
@@ -223,108 +227,120 @@ export default function Home(props) {
         }
     }
 
-    // Loading a grid
+    // Load a specific grid
     async function loadGrid (ID: number, cols: number, rows: number, callback: any) {
-        let apiBaseUrl = '/api/grid_cells/findallcellsofgrid';
-        let payload = {
+        let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
+        let payload: object = {
             params: {
                 grid: ID
             }
         };
         await api.get(apiBaseUrl, payload)
-            .then ( function(response) {
-                // Adding row labels
-                let cells = response.data.grid_cells;
+            .then (function(response) {
+                // Adding row labels to data
+                let cells: Array<any> = response.data.grid_cells;
                 for (let i = 1; i < rows + 1; i++) {
                     let rowLabel = (String.fromCharCode("A".charCodeAt(0) + i - 1));
                     cells.push({id: rowLabel+rowLabel, fullness: 5, blocked: true, row: i, col: 0 });
                 }
+
                 // Sorting the cells by row and column
-                let tempCells = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
+                let tempCells: Array<any> = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
                 
-                // Adding column labels
+                // Adding column labels into separate data set
                 let header = [];
                 header.push({key: 0, full:5, blocked: true, label: "", elevatorId: 0});
                 for (let i = 1; i < cols + 1; i++){
-                    let colLabel = (String.fromCharCode("A".charCodeAt(0) + i - 1));
+                    let colLabel = String.fromCharCode("A".charCodeAt(0) + i - 1);
                     if (colLabel >= 'I') {
                         colLabel = String.fromCharCode("A".charCodeAt(0) + i)
                     }
                     header.push({key: colLabel, full: 5, blocked: true, label: colLabel, elevatorId: 0});
                 }
                 setHeader(header);
-                // Set the data for the grid and mark it as selected
+
+                // Setting the data for the grid to reduce latency in flatlist
                 tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
                 console.log("Found cells");
             })
-            .catch ( function(error) {
+            .catch (function(error) {
                 console.log("No cells in this grid");
             }
         );
+        // Finding elevators
         callback();
     }
 
     // Find elevators within grid 
     async function findElevators() {
-        let apiBaseUrl: string = '/api/elevators/getavailableelevators';
-        console.log("Finding elevators");
+
+        // Finding all elevators
+        let apiBaseUrl: string = '/api/elevators/getelevators';
         await api.get(apiBaseUrl)
             .then(async function(response) {
+                console.log("Finding elevators");
+                // See if any of the elevators are in this grid
                 let apiBaseUrl1: string = '/api/grid_cells/findgridcellbyid';
-                //Try separating into two functions
                 for (let i = 0; i < response.data.elevators.length; i++) {
-                    let payload = {
+                    let payload: object = {
                         params: {
                             id: response.data.elevators[i].grid_cell,
                         }
                     };
                     await api.get(apiBaseUrl1, payload)
                         .then(function(response1) {
+                            // If any of the elevators are in this grid, find their index
                             if (response1.data.grid_cell.grid === ID) {
-                                let elevatorCell = tempArray.findIndex(function(item) {
+                                let elevatorCell: number = tempArray.findIndex(function(item) {
                                     return parseInt(item.key, 10) === response1.data.grid_cell.id
                                 })
+                                // Assign the elevator to the cell
                                 tempArray[elevatorCell].elevatorId = response.data.elevators[i].id;
                             }
                         })
                         .catch(function(error){
-                            console.log("Didn't find the cell");
+                            console.log("Didn't find cell for elevator");
                         }
                     );
                 }
             })
             .catch(function(error){
-                console.log("Oops we got an error");
+                console.log("Didn't find any elevators");
             }
         );
+        // Set the data to trigger the re-render of the flatlist
         setData(tempArray);
     }
 
     // Find a load
     async function findLoad(cellId) {
         let apiBaseUrl: string = '/api/grid_cells/findgridcellbyid';
-        let payload = {
+        let payload: object = {
             params: {
                 id: cellId,
             }
         }
         await api.get(apiBaseUrl, payload)
             .then( function(response) {
+                // Put data into the gridcell to pass to the next page
                 gridCell = response.data.grid_cell;
                 console.log("Grid cell found");
             })
             .catch( function(error) {
-                console.log("There is something seriously wrong lol");
+                console.log("No grid cell with this ID");
         });
     }
     
     // Select a cell methods - real cell
-    async function onSelect (elevatorId: number, cellId: number, elevator: boolean) {
-        if (!elevator) {
-            await findLoad(cellId);
+    async function onSelect (elevatorId: number, cellId: number) {
+        // Find the information about that load
+        await findLoad(cellId);
+        // If there is no elevator (or not an admin), simply navigate
+        if (elevatorId === 0) {
             props.navigation.navigate('Load Info', {cell: gridCell});
-        } else {
-            createElevatorAlert(elevatorId, cellId);
+        // If there is an elevator, create an alert
+        } else {   
+            createElevatorAlert(elevatorId, gridCell);
         }
     };
 
@@ -334,84 +350,93 @@ export default function Home(props) {
     };
 
     // Select a cell methods - empty cell
-    const onSelectEmpty = (elevatorId: number, elevator: boolean) => {
-        if (!elevator) {
+    const onSelectEmpty = (elevatorId: number) => {
+        // If there is no elevator (or not an admin), prompt
+        if (elevatorId == 0) {
             createAlert("Empty Stockpile", "This stockpile doesn't currently have any loads.\nPlease check another.");
+        // Create alert to move elevator
         } else {
             createElevatorAlertEmpty(elevatorId);
         }
     };
 
-    // View of a cell
+    // Render a single cell
     const renderItem = ({item}) => {
-        // Setting the color of the cell
-        let picker = 
-            (item.full == 5 ? (styles.header) : 
+        // Setting the color and style of the cell
+        let cellStyle: object = 
+            (item.full === 5 ? (styles.header) : 
             (item.blocked ? (styles.invalid) :
-            (item.full == 0 ? (styles.item0) :
-            (item.full == 1 ? (styles.item2) :
-            (item.full == 2 ? (styles.item2) : 
-            (item.full == 3 ? (styles.item3) :
-            ((styles.item4))))))));
+            (item.full === 0 ? (styles.full0) :
+            (item.full === 1 ? (styles.full2) :
+            (item.full === 2 ? (styles.full2) : 
+            (item.full === 3 ? (styles.full3) :
+            ((styles.full4))))))));
 
-        // For row and column labels
-        if (item.full == 5) {
+        // Cells that are row labels
+        if (item.full === 5) {
             return (
-                <View style={picker}>
+                <View style={cellStyle}>
                     <Text style={styles.headerlabel}>
                         {item.label}
                     </Text>
                 </View>
             );
+
         // Cells that don't exist
         } else if (item.blocked) {
             return (
-                <TouchableOpacity style={picker} onPress={() => onSelectInvalid()}>
+                <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
                 </TouchableOpacity>
             );
         // Cells that are empty
-        } else if (item.full == 0) {
+        } else if (item.full === 0) {
+            // Display elevator id (Change later once we have elevator names) if admin
             if (item.elevatorId != 0) {
-                let elevator = 0;
+                let elevator: number = 0;
                 if (user.role === "admin") {
                     elevator = item.elevatorId;
                 }
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(elevator, true)}>
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectEmpty(elevator)}>
                         <Text style={styles.headerlabel}>
                             {item.elevatorId}
                         </Text>
                     </TouchableOpacity>
                 );
+            // No elevator
             } else {
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelectEmpty(0, false)}>
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectEmpty(0)}>
                     </TouchableOpacity>
                 );
             }
-        // All real cells
+
+        // All cells with some amount of loads
         } else {
             if (item.elevatorId != 0) {
-                let elevator = 0;
+                // Display elevator id (Change later once we have elevator names) if admin
+                let elevator: number = 0;
                 if (user.role === "admin") {
                     elevator = item.elevatorId;
                 }
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelect(elevator, item.key, true)}>
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(elevator, item.key)}>
                         <Text style={styles.headerlabel}>
                             {item.elevatorId}
                         </Text>
                     </TouchableOpacity>
                 );
+            // No elevator
             } else {
                 return (
-                    <TouchableOpacity style={picker} onPress={() => onSelect(0, item.key, false)}>
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(0, item.key)}>
                     </TouchableOpacity>
                 );
             }
         }
     }
 
+    // Header/Prompt (Middle section of display)
     function Body1() {
         if (!gridSelected) {
             return (
@@ -421,13 +446,14 @@ export default function Home(props) {
             )
         } else {
             return (
-                <View style={styles.container7}>
-                    <FlatList data={header} keyExtractor={item => item.key} style={styles.container6} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
+                <View style={styles.container3}>
+                    <FlatList data={header} keyExtractor={item => item.key} style={styles.container5} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
                 </View>
             );
         }
     }
 
+    // None/Flatlist (Bottom section of display)
     function Body2() {
         if (!gridSelected) {
             return (<></>);
@@ -439,7 +465,8 @@ export default function Home(props) {
             );
         }
     }
-    // Render flatlist with picker - no flatlist if the user hasn't selected a grid
+
+    // Render load screen while loading font, otherwise render a refreshable scrollview
     if (!isLoaded) {
         return <AppLoading/>
     } else {

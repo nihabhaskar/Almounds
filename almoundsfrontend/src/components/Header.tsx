@@ -5,7 +5,7 @@ import { Icon, Header, Left, Body, Title, Right } from 'native-base';
 import { AppLoading } from 'expo';
 
 const customFonts = {
-    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf')
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf')
 };
 
 let width = Dimensions.get('window').width
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
         borderColor: 'black',
     },
     header: {
-        fontFamily: 'Quicksand-Medium',
+        fontFamily: 'Quicksand-Bold',
     }
   });
 
