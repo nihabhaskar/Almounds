@@ -63,6 +63,7 @@ CREATE TABLE "LOAD_INFO" (
 	"inshell" BOOLEAN NOT NULL,
 	"initial_weight" FLOAT NOT NULL,
 	"final_weight" FLOAT NOT NULL,
+	"total_weight" FLOAT NOT NULL,
 	"date_entered" VARCHAR(255) NOT NULL,
 	"license_plate" VARCHAR(255) NOT NULL,
 	"huller_ticket" VARCHAR(255) NOT NULL,
