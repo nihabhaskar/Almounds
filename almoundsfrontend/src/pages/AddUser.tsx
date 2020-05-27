@@ -13,8 +13,8 @@ export default function AddUser(props) {
     const [password, setPass] = useState("");
     const [firstname, setFirstName] = useState("");
     const [lastname, setLastName] = useState("");
-    const [language, setLanguage] = useState("English");
-    const [role, setRole] = useState("Admin");
+    const [language, setLanguage] = useState("english");
+    const [role, setRole] = useState("admin");
     const [isSelected, setSelection] = useState(false);
     const [isAdmin, setIsAdmin] = useState(true);
     const [isSacler, setIsScaler] = useState(false);
@@ -22,11 +22,11 @@ export default function AddUser(props) {
     const [showModal, setModal] = useState(false);
 
     function changeRole(role) {
-        if (role === "Admin") {
+        if (role === "admin") {
             setIsAdmin(true);
             setIsScaler(false);
             setIsEscort(false);
-        } else if (role == "Scaler") {
+        } else if (role == "scaler") {
             setIsAdmin(false);
             setIsScaler(true);
             setIsEscort(false);
@@ -69,12 +69,12 @@ export default function AddUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("Spanish")
+        setLanguage("spanish")
     }
 
     function changeToEnglish () {
         setSelection(false);
-        setLanguage("English");
+        setLanguage("english");
     }
 
     function openModal() {
@@ -109,6 +109,7 @@ export default function AddUser(props) {
             })
             .catch(function(error) {
                 console.log("User already exists");
+                Alert.alert("Username already used", "Please pick a new username")
             })
 
         setUser('');
@@ -150,19 +151,19 @@ export default function AddUser(props) {
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
-                            <CheckBox checked={isAdmin} onPress={(event) => changeRole("Admin")} color="#00BFFF"/>
+                            <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
                                 <Body>
                                     <Label style={styles.language}>Admin</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
-                                <CheckBox checked={isEscort} onPress={(event) => changeRole("Escort")} color="#00BFFF"/>
+                                <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
                                 <Body>
                                     <Label style={styles.language}>Escort</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
-                                <CheckBox checked={isSacler} onPress={(event) => changeRole("Scaler")} color="#00BFFF"/>
+                                <CheckBox checked={isSacler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
                                 <Body>
                                     <Label style={styles.language}>Scaler</Label>
                                 </Body>
