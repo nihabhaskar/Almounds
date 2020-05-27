@@ -271,6 +271,18 @@ class Load_Info(db.Model):
         Find all loads in the database that have not yet been dropped off\n
         Params:\n
         Return:\n
-        All users whose is_dropped_off field is false in a list
+        All loads whose is_dropped_off field is false in a list\n
         '''
         return Load_Info.query.filter_by(is_dropped_off=False)
+
+    @staticmethod
+    def get_loads_missing_final_weight() -> List[Load_Info]:
+        '''
+        Find all loads in the database that have been dropped off
+        but final weight is 0\n
+        Params:\n
+        Return:\n
+        All loads whose is_dropped_off field is true, final_weight is 0 in a
+        list\n
+        '''
+        return Load_Info.query.filter_by(is_dropped_off=True, final_weight=0)
