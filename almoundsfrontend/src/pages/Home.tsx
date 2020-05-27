@@ -129,6 +129,7 @@ const styles = StyleSheet.create({
 export default function Home(props) { 
     // Refreshing, Font, and User Information
     const [refreshing, setRefreshing] = React.useState(false);
+    const [refreshed, setRefreshed] = React.useState(false);
     const [isLoaded] = useFonts(customFonts);
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
@@ -143,12 +144,14 @@ export default function Home(props) {
     const [header, setHeader] = useState([]);
     let tempArray = [];
     let gridCell = {};
+    let tempHeader = [];
    
     // Refreshing Logic
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
+        setRefreshed(!refreshed);
         wait(2000).then(() => setRefreshing(false));
-    }, [refreshing])
+    }, [refreshing, refreshed])
         
     // Generic Alert (OK Button only)
     const createAlert = (title:string , body:string) =>
@@ -186,11 +189,13 @@ export default function Home(props) {
         React.useCallback(() => {
             console.log("Reloading");
             if (gridSelected) {
+                console.log(ID);
+                tempHeader=[];
                 loadGrid(ID, cols, rows, findElevators);
             } else {
                 findGrids();
             }
-        }, [gridSelected, refreshing])
+        }, [gridSelected, refreshed])
     )
 
     // Find all possible grids
@@ -214,15 +219,15 @@ export default function Home(props) {
     // Get information about chosen grid
     async function chooseGrid (value:string, index:number, data: any) {
         console.log("Choose Grid Statement")
-        // Set the data about the grid
-        setRows(data[index].rows);
-        setCols(data[index].cols);
-        setId(data[index].id); 
-        
         // Load the grid and setGridSelected if necessary
+        setRows(data[index].rows);
+        setId(data[index].id); 
         if (gridSelected) {
             loadGrid(data[index].id, data[index].cols, data[index].rows, findElevators);
         } else {
+            //setRows(data[index].rows);
+            //setId(data[index].id); 
+            setCols(data[index].cols);
             setGridSelected(true);
         }
     }
@@ -248,16 +253,14 @@ export default function Home(props) {
                 let tempCells: Array<any> = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
                 
                 // Adding column labels into separate data set
-                let header = [];
-                header.push({key: 0, full:5, blocked: true, label: "", elevatorId: 0});
+                tempHeader.push({key: 0, full:5, blocked: true, label: "", elevatorId: 0});
                 for (let i = 1; i < cols + 1; i++){
                     let colLabel = String.fromCharCode("A".charCodeAt(0) + i - 1);
                     if (colLabel >= 'I') {
                         colLabel = String.fromCharCode("A".charCodeAt(0) + i)
                     }
-                    header.push({key: colLabel, full: 5, blocked: true, label: colLabel, elevatorId: 0});
+                    tempHeader.push({key: colLabel, full: 5, blocked: true, label: colLabel, elevatorId: 0});
                 }
-                setHeader(header);
 
                 // Setting the data for the grid to reduce latency in flatlist
                 tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
@@ -268,11 +271,11 @@ export default function Home(props) {
             }
         );
         // Finding elevators
-        callback();
+        callback(ID, cols, rows);
     }
 
     // Find elevators within grid 
-    async function findElevators() {
+    async function findElevators(ID: number, cols: number, rows: number) {
 
         // Finding all elevators
         let apiBaseUrl: string = '/api/elevators/getelevators';
@@ -291,6 +294,7 @@ export default function Home(props) {
                         .then(function(response1) {
                             // If any of the elevators are in this grid, find their index
                             if (response1.data.grid_cell.grid === ID) {
+                                console.log("Found an elevator in grid");
                                 let elevatorCell: number = tempArray.findIndex(function(item) {
                                     return parseInt(item.key, 10) === response1.data.grid_cell.id
                                 })
@@ -303,13 +307,18 @@ export default function Home(props) {
                         }
                     );
                 }
+                console.log("Finished");
             })
             .catch(function(error){
                 console.log("Didn't find any elevators");
             }
         );
         // Set the data to trigger the re-render of the flatlist
+        console.log("setting data fields")
+        setCols(cols);
+        setHeader(tempHeader);
         setData(tempArray);
+        console.log(ID);
     }
 
     // Find a load
