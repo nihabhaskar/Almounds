@@ -143,10 +143,19 @@ class Load_Info(db.Model):
         self.license_plate = license_plate
         self.huller_ticket = huller_ticket
         self.is_dropped_off = is_dropped_off
-        self.assigned_to = user.id
-        self.cell = cell.id
         self.inshell = inshell
         self.handler = handler
+
+        if cell is None:
+            self.cell = None
+        else:
+            self.cell = cell.id
+
+        if user is None:
+            self.assigned_to = None
+        else:
+            self.assigned_to = user.id
+
         self.save()
 
     def set_dropped_off(self, value: bool) -> None:

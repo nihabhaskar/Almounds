@@ -31,11 +31,12 @@ def create_load():
     inshell = request.json['inshell']
     handler = request.json['handler']
     # find cell method from algo
-    # need grid cell model
+    # set the elevator to the cell found
 
     load = Load_Info.create_load(license_plate, almond_type, grower, field,
                                  huller_ticket, initial_weight, inshell,
                                  handler)
+
     item = findGridCell(load)
     load.set_cell(item)
     return jsonify({'reason': 'Load created',
@@ -73,12 +74,12 @@ def update_load():
     load = Load_Info.find_load_by_id(request.json['load_id'])
     cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
 
-    if user is None:
-        return jsonify({'reason': 'User does not exist'}), 400
+    # if user is None:
+    #    return jsonify({'reason': 'User does not exist'}), 400
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
-    if cell is None:
-        return jsonify({'reason': 'Cell does not exist'}), 400
+    # if cell is None:
+    #    return jsonify({'reason': 'Cell does not exist'}), 400
     load.update_load(license_plate, almond_type, grower, field,
                      huller_ticket, initial_weight, final_weight, user,
                      is_dropped_off, cell, inshell, handler)
@@ -207,7 +208,7 @@ def get_active_loads():
            {'reason': 'Active loads do not exist in the database'}), 400
 
 # TEST
-# 1. Enter a valid user and load            - pass
+# 1. Enter a valid user and load              - pass
 # 2. Enter an invalid user, should return 400 - pass
 # 3. Enter an invalid load                    - pass
 @load_bp.route("/assignto", methods=["PUT"])
@@ -250,7 +251,8 @@ def set_cell():
         return jsonify({'reason': 'Cell does not exist'}), 400
     load.set_cell(cell)
     return jsonify({'reason': 'Load has been assigned to a cell',
-                    'load': load.to_json()}), 200
+                    'load': load.to_json(),
+                    'cell': cell.to_json()}), 200
 
 # TEST
 # 1. valid load - pass
