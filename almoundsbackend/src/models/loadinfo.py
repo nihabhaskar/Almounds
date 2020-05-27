@@ -21,6 +21,7 @@ class Load_Info(db.Model):
     inshell --> whether or not the almonds have been shelled
     initial_weight --> weight of truck with almonds
     final_weight --> weight of truck without almonds
+    total_weight --> weight of the almonds
     date_entered --> date that load came in
     license_plate --> plate number of a truck
     huller_ticket --> ticket ID
@@ -39,6 +40,7 @@ class Load_Info(db.Model):
     inshell = db.Column(db.Boolean, nullable=False, default=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
+    total_weight = db.Column(db.Float, nullable=False)
     date_entered = db.Column(db.String, nullable=False)
     license_plate = db.Column(db.String, nullable=False)
     huller_ticket = db.Column(db.String, nullable=False)
@@ -74,6 +76,7 @@ class Load_Info(db.Model):
         ret['huller_ticket'] = self.huller_ticket
         ret['initial_weight'] = self.initial_weight
         ret['final_weight'] = self.final_weight
+        ret['total_weight'] = self.total_weight
         ret['assigned_to'] = self.assigned_to
         ret['is_dropped_off'] = self.is_dropped_off
         return ret
@@ -102,7 +105,7 @@ class Load_Info(db.Model):
         load = Load_Info(grower=grower, almond_type=almond_type, field=field,
                          handler=handler,
                          initial_weight=initial_weight, final_weight=0,
-                         inshell=inshell,
+                         total_weight=0, inshell=inshell,
                          date_entered=utc_dt.astimezone(PST).isoformat(),
                          license_plate=license_plate,
                          huller_ticket=huller_ticket, is_dropped_off=False,
@@ -141,6 +144,7 @@ class Load_Info(db.Model):
         self.field = field
         self.initial_weight = initial_weight
         self.final_weight = final_weight
+        self.total_weight = self.initial_weight - self.final_weight
         self.license_plate = license_plate
         self.huller_ticket = huller_ticket
         self.is_dropped_off = is_dropped_off
@@ -215,6 +219,7 @@ class Load_Info(db.Model):
         Return: None
         '''
         self.final_weight = weight
+        self.total_weight = self.initial_weight - self.final_weight
         self.save()
 
     @staticmethod
