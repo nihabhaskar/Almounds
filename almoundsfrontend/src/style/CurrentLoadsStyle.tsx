@@ -50,6 +50,10 @@ export const styles = StyleSheet.create({
     width: "100%",
     alignSelf: 'center',
   },
+  title: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
+  },
   btn: { 
     width: .15 * width,
     justifyContent: 'center',
@@ -69,4 +73,7 @@ export const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#000",
   },
+  subtitle: {
+    fontFamily: "Optima",
+  }
 });

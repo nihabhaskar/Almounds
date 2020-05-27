@@ -29,16 +29,20 @@ export default function CurrentLoads(props) {
           .then(
           function(response) {
             for (var i = 0; i < response.data.loads.length; i++) {
-              if((response.data.load[i].is_dropped_off) && (response.data.load[i].final_weight == 0)) {
-                  allLoads.push({value: response.data.loads[i]});
+              if((response.data.load[i].is_dropped_off == true)) {
+                  allLoads.push(response.data.loads[i]);
                   partialLoads.push(response.data.loads[i]);
               }
-            }
+            } 
               //setAllLoads(response.data.loads);
+              //console.log(response.data.loads.length);
               //setPartialLoads(response.data.loads);
+              //console.log(partialLoads);
           })
       }, [])
   );
+
+  
 
 
     // TODO: need to be completed for functionality
@@ -69,20 +73,23 @@ export default function CurrentLoads(props) {
     }
 
     return (
+
         <View style={styles.container}>
             <Header {...props} name="Current Loads" type="md-menu"/>
             <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
             <List>
             <FlatList
-                data={partialLoads.sort((a,b) => a.time.toString().localeCompare(b.huller.toString()))}
+                keyExtractor={item => item.huller_ticket.toString()}
+                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
                 renderItem={({ item }) => ( 
                     <ListItem 
                         chevron={{color: 'black'}}
-                        title={`Huller ID: ${item.huller}`} 
-                        subtitle={`Stockpile: ${item.stockpile}\nGrower: ${item.grower}\nGrid: ${item.field}\nAlmond: ${item.almond}`} 
+                        title={`Huller ID: ${item.huller_ticket}`} 
+                        titleStyle={styles.title}
+                        subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nAlmond Type: ${item.almond_type}`} 
+                        subtitleStyle={styles.subtitle}
                         onPress={() => onSelect(item)} 
                     />)}
-                keyExtractor={item => item.huller}
                 ItemSeparatorComponent = { FlatListItemSeparator }
             />
             </List>

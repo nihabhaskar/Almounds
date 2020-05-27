@@ -27,6 +27,7 @@ export default function EnterFinalWeight(props) {
                     <Item style={styles.label}>
                         <Label style={styles.field}>Final Weight:</Label>
                         <Input style={styles.text} placeholder={`${finalWeight} 2000 lbs`} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFinalWeight(text)} />
+
                     </Item>
                     <Button style={styles.buttonCont} onPress={() => onUpdate()} >
                         <Text style={styles.button}>Update</Text>
