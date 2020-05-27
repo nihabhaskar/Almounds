@@ -95,6 +95,7 @@ def enter_final_weight():
     400 for an error in finding the load
     '''
     load = Load_Info.find_load_by_id(request.json['id'])
+    print(load)
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_final_weight(request.json['final_weight'])
@@ -216,7 +217,7 @@ def get_loads_missing_final_weight():
     '''
     loads = Load_Info.get_loads_missing_final_weight()
     if loads is not None:
-        return jsonify({'reason': 'Active loads exist',
+        return jsonify({'reason': 'Loads missing final weight exist',
                         'loads': list(map(lambda load: load.to_json(),
                                           loads))}), 200
     return jsonify(
