@@ -7,6 +7,7 @@ import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
 import i18n from '../locales/translations';
+import { useFocusEffect } from '@react-navigation/native';
 
 export default function EditUsers(props) {
     const [partialUser, setPartialUsers] = useState([]);
@@ -15,17 +16,18 @@ export default function EditUsers(props) {
 
     const { getCurrUser } = React.useContext(AuthContext);
 
-    React.useEffect(() => {
-        let currentUser = getCurrUser();
-        let apiBaseUrl: string = '/api/users/getallusers';
-        api.get(apiBaseUrl)
-        .then(
+    useFocusEffect(
+        React.useCallback(() => {
+            let apiBaseUrl: string = '/api/users/getallusers';
+            api.get(apiBaseUrl)
+            .then(
             function(response) {
+                let currentUser = getCurrUser();
                 setAllUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
                 setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
-            }
-        )
-    }, [])
+            })
+        }, [])
+    );
 
     const goToNextScreen = (item) => {
         props.navigation.navigate('Edit User', {userToEdit: item})
