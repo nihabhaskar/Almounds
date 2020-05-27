@@ -25,6 +25,13 @@ export default function EditLoad(props) {
     const [handlerData, setHandlerData] = useState([]);
     const [almondTypeData, setAlmondTypeData] = useState([]);
     const [showModal, setModal] = useState(false);
+    const [IDS, setIDS] = useState([]);
+    let originalTICKET = props.route.params.loadToEdit.huller_ticket;
+    let originalGrower = props.route.params.loadToEdit.grower;
+    let originalField = props.route.params.loadToEdit.field;
+    let originalAlmond = props.route.params.loadToEdit.almond_type;
+    let growerNot = false;
+    let almondNot = false;
 
     useFocusEffect(
         React.useCallback(() => {
@@ -37,6 +44,7 @@ export default function EditLoad(props) {
             let handling = [];
             let newAlmonds = [];
             let almonding = [];
+            let hullerIDS = [];
             api.get(apiBaseUrl)
             .then(
             function(response) {
@@ -57,11 +65,13 @@ export default function EditLoad(props) {
                         newAlmonds.push({value: response.data.loads[i].almond_type});
                         almonding.push(response.data.loads[i].almond_type);
                     }
+                    hullerIDS.push(response.data.loads[i].huller_ticket);
                 }
                 setGrowerData(newGrowers.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())))
                 setFieldData(newFields.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
                 setHandlerData(newHandlers.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
                 setAlmondTypeData(newAlmonds.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
+                setIDS(hullerIDS);
             })
         }, [])
     );
@@ -71,7 +81,17 @@ export default function EditLoad(props) {
         title, 
         body,
       [
-        { text: "OK", onPress: () => alerted() }
+        { text: "Okay.", onPress: () => alerted() }
+      ],
+      { cancelable: false }
+    );
+
+    const understandAlert = (title: string, body: string) =>
+    Alert.alert(
+        title, 
+        body,
+      [
+        { text: "I understand.", onPress: () => underAlerted() }
       ],
       { cancelable: false }
     );
@@ -79,6 +99,11 @@ export default function EditLoad(props) {
     const alerted = () => {
         console.log("OK Pressed");
         setModal(false);
+    }
+
+    const underAlerted = () => {
+        console.log("I UNDERSTAND Pressed");
+        setModal(true);
     }
 
     const onUpdate  = () => {
@@ -89,6 +114,12 @@ export default function EditLoad(props) {
         if (hullerTicket === "") {
             createAlert("Huller Ticket ID Missing", "Please enter a huller ticket ID.");
             return;
+        }
+        for (var i = 0; i < IDS.length; i++) {
+            if(IDS[i] === hullerTicket && hullerTicket != originalTICKET) {
+                createAlert("Huller Ticket ID Already Exists", "Please enter a different huller ticket ID.");
+                return;
+            }
         }
         if (license === "") {
             createAlert("License Plate Missing", "Please enter a license plate.");
@@ -118,6 +149,21 @@ export default function EditLoad(props) {
         if(parseInt(textFinalWeight, 10) > parseInt(textInitialWeight, 10)) {
             createAlert("Final Weight > Initital Weight", "The final weight of a truck should be less than the initital weight.");
             return;
+        }
+        if(props.route.params.loadToEdit.is_dropped_off) {
+            if(grower != originalGrower) {
+                understandAlert("Mixing Growers", "You are attempting to change the grower for a load that has been dropped off. This may affect an exisiting stockpile.");
+                return;
+            }
+            if(almondType != originalAlmond) {
+                understandAlert("Mixing Almonds", "You are attempting to change the almond type for a load that has been dropped off. This may affect an exisiting stockpile by mixing almond type.");
+                return;
+            }
+            if(field != originalField) {
+                createAlert("Load Already Dropped Off", "The field cannot be changed for a load that has been dropped off.");
+                setField(originalField);
+                return;
+            }
         }
 
         setModal(true);
