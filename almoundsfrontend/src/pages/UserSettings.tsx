@@ -184,6 +184,14 @@ export default function UserSettings(props) {
     //set new password
     const getNewPassword = () => {
         if(newPassword1 === newPassword2) {
+            if( (newPassword1.length < 6) || (newPassword1.length > 20) ) {
+                createErrorAlert(i18n.t('UserSettings.PassLengthTitle'), i18n.t('UserSettings.PassLengthBody'));
+                setNewPassword1("");
+                setNewPassword2("");
+                return;
+            }
+
+
             let apiBaseURL: string="/api/users/updatepassword";
             let payload: object={
                 "id":user.id,

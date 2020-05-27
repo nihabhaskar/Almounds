@@ -127,6 +127,8 @@ export default {
         FNameErrorTitle: 'First Name Missing',
         FNameErrorBody: 'Please enter a first name.',
         LNameErrorTitle: 'Last Name Missing',
-        LNameErrorBody: 'Please enter a last name.'
+        LNameErrorBody: 'Please enter a last name.',
+        PassLengthTitle: 'Password Must Fulfill the Following Requirements',
+        PassLengthBody: '6 character minimum \n20 character maximum'
     }, 
 }

@@ -127,6 +127,8 @@ export default {
         FNameErrorTitle: 'Falta Nombre de Pila',
         FNameErrorBody: 'Por favor, introduzca un nombre.',
         LNameErrorTitle: 'Falta Apellido',
-        LNameErrorBody: 'Por favor ingrese un apellido.'
+        LNameErrorBody: 'Por favor ingrese un apellido.',
+        PassLengthTitle: 'La Contraseña Debe Cumplir los Siguientes Requisitos',
+        PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres'
     },
 }
