@@ -2,7 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { AuthContext } from './context';
+import { AuthContext, LocalizationContext } from './context';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -31,7 +31,11 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+<<<<<<< HEAD
 import ChangeLocation from '../pages/ChangeLocation';
+=======
+import { loadLocale } from '../locales/translations'
+>>>>>>> origin/home
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -40,6 +44,7 @@ const HomeNavScreen = () => (
         <HomeNav.Screen name="Home" component={Home}/>
         <HomeNav.Screen name="Load Info" component={LoadInfo}/>
         <HomeNav.Screen name="Empty Cell" component={EmptyCell}/>
+        <HomeNav.Screen name="Manage Elevators" component={ManageElevatorsNavScreen}/>
     </HomeNav.Navigator>
 );
 
@@ -108,15 +113,15 @@ const AdminDrawer = createDrawerNavigator();
 const AdminDrawerScreen = () => (
     <AdminDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <AdminDrawerContent{...props}/>}>
         <AdminDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen}/>
-        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen}/>
-        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen}/>
-        <AdminDrawer.Screen name="Manual Override Navigation" component={ManualOverrideNavScreen}/>
-        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
+        <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
-        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-        <AdminDrawer.Screen name="User Settings" component={UserSettings}/>
+        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </AdminDrawer.Navigator> 
 );
 
@@ -126,9 +131,9 @@ const ScalerDrawerScreen = () => (
     <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
         <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen}/>
-        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
-        <ScalerDrawer.Screen name="User Settings" component={UserSettings}/>
+        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </ScalerDrawer.Navigator> 
 );
 
@@ -138,8 +143,8 @@ const EscortDrawerScreen = () => (
     <EscortDrawer.Navigator initialRouteName="Home Navigation" 
         drawerContent={props => <EscortDrawerContent{...props} />}>
         <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
-        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff}/>
-        <EscortDrawer.Screen name="User Settings" component={UserSettings}/>
+        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
+        <EscortDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </EscortDrawer.Navigator>
 );
 
@@ -197,12 +202,16 @@ export default function Navigation() {
             }
         }
     }, [])
-    
+    const init = async () => {
+        await loadLocale()
+    }
+
     // load for a certain amount of time, never try to reset the isLoading variable
     React.useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
         }, 1000) 
+        init()
     }, [])
 
     // display splash screen before rendering
@@ -215,9 +224,9 @@ export default function Navigation() {
     return (
         // Display the root stack, passing in the user tokens
         <AuthContext.Provider value={authContext}>
-            <NavigationContainer>
-                <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
-            </NavigationContainer>
+                <NavigationContainer>
+                    <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
+                </NavigationContainer>
         </AuthContext.Provider>
     );
 }

@@ -114,7 +114,6 @@ def get_load():
     400 if the load is not in the database\n
     200 if the load is in the database\n
     '''
-    print(request.args['id'])
     load = Load_Info.find_load_by_id(request.args.get('id'))
     if load is not None:
         return jsonify({'reason': 'Load exists and is returned',
@@ -202,6 +201,26 @@ def get_active_loads():
                                           loads))}), 200
     return jsonify(
            {'reason': 'Active loads do not exist in the database'}), 400
+
+# TEST
+# 1. return 200 - pass
+@load_bp.route("/getloadsmissingfinalweight", methods=["GET"])
+def get_loads_missing_final_weight():
+    '''
+    Returns all loads missing final weight that have been dropped off
+    Params: None
+    Return:
+    400 if there are none
+    200 if there are loads that are missing final weight but dropped off
+    '''
+    loads = Load_Info.get_loads_missing_final_weight()
+    if loads is not None:
+        return jsonify({'reason': 'Loads missing final weight exist',
+                        'loads': list(map(lambda load: load.to_json(),
+                                          loads))}), 200
+    return jsonify(
+           {'reason': 'Loads missing final weight do not exist in the database'}), 400
+
 
 # TEST
 # 1. Enter a valid user and load              - pass

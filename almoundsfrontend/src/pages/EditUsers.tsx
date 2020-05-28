@@ -6,6 +6,7 @@ import { styles } from '../style/EditUsersStyle';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
+import i18n from '../locales/translations';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function EditUsers(props) {
@@ -53,7 +54,7 @@ export default function EditUsers(props) {
 
     return (
         <View style={styles.topview}>
-            <Header {...props} name="Edit Users" type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t('EditUsers.Header')} type="md-arrow-round-back"/>
             <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
             <List>
                 <FlatList
@@ -63,7 +64,7 @@ export default function EditUsers(props) {
                         <ListItem 
                             chevron={{color: 'black'}}
                             title={`${item.first_name} ${item.last_name}`} 
-                            onPress={() => goToNextScreen(item)} 
+                            onPress={() => goToNextScreen(item)}
                         />)}
                     ItemSeparatorComponent = { FlatListItemSeparator }
                 />

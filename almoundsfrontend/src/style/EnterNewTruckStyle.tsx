@@ -50,8 +50,11 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '12%',
   },
+  language: {
+    paddingLeft: 0.04 * width,
+    fontFamily: "Optima",
+  },
   label1: {
-    marginTop: 0.03 * height,
     alignSelf: 'flex-end',
     justifyContent: 'center',
     width: "100%",
@@ -63,6 +66,13 @@ export const styles = StyleSheet.create({
   },
   overlay: {
     marginTop:'11%',
+  },
+  outer: {
+    flexDirection: 'row',
+    paddingTop: '2%',
+  },
+  pane: {
+    width: '50%',
   },
   text: {
     fontFamily: "Optima",
