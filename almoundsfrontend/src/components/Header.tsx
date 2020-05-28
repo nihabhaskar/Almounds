@@ -8,7 +8,7 @@ export default function MyHeader(props) {
             <Left>
                 { props.type === "md-menu" ?
                 ( <Icon name={props.type} onPress={ () => props.navigation.openDrawer() } /> ) :
-                ( <Icon name={props.type} onPress={ () => props.navigation.goBack()} /> ) }
+                ( <Icon name={props.type} onPress={   () => props.navigation.goBack()} /> ) }
             </Left>
             <Body style={{flex: 2}}>
                 <Title style={styles.header}> {props.name} </Title>

@@ -15,7 +15,7 @@ export default function EditUser(props) {
     const [lastname, setLastName] = useState(props.route.params.userToEdit.last_name);
     const [language, setLanguage] = useState(props.route.params.userToEdit.language);
     const [role, setRole] = useState(props.route.params.userToEdit.role);
-    const [isSelected, setSelection] = useState((props.route.params.userToEdit.language === "spanish"));
+    const [isSelected, setSelection] = useState((props.route.params.userToEdit.language === "sp"));
     const [isAdmin, setIsAdmin] = useState((props.route.params.userToEdit.role === "admin"));
     const [isSacler, setIsScaler] = useState((props.route.params.userToEdit.role === "scaler"));
     const [isEscort, setIsEscort] = useState((props.route.params.userToEdit.role === "escort"));

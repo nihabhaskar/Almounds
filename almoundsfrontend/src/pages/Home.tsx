@@ -5,11 +5,15 @@ import { Dropdown } from 'react-native-material-dropdown';
 import { Form, Button } from 'native-base';
 import Header from '../components/Header';
 import { styles } from '../style/HomeStyle';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+
 
 export default function Home(props) { 
     const { getCurrUser } = React.useContext(AuthContext);
     const [grid, setGrid] = React.useState('');
     let user = getCurrUser();
+    changeLocaleLanguage(user.language)
+
     let gridData = [{
         value: 'North',
         }, {
@@ -20,7 +24,7 @@ export default function Home(props) {
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Home" type="md-menu"/>
+            <Header {...props} name={i18n.t('Home.Header')} type="md-menu"/>
             <View style={styles.container}>
                 <Text>hi {user.first_name}</Text>
                 <Button onPress={() => {props.navigation.navigate('Load Info')}} >
