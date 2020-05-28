@@ -69,4 +69,11 @@ export const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#000",
   },
+  title: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
+  },
+  subtitle: {
+    fontFamily: "Optima",
+  }
 });

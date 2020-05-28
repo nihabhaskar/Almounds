@@ -6,8 +6,11 @@ import { SearchBar, ListItem } from "react-native-elements";
 import Header from '../components/Header';
 import { styles } from '../style/ManualOverrideStyle'
 import { useState } from 'react';
+import api from '../conf';
+import { useFocusEffect } from '@react-navigation/native';
 
-export default function ManualOverride(props) { 
+
+export default function CurrentLoads(props) { 
 
     //const [hull, setHuller] = useState("");
 
@@ -15,67 +18,30 @@ export default function ManualOverride(props) {
     // Needs to be changed so that a row can be dynamically added everytime there is a new load
     // TODO: calculate using React.useEffect() for full functionality
     const [search, setSearch] = useState("");
-    const [allLoads, setAllLoads] = useState([
-        {
-          stockpile: '123',
-          time: '555',
-          almond: 'Verdona',
-          field: 'North',
-          grower: 'Nick',
-          huller: '234567',
-        },
-        {
-          stockpile: '58',
-          time: '1026',
-          almond: 'Marcona',
-          field: 'South',
-          grower: 'Savannah',
-          huller: '34567',
-        },
-        {
-            stockpile: '142',
-            time: '1247',
-            almond: 'Verdona',
-            field: 'Haupt',
-            grower: 'Nandini',
-            huller: '1234567',
-        },
-      ]);
-    const [partialLoads, setPartialLoads] = useState([
-        {
-          stockpile: '123',
-          time: '555',
-          almond: 'Verdona',
-          field: 'North',
-          grower: 'Nick',
-          huller: '234567',
-        },
-        {
-          stockpile: '58',
-          time: '1026',
-          almond: 'Marcona',
-          field: 'South',
-          grower: 'Savannah',
-          huller: '34567',
-        },
-        {
-            stockpile: '142',
-            time: '1247',
-            almond: 'Verdona',
-            field: 'Haupt',
-            grower: 'Nandini',
-            huller: '1234567',
-        },
-      ]);
+    const [allLoads, setAllLoads] = useState([]);
+    const [partialLoads, setPartialLoads] = useState([]);
+
+
+    useFocusEffect(
+      React.useCallback(() => {
+          let apiBaseUrl: string = '/api/loads/getunassignedloads';
+          api.get(apiBaseUrl)
+          .then(
+          function(response) {
+              setAllLoads(response.data.loads);
+              setPartialLoads(response.data.loads);
+          })
+      }, [])
+  );
+
+  
+
 
     // TODO: need to be completed for functionality
-    const onSelect = (value) => {
-        //setHuller(value.huller);
-        //console.log("value:")
-        //console.log(value.huller)
-        //console.log("hull:")
-       // console.log(hull)
-        props.navigation.navigate('Change Location', {hullerid: value.huller}, {stock: value.stockpile});
+    const onSelect = (item) => {
+      updateSearch("");
+      setSearch("");
+      props.navigation.navigate('Change Location', {loadToEdit: item});
 
     };
 
@@ -92,27 +58,30 @@ export default function ManualOverride(props) {
         setSearch(text);
         // TODO: change for complete functionality
         setPartialLoads(allLoads.filter(function(load){
-            const itemData = load.huller.toString().toUpperCase();
+            const itemData = load.huller_ticket.toString().toUpperCase();
             const textData = text.trim().toUpperCase();
             return itemData.startsWith(textData);
         }))
     }
 
     return (
+
         <View style={styles.container}>
-            <Header {...props} name="Current Loads" type="md-menu"/>
+            <Header {...props} name="Unassigned Loads" type="md-menu"/>
             <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
             <List>
             <FlatList
-                data={partialLoads.sort((a,b) => a.time.toString().localeCompare(b.huller.toString()))}
+                keyExtractor={item => item.huller_ticket.toString()}
+                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
                 renderItem={({ item }) => ( 
                     <ListItem 
                         chevron={{color: 'black'}}
-                        title={`Huller ID: ${item.huller}`} 
-                        subtitle={`Stockpile: ${item.stockpile}\nGrower: ${item.grower}\nField: ${item.field}\nAlmond: ${item.almond}`} 
+                        title={`Huller ID: ${item.huller_ticket}`} 
+                        titleStyle={styles.title}
+                        subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nAlmond Type: ${item.almond_type}`} 
+                        subtitleStyle={styles.subtitle}
                         onPress={() => onSelect(item)} 
                     />)}
-                keyExtractor={item => item.huller}
                 ItemSeparatorComponent = { FlatListItemSeparator }
             />
             </List>

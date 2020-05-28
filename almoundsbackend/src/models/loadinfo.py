@@ -17,6 +17,8 @@ class Load_Info(db.Model):
     grower --> grower name
     almond_type --> type of almond
     field --> back or front field
+    handler --> contractor for almonds
+    inshell --> whether or not the almonds have been shelled
     initial_weight --> weight of truck with almonds
     final_weight --> weight of truck without almonds
     date_entered --> date that load came in
@@ -33,6 +35,8 @@ class Load_Info(db.Model):
     grower = db.Column(db.String, nullable=False)
     almond_type = db.Column(db.String, nullable=False)
     field = db.Column(db.String, nullable=False)
+    handler = db.Column(db.String, nullable=False)
+    inshell = db.Column(db.Boolean, nullable=False, default=False)
     initial_weight = db.Column(db.Float, nullable=False)
     final_weight = db.Column(db.Float, nullable=False)
     date_entered = db.Column(db.String, nullable=False)
@@ -65,6 +69,8 @@ class Load_Info(db.Model):
         ret['grower'] = self.grower
         ret['cell'] = self.cell
         ret['field'] = self.field
+        ret['handler'] = self.handler
+        ret['inshell'] = self.inshell
         ret['huller_ticket'] = self.huller_ticket
         ret['initial_weight'] = self.initial_weight
         ret['final_weight'] = self.final_weight
@@ -75,7 +81,8 @@ class Load_Info(db.Model):
     @staticmethod
     def create_load(license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
-                    initial_weight: str) -> None:
+                    initial_weight: str, inshell: bool,
+                    handler: str) -> Load_Info:
         '''
         Function that sets the license plate, almond type, grower and huller
         ticket.
@@ -86,23 +93,29 @@ class Load_Info(db.Model):
         field --> back or front field
         huller_ticket --> ticket id from the weigh station
         initial_weight --> weight of truck with almonds
+        inshell --> whether or not the almonds are in the shell
+        handler --> name of handler
         Returns: Nothing
         '''
         PST = tzone('US/Pacific')
         utc_dt = datetime.now(timezone.utc)
         load = Load_Info(grower=grower, almond_type=almond_type, field=field,
+                         handler=handler,
                          initial_weight=initial_weight, final_weight=0,
+                         inshell=inshell,
                          date_entered=utc_dt.astimezone(PST).isoformat(),
                          license_plate=license_plate,
                          huller_ticket=huller_ticket, is_dropped_off=False,
                          assigned_to=None, cell=None)
         db.session.add(load)
         load.save()
+        return load
 
     def update_load(self, license_plate: str, almond_type: str, grower: str,
                     field: str, huller_ticket: str,
                     initial_weight: str, final_weight: str, user: User,
-                    is_dropped_off: bool, cell: Grid_Cell) -> None:
+                    is_dropped_off: bool, cell: Grid_Cell,
+                    inshell: bool, handler: str) -> None:
         '''
         Function that changes all the fields of a load
         Params:
@@ -112,6 +125,8 @@ class Load_Info(db.Model):
         grower --> grower name
         cell --> cell that this load gets dropped in
         field --> back or front field
+        handler --> handler for the almonds
+        inshell --> whether or not the almonds are in the shell
         huller_ticket --> ticket ID
         initial_weight --> weight of truck with almonds
         final_weight --> weight of truck without almonds
@@ -129,8 +144,19 @@ class Load_Info(db.Model):
         self.license_plate = license_plate
         self.huller_ticket = huller_ticket
         self.is_dropped_off = is_dropped_off
-        self.assigned_to = user.id
-        self.cell = cell.id
+        self.inshell = inshell
+        self.handler = handler
+
+        if cell is None:
+            self.cell = None
+        else:
+            self.cell = cell.id
+
+        if user is None:
+            self.assigned_to = None
+        else:
+            self.assigned_to = user.id
+
         self.save()
 
     def set_dropped_off(self, value: bool) -> None:
@@ -153,6 +179,11 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
+        if cell.get_fullness == 0:
+            cell.update_almond(self.almond_type)
+            cell.update_field(self.field)
+            cell.update_grower(self.grower)
+        cell.update_fullness(cell.get_fullness + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
@@ -238,30 +269,3 @@ class Load_Info(db.Model):
         All users whose is_dropped_off field is false in a list
         '''
         return Load_Info.query.filter_by(is_dropped_off=False)
-
-    # Some things that i might use for obtain_next_load might delete...
-    # @staticmethod
-    # def compare(item1, item2):
-    #     if item1.second < item2.second:
-    #         return -1
-    #     elif item1.second > item2.second:
-    #         return 1
-    #     else:
-    #         return 0
-
-    # @staticmethod
-    # def obtain_next_load() -> Optional[Load_Info]:
-    #     '''
-    #     Find the next load that needs to be assigned
-    #     Params:
-    #     Return:
-    #     A load that hasnt been assigned
-    #     '''
-
-    #     loads = Load_Info.get_unassigned_loads()
-    #     loadtimes = []
-    #     for load in loads:
-    #         loadtimes.append((load, load.date_entered))
-    #     sorted(loadtimes, cmp=Load_Info.compare())
-    #     print(loadtimes)
-    #     return loadtimes[0].first

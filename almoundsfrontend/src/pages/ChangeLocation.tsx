@@ -1,8 +1,18 @@
-import React, { useState } from 'react';
-import { Form, Label, Button, Text, Item, Input } from 'native-base';
-import { View, Alert } from 'react-native';
-import { styles } from '../style/ChangeLocationStyle';
+  import React, { useState, useCallback } from 'react';
+import { useFonts } from '@use-expo/font';
+import { useFocusEffect } from '@react-navigation/native';
+import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
+import { Dropdown } from 'react-native-material-dropdown';
+import { AppLoading } from 'expo';
+import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
+import api from '../conf';
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
 
 export default function EnterFinalWeight(props) { 
 
@@ -24,7 +34,7 @@ export default function EnterFinalWeight(props) {
             <Header {...props} name="Change Location" type="md-arrow-round-back"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Current Stockpile: 123 For Load with ID: {hullerid} </Label>
+                    <Label style={styles.titleLabel}>Current Stockpile: 123 For Load with ID: {props.route.params.loadToEdit.huller_ticket} </Label>
                     <Item style={styles.label}>
                         <Label style={styles.field}>New Stockpile:</Label>
                         <Input style={styles.text} placeholder={`${stocky} 234`} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFinalWeight(text)} />
