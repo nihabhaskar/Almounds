@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#fff',
     alignItems: 'center',
-    justifyContent: 'center',
+    marginTop: "15%",
   },
   field: {
     fontWeight: "bold",
@@ -37,6 +37,13 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: .011 * height,
   },
+  modalText: {
+    alignSelf: 'center',
+    fontSize: 0.05 * width,
+    fontFamily: "Optima",
+    fontWeight: "bold",
+    bottom: "2%"
+  },
   label: {
     alignSelf: 'center',
   },
@@ -47,6 +54,16 @@ export const styles = StyleSheet.create({
     fontWeight: "500",
     bottom: "5%",
     textAlign: 'center',
+  },
+  modalLabel: {
+    marginTop: "15%",
+    alignSelf: 'center',
+    fontSize: 0.10 * width,
+    fontFamily: "Optima",
+    fontWeight: "500",
+    bottom: "5%",
+    textAlign: 'center'
+
   },
   text: {
     fontFamily: 'Optima',
