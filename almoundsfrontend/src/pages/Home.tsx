@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
 import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
@@ -136,12 +136,12 @@ export default function Home(props) {
     
     // Grid Information
     const [gridOptions, setGridOptions] = useState([]);
-    const [gridSelected, setGridSelected] = useState(false);
     const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
     const [cols, setCols] = useState(0);
     const [data, setData] = useState([]);
     const [header, setHeader] = useState([]);
+    const [shownCols, setShownCols] = useState(cols);
     let tempArray = [];
     let gridCell = {};
     let tempHeader = [];
@@ -149,6 +149,7 @@ export default function Home(props) {
     // Refreshing Logic
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
+        // Trigger re-render
         setRefreshed(!refreshed);
         wait(2000).then(() => setRefreshing(false));
     }, [refreshing, refreshed])
@@ -171,7 +172,7 @@ export default function Home(props) {
         { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
         { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
-        { cancelable: true }
+        { cancelable: false }
     );
 
     // Alert admin user if there is an elevator on an empty cell
@@ -181,21 +182,20 @@ export default function Home(props) {
         [
             { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
-        { cancelable: true }
+        { cancelable: false }
     );
 
     // Reload grid cells if grid selected or grids if not on refocus
     useFocusEffect(
-        React.useCallback(() => {
+        useCallback(() => {
             console.log("Reloading");
-            if (gridSelected) {
-                console.log(ID);
+            if (ID != 0) {
                 tempHeader=[];
                 loadGrid(ID, cols, rows, findElevators);
             } else {
                 findGrids();
             }
-        }, [gridSelected, refreshed])
+        }, [refreshed, ID])
     )
 
     // Find all possible grids
@@ -218,18 +218,11 @@ export default function Home(props) {
 
     // Get information about chosen grid
     async function chooseGrid (value:string, index:number, data: any) {
-        console.log("Choose Grid Statement")
-        // Load the grid and setGridSelected if necessary
+        console.log("Choose Grid Statement");
+        // Set the fields of a grid which causes re-render
+        setCols(data[index].cols);
         setRows(data[index].rows);
         setId(data[index].id); 
-        if (gridSelected) {
-            loadGrid(data[index].id, data[index].cols, data[index].rows, findElevators);
-        } else {
-            //setRows(data[index].rows);
-            //setId(data[index].id); 
-            setCols(data[index].cols);
-            setGridSelected(true);
-        }
     }
 
     // Load a specific grid
@@ -307,18 +300,16 @@ export default function Home(props) {
                         }
                     );
                 }
-                console.log("Finished");
             })
             .catch(function(error){
                 console.log("Didn't find any elevators");
             }
         );
         // Set the data to trigger the re-render of the flatlist
-        console.log("setting data fields")
-        setCols(cols);
+        console.log("setting data")
+        setShownCols(cols);
         setHeader(tempHeader);
         setData(tempArray);
-        console.log(ID);
     }
 
     // Find a load
@@ -447,16 +438,18 @@ export default function Home(props) {
 
     // Header/Prompt (Middle section of display)
     function Body1() {
-        if (!gridSelected) {
+        // If no grid has been selected yet
+        if (ID === 0) {
             return (
                 <View style={styles.container4}>
                     <Text style={styles.container2}>Hi, {user.first_name}!{"\n"}Please select a grid to proceed!</Text>
                 </View>  
             )
+        // Otherwise
         } else {
             return (
                 <View style={styles.container3}>
-                    <FlatList data={header} keyExtractor={item => item.key} style={styles.container5} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
+                    <FlatList data={header} keyExtractor={item => item.key} style={styles.container5} key={shownCols} numColumns={shownCols + 1} renderItem={renderItem}/>
                 </View>
             );
         }
@@ -464,12 +457,14 @@ export default function Home(props) {
 
     // None/Flatlist (Bottom section of display)
     function Body2() {
-        if (!gridSelected) {
+        // If no grid has been selected yet
+        if (ID === 0) {
             return (<></>);
+        // Otherwise
         } else {
             return (
                 <View style={styles.container}>
-                    <FlatList initialNumToRender={150} data={data} keyExtractor={item => item.key} style={styles.container} key={cols} numColumns={cols + 1} renderItem={renderItem}/>
+                    <FlatList initialNumToRender={150} data={data} keyExtractor={item => item.key} style={styles.container} key={shownCols} numColumns={shownCols + 1} renderItem={renderItem}/>
                 </View>
             );
         }
