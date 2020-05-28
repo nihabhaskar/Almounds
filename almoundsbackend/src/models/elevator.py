@@ -83,6 +83,17 @@ class Elevator(db.Model):
         '''
         return Elevator.query.filter_by(is_available=True, is_deleted=False)
 
+    @staticmethod
+    def find_all_elevators() -> List[Elevator]:
+        '''
+        Finds all the elevators that are NOT deleted.\n
+        Params:\n
+        None\n
+        Return:
+        Returns a list of all the elevators.
+        '''
+        return Elevator.query.filter_by(is_deleted=False)
+
     def update_elevator_availability(self, is_available: bool) -> None:
         '''
 	    Makes an elevator in the database available based on its location.\n

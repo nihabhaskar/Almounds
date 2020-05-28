@@ -4,7 +4,11 @@ let height = Dimensions.get('window').height;
 
 export const styles = StyleSheet.create({
     topview: {
-        flex:1
+        flex:1,
+        fontFamily: "Optima",
+    },
+    text: {
+        fontFamily: 'Optima',
     },
     seperator: {
         height: .0011 * height,

@@ -83,7 +83,6 @@ def create_grid_cell():
     grid = request.json['grid']
     block = str(row//5+1) + str(col//5+1)
 
-
     if Grid_Cell.find_grid_cell_by_location(row,col,grid) is None:
         Grid_Cell.create_grid_cell(row,col,grid,block)
         return jsonify({'reason': 'Grid cell is created'}), 201

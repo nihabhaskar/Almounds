@@ -64,7 +64,7 @@ export default function EditUsers(props) {
                         <ListItem 
                             chevron={{color: 'black'}}
                             title={`${item.first_name} ${item.last_name}`} 
-                            onPress={() => goToNextScreen(item)} 
+                            onPress={() => goToNextScreen(item)}
                         />)}
                     ItemSeparatorComponent = { FlatListItemSeparator }
                 />

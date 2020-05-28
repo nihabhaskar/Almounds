@@ -40,6 +40,7 @@ const HomeNavScreen = () => (
         <HomeNav.Screen name="Home" component={Home}/>
         <HomeNav.Screen name="Load Info" component={LoadInfo}/>
         <HomeNav.Screen name="Empty Cell" component={EmptyCell}/>
+        <HomeNav.Screen name="Manage Elevators" component={ManageElevatorsNavScreen}/>
     </HomeNav.Navigator>
 );
 
