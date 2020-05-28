@@ -53,6 +53,22 @@ def get_available_elevators():
                         'elevators': list(map(lambda elevator: elevator.to_json(), elevators))}), 200
     return jsonify({'reason': 'Elevators do not exist in the database'}), 400
 
+@elevator_bp.route("/getelevators", methods=['GET'])
+def get_elevators():
+    '''
+    Returns all elevators in the database in json format\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if there are no elevators in the database\n
+    200 if elevators are in the database and the elevators are in json format\n
+    '''
+    elevators = Elevator.find_all_elevators()
+    if elevators is not None:
+        return jsonify({'reason': 'elevators exist in the database',
+                        'elevators': list(map(lambda elevator: elevator.to_json(), elevators))}), 200
+    return jsonify({'reason': 'Elevators do not exist in the database'}), 400
+
 @elevator_bp.route("/getelevatoravailability", methods=['GET'])
 def get_elevator_availability():
     '''
