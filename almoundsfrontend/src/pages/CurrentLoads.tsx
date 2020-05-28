@@ -24,19 +24,13 @@ export default function CurrentLoads(props) {
 
     useFocusEffect(
       React.useCallback(() => {
-          let apiBaseUrl: string = '/api/loads/getallloads';
+          let apiBaseUrl: string = '/api/loads/getloadsmissingfinalweight';
           api.get(apiBaseUrl)
           .then(
           function(response) {
-            for (var i = 0; i < response.data.loads.length; i++) {
-              if((response.data.load[i].is_dropped_off == true)) {
-                  allLoads.push(response.data.loads[i]);
-                  partialLoads.push(response.data.loads[i]);
-              }
-            } 
-              //setAllLoads(response.data.loads);
-              //console.log(response.data.loads.length);
-              //setPartialLoads(response.data.loads);
+              setAllLoads(response.data.loads);
+             // console.log(response.data.loads);
+              setPartialLoads(response.data.loads);
               //console.log(partialLoads);
           })
       }, [])
@@ -49,7 +43,7 @@ export default function CurrentLoads(props) {
     const onSelect = (item) => {
       updateSearch("");
       setSearch("");
-      props.navigation.navigate('Enter Final Weigh', {loadToEdit: item});
+      props.navigation.navigate('Enter Final Weight', {loadToEdit: item});
 
     };
 
@@ -66,7 +60,7 @@ export default function CurrentLoads(props) {
         setSearch(text);
         // TODO: change for complete functionality
         setPartialLoads(allLoads.filter(function(load){
-            const itemData = load.huller.toString().toUpperCase();
+            const itemData = load.huller_ticket.toString().toUpperCase();
             const textData = text.trim().toUpperCase();
             return itemData.startsWith(textData);
         }))
