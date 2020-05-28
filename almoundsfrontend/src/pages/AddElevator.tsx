@@ -4,6 +4,8 @@ import { View, Text, Modal, Alert } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from '../components/Header';
 import { StyleSheet, Dimensions } from 'react-native';
+import { AuthContext } from '../navigation/context';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 
@@ -98,6 +100,9 @@ export const styles = StyleSheet.create({
 });
 
 export default function AddElevator(props) {
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
 
     const [isLoaded] = useFonts(customFonts);
 
@@ -121,17 +126,17 @@ export default function AddElevator(props) {
     const showModal = () => {
         // TODO: need to be completed for functionality
         if (name === '' || tempRows === '' || tempColumns === '') {
-            createAlert("Incomplete fields", "Make sure to enter values for all fields that are required for an elevator");
+            createAlert(i18n.t('AddElevator.IncompleteAlertTitle'), i18n.t('AddElevator.IncompleteAlertBody'));
             return;
         }
         if (isNaN(parseInt(tempRows, 10))){
-            createAlert("Grid Row Location is not a number", "Your row location must be a number!");
+            createAlert(i18n.t('AddElevator.RowAlertTitle'), i18n.t('AddElevator.RowAlertBody'));
             return;
         } else {
             setRows(parseInt(tempRows, 10));
         }
         if (isNaN(parseInt(tempColumns, 10))){
-            createAlert("Grid Column Location is not a number", "Your column location must be a number!");
+            createAlert(i18n.t('AddElevator.ColAlertTitle'), i18n.t('AddElevator.ColAlertBody'));
             return;
         } else {
             setColumns(parseInt(tempColumns, 10));

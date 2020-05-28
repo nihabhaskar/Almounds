@@ -7,6 +7,7 @@ import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -133,7 +134,8 @@ export default function Home(props) {
     const [isLoaded] = useFonts(customFonts);
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
-    
+
+    changeLocaleLanguage(user.language)
     // Grid Information
     const [gridOptions, setGridOptions] = useState([]);
     const [ID, setId] = useState(0);

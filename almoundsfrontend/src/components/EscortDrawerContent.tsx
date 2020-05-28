@@ -5,10 +5,15 @@ import { DrawerItem, DrawerContentScrollView } from '@react-navigation/drawer';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../navigation/context';
 import { styles } from '../style/DrawerStyle';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 export default function EscortDrawerContent(props) {
     // signOut function from Navigation
-    const { signOut } = React.useContext(AuthContext);
+    const { signOut, getCurrUser } = React.useContext(AuthContext);
+
+    let user = getCurrUser()
+    changeLocaleLanguage(user.language)
+
     // items in custom navigation drawer
     return (
         <View style={styles.drawer}>
@@ -21,7 +26,7 @@ export default function EscortDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Home" 
+                        label={i18n.t('SideBar.Home')}
                         onPress={() => {props.navigation.navigate('Home Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
@@ -30,7 +35,7 @@ export default function EscortDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Get Drop Off" 
+                        label={i18n.t('SideBar.Get_Drop_Off')}
                         onPress={() => {props.navigation.navigate('Get New Drop Off')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
@@ -39,7 +44,7 @@ export default function EscortDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Settings" 
+                        label={i18n.t('SideBar.Settings')}
                         onPress={() => {props.navigation.navigate('User Settings')}}/>
                 </Drawer.Section>
             </DrawerContentScrollView>
@@ -51,7 +56,7 @@ export default function EscortDrawerContent(props) {
                             color={color}
                             size={size} />
                     )}
-                    label="Log Out" 
+                    label={i18n.t('SideBar.Logout')} 
                     onPress={() => {signOut(props)}}/>
             </Drawer.Section>
         </View>
