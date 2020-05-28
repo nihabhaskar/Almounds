@@ -95,7 +95,6 @@ def enter_final_weight():
     400 for an error in finding the load
     '''
     load = Load_Info.find_load_by_id(request.json['id'])
-    print(load)
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_final_weight(request.json['final_weight'])
@@ -115,7 +114,6 @@ def get_load():
     400 if the load is not in the database\n
     200 if the load is in the database\n
     '''
-    print(request.args['id'])
     load = Load_Info.find_load_by_id(request.args.get('id'))
     if load is not None:
         return jsonify({'reason': 'Load exists and is returned',
