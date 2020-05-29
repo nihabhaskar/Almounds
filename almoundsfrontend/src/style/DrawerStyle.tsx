@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     drawer: {
         flex:1, 
     },
-        bottomSection: {
+    bottomSection: {
         marginBottom: 15,
         borderTopWidth: 1,
         borderTopColor: '#f4f4f4',
@@ -18,4 +18,7 @@ export const styles = StyleSheet.create({
         borderTopColor: '#ffffff',
         borderBottomColor: '#ffffff',
     },
+    text: {
+        fontFamily: "Optima",
+    }
   });

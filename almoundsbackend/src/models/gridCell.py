@@ -156,15 +156,16 @@ class Grid_Cell(db.Model):
         return Grid_Cell.query.filter_by(fullness=0, is_deleted=False).all()
 
     @staticmethod
-    def get_all_cells_in_grid(grid: int) -> List[Grid_Cell]:
-        '''
-        Finds all the grid cells that are in a specified grid.\n
-        Params:\n
-        None\n
-        Return:\n
-        Returns a list of all the grid cells in the specified grid.\n
-        '''
-        return Grid_Cell.query.filter_by(grid=grid, is_deleted=False).all()
+    def get_all_cells_in_grid(grid:int) -> List[Grid_Cell]:
+      '''
+      Finds all the grid cells that are in a specified grid.\n
+      Params:\n
+      None\n
+      Return:\n
+      Returns a list of all the grid cells in the specified grid.\n
+      '''
+      return Grid_Cell.query.filter_by(grid=grid).all()
+
 
     @staticmethod
     def get_empty_cells_in_same_block(block: str) -> List[Grid_Cell]:
