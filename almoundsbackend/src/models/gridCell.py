@@ -146,6 +146,17 @@ class Grid_Cell(db.Model):
 
     def update_fullness(self, fullness: int) -> None:
         '''
+        Updates the fullness of a grid cell to the passed in value.\n
+        Params:\n
+        fullness --> The new fullness of the grid cell\n
+        Return:\n
+        None\n
+        '''
+        self.fullness = fullness
+        self.save()
+
+    def empty_cell(self) -> None:
+        '''
         Updates the fullness of a grid cell to 0 in the database.\n
         Params:\n
         fullness --> The new fullness of the grid cell\n
@@ -157,8 +168,8 @@ class Grid_Cell(db.Model):
         if self.algo_fullness - self.fullness != 0:
             self.algo_fullness = self.algo_fullness - self.fullness
         else:
-            self.algo_fullness = fullness
-        self.fullness = fullness
+            self.algo_fullness = 0
+        self.fullness = 0
 
         # Reset all fields of grid cell
         if self.algo_fullness == 0 and self.fullness == 0:
@@ -167,7 +178,7 @@ class Grid_Cell(db.Model):
             self.update_field("")
             self.update_almond("")
             self.update_inshell(False)
-        
+
         self.save()
 
     def get_grower(self) -> str:

@@ -442,8 +442,12 @@ def set_fullness():
     if grid_cell is None:
         return jsonify({'reason': 
                 'Matching full grid cell do not exist in the database'}), 400
-
-    grid_cell.update_fullness(request.args.get('fullness'))
+    
+    fullness = request.json['fullness']
+    if fullness == 0:
+        grid_cell.empty_cell()
+    else:
+        grid_cell.update_fullness(fullness)
     fullness = grid_cell.get_fullness()
     return jsonify({'reason':
                 'Matching grid cell exist in the database', 'fullness': fullness}), 200
