@@ -37,9 +37,9 @@ def fillLists(list_of_cells):
     global almostPCells
 
     for cell in list_of_cells:
-        if cell.fullness == 0:
+        if cell.algo_fullness == 0:
             empty_cells.append(cell)
-        elif cell.fullness < 4:
+        elif cell.algo_fullness < 4:
             perfectCells.append(cell)
         else:
             almostPCells.append(cell)
@@ -77,7 +77,6 @@ def case1(perfectCells: List[Grid_Cell]):
     '''
     case1: exists in grid & is not full so should be added to that grid cell
     '''
-    print(perfectCells)
     q = []
     q = distanceFromElevator(perfectCells)
     while q:

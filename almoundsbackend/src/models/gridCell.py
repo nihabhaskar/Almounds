@@ -304,17 +304,6 @@ class Grid_Cell(db.Model):
         self.save()
 
     # ALGORITHM  METHODS
-    def update_algo_fullness(self, algo_fullness: int):
-        '''
-        Updates the algorithm fullness of a grid cell in the database.\n
-        Params:\n
-        algo_fullness --> The new fullness of the grid cell for the algorithm\n
-        Return:\n
-        None\n
-        ''' 
-        self.algo_fullness = algo_fullness
-        self.save()
-
     @staticmethod
     def find_same_load_info(curr_grower: str, curr_almond: str,
                             curr_field: str, curr_handler: str,

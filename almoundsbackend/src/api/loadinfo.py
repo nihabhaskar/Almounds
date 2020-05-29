@@ -286,13 +286,15 @@ def confirm_drop_off():
     400 for an invalid load
     '''
     load = Load_Info.find_load_by_id(request.json['id'])
+    grid_cell = Grid_Cell.find_grid_cell_by_id(load.cell)
 
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(True)
     load.unassign_user()
     return jsonify({'reason': 'Drop off confirmed',
-                    'load': load.to_json()}), 200
+                    'load': load.to_json(),
+                    'grid_cell': grid_cell.to_json()}), 200
 
 # TEST
 # 1. valid load - pass

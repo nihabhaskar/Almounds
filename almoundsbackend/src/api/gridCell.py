@@ -423,7 +423,7 @@ def set_inshell():
         return jsonify({'reason': 
                 'Matching grid cell do not exist in the database'}), 400
 
-    grid_cell.update_inshell(request.args.get('inshell'))
+    grid_cell.update_inshell(request.json['inshell'])
     shell = grid_cell.get_inshell()
     return jsonify({'reason': 
                 'Matching grid cell exist in the database', 'inshell': shell}), 200  
@@ -446,8 +446,8 @@ def set_fullness():
     return jsonify({'reason': 'Matching grid cell exist in the database',
                     'grid_cell': grid_cell.to_json()}), 200
 
-@grid_cell_bp.route("/setalgofullness", methods=['PUT'])
-def set_algo_fullness():
+@grid_cell_bp.route("/decrementalgofullness", methods=['PUT'])
+def decrement_algo_fullness():
     '''
     Params:\n
     None\n
@@ -455,13 +455,12 @@ def set_algo_fullness():
     400 if there is no matching grid cell\n
     200 if there is a matching grid cell in the database and grid cell in json
 
-    Sets algo fullness, used for manual override
+    Decrements algo fullness by 1, used for manual override
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
         return jsonify({'reason': 'No matching cell exists in db'}), 400
-    algo_fullness = request.json['fullness']
-    grid_cell.update_algo_fullness(algo_fullness)
+    grid_cell.update_algo_fullness(grid_cell.algo_fullness-1)
     return jsonify({'reason': 'Matching grid cell exist in the database',
                     'grid_cell': grid_cell.to_json()}), 200
 
@@ -481,7 +480,8 @@ def empty_cell():
                 'Matching full grid cell do not exist in the database'}), 400
     grid_cell.empty_cell()
     return jsonify({'reason':
-                'Matching grid cell exist in the database', 'fullness': fullness}), 200
+                'Matching grid cell exist in the database',
+                'grid_cell': grid_cell.to_json()}), 200
 
 @grid_cell_bp.route("/setgrower", methods=['PUT'])
 def set_grower():
@@ -498,7 +498,7 @@ def set_grower():
         return jsonify({'reason':
                 'Matching full grid cell do not exist in the database'}), 400
 
-    grid_cell.update_grower(request.args.get('curr_grower'))
+    grid_cell.update_grower(request.json['curr_grower'])
     grower = grid_cell.get_grower()
     return jsonify({'reason':
                 'Matching grid cell exist in the database', 'grower': grower}), 200
@@ -518,7 +518,7 @@ def set_almond():
         return jsonify({'reason': 
                 'Matching full grid cell do not exist in the database'}), 400
 
-    grid_cell.update_almond(request.args.get('curr_almond'))
+    grid_cell.update_almond(request.json['curr_almond'])
     almond = grid_cell.get_almond()
     return jsonify({'reason': 
                 'Matching grid cell exist in the database', 'almond': almond}), 200
@@ -538,7 +538,7 @@ def set_field():
         return jsonify({'reason': 
                 'Matching full grid cell do not exist in the database'}), 400
 
-    grid_cell.update_field(request.args.get('curr_field'))
+    grid_cell.update_field(request.json['curr_field'])
     field = grid_cell.get_field()
     return jsonify({'reason': 
                 'Matching grid cell exist in the database', 'field': field}), 200
