@@ -435,22 +435,35 @@ def set_fullness():
     None\n
     Return:\n
     400 if there is no matching grid cell\n
-    200 if there is a matching grid cell in the database and 
-    its new fullness in json format\n
+    200 if there is a matching grid cell in the database grid cell in json
     '''
     grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
     if grid_cell is None:
         return jsonify({'reason': 
-                'Matching full grid cell do not exist in the database'}), 400
-    
+                        'Matching full grid cell do not exist in the database'}), 400
     fullness = request.json['fullness']
-    if fullness == 0:
-        grid_cell.empty_cell()
-    else:
-        grid_cell.update_fullness(fullness)
-    fullness = grid_cell.get_fullness()
-    return jsonify({'reason':
-                'Matching grid cell exist in the database', 'fullness': fullness}), 200
+    grid_cell.update_fullness(fullness)
+    return jsonify({'reason': 'Matching grid cell exist in the database',
+                    'grid_cell': grid_cell.to_json()}), 200
+
+@grid_cell_bp.route("/setalgofullness", methods=['PUT'])
+def set_algo_fullness():
+    '''
+    Params:\n
+    None\n
+    Return:\n
+    400 if there is no matching grid cell\n
+    200 if there is a matching grid cell in the database and grid cell in json
+
+    Sets algo fullness, used for manual override
+    '''
+    grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
+    if grid_cell is None:
+        return jsonify({'reason': 'No matching cell exists in db'}), 400
+    algo_fullness = request.json['fullness']
+    grid_cell.update_algo_fullness(algo_fullness)
+    return jsonify({'reason': 'Matching grid cell exist in the database',
+                    'grid_cell': grid_cell.to_json()}), 200
 
 @grid_cell_bp.route("/emptycell", methods=['PUT'])
 def empty_cell():
@@ -466,9 +479,7 @@ def empty_cell():
     if grid_cell is None:
         return jsonify({'reason':
                 'Matching full grid cell do not exist in the database'}), 400
-
-    grid_cell.update_fullness(0)
-    fullness = grid_cell.get_fullness()
+    grid_cell.empty_cell()
     return jsonify({'reason':
                 'Matching grid cell exist in the database', 'fullness': fullness}), 200
 

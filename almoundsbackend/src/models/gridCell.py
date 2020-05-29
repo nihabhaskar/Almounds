@@ -155,6 +155,24 @@ class Grid_Cell(db.Model):
         self.fullness = fullness
         self.save()
 
+    def update_algo_fullness(self, fullness: int) -> None:
+        '''
+        Updaes the algo fullness of a grid cell to the passed in val.\n
+        Used when a load is MOVED in MANUAL OVERRIDE.\n
+        Params:\n
+        fullness --> The new algo fullness of the grid cell\n
+        Return:\n
+        None\n
+        '''
+        self.algo_fullness = fullness
+        if self.algo_fullness == 0 and self.fullness == 0:
+            self.update_grower("")
+            self.update_handler("")
+            self.update_field("")
+            self.update_almond("")
+            self.update_inshell(False)
+        self.save()
+
     def empty_cell(self) -> None:
         '''
         Updates the fullness of a grid cell to 0 in the database.\n
@@ -163,7 +181,6 @@ class Grid_Cell(db.Model):
         Return:\n
         None\n
         '''
-
         # Resets fullness of grid cell, algo_fullness is loads in transit
         if self.algo_fullness - self.fullness != 0:
             self.algo_fullness = self.algo_fullness - self.fullness

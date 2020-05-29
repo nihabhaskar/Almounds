@@ -285,7 +285,6 @@ def confirm_drop_off():
     200 for a successful update
     400 for an invalid load
     '''
-
     load = Load_Info.find_load_by_id(request.json['id'])
 
     if load is None:

@@ -352,6 +352,22 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, algo_fullness, curr_gro
 248	1	24	6	41	0	0	\N	\N	\N	\N	f	f
 249	1	25	4	50	0	0	\N	\N	\N	\N	f	f
 250	1	25	5	51	0	0	\N	\N	\N	\N	f	f
+251	2	1	1	0	4	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	f
+252	2	1	2	0	4	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	t	f
+254	2	2	1	0	4	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	f
+255	2	2	2	0	4	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	t	f
+256	2	3	1	0	4	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	t	f
+257	2	3	2	0	4	4	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	f
+258	2	4	1	0	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	t	f
+259	2	4	2	0	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	t	f
+260	2	5	1	10	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	t	f
+261	2	5	2	10	3	3	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	f	f
+262	2	6	1	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
+263	2	6	2	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
+264	2	7	1	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
+265	2	7	2	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
+266	2	8	1	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
+267	2	8	2	10	1	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
 \.
 
 COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weight, final_weight, total_weight, date_entered, license_plate, huller_ticket, is_dropped_off, assigned_to, cell) FROM stdin;
@@ -633,15 +649,15 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 \.
 
 COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	sp	f	f
+1	sbalasa	password	Sravya	Balasa	admin	en	f	f
 2	nmtaylor	password	Nick	Taylor	escort	en	f	f
 3	sccontre	password	Simonne	Contreras	scaler	sp	f	f
 \.
 
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
-SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 1, false); /*6*/
-SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 1, false); /*251*/
-SELECT pg_catalog.setval('public."GRID_id_seq"', 2, false);
-SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 1, false); /*268*/
+SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
+SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 268, false);
+SELECT pg_catalog.setval('public."GRID_id_seq"', 3, false);
+SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 268, false);
 SELECT pg_catalog.setval('public."USER_id_seq"', 4, false);

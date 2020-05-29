@@ -185,6 +185,13 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
+        '''
+        if there are no loads assigned or in transit then both are
+        zero so we can reset, otherwise algo would be > fullness.
+        otherwise if fullness is zero but there is something 
+        on the way, then algofullness would be 1 and we dont 
+        want to reset her
+        '''
         if cell.algo_fullness == 0:
             cell.update_grower(self.grower)
             cell.update_handler(self.handler)
