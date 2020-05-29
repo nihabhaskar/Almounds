@@ -383,13 +383,7 @@ export default function Home(props) {
                     </Text>
                 </View>
             );
-
         // Cells that don't exist
-        } else if (item.blocked) {
-            return (
-                <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
-                </TouchableOpacity>
-            );
         // Cells that are empty
         } else if (item.full === 0) {
             // Display elevator id (Change later once we have elevator names) if admin
@@ -428,7 +422,11 @@ export default function Home(props) {
                         </Text>
                     </TouchableOpacity>
                 );
-            // No elevator
+            } else if (item.blocked) {
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
+                    </TouchableOpacity>
+                );
             } else {
                 return (
                     <TouchableOpacity style={cellStyle} onPress={() => onSelect(0, item.key)}>

@@ -85,7 +85,7 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding id\n
       '''
-      return Grid_Cell.query.filter_by(id=id, is_deleted=False).first()
+      return Grid_Cell.query.filter_by(id=id).first()
     
     @staticmethod
     def find_grid_cell_by_location(row:int, 
@@ -158,6 +158,17 @@ class Grid_Cell(db.Model):
       Returns a list of all the grid cells in the specified grid.\n
       '''
       return Grid_Cell.query.filter_by(grid=grid)
+
+    @staticmethod
+    def get_blocked_cells_in_grid(grid:int) -> List[Grid_Cell]:
+      '''
+      Finds all the grid cells that are in a specified grid.\n
+      Params:\n
+      None\n
+      Return:\n
+      Returns a list of all the grid cells in the specified grid.\n
+      '''
+      return Grid_Cell.query.filter_by(is_deleted=True)
 
     @staticmethod
     def get_empty_cells_in_same_block(block:str) -> List[Grid_Cell]:

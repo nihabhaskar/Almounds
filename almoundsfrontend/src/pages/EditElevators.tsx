@@ -25,7 +25,6 @@ export default function EditElevators(props) {
 
     useFocusEffect(
         React.useCallback(() => {
-            console.log("I was called");
             let apiBaseUrl: string = '/api/elevators/getelevators';
             api.get(apiBaseUrl)
             .then(
@@ -66,6 +65,10 @@ export default function EditElevators(props) {
             return;
         }
         let realElevator = allElevators.find(item => item.value === elevator);
+        if (!realElevator.is_available) {
+            Alert.alert("Disabled Elevator", "You need to reenable this elevator to move it");
+            return
+        }
         let apiBaseUrl1: string = '/api/grid_cells/findgridcellbyid';
         let payload: object = {
             params: {
@@ -75,7 +78,6 @@ export default function EditElevators(props) {
         await api.get(apiBaseUrl1, payload)
             .then(function(response) {
                 gridValue = response.data.grid_cell.grid;
-                console.log(gridValue);
                 props.navigation.navigate('Move Elevator', {elevatorName: realElevator, gridId: gridValue});
             })
     }
@@ -99,21 +101,76 @@ export default function EditElevators(props) {
     }
 
     const reEnable = async () => {
-        let apiBaseUrl: string = '/api/elevators/updateavailability'
-        let payload : object = {
-            "is_available": !elevatorObject.is_available,
-            "id": elevatorObject.id
+        let shouldUpdate = 1;
+        if (elevatorObject.is_available) {
+            let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
+            await api.get(apiCellUrl, { params: {id: elevatorObject.grid_cell}})
+            .then(async function(response) {
+                let apiBlockedUrl: string = '/api/grid_cells/findblockedcellsofgrid';
+                await api.get(apiBlockedUrl)
+                .then(async function(response1){
+                    let realIndex = -1;
+                    let notFound = false;
+                    let newArray = response1.data.grid_cells.filter(item => item.grid === response.data.grid_cell.grid);
+                    for (var i = 0; i < newArray.length; i++) {
+                        realIndex = newArray[i].id;
+                        notFound = true
+                        for (var j = 0; j < allElevators.length; j++) {
+                            if (allElevators[j].grid_cell === newArray[i].id) {
+                                notFound = false;
+                                break;
+                            }
+                        }
+                        if (notFound) {
+                            realIndex = newArray[i].id;
+                            break;
+                        }
+                    }
+                    if (realIndex === -1 || newArray.length == 0) {
+                        Alert.alert("Sorry all disabled cells have elevators", "Please delete a disabled elevator to mark this elevator as disabled or move this disabled elevator to a different grid")
+                        shouldUpdate = 0;
+                    } else {
+                        let apiBaseUrl: string = '/api/elevators/moveelevator'
+                        let payload : object = {
+                            "grid_cell": realIndex,
+                            "id": elevatorObject.id
+                        };
+                        await api.put(apiBaseUrl, payload)
+                            .then( function(response) {
+                                console.log("Elevator is updated");
+                            })
+                            .catch(function(error) {
+                                console.log("Elevator is not updated");
+                            })
+                    }
+                })
+            })
         };
-        await api.put(apiBaseUrl, payload)
-            .then( function(response) {
-                console.log("Elevator is updated");
-            })
-            .catch(function(error) {
-                console.log("Elevator is not updated");
-            })
-        setWhichDisabled(elevatorObject.id)
-        setElevator("");
-        setDisableModal(false);
+        if (shouldUpdate) {
+            let apiBaseUrl: string = '/api/elevators/updateavailability'
+            let payload : object = {
+                "is_available": !elevatorObject.is_available,
+                "id": elevatorObject.id
+            };
+            await api.put(apiBaseUrl, payload)
+                .then( function(response) {
+                    console.log("Elevator is updated");
+                })
+                .catch(function(error) {
+                    console.log("Elevator is not updated");
+                })
+            allElevators.find(function(item) {
+                if (item.id === elevatorObject.id) {
+                    item.is_available = !(elevatorObject.is_available)
+                    setElevatorObject(item)
+                } else {
+                    item.is_available
+                }
+            });
+            setAllElevators(allElevators);
+            setWhichDisabled(elevatorObject.id)
+            setDisableModal(false);
+        }
     }
 
     const realDelete = async () => {
@@ -130,7 +187,7 @@ export default function EditElevators(props) {
         setWhichDeleted(elevatorObject.id);
         setElevator("");
         setDeleteModal(false);
-    }
+    } 
 
     return (
         <View style={{flex: 1}}>

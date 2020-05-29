@@ -355,10 +355,11 @@ export default function MoveElevator(props) {
     async function onSelect (elevatorId: number, realCell) {
         // If there is no elevator (or not an admin), simply navigate
         console.log(elevatorId)
-        if (elevatorId === 0) {
+        if (elevatorId === 0 && realElevator.is_available ) {
             setCurrentCell(realCell);
             setModal(true);
-        // If there is an elevator, create an alert
+        } else if (!realElevator.is_available) {
+            createAlert("Disabled Elevator", "You need to reenable this elevator to move it")
         } else if (elevatorId == realElevator.id){ 
             createAlert("Already Here", "The elevator already is placed at this location");
         } else {
@@ -391,11 +392,6 @@ export default function MoveElevator(props) {
                     </Text>
                 </View>
             );
-        } else if (item.blocked) {
-            return (
-                <TouchableOpacity style={cellStyle} onPress={() => onDisableClick()}>
-                </TouchableOpacity>
-            );
         } else {
             if (item.elevatorId != 0) {
                 // Display elevator id (Change later once we have elevator names) if admin
@@ -417,6 +413,11 @@ export default function MoveElevator(props) {
                         </TouchableOpacity>
                     );
                 }
+            } else if (item.blocked) {
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onDisableClick()}>
+                    </TouchableOpacity>
+                );
             } else {
                 return (
                     <TouchableOpacity style={cellStyle} onPress={() => onSelect(0, item)}>
@@ -432,7 +433,6 @@ export default function MoveElevator(props) {
             "grid_cell": currentCell.key,
             "id": realElevator.id
         };
-        console.log(payload);
         await api.put(apiBaseUrl, payload)
             .then( function(response) {
                 console.log("Elevator is updated");
