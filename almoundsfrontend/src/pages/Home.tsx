@@ -169,9 +169,9 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on a cell with loads
     const createElevatorAlert = (elevatorId: number, gridCell: object) =>
     Alert.alert(
-        "There is an elevator at this cell", "If this elevator is not currently here, please move it.\nYou can also see the information about the load you selected by pressing the second option.",
+        "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nYou can also see the information about the load you selected by pressing the second option.",
         [
-        { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+        { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
         { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
@@ -180,9 +180,9 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "There is an elevator at this cell", "If this elevator is not currently here, please move it.\nThere is no load here currently.",
+        "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nThere is no load here currently.",
         [
-            { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
     );

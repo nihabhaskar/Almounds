@@ -36,6 +36,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
+        marginBottom: .03 * height,
     },
     // Cancel button
     cancelContainer: {
@@ -255,7 +256,6 @@ export default function LoadInfo(props) {
                                     <Button style={styles.confirmContainer} onPress={() => emptyPile()} >
                                         <Text style={styles.buttonText}>Confirm</Text>
                                     </Button>
-                                    <Text></Text>
                                     <Button style={styles.cancelContainer} onPress={() => hideModal()} >
                                         <Text style={styles.buttonText}>Cancel</Text>
                                     </Button>
