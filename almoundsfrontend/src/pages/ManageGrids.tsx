@@ -1,10 +1,69 @@
 import React from 'react';
 import { Form, Label, Button } from 'native-base';
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet, Dimensions  } from 'react-native';
 import Header from '../components/Header';
-import { styles } from '../style/ManageGridsStyle';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+const styles = StyleSheet.create({
+  button: {
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+  },
+  buttonCont: {
+    top: "10%",
+    width: "100%",
+    height: "40%",
+    backgroundColor: "#A8A8A8",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    margin: "1%",
+  },
+  buttonRow: {
+    flexDirection: 'column',
+    width: "100%",
+    alignSelf: 'center',
+    justifyContent: "space-between",
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  form: {
+    backgroundColor: "#fff",
+    width: "90%",
+    position: 'absolute',
+    justifyContent: 'center',
+    alignItems: 'center',
+    bottom: "50%",
+  },
+  label: {
+    alignSelf: 'center',
+    width: "104%",
+  },
+  titleLabel: {
+    alignSelf: 'center',
+    fontSize: 0.13 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    textAlign: 'center',
+  }
+});
 
 export default function ManageGrids(props) {
     //current user information

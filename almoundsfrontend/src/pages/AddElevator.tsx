@@ -176,7 +176,7 @@ export default function AddElevator(props) {
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
     changeLocaleLanguage(user.language)
-    // Grid Information
+    const [activeButton, setActiveButton] = useState(false);
     const [gridOptions, setGridOptions] = useState([]);
     const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
@@ -415,21 +415,24 @@ export default function AddElevator(props) {
     }
 
     const addElevator = async () => {
-      let apiBaseUrl: string = '/api/elevators/addelevator';
-      let payload : object = {
-          "is_available": true,
-          "grid_cell": currentCell.key,
-      };
-      await api.post(apiBaseUrl, payload)
-          .then(function(reponse) {
-            console.log("Elevator is created");
-          })
-          .catch(function() {
-            console.log("Elevator is not created");
-          })
-      props.navigation.navigate("Manage Elevators");
+        Alert.alert("Creating Elevator", "Please Wait")
+        setActiveButton(true);
+        let apiBaseUrl: string = '/api/elevators/addelevator';
+        let payload : object = {
+            "is_available": true,
+            "grid_cell": currentCell.key,
+        };
+        await api.post(apiBaseUrl, payload)
+            .then(function(reponse) {
+                console.log("Elevator is created");
+            })
+            .catch(function() {
+                console.log("Elevator is not created");
+            })
+            setActiveButton(false);
+        props.navigation.navigate("Manage Elevators");
     }
-    // Header/Prompt (Middle section of display)
+
     function Body1() {
         // If no grid has been selected yet
         if (ID === 0) {
@@ -490,11 +493,11 @@ export default function AddElevator(props) {
                         <View style={styles.modalContainer}>
                             <Text style={styles.label1}>{(currentCell) ? "Are you sure you want to add elevator " +  "SR-" + newId + " on grid " + gridOptions[currentCell.grid-1].value + 
                                 " at Cell " + currentCell.col + currentCell.label + "?" : ""}</Text>
-                            <Button style={styles.buttonCont1} onPress={() => addElevator()} >
+                            <Button style={styles.buttonCont1} disabled={activeButton} onPress={() => addElevator()} >
                                 <Text style={styles.button1}>Confirm</Text>
                             </Button>
                             <Text></Text>
-                            <Button style={styles.buttonCont1} onPress={() => setModal(false)} >
+                            <Button style={styles.buttonCont1} disabled={activeButton} onPress={() => setModal(false)} >
                                 <Text style={styles.button1}>Cancel</Text>
                             </Button>
                         </View>
