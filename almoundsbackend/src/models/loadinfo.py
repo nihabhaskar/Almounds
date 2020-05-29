@@ -171,6 +171,9 @@ class Load_Info(db.Model):
         '''
 
         self.is_dropped_off = value
+        if value is True:
+            cell = Grid_Cell.find_grid_cell_by_id(self.cell)
+            cell.update_fullness(cell.fullness+1)
         self.save()
 
     def set_cell(self, cell: Grid_Cell) -> None:
@@ -182,13 +185,13 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
-        if cell.fullness == 0:
+        if cell.algo_fullness == 0:
             cell.update_grower(self.grower)
             cell.update_handler(self.handler)
             cell.update_inshell(self.inshell)
             cell.update_almond(self.almond_type)
             cell.update_field(self.field)
-        cell.update_fullness(cell.fullness + 1)
+        cell.update_algo_fullness(cell.algo_fullness + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
