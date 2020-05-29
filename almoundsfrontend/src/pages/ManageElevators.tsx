@@ -13,7 +13,7 @@ export default function ManageElevators(props) {
     changeLocaleLanguage(user.language);
     
     const onEdit = () => {
-        props.navigation.navigate('Edit Elevators');
+        props.navigation.navigate('Edit Elevators', {elevatorName: ""});
     }
 
     const onAdd = () => {
