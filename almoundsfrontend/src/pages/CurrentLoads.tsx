@@ -1,5 +1,5 @@
 import React from 'react';
-import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Modal, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
+import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet,  Modal, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
 import { Form, Label, Button, List, Item, Input } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
 //import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
@@ -77,6 +77,10 @@ const styles = StyleSheet.create({
         borderRadius: .004 * height,
         alignSelf: 'center',
       },
+      topview: {
+        flex:1,
+        fontFamily: "Quicksand-Medium",
+    },
       btnText: { 
         textAlign: 'center',
         fontSize: 0.25 * 58,
@@ -106,10 +110,13 @@ export default function CurrentLoads(props) {
     const [search, setSearch] = useState("");
     const [allLoads, setAllLoads] = useState([]);
     const [partialLoads, setPartialLoads] = useState([]);
+    const [isRefreshing, setIsRefreshing] = useState(false);
+
 
 
     useFocusEffect(
       React.useCallback(() => {
+          setIsRefreshing(true);
           let apiBaseUrl: string = '/api/loads/getloadsmissingfinalweight';
           api.get(apiBaseUrl)
           .then(
@@ -118,9 +125,24 @@ export default function CurrentLoads(props) {
              // console.log(response.data.loads);
               setPartialLoads(response.data.loads);
               //console.log(partialLoads);
+              setIsRefreshing(false);
+
           })
       }, [])
   );
+
+  const onRefresh = async () => {
+    setIsRefreshing(true)
+    let apiBaseUrl: string = '/api/loads/getloadsmissingfinalweight';
+    await api.get(apiBaseUrl)
+    .then(
+        async function(response) {
+            setAllLoads(response.data.loads)
+            setPartialLoads(response.data.loads);
+            setIsRefreshing(false);
+
+    })
+}
 
   
 
@@ -157,6 +179,13 @@ export default function CurrentLoads(props) {
         <View style={styles.container}>
             <Header {...props} name="Current Loads" type="md-menu"/>
             <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+            <View style={styles.topview}>
+                <ScrollView refreshControl={
+                    <RefreshControl 
+                        refreshing={isRefreshing}
+                        onRefresh={() => onRefresh()}
+                    />
+                }>
             <List>
             <FlatList
                 keyExtractor={item => item.huller_ticket.toString()}
@@ -173,6 +202,8 @@ export default function CurrentLoads(props) {
                 ItemSeparatorComponent = { FlatListItemSeparator }
             />
             </List>
+            </ScrollView>
+            </View>
         </View>
     );
 };
