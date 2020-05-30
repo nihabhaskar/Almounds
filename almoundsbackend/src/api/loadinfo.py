@@ -226,6 +226,26 @@ def get_active_loads():
 
 # TEST
 # 1. return 200 - pass
+@load_bp.route("/getassignedloads", methods=["GET"])
+def get_assigned_loads():
+    '''
+    Returns all loads that have not been dropped off
+    in json format
+    Params: None
+    Return:
+    400 if there are no active loads
+    200 if there are active loads
+    '''
+    loads = Load_Info.get_assigned_loads()
+    if loads is not None:
+        return jsonify({'reason': 'Active loads exist',
+                        'loads': list(map(lambda load: load.to_json(),
+                                          loads))}), 200
+    return jsonify(
+           {'reason': 'Active loads do not exist in the database'}), 400
+
+# TEST
+# 1. return 200 - pass
 @load_bp.route("/getloadsmissingfinalweight", methods=["GET"])
 def get_loads_missing_final_weight():
     '''

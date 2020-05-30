@@ -370,6 +370,12 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, curr_grower, curr_almon
 267	2	8	2	10	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
 \.
 
+COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
+1	sbalasa	password	Sravya	Balasa	admin	en	f	f
+2	nmtaylor	password	Nick	Taylor	escort	en	f	f
+3	sccontre	password	Simonne	Contreras	scaler	sp	f	f
+\.
+
 COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weight, final_weight, total_weight, date_entered, license_plate, huller_ticket, is_dropped_off, assigned_to, cell, is_deleted) FROM stdin;
 1	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	6000	1000	5000	2020-05-14	AO43T29J	9QB4FC50	t	\N	1	f
 2	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	4000	1000	3000	2020-05-14	IONRUWQB	15Z8DHSG	t	\N	1	f
@@ -638,6 +644,53 @@ COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weig
 265	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	t	4000	2000	2000	2020-05-17	73VL4VHR	5VQQC3D5	t	\N	73	f
 266	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE43	FJ18RDN3	t	\N	74	f
 267	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	t	\N	74	f
+268	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+269	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+270	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+271	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+272	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+273	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+274	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+275	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+276	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+277	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+278	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+279	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+280	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+281	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+282	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+283	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+284	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+285	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+286	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+287	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+288	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+289	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+290	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+291	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+292	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+293	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+294	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+295	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+296	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+297	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+298	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+299	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+300	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+301	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+302	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+303	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+304	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+305	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+306	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+307	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+308	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+309	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+310	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+311	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
+312	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	1	74	f
+313	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	2	74	f
+314	Terra Linda Farms	Nonpareil	4089- CedarW	NSENFJTS1	f	4000	2000	2000	2020-05-17	RURVE483	FJ18RDN54	f	\N	74	f
 \.
 
 COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
@@ -646,12 +699,6 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 3	29	t	f
 4	18	t	f
 5	40	t	f
-\.
-
-COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	sp	f	f
-2	nmtaylor	password	Nick	Taylor	escort	en	f	f
-3	sccontre	password	Simonne	Contreras	scaler	sp	f	f
 \.
 
 
