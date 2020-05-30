@@ -163,6 +163,16 @@ export default function AddGrid(props) {
     const [colString, setColString] = useState("");
     const [nameString, setNameString] = useState("");
 
+    const createAlert = () =>
+    Alert.alert(
+      "Cancel        Creation of " + name,
+      "Are you sure you don't want to create this grid? None of this information will be saved if you click yes.",
+      [
+        { text: "Yes", onPress: () => props.navigation.navigate("Manage Grids") }, { text: "No", onPress: () => console.log("Did not want to cancel") }
+      ],
+      { cancelable: false }
+    );
+
     // Try to submit the information
     function onSubmitText() {
         let error = 0;
@@ -198,9 +208,27 @@ export default function AddGrid(props) {
             setMissingName(false);
             setErrorRows(false);
             setErrorCols(false);
-            // Go to next page
-            props.navigation.navigate('Edit Grid Cells', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+            gridExists()
         }  
+    }
+
+    async function gridExists() {
+        console.log(rows);
+        let apiBaseUrl: string = '/api/grids/getgrid';
+        let payload: object = {
+            params: {
+                location: name,
+            }
+        }
+        await api.get(apiBaseUrl, payload)
+            .then(function(response) {
+                console.log("This grid already exists");
+                createAlert();
+            })
+            .catch(function() {
+                console.log("No grid with the same name, woohoo")
+                props.navigation.navigate('Edit Grid Cells', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+            })
     }
     const enterName = (text: string) => {
         setLocation(text);

@@ -47,28 +47,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    overlayspinner: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        top: 0,
-        bottom: 0,
-        opacity:.3,
-        flex: 1,
-        width:'100%',
-        height:'100%',
-        backgroundColor: 'black',
-    },
-    overlayspinnerblank: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        top: 0,
-        bottom: 0,
-        flex: 1,
-        width:'100%',
-        height:'100%',
-    },
     label: {
         alignSelf: 'center',
         width: "104%",
@@ -393,7 +371,7 @@ export default function EditGridCells(props) {
                         <Button style={styles.buttonContModal} onPress={() => setModal(false)} >
                             <Text style={styles.buttonModal}>Cancel Creation</Text>
                         </Button>
-                        <View style={styles.overlayspinner}>
+                        <View>
                             <ActivityIndicator style={styles.spinner} animating={loading} size="large" color="#0000ff" /> 
                         </View>
                     </View>
