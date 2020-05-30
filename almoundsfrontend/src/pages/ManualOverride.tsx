@@ -81,10 +81,10 @@ export const styles = StyleSheet.create({
   },
   title: {
     fontWeight: "bold",
-    fontFamily: "Quicksand-Medium",
+    fontFamily: "Quicksand-Bold",
   },
   subtitle: {
-    fontFamily: "Optima",
+    fontFamily: "Quicksand-Medium",
   }
 });
 

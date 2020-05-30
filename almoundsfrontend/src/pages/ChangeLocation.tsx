@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
       },
       button: {
         fontSize: 0.05 * width,
-        fontFamily: "Optima",
+        fontFamily: "Quicksand-Medium",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
