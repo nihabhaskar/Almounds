@@ -11,7 +11,7 @@ export default function ViewAssignments(props) {
     const [partialLoads, setPartialLoads] = useState([]);
     const [allLoads, setAllLoads] = useState([]);
     const [search, setSearch] = useState('');
-    const [isRefreshing, setIsRefreshing] = useState(true);
+    const [isRefreshing, setIsRefreshing] = useState(false);
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
 
@@ -20,6 +20,7 @@ export default function ViewAssignments(props) {
 
     useFocusEffect(
         React.useCallback(() => {
+            setIsRefreshing(true);
             let apiBaseUrl: string = '/api/loads/getassignedloads';
             api.get(apiBaseUrl)
             .then(
@@ -42,8 +43,8 @@ export default function ViewAssignments(props) {
                 }
                 setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
                 setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
+                setIsRefreshing(false);
             })
-            setIsRefreshing(false);
         }, [])
     );
 
