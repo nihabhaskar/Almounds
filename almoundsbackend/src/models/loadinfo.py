@@ -187,7 +187,7 @@ class Load_Info(db.Model):
             cell.update_almond(self.almond_type)
             cell.update_field(self.field)
             cell.update_grower(self.grower)
-        cell.update_fullness(cell.get_fullness + 1)
+        cell.update_fullness(cell.get_fullness() + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
