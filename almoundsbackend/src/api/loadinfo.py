@@ -3,7 +3,6 @@ from flask import Blueprint, request, jsonify
 from ..models.loadinfo import Load_Info
 from ..models.user import User
 from ..models.gridCell import Grid_Cell
-from ..algorithm.algorithm import findGridCell
 
 load_bp = Blueprint('loads', __name__)
 CORS(load_bp, supports_credentials=True)
@@ -37,8 +36,6 @@ def create_load():
                                  huller_ticket, initial_weight, inshell,
                                  handler)
 
-    item = findGridCell(load)
-    load.set_cell(item)
     return jsonify({'reason': 'Load created',
                     'load': load.to_json(),
                     'grid_cell': item.to_json()}), 200
