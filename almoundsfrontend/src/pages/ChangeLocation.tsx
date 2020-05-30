@@ -9,6 +9,7 @@ import Header from '../components/Header';
 import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import { Form, Label, Button, Item, Input } from 'native-base';
+import { setWorldAlignment } from 'expo/build/AR';
 
 
 
@@ -63,6 +64,16 @@ const styles = StyleSheet.create({
         flex: 1,
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
+    },
+    button1: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        fontWeight: "500",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#000",
+        width: "90%",
+        left: "4%"
     },
     invalid: {
         backgroundColor: '#B3B3B3',
@@ -165,7 +176,8 @@ const styles = StyleSheet.create({
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Medium",
         fontWeight: "bold",
-        bottom: "2%"
+        bottom: "2%",
+        textAlign:"center"
       },
       titleLabel: {
         alignSelf: 'center',
@@ -207,6 +219,7 @@ export default function ChangeLocation(props) {
 
     changeLocaleLanguage(user.language)
     // Grid Information
+    let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ"; 
     const [gridOptions, setGridOptions] = useState([]);
     const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
@@ -214,11 +227,12 @@ export default function ChangeLocation(props) {
     const [data, setData] = useState([]);
     const [header, setHeader] = useState([]);
     const [shownCols, setShownCols] = useState(cols);
+    const [gridName, setName] = useState("");
     let tempArray = [];
     let gridCell = {};
     let tempHeader = [];
-    const [currentCell, setCurrentCell] = useState(null)
-    const [prevCell, setPrevCell] = useState(null);
+    const [currentCell, setCurrentCell] = useState(null);
+    let prevCell = null;
 
 
     //let cell = null;
@@ -301,6 +315,7 @@ export default function ChangeLocation(props) {
         setCols(data[index].cols);
         setRows(data[index].rows);
         setId(data[index].id); 
+        setName(value);
     }
 
     // Load a specific grid
@@ -314,10 +329,11 @@ export default function ChangeLocation(props) {
         await api.get(apiBaseUrl, payload)
             .then (function(response) {
                 // Adding row labels to data
+                // made stupid change
                 let cells: Array<any> = response.data.grid_cells;
                 for (let i = 1; i < rows + 1; i++) {
                     let rowLabel = (String.fromCharCode("A".charCodeAt(0) + i - 1));
-                    cells.push({id: rowLabel+rowLabel, fullness: 5, blocked: true, row: i, col: 0 });
+                    cells.push({id: rowLabel+rowLabel, algo_fullness: 5, blocked: true, row: i, col: 0 });
                 }
 
                 // Sorting the cells by row and column
@@ -334,7 +350,7 @@ export default function ChangeLocation(props) {
                 }
 
                 // Setting the data for the grid to reduce latency in flatlist
-                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), id: cell.id, almond: cell.curr_almond, grower: cell.curr_grower, full: cell.fullness, field: cell.curr_field, blocked: cell.is_deleted, handler: cell.curr_handler, shell: cell.inshell ? "Inshell" : "Meats", label: cell.row, elevatorId: 0})));
+                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), label1: cell.row, col: charList[cell.col - 1], id: cell.id, almond: cell.curr_almond, grower: cell.curr_grower, full: cell.algo_fullness, tmeng: cell.fullness, field: cell.curr_field, blocked: cell.is_deleted, handler: cell.curr_handler, shell: cell.inshell ? "Inshell" : "Meats", label: cell.row, elevatorId: 0})));
                 console.log("Found cells");
             })
             .catch (function(error) {
@@ -401,8 +417,8 @@ export default function ChangeLocation(props) {
         await api.get(apiBaseUrl, payload)
             .then( function(response) {
                 // Put data into the gridcell to pass to the next page
-                setPrevCell(response.data.grid_cell);
-
+               // setPrevCell(response.data.grid_cell);
+                prevCell = response.data.grid_cell;
                 console.log("Grid cell found");
             })
             .catch( function(error) {
@@ -411,13 +427,11 @@ export default function ChangeLocation(props) {
     }
 
     async function upFull() {
-        findLoad( props.route.params.loadToEdit.cell)
-        let apiBaseUrl: string = '/api/grid_cells/setfullness';
+        let apiBaseUrl: string = '/api/grid_cells/decrementalgofullness';
        // Alert.alert("Updating", "Please wait.");
 
         let payload : object = {
             "id": props.route.params.loadToEdit.cell,
-            "fullness": prevCell.fullness - 1,
         };
 
         await api.put(apiBaseUrl, payload)
@@ -425,23 +439,28 @@ export default function ChangeLocation(props) {
             console.log("Fullness was updated.");
         })
         .catch(function(error) {
-            console.log("Fullness was not assigned.");
+            console.log("Fullness was not updated.");
             
         })
     }
 
      // Assign the load to a cell
      async function onAssignment() {
+        await findLoad( props.route.params.loadToEdit.cell);
+        console.log("load's cell ID");
         console.log(props.route.params.loadToEdit.cell);
-        if(props.route.params.loadToEdit.cell != null) {
-            await upFull();
-        }
+         console.log("fullness before");
+         console.log(prevCell.algo_fullness);
+        await upFull();
+        console.log("fullness after");
+        console.log(prevCell.algo_fullness);
+        
         
         let apiBaseUrl: string = '/api/loads/setcell';
         Alert.alert("Updating", "Please Wait.");
 
-        console.log(props.route.params.loadToEdit.loadinfo_id);
-        console.log(currentCell.key);
+       // console.log(props.route.params.loadToEdit.loadinfo_id);
+       // console.log(currentCell.key);
 
         let payload : object = {
             "load_id": props.route.params.loadToEdit.loadinfo_id,
@@ -459,26 +478,24 @@ export default function ChangeLocation(props) {
 
         setModal(false);
         setModal1(false);
+        props.navigation.navigate("Manual Override");
+
 
     }
-    
-
-   
-
 
     // Select a cell methods - real cell
     async function onSelect (realCell) {
         setCurrentCell(realCell);
-
-        console.log("Cell:");
+        console.log("real cell");
         console.log(realCell);
-        console.log(props.route.params.loadToEdit.grower);
-        console.log(realCell.grower);
-        console.log("Almonds");
-        console.log(realCell.almond);
-        console.log(props.route.params.loadToEdit.almond_type);
+        console.log(props.route.params.loadToEdit.cell);
 
-        if (realCell.grower != props.route.params.loadToEdit.grower ) {
+    if(realCell.id == props.route.params.loadToEdit.cell) {
+            console.log("went into stupid statement");
+            createAlert("Same Location", "You can’t assign this load to this cell because it is already headed there. Please choose another location.");
+            return;
+    } 
+     else if (realCell.grower != props.route.params.loadToEdit.grower ) {
             console.log("growers");
             console.log(realCell.curr_grower);
             console.log(props.route.params.loadToEdit.grower)
@@ -504,17 +521,11 @@ export default function ChangeLocation(props) {
 
     };
 
-  /*  const onSelectInvalidGrow= () => {
-
-        createAlert("Different Growers", "You cannot add this load to this stockpile because they have different growers.");
-
-    };
-    const onSelectInvalidType= () => {
-        createAlert("Different Almond Types", "You cannot add this load to this stockpile because they have different almond types.");
-
-    }; */
+   
 
     async function onSelectEmpty (realCell) {
+        console.log("current cell");
+        console.log(realCell);
         setCurrentCell(realCell);
         setModal1(true);
     }
@@ -537,7 +548,7 @@ export default function ChangeLocation(props) {
             ((styles.full4))))))));
 
         // Cells that are row labels
-        if (item.full === 5) {
+        if (item.full ===  5) {
             return (
                 <View style={cellStyle}>
                     <Text style={styles.headerlabel}>
@@ -548,30 +559,71 @@ export default function ChangeLocation(props) {
 
         // Cells that don't exist
         } else if (item.blocked) {
-            return (
+            if (item.elevatorId != 0) {
+                let elevator: number = 0;
+                if (user.role === "admin") {
+                    elevator = item.elevatorId;
+                }
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
+                        <Text style={styles.headerlabel}>
+                            {item.elevatorId}
+                        </Text>
+                    </TouchableOpacity>
+                );
+            }
+            else {
+                return (
                 <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
                 </TouchableOpacity>
-            );
+                );
+
+            }
         // Cells that can be added to
         } else if (item.full != 4 && item.full != 0) {
+            if (item.elevatorId != 0) {
+                let elevator: number = 0;
+                if (user.role === "admin") {
+                    elevator = item.elevatorId;
+                }
+            
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(item)}>
+                        <Text style={styles.headerlabel}>
+                            {item.elevatorId}
+                        </Text>
+                    </TouchableOpacity>
+                );
+            }
+            else {
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(item)}>
+                    </TouchableOpacity>
+                );
+            }
+       
+        // All full cells
+        } else if (item.full === 4) {
             if (item.elevatorId != 0) {
                 // Display elevator id (Change later once we have elevator names) if admin
                 let elevator: number = 0;
                 if (user.role === "admin") {
                     elevator = item.elevatorId;
                 }
-            }
                 return (
-                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(item)}>
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectFull()}>
+                        <Text style={styles.headerlabel}>
+                            {item.elevatorId}
+                        </Text>
                     </TouchableOpacity>
                 );
-       
-        // All full cells
-        } else if (item.full === 4) {
-            return (
+            }
+            else {
+                return (
                 <TouchableOpacity style={cellStyle} onPress={() => onSelectFull()}>
                 </TouchableOpacity>
-            );
+                )
+            }
         // Empty Cells
         } else {
             if (item.elevatorId != 0) {
@@ -579,39 +631,24 @@ export default function ChangeLocation(props) {
                 if (user.role === "admin") {
                     elevator = item.elevatorId;
                 }
-            }
+            
             return (
                 <TouchableOpacity style={cellStyle} onPress={() => onSelectEmpty(item)}>
+                    <Text style={styles.headerlabel}>
+                            {item.elevatorId}
+                    </Text>
                 </TouchableOpacity>
             );
+            }
+            else {
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectEmpty(item)}>
+                    </TouchableOpacity>
+                );
+            }
             
 
         }
-        
-        
-        
-        /*else {
-            if (item.elevatorId != 0) {
-                // Display elevator id (Change later once we have elevator names) if admin
-                let elevator: number = 0;
-                if (user.role === "admin") {
-                    elevator = item.elevatorId;
-                }
-                return (
-                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(elevator, item.key)}>
-                        <Text style={styles.headerlabel}>
-                            {item.elevatorId}
-                        </Text>
-                    </TouchableOpacity>
-                );
-            // No elevator
-            } else {
-                return (
-                    <TouchableOpacity style={cellStyle} onPress={() => onSelect(0, item.key)}>
-                    </TouchableOpacity>
-                );
-            }
-        } */
     }
 
     // Header/Prompt (Middle section of display)
@@ -654,16 +691,17 @@ export default function ChangeLocation(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Change Assignment" type="md-arrow-round-back"/>
+                <Header {...props} name="Change Location" type="md-arrow-round-back"/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={
                             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                         }
-                        stickyHeaderIndices={[1]}>
+                        stickyHeaderIndices={[2]}>
                         <View style={styles.container1}>
                             <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
                         </View>
+                        { ID ? <Text style={styles.button1}>Please note that this grid includes all pending loads.</Text> : <Text></Text>}
                         <Body1/>
                         <Body2/>
                     </ScrollView>
@@ -716,7 +754,15 @@ export default function ChangeLocation(props) {
                             <View style={styles.container}>
                                 <Form style={styles.form}>
                                         <Label style={styles.modalLabel}>Chosen Stockpile is Empty</Label>
-                                        <Text style={styles.modalText}>Are you sure you want to assign a load here?</Text>
+                                        <Text style={styles.modalText}>Confirm that you want to assign a load to this stockpile:</Text>
+                                        <Item style={styles.label} disabled={true}>
+                                            <Label style={styles.field}>Grid:</Label>
+                                            <Input  placeholder={gridName} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.label} disabled={true}>
+                                            <Label style={styles.field}>Grid Cell:</Label>
+                                            <Input placeholder={currentCell ? currentCell.col + currentCell.label1 : "You shouldn't be here"} disabled={true} />
+                                        </Item>
                                         <Button style={styles.buttonCont} onPress={() => onAssignment()} >
                                             <Text style={styles.button}>Assign Load Here</Text>
                                         </Button>
