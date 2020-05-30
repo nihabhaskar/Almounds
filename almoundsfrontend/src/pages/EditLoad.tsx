@@ -7,6 +7,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import api from '../conf';
 import Header from '../components/Header';
 import { useFocusEffect } from '@react-navigation/native';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 export default function EditLoad(props) { 
 
@@ -217,6 +218,7 @@ export default function EditLoad(props) {
         else {
             props.navigation.navigate('Edit Current Loads');
         }
+
     }
 
     const changeShell = (type) => {
@@ -272,8 +274,8 @@ export default function EditLoad(props) {
                             <Input style={styles.text} value={license} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
                         </Item>
                         <Item style={styles.label2}>
-                            <Label style={styles.field}>Initial Weight (lbs.):</Label>
-                            <Input disabled={true} style={styles.text} value={textInitialWeight} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextInitialWeight(text)} />
+                            <Label style={styles.field2}>Initial Weight (lbs.):</Label>
+                            <Input disabled={true} style={styles.text2} value={textInitialWeight} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextInitialWeight(text)} />
                         </Item>
                         <Item style={styles.label2}>
                             <Label style={styles.field}>Final Weight (lbs.):</Label>

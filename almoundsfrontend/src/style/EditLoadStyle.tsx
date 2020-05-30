@@ -90,6 +90,15 @@ export const styles = StyleSheet.create({
     fontWeight: "bold",
     bottom: "2%"
   },
+  text2: {
+    fontFamily: "Optima",
+    color: "#D3D3D8",
+  },
+  field2: {
+    fontWeight: "bold",
+    fontFamily: "Optima",
+    color: "#D3D3D8",
+  },
   modalLabel: {
     marginTop: "15%",
     alignSelf: 'center',
