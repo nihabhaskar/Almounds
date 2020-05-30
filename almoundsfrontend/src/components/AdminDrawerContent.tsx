@@ -88,8 +88,8 @@ export default function AdminDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label={i18n.t('SideBar.Edit_Prior_Loads')}
-                        onPress={() => {props.navigation.navigate('Edit Prior Loads Navigation')}}/>
+                        label="Edit Loads"
+                        onPress={() => {props.navigation.navigate('Edit Loads Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 

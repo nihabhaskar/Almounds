@@ -48,6 +48,7 @@ export default function TruckInfo(props) {
             .then(
             function(response) {
                 for (var i = 0; i < response.data.loads.length; i++) {
+                    console.log(response.data.loads[i]);
                     if(!(growing.includes(response.data.loads[i].grower))) {
                         newGrowers.push({value: response.data.loads[i].grower});
                         growing.push(response.data.loads[i].grower);
@@ -133,15 +134,6 @@ export default function TruckInfo(props) {
         setHandler('');
     }
 
-    const changeShell = (type) => {
-        if (type === "outshell") {
-            setInshell(false);
-            setOutshell(true);
-        } else {
-            setOutshell(false);
-            setInshell(true);
-        }
-    }
     const changeShell = (type) => {
         if (type === "outshell") {
             setInshell(false);

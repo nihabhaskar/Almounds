@@ -3,6 +3,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { AuthContext, LocalizationContext } from './context';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Dimensions } from 'react-native';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -19,6 +21,7 @@ import EmptyCell from '../pages/EmptyCell';
 import Home from '../pages/Home';
 import EditLoad from '../pages/EditLoad';
 import EditPriorLoads from '../pages/EditPriorLoads';
+import EditCurrentLoads from '../pages/EditCurrentLoads'
 import ManageElevators from '../pages/ManageElevators';
 import AddElevator from '../pages/AddElevator';
 import EditElevator from '../pages/EditElevator';
@@ -31,7 +34,10 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
-import { loadLocale } from '../locales/translations'
+import { loadLocale } from '../locales/translations';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+
+let width = Dimensions.get('window').width;
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -45,13 +51,42 @@ const HomeNavScreen = () => (
 );
 
 // Edit Prior Loads Stack
-const EditLoadsNav = createStackNavigator();
-const EditLoadsNavScreen = () => (
-    <EditLoadsNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
-        <EditLoadsNav.Screen name="Edit Prior Loads" component={EditPriorLoads}/>
+const EditLoadsNav = createBottomTabNavigator();
+const EditLoadNav = createStackNavigator();
+
+const EditLoadNavScreen = () => (
+    <EditLoadNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
+        <EditLoadsNav.Screen name="Edit Prior Loads" component={EditLoadsNavScreen}/>
         <EditLoadsNav.Screen name="Edit Load" component={EditLoad}/>
+    </EditLoadNav.Navigator>
+)
+
+const EditLoadsNavScreen = () => (
+    <EditLoadsNav.Navigator tabBarOptions={{
+        activeTintColor: '#e91e63',
+        labelStyle: {
+            fontSize: 0.03 * width,
+            margin: 0,
+            padding: 0,
+        },
+        
+      }}>
+    <EditLoadsNav.Screen name="Edit Current Loads" 
+        component={EditCurrentLoads} options={{
+            tabBarLabel: 'Current Loads',
+            tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
+            ),
+            }}/>
+    <EditLoadsNav.Screen name="Edit Prior Loads" 
+        component={EditPriorLoads} options={{
+            tabBarLabel: 'Prior Loads',
+            tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />
+            ),
+            }}/>
     </EditLoadsNav.Navigator>
-);
+)
 
 // Manage Elevators Stack
 const ManageElevatorsNav = createStackNavigator();
@@ -106,7 +141,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Edit Loads Navigation" component={EditLoadNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </AdminDrawer.Navigator> 
@@ -118,7 +153,7 @@ const ScalerDrawerScreen = () => (
     <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
         <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Edit Loads Navigation" component={EditLoadNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </ScalerDrawer.Navigator> 
