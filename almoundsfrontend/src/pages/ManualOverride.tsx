@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, View, Text, Alert, TouchableOpacity, Dimensions, ScrollView, FlatList } from 'react-native';
+import {StyleSheet, View, Text, Alert, TouchableOpacity, RefreshControl, Dimensions, ScrollView, FlatList } from 'react-native';
 import { Button, Form, Label, List, Item } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
 //import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
 
 
 
-export default function CurrentLoads(props) { 
+export default function ManualOverride(props) { 
 
     //const [hull, setHuller] = useState("");
 
@@ -100,10 +100,13 @@ export default function CurrentLoads(props) {
     const [search, setSearch] = useState("");
     const [allLoads, setAllLoads] = useState([]);
     const [partialLoads, setPartialLoads] = useState([]);
+    const [isRefreshing, setIsRefreshing] = useState(false);
+
 
 
     useFocusEffect(
       React.useCallback(() => {
+        setIsRefreshing(true);
           let apiBaseUrl: string = '/api/loads/getunassignedloads';
           api.get(apiBaseUrl)
           .then(
@@ -111,8 +114,21 @@ export default function CurrentLoads(props) {
               setAllLoads(response.data.loads);
               setPartialLoads(response.data.loads);
           })
+        setIsRefreshing(false);
       }, [])
   );
+
+  const onRefresh = async () => {
+    setIsRefreshing(true)
+    let apiBaseUrl: string = '/api/loads/getunassignedloads';
+    await api.get(apiBaseUrl)
+    .then(
+        async function(response) {
+            setAllLoads(response.data.loads)
+            setPartialLoads(response.data.loads);
+    })
+    setIsRefreshing(false);
+}
 
   
 
@@ -149,6 +165,13 @@ export default function CurrentLoads(props) {
         <View style={styles.container}>
             <Header {...props} name="Unassigned Trucks" type="md-menu"/>
             <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+            <View style={styles.topview}>
+                <ScrollView refreshControl={
+                    <RefreshControl 
+                        refreshing={isRefreshing}
+                        onRefresh={() => onRefresh()}
+                    />
+            }>
             <List>
             <FlatList
                 keyExtractor={item => item.huller_ticket.toString()}
@@ -165,6 +188,8 @@ export default function CurrentLoads(props) {
                 ItemSeparatorComponent = { FlatListItemSeparator }
             />
             </List>
+            </ScrollView>
+         </View>
         </View>
     );
 };
