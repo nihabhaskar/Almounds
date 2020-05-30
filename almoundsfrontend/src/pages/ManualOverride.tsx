@@ -25,6 +25,10 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     height: "100%",
   },
+  topview: {
+    flex:1,
+    fontFamily: "Quicksand-Medium",
+  },
   label: {
     alignSelf: 'center',
   },
@@ -113,8 +117,8 @@ export default function ManualOverride(props) {
           function(response) {
               setAllLoads(response.data.loads);
               setPartialLoads(response.data.loads);
+              setIsRefreshing(false);
           })
-        setIsRefreshing(false);
       }, [])
   );
 
@@ -126,8 +130,9 @@ export default function ManualOverride(props) {
         async function(response) {
             setAllLoads(response.data.loads)
             setPartialLoads(response.data.loads);
+            setIsRefreshing(false);
+
     })
-    setIsRefreshing(false);
 }
 
   
