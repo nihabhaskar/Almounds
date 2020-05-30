@@ -3,7 +3,7 @@ import {StyleSheet, View, Text} from 'react-native';
 import {AuthContext} from '../navigation/context';
 import Header from '../components/Header';
 
-export default function GetNewDropOff(props) { 
+export default function ObtainAssignment(props) { 
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
     

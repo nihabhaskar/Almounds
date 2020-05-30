@@ -234,7 +234,7 @@ class Load_Info(db.Model):
         return Load_Info.query.filter_by(id=load_id).first()
 
     @staticmethod
-    def find_load_by_user(user: User) -> Optional[Load_Info]:
+    def find_loads_by_user(user: User) -> List[Load_Info]:
         '''
         Finds a load in the db that is assigned to a specified user
         Params:
@@ -242,7 +242,7 @@ class Load_Info(db.Model):
         Return:
         Load object that is assigned to the user if any
         '''
-        return Load_Info.query.filter_by(assigned_to=user.id).first()
+        return Load_Info.query.filter_by(assigned_to=user.id)
 
     @staticmethod
     def get_all_loads() -> List[Load_Info]:

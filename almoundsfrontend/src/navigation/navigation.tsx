@@ -3,6 +3,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { AuthContext, LocalizationContext } from './context';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Dimensions } from 'react-native';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -10,7 +12,7 @@ import AdminDrawerContent from '../components/AdminDrawerContent';
 import ScalerDrawerContent from '../components/ScalerDrawerContent';
 import EscortDrawerContent from '../components/EscortDrawerContent';
 import ManualOverride from '../pages/ManualOverride';
-import GetNewDropOff from '../pages/GetNewDropOff';
+import ObtainAssignment from '../pages/ObtainAssignment';
 import EnterNewTruck from '../pages/EnterNewTruck';
 import EnterFinalWeight from '../pages/EnterFinalWeight';
 import UserSettings from '../pages/UserSettings';
@@ -31,7 +33,12 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import ViewsAssignments from '../pages/ViewAssignments'
+import ViewAllAssignments from '../pages/ViewAllAssignments'
 import { loadLocale } from '../locales/translations'
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+
+let width = Dimensions.get('window').width;
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -86,6 +93,69 @@ const ManageUsersNavScreen = () => (
     </ManageUsersNav.Navigator>
 );
 
+const AssignmentNav = createBottomTabNavigator();
+const AssignmentNavScreen = () => (
+    <AssignmentNav.Navigator tabBarOptions={{
+        activeTintColor: '#e91e63',
+        labelStyle: {
+            fontSize: 0.03 * width,
+            margin: 0,
+            padding: 0,
+        },
+        
+      }}>
+        <AssignmentNav.Screen name="Obtain Assignment" 
+            component={ObtainAssignment} options={{
+                tabBarLabel: 'Obtain Assignment',
+                tabBarIcon: ({ color, size }) => (
+                  <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
+                ),
+              }}/>
+        <AssignmentNav.Screen name="View My Assignments" 
+            component={ViewsAssignments} options={{
+                tabBarLabel: 'View My Assignments',
+                tabBarIcon: ({ color, size }) => (
+                  <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />
+                ),
+              }}/>
+        <AssignmentNav.Screen name="View All Assignments" 
+            component={ViewAllAssignments} options={{
+                tabBarLabel: 'View All Assignments',
+                tabBarIcon: ({ color, size }) => (
+                  <MaterialCommunityIcons name="clipboard-text" color={color} size={size} />
+                ),
+              }}/>
+    </AssignmentNav.Navigator>
+)
+
+const EscortAssignmentNav = createBottomTabNavigator();
+const EscortAssignmentNavScreen = () => (
+    <EscortAssignmentNav.Navigator tabBarOptions={{
+        activeTintColor: '#e91e63',
+        labelStyle: {
+            fontSize: 0.03 * width,
+            margin: 0,
+            padding: 0,
+        },
+        
+      }}>
+        <EscortAssignmentNav.Screen name="Obtain Assignment" 
+            component={ObtainAssignment} options={{
+                tabBarLabel: 'Obtain Assignment',
+                tabBarIcon: ({ color, size }) => (
+                  <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
+                ),
+              }}/>
+        <EscortAssignmentNav.Screen name="View My Assignments" 
+            component={ViewsAssignments} options={{
+                tabBarLabel: 'View My Assignments',
+                tabBarIcon: ({ color, size }) => (
+                  <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />
+                ),
+              }}/>
+    </EscortAssignmentNav.Navigator>
+)
+
 // Login Stack
 const AuthStack = createStackNavigator();
 const AuthStackScreen = () => (
@@ -104,7 +174,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Assignments" component={AssignmentNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
@@ -130,7 +200,7 @@ const EscortDrawerScreen = () => (
     <EscortDrawer.Navigator initialRouteName="Home Navigation" 
         drawerContent={props => <EscortDrawerContent{...props} />}>
         <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
-        <EscortDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
+        <EscortDrawer.Screen name="Assignments" component={EscortAssignmentNavScreen} options={{unmountOnBlur: true}}/>
         <EscortDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </EscortDrawer.Navigator>
 );

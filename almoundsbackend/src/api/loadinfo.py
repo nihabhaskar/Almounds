@@ -124,7 +124,7 @@ def get_load():
 # 1. valid user who is assigned to load             - pass
 # 2. valid user not assigned to a load (return 400) - pass
 # 3. invalid user (return 400)                      - pass
-@load_bp.route("/findloadbyuser", methods=["GET"])
+@load_bp.route("/findloadsbyuser", methods=["GET"])
 def find_load_by_user():
     '''
     Finds a load assigned to a specified user
@@ -136,10 +136,11 @@ def find_load_by_user():
     user = User.find_user_by_id(request.args.get('user_id'))
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    load = Load_Info.find_load_by_user(user)
-    if load is not None:
+    loads = Load_Info.find_loads_by_user(user)
+    if loads is not None:
         return jsonify({'reason': 'Load exists and is returned',
-                        'load': load.to_json()}), 200
+                        'loads': list(map(lambda load: load.to_json(),
+                                      loads))}), 200
     return jsonify({'reason': 'Load does not exist'}), 400
 
 
