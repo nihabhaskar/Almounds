@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { View, FlatList, StyleSheet, Dimensions, RefreshControl, ScrollView, Alert } from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
-import { List } from 'native-base';
+import { List, Button, Text } from 'native-base';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
-import i18n from '../locales/translations';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function ViewAssignments(props) { 
     const [partialLoads, setPartialLoads] = useState([]);
     const [allLoads, setAllLoads] = useState([]);
     const [search, setSearch] = useState('');
+    const [isRefreshing, setIsRefreshing] = useState(true);
+    let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
+
+
 
     const { getCurrUser } = React.useContext(AuthContext);
 
@@ -20,11 +23,27 @@ export default function ViewAssignments(props) {
             let apiBaseUrl: string = '/api/loads/getassignedloads';
             api.get(apiBaseUrl)
             .then(
-            function(response) {
+            async function(response) {
                 let currentUser = getCurrUser();
+                let activeGrids = []
+                await api.get('/api/grids/getallactivegrids')
+                .then(function(response2) {
+                    activeGrids = response2.data.grids;
+                })
+                for (var i = 0; i < response.data.loads.length; i++) {
+                    let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
+                    await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
+                    .then(function(response1) {
+                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                        response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                    }).catch(function(error) {
+                        console.log("sad")
+                    })
+                }
                 setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
                 setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
             })
+            setIsRefreshing(false);
         }, [])
     );
 
@@ -51,25 +70,61 @@ export default function ViewAssignments(props) {
             );
     }
 
+    const onRefresh = async () => {
+        setIsRefreshing(true);
+        let apiBaseUrl: string = '/api/loads/getassignedloads';
+        api.get(apiBaseUrl)
+        .then(
+        async function(response) {
+            let currentUser = getCurrUser();
+            let activeGrids = []
+            await api.get('/api/grids/getallactivegrids')
+            .then(function(response2) {
+                activeGrids = response2.data.grids;
+            })
+            for (var i = 0; i < response.data.loads.length; i++) {
+                let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
+                await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
+                .then(function(response1) {
+                    response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                    response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                }).catch(function(error) {
+                    console.log("sad")
+                })
+            }
+            setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
+            setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
+        })
+        setIsRefreshing(false);
+    }
+
     return (
         <View style={styles.topview}>
             <Header {...props} name="View Assignments" type="md-menu"/>
             <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
-            <List>
-                <FlatList
-                    keyExtractor={item => item.loadinfo_id}
-                    data={partialLoads}
-                    style={{marginBottom: "18%"}}
-                    renderItem={({ item }) => ( 
-                        <ListItem 
-                            chevron={{color: 'black'}}
-                            title={`Load number ${item.loadinfo_id}`}
-                            subtitle={`${item.assigned_to}`}
-                            onPress={() => goToNextScreen(item)}
-                        />)}
-                    ItemSeparatorComponent = { FlatListItemSeparator }
-                />
-            </List>
+            <View style={styles.listview}>
+                <ScrollView refreshControl={
+                    <RefreshControl 
+                        refreshing={isRefreshing}
+                        onRefresh={() => onRefresh()}
+                    />
+                }>
+                    <List>
+                        <FlatList
+                            keyExtractor={item => item.loadinfo_id}
+                            data={partialLoads}
+                            renderItem={({ item }) => ( 
+                                <ListItem 
+                                    chevron={{color: 'black'}}
+                                    title={`Huller Ticket: ${item.huller_ticket}`}
+                                    subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                    onPress={() => goToNextScreen(item)}
+                                />)}
+                            ItemSeparatorComponent = { FlatListItemSeparator }
+                        />
+                    </List>
+                </ScrollView>
+            </View>
         </View>
     );
 }
@@ -78,6 +133,10 @@ let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
     topview: {
+        flex:1,
+        fontFamily: "Optima",
+    },
+    listview: {
         flex:1,
         fontFamily: "Optima",
     },

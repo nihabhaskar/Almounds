@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { View, FlatList, StyleSheet, Dimensions, RefreshControl, ScrollView, Alert } from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
-import { List } from 'native-base';
+import { List, Button, Text } from 'native-base';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
-import i18n from '../locales/translations';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function ViewAllAssignments(props) { 
     const [partialLoads, setPartialLoads] = useState([]);
     const [allLoads, setAllLoads] = useState([]);
     const [search, setSearch] = useState('');
-
-    const { getCurrUser } = React.useContext(AuthContext);
+    const [isRefreshing, setIsRefreshing] = useState(false);
 
     useFocusEffect(
         React.useCallback(() => {
+            setIsRefreshing(true);
             let apiBaseUrl: string = '/api/loads/getassignedloads';
             api.get(apiBaseUrl)
             .then(
@@ -24,6 +23,7 @@ export default function ViewAllAssignments(props) {
                 setAllLoads(response.data.loads.filter(item => item.assigned_to))
                 setPartialLoads(response.data.loads.filter(item => item.assigned_to));
             })
+            setIsRefreshing(false);
         }, [])
     );
 
@@ -50,25 +50,44 @@ export default function ViewAllAssignments(props) {
             );
     }
 
+    const onRefresh = async () => {
+        setIsRefreshing(true);
+        let apiBaseUrl: string = '/api/loads/getassignedloads';
+        api.get(apiBaseUrl)
+        .then(
+        function(response) {
+            setAllLoads(response.data.loads.filter(item => item.assigned_to))
+            setPartialLoads(response.data.loads.filter(item => item.assigned_to));
+        })
+        setIsRefreshing(false);
+    }
+
     return (
         <View style={styles.topview}>
-            <Header {...props} name="View All Assignments" type="md-menu"/>
+            <Header {...props} name="View Assignments" type="md-menu"/>
             <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
-            <List>
-                <FlatList
-                    keyExtractor={item => item.loadinfo_id}
-                    data={partialLoads}
-                    style={{marginBottom: "18%"}}
-                    renderItem={({ item }) => ( 
-                        <ListItem 
-                            chevron={{color: 'black'}}
-                            title={`Load number ${item.loadinfo_id}`}
-                            subtitle={`${item.assigned_to}`}
-                            onPress={() => goToNextScreen(item)}
-                        />)}
-                    ItemSeparatorComponent = { FlatListItemSeparator }
+            <ScrollView refreshControl={
+                <RefreshControl 
+                    refreshing={isRefreshing}
+                    onRefresh={() => onRefresh()}
                 />
-            </List>
+            }>
+                <List>
+                    <FlatList
+                        keyExtractor={item => item.loadinfo_id}
+                        data={partialLoads}
+                        style={{marginBottom: "18%"}}
+                        renderItem={({ item }) => ( 
+                            <ListItem 
+                                chevron={{color: 'black'}}
+                                title={`Load number ${item.loadinfo_id}`}
+                                subtitle={`${item.assigned_to}`}
+                                onPress={() => goToNextScreen(item)}
+                            />)}
+                        ItemSeparatorComponent = { FlatListItemSeparator }
+                    />
+                </List>
+            </ScrollView>
         </View>
     );
 }

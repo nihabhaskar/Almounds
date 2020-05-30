@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { View, FlatList, StyleSheet, Dimensions, RefreshControl, ScrollView, Alert } from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
 import { List, Button, Text } from 'native-base';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
-import i18n from '../locales/translations';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function ViewAllAssignments(props) { 
@@ -13,24 +12,34 @@ export default function ViewAllAssignments(props) {
     const [allLoads, setAllLoads] = useState([]);
     const [search, setSearch] = useState('');
     const [numberLoads, setNumberLoads] = useState(0);
-
+    const [isRefreshing, setIsRefreshing] = useState(false);
+    const [assigning, isAssigning] = useState(true);
+    const [assigned, setAssigned] = useState(false)
     const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
 
     useFocusEffect(
         React.useCallback(() => {
+            setIsRefreshing(true);
+            let apiAssignedURL: string = '/api/loads/findloadsbyuser';
             let apiBaseUrl: string = '/api/loads/getunassignedloads';
             api.get(apiBaseUrl)
             .then(
             async function(response) {
+                await api.get(apiAssignedURL, {params: {user_id: user.id}})
+                .then(function(response) {
+                    if (response.data.loads.length != 0) {
+                        setAssigned(true);
+                    }
+                })
                 let activeGrids = []
                 await api.get('/api/grids/getallactivegrids')
                 .then(function(response2) {
                     activeGrids = response2.data.grids;
                 })
                 for (var i = 0; i < response.data.loads.length; i++) {
-                    console.log(response.data.loads[i])
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                     await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
                     .then(function(response1) {
@@ -42,13 +51,10 @@ export default function ViewAllAssignments(props) {
                 }
                 setAllLoads(response.data.loads)
                 setPartialLoads(response.data.loads);
+                setIsRefreshing(false);
             })
         }, [])
     );
-
-    const goToNextScreen = (item) => {
-        props.navigation.navigate('Edit User', {userToEdit: item})
-    }
 
     const updateFilter = (text) => {
         setSearch(text);
@@ -69,26 +75,138 @@ export default function ViewAllAssignments(props) {
             );
     }
 
+    const onSubmit = async () => {
+        setIsRefreshing(true)
+        isAssigning(true)
+        let needsUpdate = allLoads.filter(item => item.assigned_to == user.id);
+        for (var i = 0; i < needsUpdate.length; i++) {
+            let apiBaseUrl: string = '/api/loads/assignto';
+            let payload : object = {
+                "user_id": needsUpdate[i].assigned_to,
+                "load_id": needsUpdate[i].loadinfo_id
+            };
+            await api.put(apiBaseUrl, payload)
+            .then(function(response) {
+                console.log("Assigned Load")
+            })
+            .catch(function(error) {
+                console.log("Failed to Assign")
+            })
+        }
+        setNumberLoads(0);
+        onRefresh();
+        isAssigning(true)
+    }
+
+    const onAdd = (newItem) => {
+        console.log(assigned)
+        allLoads.filter(function(item) {
+            if (newItem.loadinfo_id === item.loadinfo_id) {
+                if (item.assigned_to) {
+                    item.assigned_to = null
+                    if(numberLoads - 1 === 0) {
+                        isAssigning(true);
+                    }
+                    setNumberLoads(numberLoads - 1);
+                } else {
+                    isAssigning(false);
+                    item.assigned_to = user.id;
+                    setNumberLoads(numberLoads + 1);
+                }
+            } 
+            return item
+        })
+    }
+
+    const onRefresh = async () => {
+        setIsRefreshing(true)
+        let apiBaseUrl: string = '/api/loads/getunassignedloads';
+        await api.get(apiBaseUrl)
+        .then(
+            async function(response) {
+                let activeGrids = []
+                await api.get('/api/grids/getallactivegrids')
+                .then(function(response2) {
+                    activeGrids = response2.data.grids;
+                })
+                for (var i = 0; i < response.data.loads.length; i++) {
+                    let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
+                    await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
+                    .then(function(response1) {
+                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                        response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                    }).catch(function(error) {
+                        console.log("sad")
+                    })
+                }
+                setAllLoads(response.data.loads)
+                setPartialLoads(response.data.loads);
+        })
+        setNumberLoads(0);
+        setIsRefreshing(false);
+    }
+
+    const obtainLoads = () => {
+        Alert.alert(
+            "You are about to assign yourself to escort loads",
+            "Are you sure you want to assign " + numberLoads + " loads to yourself?",
+            [
+              { text: "Yes", onPress: function () { setAssigned(false);
+                                                      onSubmit();}},
+              { text: "No", onPress: () => console.log("no")}
+            ],
+            { cancelable: false }
+          );    
+    }
+
+    const askConfirmation = (newItem) => {
+        Alert.alert(
+            "You are currently assigned to loads",
+            "Do you want to obtain more loads?",
+            [
+              { text: "Yes", onPress: function () { setAssigned(false);
+                                                      onAdd(newItem);}},
+              { text: "No", onPress: () => setAssigned(true)}
+            ],
+            { cancelable: false }
+          );    
+    }
+
     return (
         <View style={styles.topview}>
             <Header {...props} name="Obtain Assignment" type="md-menu"/>
             <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
             <View style={styles.topview}>
-                <List>
-                    <FlatList
-                        keyExtractor={item => item.loadinfo_id}
-                        data={partialLoads}
-                        renderItem={({ item }) => ( 
-                            <ListItem 
-                                title={`Huller Ticket: ${item.huller_ticket}`}
-                                subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
-                                onPress={() => setNumberLoads(numberLoads + 1)}
-                            />)}
-                        ItemSeparatorComponent = { FlatListItemSeparator }
+                <ScrollView refreshControl={
+                    <RefreshControl 
+                        refreshing={isRefreshing}
+                        onRefresh={() => onRefresh()}
                     />
-                </List>
+                }>
+                    <List>
+                        <FlatList
+                            keyExtractor={item => item.loadinfo_id}
+                            data={partialLoads}
+                            renderItem={({ item }) => ( 
+                                item.assigned_to ? (
+                                <ListItem 
+                                    containerStyle={{backgroundColor: "#32CD32"}}
+                                    title={`Huller Ticket: ${item.huller_ticket}`}
+                                    subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                    onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
+                                    rightIcon={{name: "check"}}
+                                />) :
+                                <ListItem 
+                                    title={`Huller Ticket: ${item.huller_ticket}`}
+                                    subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                    onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
+                                />)}
+                            ItemSeparatorComponent = { FlatListItemSeparator }
+                        />
+                    </List>
+                </ScrollView>
             </View>
-            <Button style={styles.buttonCont} onPress={() => onEdit()}>
+            <Button style={styles.buttonCont} disabled={assigning} onPress={() => obtainLoads()}>
                     <Text style={styles.button}>Assign {numberLoads} loads</Text>
             </Button>
         </View>
