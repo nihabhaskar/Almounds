@@ -165,10 +165,10 @@ export default function AddGrid(props) {
 
     const createAlert = () =>
     Alert.alert(
-      "Cancel        Creation of " + name,
-      "Are you sure you don't want to create this grid? None of this information will be saved if you click yes.",
+      "The " + nameString + "Grid already exists",
+      "If you want to edit this grid, please click Edit. If you meant to enter a different name, you can cancel.",
       [
-        { text: "Yes", onPress: () => props.navigation.navigate("Manage Grids") }, { text: "No", onPress: () => console.log("Did not want to cancel") }
+        { text: "Edit" + nameString, onPress: () => props.navigation.navigate("Edit Grids") }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
       ],
       { cancelable: false }
     );
@@ -213,13 +213,14 @@ export default function AddGrid(props) {
     }
 
     async function gridExists() {
-        console.log(rows);
+
         let apiBaseUrl: string = '/api/grids/getgrid';
         let payload: object = {
             params: {
-                location: name,
+                location: nameString,
             }
-        }
+        };
+        console.log("hi?");
         await api.get(apiBaseUrl, payload)
             .then(function(response) {
                 console.log("This grid already exists");
