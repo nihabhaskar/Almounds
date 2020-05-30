@@ -45,6 +45,7 @@ class Load_Info(db.Model):
     license_plate = db.Column(db.String, nullable=False)
     huller_ticket = db.Column(db.String, nullable=False)
     is_dropped_off = db.Column(db.Boolean, nullable=False, default=False)
+    is_deleted = db.Column(db.Boolean, nullable=False, default=False)
     assigned_to = db.Column(db.Integer, db.ForeignKey(User.id),
                             nullable=True)
     cell = db.Column(db.Integer, db.ForeignKey(Grid_Cell.id),
@@ -77,14 +78,16 @@ class Load_Info(db.Model):
         ret['initial_weight'] = self.initial_weight
         ret['final_weight'] = self.final_weight
         ret['total_weight'] = self.total_weight
+        ret['is_deleted'] = self.is_deleted
         ret['assigned_to'] = self.assigned_to
         ret['is_dropped_off'] = self.is_dropped_off
         return ret
 
     @staticmethod
     def create_load(license_plate: str, almond_type: str, grower: str,
-                    field: str, huller_ticket: str,
-                    initial_weight: str, inshell: bool, handler: str) -> Load_Info:
+                    field: str, huller_ticket: str, initial_weight: float,
+                    final_weight: float, inshell: bool,
+                    handler: str) -> Load_Info:
         '''
         Function that sets the license plate, almond type, grower and huller
         ticket.
@@ -101,65 +104,47 @@ class Load_Info(db.Model):
         '''
         PST = tzone('US/Pacific')
         utc_dt = datetime.now(timezone.utc)
+        total_weight = initial_weight - final_weight
+
         load = Load_Info(grower=grower, almond_type=almond_type, field=field,
                          handler=handler,
-                         initial_weight=initial_weight, final_weight=0,
-                         total_weight=0, inshell=inshell,
+                         initial_weight=initial_weight,
+                         final_weight=final_weight,
+                         total_weight=total_weight, inshell=inshell,
                          date_entered=utc_dt.astimezone(PST).isoformat(),
                          license_plate=license_plate,
                          huller_ticket=huller_ticket, is_dropped_off=False,
                          assigned_to=None, cell=None)
+
         db.session.add(load)
         load.save()
+
         return load
 
-    def update_load(self, license_plate: str, almond_type: str, grower: str,
-                    field: str, huller_ticket: str,
-                    initial_weight: str, final_weight: str, user: User,
-                    is_dropped_off: bool, cell: Grid_Cell,
-                    inshell: bool, handler: str) -> None:
+    def update_weights(self, initial_weight: float,
+                       final_weight: float) -> None:
         '''
-        Function that changes all the fields of a load
-        Params:
-        license_plate --> plate number of a truck
-        date_entered --> date that load came to plantation
-        almond_type --> type of almond
-        grower --> grower name
-        cell --> cell that this load gets dropped in
-        field --> back or front field
-        handler --> handler for the almonds
-        inshell --> whether or not the almonds are in the shell
-        huller_ticket --> ticket ID
-        initial_weight --> weight of truck with almonds
-        final_weight --> weight of truck without almonds
-        user --> user to assign this load to
-        is_dropped_off --> whether or not the load has been dropped at a
-                           stockpile
-        cell --> cell that this load will be dropped off at
-        Returns: Nothing
+        Updates the weights of the load, used after load is
+        dropped off\n
+        Params:\n
+        initial_weight --> updated initial weight for load
+        final_weight --> updated final weight for load
         '''
-        self.grower = grower
-        self.almond_type = almond_type
-        self.field = field
         self.initial_weight = initial_weight
         self.final_weight = final_weight
         self.total_weight = self.initial_weight - self.final_weight
-        self.license_plate = license_plate
-        self.huller_ticket = huller_ticket
-        self.is_dropped_off = is_dropped_off
-        self.inshell = inshell
-        self.handler = handler
+        self.save()
 
-        if cell is None:
-            self.cell = None
-        else:
-            self.cell = cell.id
-
-        if user is None:
-            self.assigned_to = None
-        else:
-            self.assigned_to = user.id
-
+    def delete_load(self) -> None:
+        '''
+        Marks the load as deleted in the database\n
+        Params:\n
+        None\n
+        Return:\n
+        None\n
+        '''
+        self.cell = None
+        self.is_deleted = True
         self.save()
 
     def set_dropped_off(self, value: bool) -> None:
@@ -185,20 +170,13 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
-        '''
-        if there are no loads assigned or in transit then both are
-        zero so we can reset, otherwise algo would be > fullness.
-        otherwise if fullness is zero but there is something 
-        on the way, then algofullness would be 1 and we dont 
-        want to reset her
-        '''
-        if cell.algo_fullness == 0:
+        if cell.get_fullness() == 0:
             cell.update_grower(self.grower)
             cell.update_handler(self.handler)
             cell.update_inshell(self.inshell)
             cell.update_almond(self.almond_type)
             cell.update_field(self.field)
-        cell.update_algo_fullness(cell.algo_fullness + 1)
+        cell.update_fullness(cell.get_fullness() + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
@@ -242,7 +220,8 @@ class Load_Info(db.Model):
         Return:\n
         Load object with that load id
         '''
-        return Load_Info.query.filter_by(id=load_id).first()
+        return Load_Info.query.filter_by(is_deleted=False,
+                                         id=load_id).first()
 
     @staticmethod
     def find_load_by_user(user: User) -> Optional[Load_Info]:
@@ -253,7 +232,8 @@ class Load_Info(db.Model):
         Return:
         Load object that is assigned to the user if any
         '''
-        return Load_Info.query.filter_by(assigned_to=user.id).first()
+        return Load_Info.query.filter_by(is_deleted=False,
+                                         assigned_to=user.id).first()
 
     @staticmethod
     def get_all_loads() -> List[Load_Info]:
@@ -264,7 +244,7 @@ class Load_Info(db.Model):
         Return:\n
         Returns all loads in the database in a list\n
         '''
-        return Load_Info.query.all()
+        return Load_Info.query.filter_by(is_deleted=False).all()
 
     @staticmethod
     def get_unassigned_loads() -> List[Load_Info]:
@@ -274,7 +254,8 @@ class Load_Info(db.Model):
         Return:\n
         All users whose assigned_to field is null in a list
         '''
-        return Load_Info.query.filter_by(assigned_to=None)
+        return Load_Info.query.filter_by(is_deleted=False,
+                                         assigned_to=None).all()
 
     @staticmethod
     def get_active_loads() -> List[Load_Info]:
@@ -284,7 +265,8 @@ class Load_Info(db.Model):
         Return:\n
         All loads whose is_dropped_off field is false in a list\n
         '''
-        return Load_Info.query.filter_by(is_dropped_off=False)
+        return Load_Info.query.filter_by(is_deleted=False,
+                                         is_dropped_off=False).all()
 
     @staticmethod
     def get_loads_missing_final_weight() -> List[Load_Info]:
@@ -296,4 +278,6 @@ class Load_Info(db.Model):
         All loads whose is_dropped_off field is true, final_weight is 0 in a
         list\n
         '''
-        return Load_Info.query.filter_by(is_dropped_off=True, final_weight=0)
+        return Load_Info.query.filter_by(is_deleted=False,
+                                         is_dropped_off=True,
+                                         final_weight=0).all()
