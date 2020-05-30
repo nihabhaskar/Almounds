@@ -29,12 +29,12 @@ def create_load():
     initial_weight = request.json['initial_weight']
     inshell = request.json['inshell']
     handler = request.json['handler']
-    # find cell method from algo
-    # set the elevator to the cell found
 
     load = Load_Info.create_load(license_plate, almond_type, grower, field,
-                                 huller_ticket, initial_weight, inshell,
+                                 huller_ticket, initial_weight, 0, inshell,
                                  handler)
+    # ALGORITHM_STARTTER for load
+
     return jsonify({'reason': 'Load created',
                     'load': load.to_json()}), 200
 
@@ -61,25 +61,46 @@ def update_load():
     huller_ticket = request.json['huller_ticket']
     initial_weight = request.json['initial_weight']
     final_weight = request.json['final_weight']
-    is_dropped_off = request.json['is_dropped_off']
     inshell = request.json['inshell']
     handler = request.json['handler']
 
-    user = User.find_user_by_id(request.json['user_id'])
     load = Load_Info.find_load_by_id(request.json['load_id'])
-    cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
-
-    # if user is None:
-    #    return jsonify({'reason': 'User does not exist'}), 400
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
-    # if cell is None:
-    #    return jsonify({'reason': 'Cell does not exist'}), 400
-    load.update_load(license_plate, almond_type, grower, field,
-                     huller_ticket, initial_weight, final_weight, user,
-                     is_dropped_off, cell, inshell, handler)
+
+    load.delete_load()
+    cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
+    # TEMP_FULLNESS --> cell.update_algo_fullness(cell.algo_fullness - 1)
+    updated_load = Load_Info.create_load(license_plate, almond_type, grower,
+                                         field, huller_ticket, initial_weight,
+                                         final_weight, inshell, handler)
+    # ALGORITHM_STARTER for updated_load
+    return jsonify({'reason': 'Load successfully updated',
+                    'load': updated_load.to_json()}), 200
+
+
+@load_bp.route("/updateweights", methods=["PUT"])
+def update_weights():
+    '''
+    Updating the load's weight once it has been dropped off.\n
+    Only initial weight and final weight are editable.\n
+    Params:\n
+    None:\n
+    Return:\n
+    400 if the load is not found\n
+    200 if the load is in the database and successfully updated.\n
+    '''
+
+    initial_weight = request.json['initial_weight']
+    final_weight = request.json['final_weight']
+
+    load = Load_Info.find_load_by_id(request.json['load_id'])
+    if load is None:
+        return jsonify({'reason': 'Load does not exist'}), 400
+    load.update_weights(initial_weight, final_weight)
     return jsonify({'reason': 'Load successfully updated',
                     'load': load.to_json()}), 200
+
 
 # TEST
 # 1. Enter in valid final weight - pass
@@ -114,7 +135,6 @@ def get_load():
     400 if the load is not in the database\n
     200 if the load is in the database\n
     '''
-    print(request.args['id'])
     load = Load_Info.find_load_by_id(request.args.get('id'))
     if load is not None:
         return jsonify({'reason': 'Load exists and is returned',
@@ -204,6 +224,26 @@ def get_active_loads():
            {'reason': 'Active loads do not exist in the database'}), 400
 
 # TEST
+# 1. return 200 - pass
+@load_bp.route("/getloadsmissingfinalweight", methods=["GET"])
+def get_loads_missing_final_weight():
+    '''
+    Returns all loads missing final weight that have been dropped off
+    Params: None
+    Return:
+    400 if there are none
+    200 if there are loads that are missing final weight but dropped off
+    '''
+    loads = Load_Info.get_loads_missing_final_weight()
+    if loads is not None:
+        return jsonify({'reason': 'Loads missing final weight exist',
+                        'loads': list(map(lambda load: load.to_json(),
+                                          loads))}), 200
+    return jsonify(
+           {'reason': 'Loads missing final weight do not exist in the database'}), 400
+
+
+# TEST
 # 1. Enter a valid user and load              - pass
 # 2. Enter an invalid user, should return 400 - pass
 # 3. Enter an invalid load                    - pass
@@ -282,7 +322,6 @@ def cancel_drop_off():
     200 for a successful update
     400 for an invalid load
     '''
-
     load = Load_Info.find_load_by_id(request.json['id'])
 
     if load is None:

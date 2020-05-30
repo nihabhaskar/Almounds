@@ -23,7 +23,6 @@ export default function TruckInfo(props) {
     const [fieldData, setFieldData] = useState([]);
     const [handlerData, setHandlerData] = useState([]);
     const [almondTypeData, setAlmondTypeData] = useState([]);
-  
     const createAlert = (title: string, body: string) =>
     Alert.alert(
         title, 
@@ -134,6 +133,15 @@ export default function TruckInfo(props) {
         setHandler('');
     }
 
+    const changeShell = (type) => {
+        if (type === "outshell") {
+            setInshell(false);
+            setOutshell(true);
+        } else {
+            setOutshell(false);
+            setInshell(true);
+        }
+    }
     const changeShell = (type) => {
         if (type === "outshell") {
             setInshell(false);

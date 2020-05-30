@@ -57,5 +57,12 @@ export const styles = StyleSheet.create({
     fontFamily: "Optima",
     fontWeight: "500",
     bottom: "5%",
+  },
+  promptLabel: {
+    alignSelf: 'center',
+    fontSize: 0.08 * width,
+    fontFamily: "Optima",
+    fontWeight: "500",
+    bottom: "5%",
   }
 });
