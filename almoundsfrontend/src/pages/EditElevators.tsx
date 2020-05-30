@@ -4,14 +4,19 @@ import { View, Alert } from 'react-native';
 import { styles } from '../style/EditElevatorsStyle';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
+import { AuthContext } from '../navigation/context';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 export default function EditElevators(props) {
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
 
     const [elevator, setElevator] = useState("");
     const createAlert = () =>
     Alert.alert(
-        "No Elevator Selected",
-        "Please select an elevator in order to edit one!",
+        i18n.t('EditElevators.AlertTitle'),
+        i18n.t('EditElevators.AlertBody'),
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -41,14 +46,14 @@ export default function EditElevators(props) {
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Edit Elevators" type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t('EditElevators.Header')} type="md-arrow-round-back"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Select an Elevator</Label>
-                    <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Elevator Selection' data={elevatorsData} onChangeText={(value) => setElevator(value)} />
+                    <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
+                    <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('EditElevators.Dropdown')} data={elevatorsData} onChangeText={(value) => setElevator(value)} />
                     <View style={styles.buttonRow}>
                         <Button style={styles.buttonCont} onPress={() => onConfirm()} >
-                            <Text style={styles.button}>Confirm</Text>
+                            <Text style={styles.button}>{i18n.t('EditElevators.Confirm')}</Text>
                         </Button>
                     </View>
                 </Form>

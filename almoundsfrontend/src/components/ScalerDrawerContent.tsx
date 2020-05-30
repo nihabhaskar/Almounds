@@ -5,10 +5,15 @@ import { DrawerItem, DrawerContentScrollView } from '@react-navigation/drawer';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../navigation/context';
 import { styles } from '../style/DrawerStyle';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 export default function ScalerDrawerContent(props) {
     // signOut function from Navigation
-    const { signOut } = React.useContext(AuthContext);
+    const { signOut, getCurrUser } = React.useContext(AuthContext);
+
+    let user = getCurrUser()
+    changeLocaleLanguage(user.language)
+
     // items in custom navigation drawer
     return (
         <View style={styles.drawer}>
@@ -21,7 +26,7 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Home" 
+                        label={i18n.t('SideBar.Home')}
                         onPress={() => {props.navigation.navigate('Home Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
@@ -30,7 +35,7 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Enter New Truck" 
+                        label={i18n.t('SideBar.Enter_Truck')}
                         onPress={() => {props.navigation.navigate('Enter New Truck')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
@@ -39,7 +44,7 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Edit Prior Loads" 
+                        label={i18n.t('SideBar.Edit_Prior_Loads')}
                         onPress={() => {props.navigation.navigate('Edit Prior Loads Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
@@ -48,7 +53,7 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Enter Final Weight" 
+                        label={i18n.t('SideBar.Enter_Final_Weight')}
                         onPress={() => {props.navigation.navigate('Enter Final Weight Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
@@ -57,7 +62,7 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Settings" 
+                        label={i18n.t('SideBar.Settings')}
                         onPress={() => {props.navigation.navigate('User Settings')}}/>
                 </Drawer.Section>
             </DrawerContentScrollView>
@@ -69,7 +74,7 @@ export default function ScalerDrawerContent(props) {
                             color={color}
                             size={size} />
                     )}
-                    label="Log Out" 
+                    label={i18n.t('SideBar.Logout')}
                     onPress={() => {signOut(props)}}/>
             </Drawer.Section>
         </View>

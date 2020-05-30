@@ -1,23 +1,96 @@
 import React, { useState } from 'react';
-import { Form, Label, Button, Item, Input } from 'native-base';
-import { styles } from '../style/EnterFinalWeightStyle';
+import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Modal, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
+import { useFonts } from '@use-expo/font';
 import Header from '../components/Header';
+import { Form, Label, Button, Item, Input } from 'native-base';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
-import { View, Text, Alert, Modal, ScrollView } from 'react-native';
 
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
 
+//Define height and width of screen for proportions
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#fff',
+      alignItems: 'center',
+      marginTop: "15%",
+    },
+    field: {
+      fontWeight: "bold",
+      fontFamily: "Quicksand-Bold",
+    },
+    form: {
+      backgroundColor: "#fff",
+      width: "90%",
+      alignSelf: 'center',
+      position: 'absolute',
+      justifyContent: 'space-between'
+    },
+    button: {
+      fontSize: 0.05 * width,
+      fontFamily: "Quicksand-Medium",
+      fontWeight: "500",
+      alignItems: 'center',
+      textAlign: 'center',
+      color: "#fff",
+    },
+    buttonCont: {
+      marginTop: 20,
+      width: "100%",
+      backgroundColor: "#A8A8A8",
+      flexDirection: "row",
+      justifyContent: "center",
+      borderRadius: .011 * height,
+    },
+    modalText: {
+      alignSelf: 'center',
+      fontSize: 0.05 * width,
+      fontFamily: "Quicksand-Bold",
+      fontWeight: "bold",
+      bottom: "2%"
+    },
+    label: {
+      alignSelf: 'center',
+    },
+    titleLabel: {
+      alignSelf: 'center',
+      fontSize: 0.10 * width,
+      fontFamily: "Quicksand-Medium",
+      fontWeight: "500",
+      bottom: "5%",
+      textAlign: 'center',
+    },
+    modalLabel: {
+      marginTop: "15%",
+      alignSelf: 'center',
+      fontSize: 0.10 * width,
+      fontFamily: "Quicksand-Medium",
+      fontWeight: "500",
+      bottom: "5%",
+      textAlign: 'center'
+
+    },
+    text: {
+      fontFamily: 'Quicksand-Medium',
+    }
+
+    });
 
 export default function EnterFinalWeight(props) { 
-
-
+    
 
     const [textFinalWeight, setTextFinalWeight] = useState(props.route.params.loadToEdit.final_weight.toString());
     const [hullerTicket, setHullerTicket] = useState(props.route.params.loadToEdit.huller_ticket);
     const [showModal, setModal] = useState(false);
 
-
-    // TODO: Add functionality so that the load is removed from current loads once a weight is entered
  
     const createAlert = (title: string, body: string) =>
     Alert.alert(

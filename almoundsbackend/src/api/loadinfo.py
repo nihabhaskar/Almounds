@@ -114,7 +114,6 @@ def get_load():
     400 if the load is not in the database\n
     200 if the load is in the database\n
     '''
-    print(request.args['id'])
     load = Load_Info.find_load_by_id(request.args.get('id'))
     if load is not None:
         return jsonify({'reason': 'Load exists and is returned',
@@ -216,7 +215,7 @@ def get_loads_missing_final_weight():
     '''
     loads = Load_Info.get_loads_missing_final_weight()
     if loads is not None:
-        return jsonify({'reason': 'Active loads exist',
+        return jsonify({'reason': 'Loads missing final weight exist',
                         'loads': list(map(lambda load: load.to_json(),
                                           loads))}), 200
     return jsonify(
