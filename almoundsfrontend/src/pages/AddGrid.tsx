@@ -150,145 +150,71 @@ const theme = {
 export default function AddGrid(props) {
     const [isLoaded] = useFonts(customFonts);
     const [location, setLocation] = useState('');
-    const [rows, setRows] = useState(0);
-    const [cols, setcols] = useState(0);
-    const [tempRows, setTempRows] = useState('');
-    const [tempCols, setTempCols] = useState('');
-    const [modal, setModal] = useState(false);
-    const [reModal, setReModal] = useState(false);
-    const [grid, setGrid] = useState(null);
-    const [confirmButton, setConfirmButton] = useState(false);
+    const [rows, setRows] = useState('');
+    const [cols, setCols] = useState('');
+
+    // Error togglers
+    const [missingRows, setMissingRows] = useState(false);
+    const [missingCols, setMissingCols] = useState(false);
+    const [missingName, setMissingName] = useState(false);
     const [errorRows, setErrorRows] = useState(false);
     const [errorCols, setErrorCols] = useState(false);
-    const [errorName, setErrorName] = useState(false);
+    const [rowString, setRowString] = useState("");
+    const [colString, setColString] = useState("");
+    const [nameString, setNameString] = useState("");
 
-    const createAlert = (title:string, body:string) =>
-    Alert.alert(
-      title,
-      body,
-      [
-        { text: "OK", onPress: () => console.log("OK Pressed") }
-      ],
-      { cancelable: false }
-    );
-
-    const showModal = () => {
-        if (location === '' || tempRows === '' || tempCols === '') {
-            createAlert("Incomplete fields", "Make sure to enter values for all fields that are required for a grid");
-            return;
+    // Try to submit the information
+    function onSubmitText() {
+        let error = 0;
+        if (location === '') {
+            error = 1;
+            setMissingName(true);
+            setNameString('Please fill out this field in order to add a grid.');
         }
-        if (isNaN(parseInt(tempRows, 10))){
-            createAlert("Rows is not a number", "Your number of rows must be a number!");
-            return;
-        } else {
-            setRows(parseInt(tempRows, 10));
+        if (rows.indexOf(".") != -1){
+            error = 1;
+            setErrorRows(true);
+            setRowString('Rows must be a whole number.');
         }
-        if (isNaN(parseInt(tempCols, 10))){
-            createAlert("Columns is not a number", "Your number of columns must be a number!");
-            return;
-        } else {
-            setcols(parseInt(tempCols, 10));
+        if (cols.indexOf(".") != -1) {
+            error = 1;
+            setErrorCols(true);
+            setColString('Columns must be a whole number.');
+        } 
+        if (rows === '') {
+            error = 1;
+            setMissingRows(true);
+            setRowString('Please fill out this field in order to add a grid.');
         }
-        setModal(true);
+        if (cols === '') {
+            error = 1;
+            setMissingCols(true);
+            setColString('Please fill out this field in order to add a grid.');
+        }
+        // Set the modal if no errors occur
+        if (error === 0) {
+            setMissingCols(false);
+            setMissingRows(false);
+            setMissingName(false);
+            setErrorRows(false);
+            setErrorCols(false);
+            // Go to next page
+            props.navigation.navigate('Edit Grid Cells', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+        }  
     }
-
-    const hideModal = () => {
-        setModal(false);
-        setConfirmButton(false);
+    const enterName = (text: string) => {
+        setLocation(text);
+        setMissingName(false);
     }
-
-    const onSubmit = async () => {
-        setConfirmButton(true);
-        let grid = null
-        let apiBaseUrl: string = '/api/grids/creategrid';
-
-        let payload : object = {
-            "columns": cols,
-            "rows": rows,
-            "location": location,
-            "cells": (rows * cols)
-        };
-        setModal(false);
-        await api.post(apiBaseUrl, payload)
-            .then(async function() {
-                let apiGridURl: string = '/api/grids/getgrid';
-                await api.get(apiGridURl, {
-                    params: {
-                        location: location
-                    }
-                }).then(function(response) {
-                        grid = response.data.grid
-                    })
-                    .catch(function(){
-                        console.log("failed get")
-                    });
-            })
-            .catch(function() {
-                console.log("failed adding grid")
-            });
-        if (grid !== null) {
-            createAlert("Creating Grid and Cells", "Please Wait")
-            for (var i = 1; i <= rows; i++) {
-                for(var j = 1; j <= cols; j++) {
-                    let cellBaseURL: string = '/api/grid_cells/addgridcell';
-                    let cellPayload : object = {
-                        "grid": grid.id,
-                        "col": j,
-                        "row": i,
-                    };
-                    await api.post(cellBaseURL, cellPayload)
-                    .then(function() {
-                        console.log("created grid cell");
-                    })
-                    .catch(function () {
-                        console.log("error on creation of grid cell")
-                    });
-                }  
-            }
-            setModal(false);
-            props.navigation.navigate('Edit Grid Cells', {currentGrid: grid, screenFrom: "addgrid"});
-        } else {
-            let apiGridURl: string = '/api/grids/getgrid'; 
-            await api.get(apiGridURl, {
-                params: {
-                    location: location
-                }
-            }).then(function(response) {
-                    grid = response.data.grid
-                    setGrid(grid);
-                })
-                .catch(function(){
-                    console.log("failed get")
-            });
-            if (grid.is_deleted) {
-                setReModal(true);
-            } else {
-                createAlert("Sorry", "That grid was already created, navigate to edit grids to modify it.")
-            }
-        }
-
+    const enterRows = (text: string) => {
+        setRows(text);
+        setMissingRows(false);
+        setErrorRows(false);
     }
-
-    const reAdd = async () => {
-        if (grid) {
-            let apiBaseUrl: string = '/api/grids/restoregrid'    
-            let payload : object = {
-                "location": grid.location
-            };
-            await api.put(apiBaseUrl, payload)
-            .then( function(response) {
-                console.log("Grid is restored");
-            })
-            .catch(function(error) {
-                console.log("Grid is not restored");
-            })
-            setReModal(false);
-            props.navigation.navigate("Manage Grids")
-        }
-    }
-    function hasErrors(field: string) {
-        //setErrorRows(field.includes('.'));
-        return field.includes('.');
+    const enterCols = (text: string) => {
+        setCols(text);
+        setMissingCols(false);
+        setErrorCols(false);
     }
 
     if (!isLoaded) {
@@ -304,90 +230,61 @@ export default function AddGrid(props) {
                     scrollEnabled={true}>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>Add Grid Info</Label>
-                            <TextInput
-                                label='Grid Name'
-                                value={location}
-                                error={errorName}
-                                mode={'outlined'}
-                                placeholder="West"
-                                style={styles.input}
-                                theme={theme}
-                                onChangeText={text => setLocation(text)}/>
-                            <HelperText
-                                type="error"
-                                visible={hasErrors(tempRows)}
-                                style={styles.helper}
-                                theme={theme}
-                                >
-                                You can't have less than a full row
-                            </HelperText>
-                            <TextInput
-                                label='Number of Rows'
-                                value={tempRows}
-                                error={errorRows}
-                                mode={'outlined'}
-                                keyboardType={'numeric'}
-                                returnKeyType="done"
-                                placeholder="9"
-                                style={styles.input}
-                                theme={theme}
-                                onChangeText={text => setTempRows(text)}/>
-                            <HelperText
-                                type="error"
-                                visible={hasErrors(tempRows)}
-                                style={styles.helper}
-                                theme={theme}
-                                >
-                                You can't have less than a full row
-                            </HelperText>
-                            <TextInput
-                                label='Number of Columns'
-                                value={tempCols}
-                                mode={'outlined'}
-                                placeholder="9"
-                                keyboardType={'decimal-pad'}
-                                returnKeyType="done"
-                                style={styles.input}
-                                theme={theme}
-                                onChangeText={text => setTempCols(text)}/>
-                            <HelperText
-                                type="error"
-                                visible={hasErrors(tempCols)}
-                                style={styles.helper}
-                                theme={theme}
-                                >
-                                You can't have less than a full column
-                            </HelperText>
-                            <Button style={styles.addContainer} disabled={confirmButton} onPress={() => showModal()} >
-                                <Text style={styles.button}>Submit</Text>
-                            </Button>
-
-                            
-                        <Modal visible={modal}>
-                                <View style={styles.container}>
-                                    <Text style={styles.label1}>Are you sure that you want to create the {location} Grid with {rows} rows and {cols} columns? </Text>
-                                    <Button style={styles.buttonCont1} disabled={confirmButton} onPress={() => onSubmit()} >
-                                        <Text style={styles.button1}>Add {location}</Text>
-                                    </Button>
-                                    <Text></Text>
-                                    <Button style={styles.buttonCont1} disabled={confirmButton} onPress={() => hideModal()} >
-                                        <Text style={styles.button1}>Oops, that was a mistake!</Text>
-                                    </Button>
-                                </View>
-                        </Modal>
-                        <Modal visible={reModal}>
-                                <View style={styles.container}>
-                                    <Text style={styles.label1}>Grid {location} with {grid ? grid.rows : 0} rows and {grid ? grid.columns : 0} {}
-                                        columns is currently deleted do you want to want to re-add the grid? If you would like different dimensions please go to the edit grids page.</Text>
-                                    <Button style={styles.buttonCont1} onPress={() => reAdd()} >
-                                        <Text style={styles.button1}>Re-add {location}</Text>
-                                    </Button>
-                                    <Text></Text>
-                                    <Button style={styles.buttonCont1} onPress={() => setReModal(false)} >
-                                        <Text style={styles.button1}>Oops, that was a mistake!</Text>
-                                    </Button>
-                                </View>
-                        </Modal>
+                        <TextInput
+                            label='Grid Name'
+                            value={location}
+                            error={missingName}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={missingName}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {nameString}
+                        </HelperText>
+                        <TextInput
+                            label='Number of Rows'
+                            value={rows}
+                            error={errorRows || missingRows}
+                            mode={'outlined'}
+                            keyboardType={'numeric'}
+                            returnKeyType="done"
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterRows(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={missingRows || errorRows}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {rowString} 
+                        </HelperText>
+                        <TextInput
+                            label='Number of Columns'
+                            value={cols}
+                            mode={'outlined'}
+                            error={errorCols || missingCols}
+                            keyboardType={'decimal-pad'}
+                            returnKeyType="done"
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterCols(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={missingCols || errorCols}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            <Text>{colString}</Text>
+                        </HelperText>
+                        <Button style={styles.addContainer} onPress={() => onSubmitText()} >
+                            <Text style={styles.button}>Submit</Text>
+                        </Button>
                     </Form>
                 </KeyboardAwareScrollView>
             </View>

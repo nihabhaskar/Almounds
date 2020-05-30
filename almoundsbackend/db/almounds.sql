@@ -656,7 +656,7 @@ COPY "USER" (id, username, password, first_name, last_name, role, language, logg
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
-SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 251, false);
-SELECT pg_catalog.setval('public."GRID_id_seq"', 2, false);
+SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 268, false);
+SELECT pg_catalog.setval('public."GRID_id_seq"', 3, false);
 SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 268, false);
 SELECT pg_catalog.setval('public."USER_id_seq"', 4, false);
