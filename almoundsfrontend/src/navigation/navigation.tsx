@@ -1,8 +1,9 @@
+  
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { AuthContext, LocalizationContext } from './context';
+import { AuthContext } from './context';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -31,11 +32,8 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
-<<<<<<< HEAD
 import ChangeLocation from '../pages/ChangeLocation';
-=======
 import { loadLocale } from '../locales/translations'
->>>>>>> origin/home
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -56,7 +54,6 @@ const EditLoadsNavScreen = () => (
         <EditLoadsNav.Screen name="Edit Load" component={EditLoad}/>
     </EditLoadsNav.Navigator>
 );
-
 // Manual Override Stack
 const ManualOverrideNav = createStackNavigator();
 const ManualOverrideNavScreen = () => (
@@ -116,7 +113,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manual Override Navigation" component={ManualOverrideNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>

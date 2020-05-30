@@ -1,13 +1,93 @@
 import React from 'react';
-import {StyleSheet, View, Text, Alert, TouchableOpacity, ScrollView, FlatList } from 'react-native';
+import {StyleSheet, View, Text, Alert, TouchableOpacity, Dimensions, ScrollView, FlatList } from 'react-native';
 import { Button, Form, Label, List, Item } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
 //import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
 import Header from '../components/Header';
-import { styles } from '../style/ManualOverrideStyle'
 import { useState } from 'react';
 import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
+
+// Define height and width of screen for proportions
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexGrow: 1 ,
+    backgroundColor: '#fff',
+  },
+  form: {
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    height: "100%",
+  },
+  label: {
+    alignSelf: 'center',
+  },
+  titleLabel: {
+    marginTop: .15 * height,
+    alignSelf: 'center',
+    fontSize: 0.13 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+  },
+  subTitle: {
+    alignSelf: 'center',
+    textAlign: 'center',
+    fontSize: 0.04 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+  },
+  head: { 
+    height: .12 * width, 
+    backgroundColor: '#f1f8ff',
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap'
+  },
+  text: { 
+    margin: .005 * height,
+    fontSize: 0.25 * .15 * width,
+    textAlign: 'center',
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    width: "100%",
+    alignSelf: 'center',
+  },
+  btn: { 
+    width: .15 * width,
+    justifyContent: 'center',
+    backgroundColor: '#00BFFF', 
+    borderRadius: .004 * height,
+    alignSelf: 'center',
+  },
+  btnText: { 
+    textAlign: 'center',
+    fontSize: 0.25 * 58,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    alignItems: 'center',
+  },
+  dividers: {
+    height: .0011 * height,
+    width: "100%",
+    backgroundColor: "#000",
+  },
+  title: {
+    fontWeight: "bold",
+    fontFamily: "Quicksand-Medium",
+  },
+  subtitle: {
+    fontFamily: "Optima",
+  }
+});
+
 
 
 export default function CurrentLoads(props) { 
@@ -67,7 +147,7 @@ export default function CurrentLoads(props) {
     return (
 
         <View style={styles.container}>
-            <Header {...props} name="Unassigned Loads" type="md-menu"/>
+            <Header {...props} name="Unassigned Trucks" type="md-menu"/>
             <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
             <List>
             <FlatList
