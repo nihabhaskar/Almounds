@@ -54,15 +54,13 @@ export default function ViewAssignments(props) {
 
     const updateFilter = (text) => {
         setSearch(text);
-        setPartialLoads(allLoads.filter(function(user){
-            const itemData = user.first_name.toUpperCase();
-            const lastData = user.last_name.toUpperCase();
-            const combinedData = itemData + ' ' + lastData;
+        setPartialLoads(allLoads.filter(function(item){
+            const itemData = item.huller_ticket.toString();
             const textData = text.trim().toUpperCase();
-            const combinedTextData = text.toUpperCase().trim();
-            return itemData.startsWith(textData) || lastData.startsWith(textData) || combinedData.startsWith(combinedTextData);
+            return itemData.startsWith(textData)
         }))
     }
+
     const FlatListItemSeparator = () => {
         return (
               <View
@@ -74,7 +72,7 @@ export default function ViewAssignments(props) {
     const onRefresh = async () => {
         setIsRefreshing(true);
         let apiBaseUrl: string = '/api/loads/getassignedloads';
-        api.get(apiBaseUrl)
+        await api.get(apiBaseUrl)
         .then(
         async function(response) {
             let currentUser = getCurrUser();
@@ -97,6 +95,20 @@ export default function ViewAssignments(props) {
             setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
         })
         setIsRefreshing(false);
+        setSearch('');
+    }
+
+    const EmptyText = () => {
+        if (search == '') {
+            return (
+                <View style={styles.emptyView}>
+                    <Text>You are currently not assigned to any loads. Click on the obtain assignment tab to get more.</Text>
+                </View>
+            )
+        }
+        return (
+            <Text></Text>
+        )
     }
 
     return (
@@ -122,6 +134,7 @@ export default function ViewAssignments(props) {
                                     onPress={() => goToNextScreen(item)}
                                 />)}
                             ItemSeparatorComponent = { FlatListItemSeparator }
+                            ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
                         />
                     </List>
                 </ScrollView>
@@ -155,8 +168,15 @@ const styles = StyleSheet.create({
         alignItems: "center"
     },
     item: {
-      padding: 10,
-      fontSize: 18,
-      height: 44,
-    }
+        padding: .011 * height,
+        height: .049 * height,
+        fontSize: .016 * height
+    },
+    emptyView: {
+        flex: 1, 
+        alignItems: 'center',
+        justifyContent: 'center', 
+        paddingBottom: "30%",
+        paddingTop: "50%"
+    },
 });

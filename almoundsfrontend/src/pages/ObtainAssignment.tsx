@@ -60,15 +60,13 @@ export default function ViewAllAssignments(props) {
 
     const updateFilter = (text) => {
         setSearch(text);
-        setPartialLoads(allLoads.filter(function(user){
-            const itemData = user.first_name.toUpperCase();
-            const lastData = user.last_name.toUpperCase();
-            const combinedData = itemData + ' ' + lastData;
+        setPartialLoads(allLoads.filter(function(item){
+            const itemData = item.huller_ticket.toString();
             const textData = text.trim().toUpperCase();
-            const combinedTextData = text.toUpperCase().trim();
-            return itemData.startsWith(textData) || lastData.startsWith(textData) || combinedData.startsWith(combinedTextData);
+            return itemData.startsWith(textData)
         }))
     }
+    
     const FlatListItemSeparator = () => {
         return (
               <View
@@ -148,6 +146,7 @@ export default function ViewAllAssignments(props) {
         setNumberLoads(0);
         setIsRefreshing(false);
         setSpinner(false)
+        setSearch('');
     }
 
     const obtainLoads = () => {
@@ -177,8 +176,15 @@ export default function ViewAllAssignments(props) {
     }
 
     const EmptyText = () => {
+        if (search == '') {
+            return (
+                <View style={styles.emptyView}>
+                    <Text>There are currently no unassigned loads, Great Job! Pull down on the screen to refresh to see if any new loads have arrived.</Text>
+                </View>
+            )
+        }
         return (
-            <Text>All Loads have been assigned</Text>
+            <Text></Text>
         )
     }
 
@@ -217,7 +223,7 @@ export default function ViewAllAssignments(props) {
                                     onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
                                 />)}
                             ItemSeparatorComponent = { FlatListItemSeparator }
-                            ListEmptyComponent = { EmptyText }
+                            ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
                         />
                     </List>
                 </ScrollView>
@@ -231,6 +237,7 @@ export default function ViewAllAssignments(props) {
 
 let height = Dimensions.get('window').height;
 let width = Dimensions.get('window').width;
+console.log(height);
 
 const styles = StyleSheet.create({
     topview: {
@@ -241,6 +248,13 @@ const styles = StyleSheet.create({
         flex:1,
         fontFamily: "Optima",
         marginBottom: "5%"
+    },
+    emptyView: {
+        flex: 1, 
+        alignItems: 'center',
+        justifyContent: 'center', 
+        paddingBottom: "30%",
+        paddingTop: "50%"
     },
     text: {
         fontFamily: 'Optima',
@@ -256,9 +270,9 @@ const styles = StyleSheet.create({
         alignItems: "center"
     },
     item: {
-      padding: 10,
-      fontSize: 18,
-      height: 44,
+      padding: .011 * height,
+      height: .049 * height,
+      fontSize: .016 * height
     },
     buttonCont: {
         width: "100%",

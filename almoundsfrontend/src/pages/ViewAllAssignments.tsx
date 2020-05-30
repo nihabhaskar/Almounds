@@ -16,14 +16,20 @@ export default function ViewAllAssignments(props) {
 
     useFocusEffect(
         React.useCallback(() => {
+            setIsRefreshing(true);
             let apiBaseUrl: string = '/api/loads/getassignedloads';
             api.get(apiBaseUrl)
             .then(
             async function(response) {
-                let activeGrids = []
+                let activeGrids = [];
+                let activeUsers = [];
                 await api.get('/api/grids/getallactivegrids')
                 .then(function(response2) {
                     activeGrids = response2.data.grids;
+                })
+                await api.get('/api/users/getallusers')
+                .then (function(response3) {
+                    activeUsers = response3.data.users;
                 })
                 for (var i = 0; i < response.data.loads.length; i++) {
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
@@ -31,6 +37,7 @@ export default function ViewAllAssignments(props) {
                     .then(function(response1) {
                         response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
                         response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                        response.data.loads[i].assignedUser = (activeUsers[response.data.loads[i].assigned_to].first_name + " " + activeUsers[response.data.loads[i].assigned_to].last_name);
                     }).catch(function(error) {
                         console.log("sad")
                     })
@@ -48,15 +55,13 @@ export default function ViewAllAssignments(props) {
 
     const updateFilter = (text) => {
         setSearch(text);
-        setPartialLoads(allLoads.filter(function(user){
-            const itemData = user.first_name.toUpperCase();
-            const lastData = user.last_name.toUpperCase();
-            const combinedData = itemData + ' ' + lastData;
+        setPartialLoads(allLoads.filter(function(item){
+            const itemData = item.huller_ticket.toString();
             const textData = text.trim().toUpperCase();
-            const combinedTextData = text.toUpperCase().trim();
-            return itemData.startsWith(textData) || lastData.startsWith(textData) || combinedData.startsWith(combinedTextData);
+            return itemData.startsWith(textData)
         }))
     }
+
     const FlatListItemSeparator = () => {
         return (
               <View
@@ -68,13 +73,18 @@ export default function ViewAllAssignments(props) {
     const onRefresh = async () => {
         setIsRefreshing(true);
         let apiBaseUrl: string = '/api/loads/getassignedloads';
-        api.get(apiBaseUrl)
+        await api.get(apiBaseUrl)
         .then(
         async function(response) {
-            let activeGrids = []
+            let activeGrids = [];
+            let activeUsers = [];
             await api.get('/api/grids/getallactivegrids')
             .then(function(response2) {
                 activeGrids = response2.data.grids;
+            })
+            await api.get('/api/users/getallusers')
+            .then (function(response3) {
+                activeUsers = response3.data.users;
             })
             for (var i = 0; i < response.data.loads.length; i++) {
                 let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
@@ -82,6 +92,7 @@ export default function ViewAllAssignments(props) {
                 .then(function(response1) {
                     response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
                     response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                    response.data.loads[i].assignedUser = (activeUsers[response.data.loads[i].assigned_to].first_name + " " + activeUsers[response.data.loads[i].assigned_to].last_name);
                 }).catch(function(error) {
                     console.log("sad")
                 })
@@ -90,6 +101,20 @@ export default function ViewAllAssignments(props) {
             setPartialLoads(response.data.loads.filter(item => item.assigned_to));
         })
         setIsRefreshing(false);
+        setSearch('');
+    }
+
+    const EmptyText = () => {
+        if (search == '') {
+            return (
+            <View style={styles.emptyView}>
+                <Text>There are no loads which are currently assigned to people.</Text>
+            </View>
+            ) 
+        }
+        return (
+            <Text></Text>
+        )
     }
 
     return (
@@ -111,10 +136,11 @@ export default function ViewAllAssignments(props) {
                                 <ListItem 
                                     chevron={{color: 'black'}}
                                     title={`Huller Ticket: ${item.huller_ticket}`}
-                                    subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                    subtitle={`Assigned To: ${item.assignedUser}\nLicense Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
                                     onPress={() => goToNextScreen(item)}
                                 />)}
                             ItemSeparatorComponent = { FlatListItemSeparator }
+                            ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
                         />
                     </List>
                 </ScrollView>
@@ -148,8 +174,15 @@ const styles = StyleSheet.create({
         alignItems: "center"
     },
     item: {
-      padding: 10,
-      fontSize: 18,
-      height: 44,
-    }
+        padding: .011 * height,
+        height: .049 * height,
+        fontSize: .016 * height
+    },
+    emptyView: {
+        flex: 1, 
+        alignItems: 'center',
+        justifyContent: 'center', 
+        paddingBottom: "30%",
+        paddingTop: "50%"
+    },
 });
