@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
 import { useFocusEffect } from '@react-navigation/native';
+import Spinner from 'react-native-loading-spinner-overlay';
 
 export default function ViewAllAssignments(props) { 
     const [partialLoads, setPartialLoads] = useState([]);
@@ -15,6 +16,7 @@ export default function ViewAllAssignments(props) {
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [assigning, isAssigning] = useState(true);
     const [assigned, setAssigned] = useState(false)
+    const [spinner, setSpinner] = useState(false);
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
@@ -76,9 +78,10 @@ export default function ViewAllAssignments(props) {
     }
 
     const onSubmit = async () => {
-        setIsRefreshing(true)
-        isAssigning(true)
+        setIsRefreshing(true);
+        isAssigning(true);
         let needsUpdate = allLoads.filter(item => item.assigned_to == user.id);
+        await setAllLoads(allLoads.filter(item => item.assigned_to != user.id));
         for (var i = 0; i < needsUpdate.length; i++) {
             let apiBaseUrl: string = '/api/loads/assignto';
             let payload : object = {
@@ -144,6 +147,7 @@ export default function ViewAllAssignments(props) {
         })
         setNumberLoads(0);
         setIsRefreshing(false);
+        setSpinner(false)
     }
 
     const obtainLoads = () => {
@@ -151,7 +155,7 @@ export default function ViewAllAssignments(props) {
             "You are about to assign yourself to escort loads",
             "Are you sure you want to assign " + numberLoads + " loads to yourself?",
             [
-              { text: "Yes", onPress: function () { setAssigned(false);
+              { text: "Yes", onPress: function () { setSpinner(true);
                                                       onSubmit();}},
               { text: "No", onPress: () => console.log("no")}
             ],
@@ -172,10 +176,21 @@ export default function ViewAllAssignments(props) {
           );    
     }
 
+    const EmptyText = () => {
+        return (
+            <Text>All Loads have been assigned</Text>
+        )
+    }
+
     return (
         <View style={styles.topview}>
             <Header {...props} name="Obtain Assignment" type="md-menu"/>
             <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
+            <Spinner
+                visible={spinner}
+                textContent={'Assigning...'}
+                textStyle={styles.spinnerTextStyle}
+            />
             <View style={styles.topview}>
                 <ScrollView refreshControl={
                     <RefreshControl 
@@ -202,6 +217,7 @@ export default function ViewAllAssignments(props) {
                                     onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
                                 />)}
                             ItemSeparatorComponent = { FlatListItemSeparator }
+                            ListEmptyComponent = { EmptyText }
                         />
                     </List>
                 </ScrollView>
@@ -259,6 +275,9 @@ const styles = StyleSheet.create({
         color: "#fff",
         paddingTop: "2%",
         paddingBottom: "6%"
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
     },
 });
 
