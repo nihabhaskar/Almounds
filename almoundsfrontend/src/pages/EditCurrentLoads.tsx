@@ -13,7 +13,7 @@ export default function EditPriorLoads(props) {
     const [search, setSearch] = useState('');
     const [allLoads, setAllLoads] = useState([]);
     const [partialLoads, setPartialLoads] = useState([]);
-    const [refreshing, setRefreshing] = useState(false);
+    const [refreshing, setRefreshing] = useState(true);
 
     useFocusEffect(
         React.useCallback(() => {
@@ -23,6 +23,7 @@ export default function EditPriorLoads(props) {
             function(response) {
                 setAllLoads(response.data.loads);
                 setPartialLoads(response.data.loads);
+                setRefreshing(false);
             })
         }, [])
     );

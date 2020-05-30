@@ -75,14 +75,14 @@ const EditLoadsNavScreen = () => (
         component={EditCurrentLoads} options={{
             tabBarLabel: 'Current Loads',
             tabBarIcon: ({ color, size }) => (
-                <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
+                <MaterialCommunityIcons name="clipboard-outline" color={color} size={size} />
             ),
             }}/>
     <EditLoadsNav.Screen name="Edit Prior Loads" 
         component={EditPriorLoads} options={{
             tabBarLabel: 'Prior Loads',
             tabBarIcon: ({ color, size }) => (
-                <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />
+                <MaterialCommunityIcons name="clipboard" color={color} size={size} />
             ),
             }}/>
     </EditLoadsNav.Navigator>
