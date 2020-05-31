@@ -7,6 +7,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import api from '../conf';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
 import { AuthContext } from '../navigation/context';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 
@@ -246,14 +247,18 @@ export default function EnterFinalWeight(props) {
             console.log("Weight was updated.");
         })
         .catch(function(error) {
-            console.log("Weight was not updated.");
-            
+            console.log("Weight was not updated.");        
         })
 
         setSpinner(false)
 
 
         props.navigation.navigate('Current Loads');
+        showMessage({
+          message: "Update Success!",
+          description: "The final weight has been entered.",
+          type: "success"
+      });
     }
 
 

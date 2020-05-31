@@ -143,8 +143,5 @@ export default {
         Handler: 'Handler:',
         Variety: 'Variety:'
 
-
-
-
     }
 }
