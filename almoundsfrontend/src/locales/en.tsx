@@ -161,7 +161,7 @@ export default {
         EmptyStockpile: 'Empty Stockpile Chosen',
         ChangeLocation: 'Change Location',
         GridSelection: 'Grid Selection',
-        UnassignedTrucks: 'Unassigned Trucks',
+        UnassignedTrucks: 'Unassigned Loads',
         Search: 'Search by Huller Ticket',
         AlmondType: 'Almond Type',
         Updating: 'Updating...'

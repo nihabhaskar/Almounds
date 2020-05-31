@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     addContainer: {
         top: "10%",
         width: "90%",
-        height: "40%",
+        height: "34%",
         backgroundColor: "#24E056",
         flexDirection: "row",
         alignSelf: 'center',
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     editContainer: {
         top: "10%",
         width: "90%",
-        height: "40%",
+        height: "34%",
         backgroundColor: "#4DC1F7",
         flexDirection: "row",
         alignSelf: 'center',

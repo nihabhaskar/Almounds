@@ -20,7 +20,7 @@ let height = Dimensions.get('window').height;
 const styles = StyleSheet.create({
   button: {
     fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
+    fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     alignItems: 'center',
     textAlign: 'center',
@@ -46,12 +46,34 @@ const styles = StyleSheet.create({
     borderRadius: .011 * height,
     margin: "1%",
   },
-  buttonRow: {
-    flexDirection: 'column',
-    width: "100%",
+   // Add button
+   addContainer: {
+    top: "10%",
+    width: "90%",
+    height: "40%",
+    backgroundColor: "#24E056",
+    flexDirection: "row",
     alignSelf: 'center',
-    justifyContent: "space-between",
-  },
+    justifyContent: "center",
+    borderRadius: .02 * height,
+    marginBottom: .01 * height,
+},
+// Edit button
+editContainer: {
+    top: "10%",
+    width: "90%",
+    height: "40%",
+    backgroundColor: "#4DC1F7",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+},
+buttonRow: {
+  width: "90%",
+  alignSelf: 'center',
+  justifyContent: "flex-end",
+},
   container: {
     flex: 1,
     backgroundColor: '#fff',
@@ -73,7 +95,7 @@ const styles = StyleSheet.create({
   titleLabel: {
     alignSelf: 'center',
     fontSize: 0.13 * width,
-    fontFamily: "Quicksand-SemiBold",
+    fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     textAlign: 'center',
   }
@@ -104,10 +126,10 @@ export default function ManageUsers(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>{i18n.t('ManageUsers.Header')} </Label>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.greenButton} onPress={() => onAdd()}>
+                        <Button style={styles.addContainer} onPress={() => onAdd()}>
                             <Text style={styles.button}>{i18n.t('ManageUsers.Add')} </Text>
                         </Button>
-                        <Button style={styles.blueButton} onPress={() => onEdit()}>
+                        <Button style={styles.editContainer} onPress={() => onEdit()}>
                             <Text style={styles.button}>{i18n.t('ManageUsers.Edit')} </Text>
                         </Button>
                     </View>

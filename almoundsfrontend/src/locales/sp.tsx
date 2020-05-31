@@ -159,7 +159,7 @@ export default {
         EmptyStockpile: 'Se Eligió la Reserva Vacía',
         ChangeLocation: 'Cambiar Ubicación',
         GridSelection: 'Selección de Cuadrícula',
-        UnassignedTrucks: 'Camiones no Asignados',
+        UnassignedLoads: 'Cargas no Asignados',
         Search: 'Busca por el Boleto de Huller',
         AlmondType: 'Tipo de Almendra',
         Updating: 'Actualización...'
