@@ -43,28 +43,45 @@ const styles = StyleSheet.create({
     width: "90%",
     alignSelf: 'center',
     position: 'absolute',
-    bottom: "25%",
   },
-  button: {
-    fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-  },
-  buttonCont: {
-    top: "70%",
-    width: "100%",
-    backgroundColor: "#A8A8A8",
+    // Button text
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+        width: "90%",
+    },
+  updateContainer: {
+    top: '5%',
+    width: "80%",
+    backgroundColor: "#24E03A",
     flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-  },
-  buttonRow: {
-    top:"10%",
-    flexDirection: 'row',
-    width: "100%",
     alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+    marginBottom: .03 * height,
+  },
+  editContainer: {
+    top: '5%',
+    width: "80%",
+    backgroundColor: "#4DC1F7",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+    marginBottom: .03 * height,
+  },
+  deleteContainer: {
+    top: "5%",
+    width: "80%",
+    backgroundColor: "#E03024",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+    marginBottom: .03 * height,
   },
   label: {
     alignSelf: 'flex-end',
@@ -120,52 +137,21 @@ const theme = {
     }
 }
 
-
+let errorString = ""
 export default function EditGrid(props) { 
-    const [gridName, setGridName] = useState(props.route.params.gridName);
-    const [originalLocationValue, setOriginalLocationValue] = useState("");
-    const [originalRowsValue, setOriginalRowsValue] = useState("");
-    const [originalColsValue, setOriginalColsValue] = useState("");
-    const [grid, setGrid] = useState(null);
-    const [location, setLocation] = useState("");
-    const [rows, setRows] = useState("");
-    const [cols, setCols] = useState("");
-
+    const [originalLocationValue, setOriginalLocationValue] = useState(props.route.params.grid.location);
+    const [originalRowsValue, setOriginalRowsValue] = useState(props.route.params.grid.rows.toString());
+    const [originalColsValue, setOriginalColsValue] = useState(props.route.params.grid.columns.toString());
+    const [grid, setGrid] = useState(props.route.params.grid);
+    const [location, setLocation] = useState(props.route.params.grid.location);
+    const [rows, setRows] = useState(props.route.params.grid.rows.toString());
+    const [cols, setCols] = useState(props.route.params.grid.columns.toString());
+    const [gridName, setGridName] = useState(props.route.params.grid.location);
 
     const [modal, setModal] = useState(false);
     const [deleteModal, setDeleteModal] = useState(false);
     const [deleteButton, setDeleteButton] = useState(false);
     const [confirmButton, setConfirmButton] = useState(false);
-
-    const [missingRows, setMissingRows] = useState(false);
-    const [missingCols, setMissingCols] = useState(false);
-    const [missingName, setMissingName] = useState(false);
-    const [errorRows, setErrorRows] = useState(false);
-    const [errorCols, setErrorCols] = useState(false);
-    const [rowString, setRowString] = useState("");
-    const [colString, setColString] = useState("");
-    const [nameString, setNameString] = useState("");
-
-
-    React.useEffect(function () {
-        let apiBaseUrl: string = '/api/grids/getgrid';
-        api.get(apiBaseUrl, {
-            params: {
-                location: gridName
-            }
-        })
-        .then(
-            function(response) {
-                setOriginalLocationValue(response.data.grid.location);
-                setOriginalRowsValue(response.data.grid.rows.toString());
-                setOriginalColsValue(response.data.grid.columns.toString());
-                setLocation(response.data.grid.location);
-                setRows(response.data.grid.rows.toString());
-                setCols(response.data.grid.columns.toString());
-                setGrid(response.data.grid);
-            }
-        )
-    }, [])
 
     const createAlert = (title:string, body:string) =>
     Alert.alert(
@@ -177,7 +163,6 @@ export default function EditGrid(props) {
       { cancelable: false }
     );
 
-   
 
     const editCells = () => {
         props.navigation.navigate('Edit Grid Cells', {currentGrid: grid, screenFrom: "editgrid"});
@@ -272,7 +257,6 @@ export default function EditGrid(props) {
                     setRows(response.data.grid.rows.toString());
                     setCols(response.data.grid.columns.toString());
                     setGrid(response.data.grid);
-                    setGridName(response.data.grid.location)
                 }
             )
             setModal(false);
@@ -313,7 +297,27 @@ export default function EditGrid(props) {
     }
 
     function hasErrors(field: string) {
-        return field==""
+        return (field=="")
+    }
+
+    function hasErrorsCol(field: string) {
+        return (field=="" || field.indexOf(".") != -1 || parseInt(field, 10) > 26)
+    }
+
+    function hasErrorsRow(field: string) {
+        if (field=="") {
+            errorString="This is a required field.";
+            return true;
+        }
+        if (field.indexOf(".") != -1) {
+            errorString="Number of rows must be a whole number.";
+            return true;
+        }
+        if (parseInt(field, 10) > 50) {
+            errorString="Number of rows cannot be greater than 50.";
+            return true;
+        }
+        return false;
     }
 
     // check for decimal numbers ?? idk
@@ -332,74 +336,66 @@ export default function EditGrid(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Edit {gridName} Grid</Label>
                     <TextInput
-                            label='Grid Name'
-                            value={location}
-                            error={hasErrors(location)}
-                            mode={'outlined'}
-                            style={styles.input}
-                            theme={theme}
-                            onChangeText={text => setLocation(text)}/>
-                        <HelperText
-                            type="error"
-                            visible={hasErrors(location)}
-                            style={styles.helper}
-                            theme={theme}
-                            >
-                            Grid Name cannot be blank.
-                        </HelperText>
-                        <TextInput
-                            label='Number of Rows'
-                            value={rows}
-                            error={hasErrors(rows)}
-                            mode={'outlined'}
-                            keyboardType={'numeric'}
-                            returnKeyType="done"
-                            style={styles.input}
-                            theme={theme}
-                            onChangeText={text => setRows(text)}/>
-                        <HelperText
-                            type="error"
-                            visible={hasErrors(rows)}
-                            style={styles.helper}
-                            theme={theme}
-                            >
-                            Number of rows cannot be blank. 
-                        </HelperText>
-                        <TextInput
-                            label='Number of Columns'
-                            value={cols}
-                            mode={'outlined'}
-                            error={hasErrors(cols)}
-                            keyboardType={'decimal-pad'}
-                            returnKeyType="done"
-                            style={styles.input}
-                            theme={theme}
-                            onChangeText={text => setCols(text)}/>
-                        <HelperText
-                            type="error"
-                            visible={hasErrors(cols)}
-                            style={styles.helper}
-                            theme={theme}
-                            >
-                            Number of columns cannot be blank.
-                        </HelperText>
-                    <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => onUpdate()} >
-                            <Text style={styles.button}>Update</Text>
-                        </Button>
-                    </View>
-                    <Text></Text>
-                    <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => editCells()} >
-                            <Text style={styles.button}>Edit Grid Cells</Text>
-                        </Button>
-                    </View>
-                    <Text></Text>
-                    <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => setDeleteModal(true)} >
-                            <Text style={styles.button}>Delete Grid</Text>
-                        </Button>
-                    </View>
+                        label='Grid Name'
+                        value={location}
+                        error={hasErrors(location)}
+                        mode={'outlined'}
+                        style={styles.input}
+                        theme={theme}
+                        onChangeText={text => setLocation(text)}/>
+                    <HelperText
+                        type="error"
+                        visible={hasErrors(location)}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                            UGHHH
+                    </HelperText>
+                    <TextInput
+                        label='Number of Rows'
+                        value={rows}
+                        error={hasErrorsRow(rows)}
+                        mode={'outlined'}
+                        keyboardType={'numeric'}
+                        returnKeyType="done"
+                        style={styles.input}
+                        theme={theme}
+                        onChangeText={text => setRows(text)}/>
+                    <HelperText
+                        type="error"
+                        visible={hasErrorsRow(rows)}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                        {errorString}
+                    </HelperText>
+                    <TextInput
+                        label='Number of Columns'
+                        value={cols}
+                        mode={'outlined'}
+                        error={hasErrorsCol(cols)}
+                        keyboardType={'decimal-pad'}
+                        returnKeyType="done"
+                        style={styles.input}
+                        theme={theme}
+                        onChangeText={text => setCols(text)}/>
+                    <HelperText
+                        type="error"
+                        visible={hasErrorsCol(cols)}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                        Number of columns cannot be blank.
+                    </HelperText>
+                    <Button style={styles.updateContainer} onPress={() => onUpdate()} >
+                        <Text style={styles.buttonText}>Update</Text>
+                    </Button>
+                    <Button style={styles.editContainer} onPress={() => editCells()} >
+                        <Text style={styles.buttonText}>Edit Grid Cells</Text>
+                    </Button>
+                    <Button style={styles.deleteContainer} onPress={() => setDeleteModal(true)} >
+                        <Text style={styles.buttonText}>Delete Grid</Text>
+                    </Button>
                 </Form>
                 <Modal visible={modal}>
                     <View style={styles.container}>

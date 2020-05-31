@@ -308,7 +308,6 @@ export default function EditGridCells(props) {
     async function onClick() {
         setSpinner(true);
         await createGrid();
-        //setSpinner(false);
         props.navigation.navigate("Manage Grids");
     }
 

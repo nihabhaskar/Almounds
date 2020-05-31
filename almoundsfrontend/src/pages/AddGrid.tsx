@@ -18,7 +18,7 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-    button: {
+    buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
         alignItems: 'center',
@@ -36,6 +36,13 @@ const styles = StyleSheet.create({
         paddingTop: '20%',
         width: "90%",
     },
+    helper: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+    },
     input: {
         alignSelf: 'flex-end',
         justifyContent: 'center',
@@ -43,12 +50,14 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         flex: 1,
     },
-    helper: {
-        alignSelf: 'flex-end',
-        justifyContent: 'center',
-        width: "100%",
-        backgroundColor: "#FFFFFF",
-        flex: 1,
+    submitContainer: {
+        width: "80%",
+        height: "13%",
+        backgroundColor: "#24E056",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .03 * height,
     },
     text: {
         fontFamily: 'Quicksand-Medium',
@@ -60,26 +69,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         paddingBottom: 0.05 * height,
     },
-    // Add button
-    addContainer: {
-        width: "80%",
-        height: "13%",
-        backgroundColor: "#24E056",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .03 * height,
-    },
   });
-
-const fontConfig = {
-    regular: {
-        fontFamily: 'Quicksand-Medium',
-    },
-    medium: {
-        fontFamily: 'Quicksand-Bold',
-    }
-};
 
 const theme = {
     ...DefaultTheme,
@@ -112,13 +102,13 @@ export default function AddGrid(props) {
     const [colString, setColString] = useState("");
     const [nameString, setNameString] = useState("");
 
-    const createAlert = () =>
+    const createAlert = (grid: object) =>
     Alert.alert(
       "Grid already exists",
       "If you meant to edit this grid, select Edit Grid.",
       [
           // This should go to the grid page, not edit griddsssss
-        { text: "Edit Grid", onPress: () => props.navigation.navigate('Edit Grid', {gridName: location}) }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
+        { text: "Edit Grid", onPress: () => props.navigation.navigate('Edit Grid', {grid: grid}) }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
       ],
       { cancelable: false }
     );
@@ -129,33 +119,33 @@ export default function AddGrid(props) {
         if (location === '') {
             error = 1;
             setMissingName(true);
-            setNameString('Please fill out this field in order to add a grid.');
+            setNameString('This is a required field.');
         }
         if (rows === '') {
             error = 1;
             setMissingRows(true);
-            setRowString('Please fill out this field in order to add a grid.');
+            setRowString('This is a required field.');
         } else if (rows.indexOf(".") != -1){
             error = 1;
             setErrorRows(true);
-            setRowString('Rows must be a whole number.');
+            setRowString('Number of rows must be a whole number.');
         } else if (parseInt(rows, 10) > 50) {
             error = 1;
             setBigRows(true);
-            setRowString('Rows cannot be greater than 50');
+            setRowString('Number of rows cannot be greater than 50.');
         }
         if (cols === '') {
             error = 1;
             setMissingCols(true);
-            setColString('Please fill out this field in order to add a grid.');
+            setColString('This is a required field.');
         } else if (cols.indexOf(".") != -1) {
             error = 1;
             setErrorCols(true);
-            setColString('Columns must be a whole number.');
+            setColString('Number of columns must be a whole number.');
         } else if (parseInt(cols, 10) > 26) {
             error = 1;
             setBigCols(true);
-            setColString('Columns cannot be greater than 26');
+            setColString('Number of columns cannot be greater than 26.');
         }
 
         // Set the modal if no errors occur
@@ -181,11 +171,20 @@ export default function AddGrid(props) {
             .then(function(response) {
                 // Ask if they want to restore this grid
                 if (response.data.grid.is_deleted) {
+                    console.log("This grid exists, but it has been deleted")
 
-                // Take them to that grid if they want
+                // Ask if they want to edit that grid instead
                 } else {
                     console.log("This grid already exists");
-                    createAlert();
+                    let apiBaseUrl: string = '/api/grids/getgrid';
+                    api.get(apiBaseUrl, {
+                        params: {
+                            location: location
+                        }
+                    })
+                    .then(function(response) {
+                        createAlert(response.data.grid);
+                    })
                 }
             })
             .catch(function() {
@@ -275,8 +274,8 @@ export default function AddGrid(props) {
                             >
                             <Text>{colString}</Text>
                         </HelperText>
-                        <Button style={styles.addContainer} onPress={() => onSubmitText()} >
-                            <Text style={styles.button}>Submit</Text>
+                        <Button style={styles.submitContainer} onPress={() => onSubmitText()} >
+                            <Text style={styles.buttonText}>Submit</Text>
                         </Button>
                     </Form>
                 </KeyboardAwareScrollView>

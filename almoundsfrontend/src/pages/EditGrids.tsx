@@ -111,12 +111,20 @@ export default function EditGrids(props) {
       { cancelable: false }
     );
 
-    const onConfirm = () => {
+    async function onConfirm() {
         if (grid === "") {
             createAlert();
             return;
         }
-        props.navigation.navigate('Edit Grid', {gridName: grid})
+        let apiBaseUrl: string = '/api/grids/getgrid';
+        api.get(apiBaseUrl, {
+            params: {
+                location: grid
+            }
+        })
+        .then(function(response) {
+            props.navigation.navigate('Edit Grid', {grid: response.data.grid})
+        })
     }
     if (!isLoaded) {
         return <AppLoading/>
