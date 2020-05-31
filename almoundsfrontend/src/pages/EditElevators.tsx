@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Label, Button, Text } from 'native-base';
+import { Form, Label, Button, Text, Item } from 'native-base';
 import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
@@ -155,9 +155,15 @@ export default function EditElevators(props) {
     const [deleteModal, setDeleteModal] = useState(false);
     const [whichDeleted, setWhichDeleted] = useState(-1);
     const [whichDisabled, setWhichDisabled] = useState(-1)
-    const [activeButton, setActiveButton] = useState(true);
     const [spinner, setSpinner] = useState(false);
     const [spinner1, setSpinner1] = useState(false);
+    let { elevatorName } = props.route.params;
+    let gridValue = -1;
+    const [elevator, setElevator] = useState("SR-" + elevatorName);
+    const [currElevator, setActiveElevator] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
+    const [elevatorObject, setElevatorObject] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
+    let beginningElevator = elevatorName ? allElevators.find(item => item.id == elevatorName) : null;
+
 
     useFocusEffect(
         React.useCallback(() => {
@@ -178,13 +184,6 @@ export default function EditElevators(props) {
         }, [whichDeleted, whichDisabled])
     );
 
-    let { elevatorName } = props.route.params;
-    let gridValue = -1;
-
-    const [elevator, setElevator] = useState("SR-" + elevatorName);
-    const [currElevator, setActiveElevator] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
-    const [elevatorObject, setElevatorObject] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
-
     const createAlert = () =>
     Alert.alert(
         i18n.t('EditElevators.AlertTitle'),
@@ -197,7 +196,7 @@ export default function EditElevators(props) {
 
 
     const onConfirm = async () => {
-        if (elevator === "") {
+        if (elevator === "SR-") {
             createAlert();
             return;
         }
@@ -220,14 +219,14 @@ export default function EditElevators(props) {
     }
 
     const onDisable = () => {
-        if (elevator === "") {
+        if (elevator === "SR-") {
             createAlert();
             return;
         }
     }
 
     const onDelete = () => {
-        if (elevator === "") {
+        if (elevator === "SR-") {
             createAlert();
             return;
         }
@@ -243,7 +242,7 @@ export default function EditElevators(props) {
             await api.get(apiCellUrl, { params: {id: elevatorObject.grid_cell}})
             .then(async function(response) {
                 let apiBlockedUrl: string = '/api/grid_cells/findblockedcellsofgrid';
-                await api.get(apiBlockedUrl)
+                await api.get(apiBlockedUrl, { params: { grid: response.data.grid_cell.grid}} )
                 .then(async function(response1){
                     let realIndex = -1;
                     let notFound = false;
@@ -310,7 +309,6 @@ export default function EditElevators(props) {
                 message: "Disabled the elevator",
                 type: "success"
             });
-            setActiveButton(false);
             setAllElevators(allElevators);
             setWhichDisabled(elevatorObject.id)
             setSpinner(false);
@@ -331,7 +329,6 @@ export default function EditElevators(props) {
             })
         setWhichDeleted(elevatorObject.id);
         setElevator("");
-        setActiveButton(true)
         setSpinner1(false);
         setDeleteModal(false);
         setActiveElevator(null)
@@ -343,7 +340,6 @@ export default function EditElevators(props) {
     } 
 
     const setCurrElevator = async (text) => {
-        setActiveButton(false);
         setElevatorObject(allElevators.find(item => item.value === text));
         setActiveElevator(allElevators.find(item => item.value === text));
         setElevator(text);
@@ -364,24 +360,33 @@ export default function EditElevators(props) {
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
                         <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={elevator != "SR-" ? elevator : ""} label={i18n.t('EditElevators.Dropdown')} data={allElevators} onChangeText={(value) => setCurrElevator(value)} />
-                            <Button style={styles.buttonCont1} disabled={activeButton} onPress={() => onConfirm()} >
+                            <Button style={styles.buttonCont1}  onPress={() => onConfirm()} >
                                 <Text style={styles.button}>Move Elevator</Text>
                             </Button>
                             { currElevator ? 
                                 currElevator.is_available ? 
-                                    <Button style={styles.buttonCont2} disabled={activeButton} onPress={() => reEnable()} >
+                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
                                         <Text style={styles.button}>Disable Elevator</Text>
                                     </Button>
                                     :
-                                    <Button style={styles.buttonCont2} disabled={activeButton} onPress={() => reEnable()} >
+                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
                                         <Text style={styles.button}>Enable Elevator</Text>
                                     </Button>
-                                : 
-                                <Button style={styles.buttonCont2} disabled={activeButton} onPress={() => onDisable()} >
+                                :  beginningElevator ? 
+                                    beginningElevator.is_available ?
+                                    <Button style={styles.buttonCont2} onPress={() => reEnable()} >
+                                        <Text style={styles.button}>Disable Elevator</Text>
+                                    </Button>
+                                    :
+                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                        <Text style={styles.button}>Enable Elevator</Text>
+                                    </Button>
+                                :
+                                <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
                                     <Text style={styles.button}>Enable/Disable Elevator</Text>
                                 </Button>
                             }
-                            <Button style={styles.buttonCont3} disabled={activeButton} onPress={() => onDelete()} >
+                            <Button style={styles.buttonCont3}  onPress={() => onDelete()} >
                                 <Text style={styles.button}>Delete Elevator</Text>
                             </Button>
                         <View style={styles.container}>
@@ -393,10 +398,10 @@ export default function EditElevators(props) {
                                 />
                                 <View style={styles.container}>
                                     <Text style={styles.label1}>{elevatorObject ? "Delete Elevator " +  elevatorObject.value : "You shouldn't be here" }</Text>
-                                    <Button style={styles.buttonCont4} disabled={activeButton} onPress={() => realDelete()} >
+                                    <Button style={styles.buttonCont4}  onPress={() => realDelete()} >
                                         <Text style={styles.button1}>Confirm</Text>
                                     </Button>
-                                    <Button style={styles.buttonCont5} disabled={activeButton} onPress={() => setDeleteModal(false)} >
+                                    <Button style={styles.buttonCont5} onPress={() => setDeleteModal(false)} >
                                         <Text style={styles.button1}>Cancel</Text>
                                     </Button>
                                 </View>
