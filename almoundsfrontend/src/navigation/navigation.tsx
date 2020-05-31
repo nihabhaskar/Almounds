@@ -106,6 +106,7 @@ const AssignmentNavScreen = () => (
       }}>
         <AssignmentNav.Screen name="Obtain Assignment" 
             component={ObtainAssignment} options={{
+                unmountOnBlur: true,
                 tabBarLabel: 'Obtain Assignment',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
