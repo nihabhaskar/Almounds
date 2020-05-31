@@ -7,6 +7,9 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import api from '../conf';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { AuthContext } from '../navigation/context';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+
 
 
 
@@ -79,6 +82,7 @@ const styles = StyleSheet.create({
       backgroundColor: "#FFFFFF",
       marginTop: "1%",
       flex: 1,
+      fontFamily: "Quicksand-Medium"
     },
     titleLabel: {
       alignSelf: 'center',
@@ -175,8 +179,11 @@ export default function EnterFinalWeight(props) {
     const [weightError, setWeightError] = useState(true)
     const [weight, setWeight] = useState('');
     const [spinner, setSpinner] = useState(false);
-
-
+    
+    // For language
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language)
 
  
     const createAlert = (title: string, body: string) =>
@@ -208,15 +215,15 @@ export default function EnterFinalWeight(props) {
         return false;
     } else {
         if (weight == "") {
-            weightString="Missing Weight.";
+            weightString=i18n.t('EnterFinalWeight.MissingWeight');
             return true;
         }
         if (isNaN(parseInt(weight, 10))) {
-            weightString="Weight must be a number.";
+            weightString=i18n.t('EnterFinalWeight.WeightNumber');
             return true;
         }
         if (props.route.params.loadToEdit.initial_weight < parseFloat(weight)) {
-            weightString="Final weight greater than intial weight.";
+            weightString=i18n.t('EnterFinalWeight.GreaterThan');
             return true;
         }
         return false;
@@ -253,7 +260,7 @@ export default function EnterFinalWeight(props) {
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Enter Final Weight" type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t('EnterFinalWeight.Title')}type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                style={{ backgroundColor: '#ffffff' }}
                resetScrollToCoords={{ x: 0, y: 0 }}
@@ -268,7 +275,7 @@ export default function EnterFinalWeight(props) {
                 <Form style={styles.form}>
                     <Text style={styles.modalText}>Huller ID: {hullerTicket}</Text>
                         <TextInput
-                               label='Final Weight'
+                               label={i18n.t('EnterFinalWeight.FinalWeight')}
                                 mode={'outlined'}
                                 value={weight}
                                 error={hasErrorWeight(weight)}
@@ -285,7 +292,7 @@ export default function EnterFinalWeight(props) {
                               {weightString}
                          </HelperText>                        
                          <Button style={(nothingChanged || hasErrorWeight(weight) || firstWeight ) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorWeight(weight) || firstWeight} onPress={() => update_load()} >
-                                <Text style={styles.button}>Submit</Text>
+                                <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
                            </Button>
                 </Form>
             </View>

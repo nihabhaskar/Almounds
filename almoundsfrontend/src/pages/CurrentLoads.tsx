@@ -7,6 +7,8 @@ import Header from '../components/Header';
 import { useState } from 'react';
 import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
+import { AuthContext } from '../navigation/context';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -112,7 +114,10 @@ export default function CurrentLoads(props) {
     const [partialLoads, setPartialLoads] = useState([]);
     const [isRefreshing, setIsRefreshing] = useState(false);
 
-
+     // For language
+     const { getCurrUser } = React.useContext(AuthContext);
+     let user = getCurrUser();
+     changeLocaleLanguage(user.language)
 
     useFocusEffect(
       React.useCallback(() => {
@@ -177,8 +182,8 @@ export default function CurrentLoads(props) {
     return (
 
         <View style={styles.container}>
-            <Header {...props} name="Current Loads" type="md-menu"/>
-            <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+            <Header {...props} name={i18n.t('EnterFinalWeight.CurrentLoads')} type="md-menu"/>
+            <SearchBar placeholder={i18n.t('EnterFinalWeight.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
             <View style={styles.topview}>
                 <ScrollView refreshControl={
                     <RefreshControl 
@@ -195,7 +200,7 @@ export default function CurrentLoads(props) {
                         chevron={{color: 'black'}}
                         title={`Huller ID: ${item.huller_ticket}`} 
                         titleStyle={styles.title}
-                        subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nAlmond Type: ${item.almond_type}`} 
+                        subtitle={`${i18n.t('EnterFinalWeight.Grower')} ${item.grower}\n${i18n.t('EnterFinalWeight.Handler')}  ${item.handler}\n${i18n.t('EnterFinalWeight.Variety')}  ${item.almond_type}`} 
                         subtitleStyle={styles.subtitle}
                         onPress={() => onSelect(item)} 
                     />)}
