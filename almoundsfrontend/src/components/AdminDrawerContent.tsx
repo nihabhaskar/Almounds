@@ -62,7 +62,7 @@ export default function AdminDrawerContent(props) {
                                 size={size} />
                         )}
                         label={i18n.t('SideBar.Manual_Override')}
-                        onPress={() => {props.navigation.navigate('Manual Override')}}/>
+                        onPress={() => {props.navigation.navigate('Manual Override Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 

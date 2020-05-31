@@ -5,6 +5,7 @@ from ..models.elevator import Elevator
 elevator_bp = Blueprint('elevator', __name__)
 CORS(elevator_bp, supports_credentials=True)
 
+
 @elevator_bp.route("/findelevatorbyid", methods=['GET'])
 def get_elevator_by_id():
     '''
@@ -36,6 +37,7 @@ def create_elevator():
 
     Elevator.add_elevator(grid_cell, is_available)
     return jsonify({'reason': 'Elevator is created'}), 201
+
 
 @elevator_bp.route("/getavailableelevators", methods=['GET'])
 def get_available_elevators():
@@ -101,7 +103,6 @@ def get_elevator_availability():
     return jsonify({'reason': 'Elevator is not available'}), 400
 
 
-
 @elevator_bp.route("/moveelevator", methods=["PUT"])
 def move_elevator():
     '''
@@ -119,6 +120,7 @@ def move_elevator():
     return jsonify({'reason': 'Elevator was successfully moved',
                     'elevator': elevator.to_json()}), 200
 
+
 @elevator_bp.route("/updateavailability", methods=["PUT"])
 def update_elevator_availability():
     '''
@@ -126,8 +128,9 @@ def update_elevator_availability():
     Params:\n
     None:\n
     Return:\n
-    400 indicating that the elevator does not exists\n
-    200 indicating that the elevator's availability has been changed and the elevator in json format\n
+    400 indicating that the elevator does not exists
+    200 indicating that the elevator's availability has been changed and the
+    elevator in json format
     '''
     elevator = Elevator.find_elevator_by_id(request.json['id'])
     if elevator is None:

@@ -1,3 +1,4 @@
+  
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -35,11 +36,13 @@ import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import ChangeLocation from '../pages/ChangeLocation';
 import { loadLocale } from '../locales/translations';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 let width = Dimensions.get('window').width;
 import EditGridCells from '../pages/EditGridCells';
 import CurrentLoads from '../pages/CurrentLoads';
+
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -98,6 +101,14 @@ const FinalWeightNavScreen = () => (
         <FinalWeightNav.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
     </FinalWeightNav.Navigator>
 );
+// Manual Override Stack
+const ManualOverrideNav = createStackNavigator();
+const ManualOverrideNavScreen = () => (
+    <ManualOverrideNav.Navigator initialRouteName="Manual Override" headerMode="none">
+        <ManualOverrideNav.Screen name="Manual Override" component={ManualOverride}/>
+        <ManualOverrideNav.Screen name="Change Location" component={ChangeLocation}/>
+    </ManualOverrideNav.Navigator>
+);
 
 // Manage Elevators Stack
 const ManageElevatorsNav = createStackNavigator();
@@ -151,7 +162,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manage Grids Navigation" component={ManageGridsNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manage Users Navigation" component={ManageUsersNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manage Elevators Navigation" component={ManageElevatorsNavScreen} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Manual Override Navigation" component={ManualOverrideNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
@@ -269,4 +280,14 @@ export default function Navigation() {
             </AuthContext.Provider>
         );
     }
+    
+    return (
+        // Display the root stack, passing in the user tokens
+        <AuthContext.Provider value={authContext}>
+                <NavigationContainer>
+                    <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
+                </NavigationContainer>
+        </AuthContext.Provider>
+    );
+
 }
