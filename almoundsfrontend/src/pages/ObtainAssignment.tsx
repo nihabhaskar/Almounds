@@ -24,6 +24,7 @@ export default function ViewAllAssignments(props) {
 
     useFocusEffect(
         React.useCallback(() => {
+            setNumberLoads(0);
             setIsRefreshing(true);
             let apiAssignedURL: string = '/api/loads/findloadsbyuser';
             let apiBaseUrl: string = '/api/loads/getunassignedloads';
@@ -179,7 +180,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
                 <View style={styles.emptyView}>
-                    <Text>There are currently no unassigned loads, Great Job! Pull down on the screen to refresh to see if any new loads have arrived.</Text>
+                    <Text>There are currently no unassigned loads. Pull down on the screen to refresh to see if any new loads have arrived.</Text>
                 </View>
             )
         }
