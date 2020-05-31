@@ -179,7 +179,7 @@ def get_all_cells_in_grid():
     '''
     grid_cells = Grid_Cell.get_all_cells_in_grid(request.args.get('grid'))
     if grid_cells is None:
-    return jsonify({'reason': 
+      return jsonify({'reason': 
                     'Grid cells in the grid do not exist in the database'}), 400
         
     return jsonify({'reason': 'Grid cells of that grid exist in the database', 
