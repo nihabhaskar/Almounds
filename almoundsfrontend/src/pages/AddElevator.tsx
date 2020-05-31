@@ -1,14 +1,15 @@
 import React, { useState, useCallback } from 'react';
 import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
-import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl, Modal } from 'react-native';
-import { Button} from 'native-base';
+import { Alert, View, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl, Modal } from 'react-native';
+import { Button, Text, Form, Label, Item, Input } from 'native-base';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
+import Spinner from 'react-native-loading-spinner-overlay';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -147,21 +148,69 @@ const styles = StyleSheet.create({
         fontSize: 0.06 * width,
         fontFamily: "Quicksand-Medium",
     },
-    buttonCont1: {
-        marginLeft: 0.009 * width,
-        top: '7%',
-        left: '.25%',
-        width: "90%",
-        backgroundColor: "#A8A8A8",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .011 * height,
-    },
-    modalContainer: {
+    container6: {
         flex: 1,
         backgroundColor: '#fff',
-        alignItems: 'center',
         justifyContent: 'center',
+        alignItems: 'center',
+    },
+    mainText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        fontWeight: "500",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#000",
+        width: "90%",
+        left: "4%"
+    },
+    buttonCont1: {
+        marginLeft: 0.009 * width,
+        top: '10%',
+        left: '.25%',
+        width: "90%",
+        height: "20%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+    },
+    buttonCont3: {
+        top: "14%",
+        left: ".25%",
+        width: "90%",
+        height: "20%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .011 * height,
+    },
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        position: 'absolute',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    buttonRow: {
+        width: "90%",
+        alignSelf: 'center',
+        justifyContent: "flex-end",
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.09 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        bottom: "10%"
+    },
+    field: {
+        fontFamily: "Quicksand-Bold",
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
     },
 });
 
@@ -187,6 +236,7 @@ export default function AddElevator(props) {
     const [modal, setModal] = useState(false);
     const [currentCell, setCurrentCell] = useState(null)
     const [newId, setNewId] = useState(0);
+    const [spinner, setSpinner] = useState(false);
     let tempArray = [];
     let tempHeader = [];
     let realElevator = null;
@@ -415,7 +465,7 @@ export default function AddElevator(props) {
     }
 
     const addElevator = async () => {
-        Alert.alert("Creating Elevator", "Please Wait")
+        setSpinner(true)
         setActiveButton(true);
         let apiBaseUrl: string = '/api/elevators/addelevator';
         let payload : object = {
@@ -429,7 +479,7 @@ export default function AddElevator(props) {
             .catch(function() {
                 console.log("Elevator is not created");
             })
-            setActiveButton(false);
+        setActiveButton(false);
         props.navigation.navigate("Manage Elevators");
     }
 
@@ -437,9 +487,7 @@ export default function AddElevator(props) {
         // If no grid has been selected yet
         if (ID === 0) {
             return (
-                <View style={styles.container4}>
-                    <Text style={styles.container2}>Pick a grid for which you want to add the elevator</Text>
-                </View>  
+                <Text></Text>
             )
         // Otherwise
         } else {
@@ -483,23 +531,42 @@ export default function AddElevator(props) {
                             <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
                             
                         </View>
-                        <Text style={styles.button1}>Pick the grid and then the cell you would like to add elevator SR-{newId} to</Text>
+                        <Text style={styles.button1}>Pick the grid and the cell you would like to add elevator SR-{newId} to</Text>
                         <Body1/>
                         <Body2/>
                     </ScrollView>
                 </SafeAreaView>
                 <View>
                     <Modal visible={modal}>
-                        <View style={styles.modalContainer}>
-                            <Text style={styles.label1}>{(currentCell) ? "Are you sure you want to add elevator " +  "SR-" + newId + " on grid " + gridOptions[currentCell.grid-1].value + 
-                                " at Cell " + currentCell.col + currentCell.label + "?" : ""}</Text>
-                            <Button style={styles.buttonCont1} disabled={activeButton} onPress={() => addElevator()} >
-                                <Text style={styles.button1}>Confirm</Text>
-                            </Button>
-                            <Text></Text>
-                            <Button style={styles.buttonCont1} disabled={activeButton} onPress={() => setModal(false)} >
-                                <Text style={styles.button1}>Cancel</Text>
-                            </Button>
+                        <Spinner
+                            visible={spinner}
+                            textContent={'Adding...'}
+                            textStyle={styles.spinnerTextStyle}
+                        />
+                        <View style={styles.container6}>
+                            <Form style={styles.form}>
+                                <View style={styles.buttonRow}>
+                                    <Label style={styles.titleLabel}>Confirm Elevator Creation</Label>
+                                    <Item style={styles.label} disabled={true}>
+                                        <Label style={styles.field}>Elevator Name:</Label>
+                                        <Input placeholder={newId ? "SR-" + newId : "None"} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.label} disabled={true}>
+                                        <Label style={styles.field}>Grid Location:</Label>
+                                        <Input placeholder={gridOptions[ID - 1] ? gridOptions[ID - 1].value : "None"} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.label} disabled={true}>
+                                        <Label style={styles.field}>Grid Cell:</Label>
+                                        <Input placeholder={currentCell ? currentCell.col + currentCell.label : "None"} disabled={true} />
+                                    </Item>
+                                    <Button style={styles.buttonCont1} onPress={() => addElevator()} >
+                                        <Text style={styles.button1}>Confirm</Text>
+                                    </Button>
+                                    <Button style={styles.buttonCont3} onPress={() => setModal(false)} >
+                                        <Text style={styles.button1}>Cancel</Text>
+                                    </Button>
+                                </View>
+                            </Form>
                         </View>
                     </Modal>
                 </View>

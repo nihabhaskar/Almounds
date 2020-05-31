@@ -1,71 +1,78 @@
 import React from 'react';
+import { useFonts } from '@use-expo/font';
 import { Form, Label, Button } from 'native-base';
-import { StyleSheet, View, Text, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
-import { useFocusEffect } from '@react-navigation/native';
-import i18n, {changeLocaleLanguage} from '../locales/translations';
-import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
+import i18n, { changeLocaleLanguage } from '../locales/translations';
 
-let width = Dimensions.get('window').width;
-let height = Dimensions.get('window').height;
-
+// Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
 };
 
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
 const styles = StyleSheet.create({
-  button: {
-    fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
-    fontWeight: "500",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-  },
-  buttonCont: {
-    top: "10%",
-    width: "100%",
-    height: "40%",
-    backgroundColor: "#A8A8A8",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    margin: "1%",
-  },
-  buttonRow: {
-    flexDirection: 'column',
-    width: "100%",
-    alignSelf: 'center',
-    justifyContent: "space-between",
-  },
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  form: {
-    backgroundColor: "#fff",
-    width: "90%",
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-    bottom: "50%",
-  },
-  label: {
-    alignSelf: 'center',
-    width: "104%",
-  },
-  titleLabel: {
-    alignSelf: 'center',
-    fontSize: 0.13 * width,
-    fontFamily: "Quicksand-Medium",
-    fontWeight: "500",
-    textAlign: 'center',
-  }
+    // Add button
+    addContainer: {
+        top: "10%",
+        width: "90%",
+        height: "40%",
+        backgroundColor: "#24E056",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .01 * height,
+    },
+    // Edit button
+    editContainer: {
+        top: "10%",
+        width: "90%",
+        height: "40%",
+        backgroundColor: "#4DC1F7",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+    },
+    // Button text
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+        width: "90%",
+    },
+    buttonRow: {
+        width: "90%",
+        alignSelf: 'center',
+        justifyContent: "flex-end",
+    },
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+    },
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        position: 'absolute',
+        justifyContent: 'center',
+        alignItems: 'center',
+        bottom: "50%",
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+    }
 });
 
 export default function ManageElevators(props) {
@@ -92,11 +99,11 @@ export default function ManageElevators(props) {
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('ManageElevators.Header')}</Label>
                         <View style={styles.buttonRow}>
-                            <Button style={styles.buttonCont} onPress={() => onAdd()}>
-                                <Text style={styles.button}>{i18n.t('ManageElevators.Add_Elevator')}</Text>
+                            <Button style={styles.addContainer} onPress={() => onAdd()}>
+                                <Text style={styles.buttonText}>{i18n.t('ManageElevators.Add_Elevator')}</Text>
                             </Button>
-                            <Button style={styles.buttonCont} onPress={() => onEdit()}>
-                                <Text style={styles.button}>{i18n.t('ManageElevators.Edit_Elevators')}</Text>
+                            <Button style={styles.editContainer} onPress={() => onEdit()}>
+                                <Text style={styles.buttonText}>{i18n.t('ManageElevators.Edit_Elevators')}</Text>
                             </Button>
                         </View>
                     </Form>

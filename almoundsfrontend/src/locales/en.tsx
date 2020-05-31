@@ -55,7 +55,7 @@ export default {
     },
     EditElevators: {
         Header: 'Edit Elevators',
-        Select: 'Select an Elevator',
+        Select: 'Select Elevator',
         Dropdown: 'Elevator Selection',
         Confirm: 'Confirm',
         AlertTitle: 'No Elevator Selected',
@@ -68,7 +68,7 @@ export default {
         Header: 'Home',
     },
     ManageElevators: {
-        Header: 'Manage Eelevators',
+        Header: 'Manage Elevators',
         Add_Elevator: 'Add Elevator',
         Edit_Elevators: 'Edit Elevators',
     },
