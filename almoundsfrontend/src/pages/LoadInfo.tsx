@@ -36,6 +36,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
+        marginBottom: .03 * height,
     },
     // Cancel button
     cancelContainer: {
@@ -251,11 +252,10 @@ export default function LoadInfo(props) {
                             <Empty/>
                             <Modal visible={modal}>
                                 <View style={styles.modal}>
-                                    <Text style={styles.modalText}>Pressing confirm will empty this stockpile so that this load is no longer on the grid.{"\n\n"}If you have clicked this by mistake, please click cancel and you can go back to viewing the information about this stockpile. </Text>
+                                    <Text style={styles.modalText}>Pressing confirm will empty this stockpile on the grid.{"\n\n"}Please ensure that you want to empty the entire stockpile of all its loads.</Text>
                                     <Button style={styles.confirmContainer} onPress={() => emptyPile()} >
                                         <Text style={styles.buttonText}>Confirm</Text>
                                     </Button>
-                                    <Text></Text>
                                     <Button style={styles.cancelContainer} onPress={() => hideModal()} >
                                         <Text style={styles.buttonText}>Cancel</Text>
                                     </Button>

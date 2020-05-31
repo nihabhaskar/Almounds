@@ -1,100 +1,320 @@
 import React, {useState} from 'react';
-import { Form, Input, Item, Label, Button } from 'native-base';
-import { View, Text, Modal, Alert, TextInput } from 'react-native';
-import { styles } from '../style/AddGridStyle';
+import { useFonts } from '@use-expo/font';
+import { Form, Label, Button } from 'native-base';
+import { View, Text, Modal, Alert, StyleSheet, Dimensions } from 'react-native';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { AppLoading } from 'expo';
 import Header from '../components/Header';
+import api from '../conf'
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+    },
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+    },
+    form: {
+        backgroundColor: "#fff",
+        position: 'absolute',
+        paddingTop: '20%',
+        width: "90%",
+    },
+    helper: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        fontFamily: "Quicksand-Medium",
+        flex: 1,
+    },
+    input: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+    },
+    submitContainer: {
+        width: "80%",
+        height: "13%",
+        backgroundColor: "#24E056",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .03 * height,
+    },
+    disabledContainer: {
+        width: "80%",
+        height: "13%",
+        backgroundColor: "#B3B3B3",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .03 * height,
+    },
+    text: {
+        fontFamily: 'Quicksand-Medium',
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        paddingBottom: 0.05 * height,
+    },
+  });
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
+
+// Error strings
+let rowString = "";
+let colString = "";
+let nameString = "";
 
 export default function AddGrid(props) {
+    const [isLoaded] = useFonts(customFonts);
     const [location, setLocation] = useState('');
-    const [rows, setRows] = useState(0);
-    const [columns, setColumns] = useState(0);
-    const [tempRows, setTempRows] = useState('');
-    const [tempColumns, setTempColumns] = useState('');
-    const [modal, setModal] = useState(false);
+    const [rows, setRows] = useState('');
+    const [cols, setCols] = useState('');
 
-    const createAlert = (title:string, body:string) =>
+    // Error booleans
+    const [firstRows, setFirstRows] = useState(true)
+    const [firstCols, setFirstCols] = useState(true)
+    const [firstName, setFirstName] = useState(true)
+    const [nothingChanged, setNothingChanged] = useState(true);
+
+    const createAlert = (grid: object) =>
     Alert.alert(
-      title,
-      body,
+      "Grid already exists",
+      "If you meant to edit this grid, select Edit Grid.",
       [
-        { text: "OK", onPress: () => console.log("OK Pressed") }
+          // This should go to the grid page, not edit griddsssss
+        { text: "Edit Grid", onPress: () => props.navigation.navigate('Edit Grid', {grid: grid}) }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
       ],
       { cancelable: false }
     );
 
-    const showModal = () => {
-        // TODO: need to be completed for functionality
-        if (location === '' || tempRows === '' || tempColumns === '') {
-            createAlert("Incomplete fields", "Make sure to enter values for all fields that are required for a grid");
-            return;
-        }
-        if (isNaN(parseInt(tempRows, 10))){
-            createAlert("Rows is not a number", "Your number of rows must be a number!");
-            return;
+    async function gridExists() {
+        let apiBaseUrl: string = '/api/grids/getgrid';
+        let payload: object = {
+            params: {
+                location: location,
+            }
+        };
+
+        await api.get(apiBaseUrl, payload)
+            .then(function(response) {
+                // Ask if they want to restore this grid
+                if (response.data.grid.is_deleted) {
+                    console.log("This grid exists, but it has been deleted")
+
+                // Ask if they want to edit that grid instead
+                } else {
+                    console.log("This grid already exists");
+                    let apiBaseUrl: string = '/api/grids/getgrid';
+                    api.get(apiBaseUrl, {
+                        params: {
+                            location: location
+                        }
+                    })
+                    .then(function(response) {
+                        createAlert(response.data.grid);
+                    })
+                }
+            })
+            .catch(function() {
+                console.log("No grid with the same name, woohoo")
+                props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+            })
+    }
+
+    // Entering text functions
+    const enterName = (text: string) => {
+        setLocation(text);
+        setFirstName(false);
+        setNothingChanged(false);
+    }
+    const enterRows = (text: string) => {
+        setRows(text);
+        setFirstRows(false);
+        setNothingChanged(false);
+    }
+    const enterCols = (text: string) => {
+        setCols(text);
+        setFirstCols(false);
+        setNothingChanged(false);
+    }
+
+    // Error checker for rows
+    function hasErrorRows(field: string) {
+        if (firstRows) {
+            return false;
         } else {
-            setRows(parseInt(tempRows, 10));
+            if (field=="") {
+                rowString="This is a required field.";
+                return true;
+            }
+            if (isNaN(field)) {
+                rowString="Number of rows must be a number."
+                return true;
+            }
+            if (parseInt(field, 10) == 0) {
+                rowString="Number of rows must be more than 0."
+                return true;
+            }
+            if (field.indexOf(".") != -1) {
+                rowString="Number of rows must be a whole number.";
+                return true;
+            }
+            if (parseInt(field, 10) > 50) {
+                rowString="Number of rows cannot be greater than 50.";
+                return true;
+            }
+            return false;
         }
-        if (isNaN(parseInt(tempColumns, 10))){
-            createAlert("Columns is not a number", "Your number of columns must be a number!");
-            return;
+    }
+
+    // Error check for cols
+    function hasErrorCols(field: string) {
+        if (firstCols) {
+            return false;
         } else {
-            setColumns(parseInt(tempColumns, 10));
+            if (field=="") {
+                colString="This is a required field.";
+                return true;
+            }
+            if (isNaN(field)) {
+                colString="Number of columns must be a number."
+                return true;
+            }
+            if (parseInt(field, 10) == 0) {
+                colString="Number of columns must be more than 0."
+                return true;
+            }
+            if (field.indexOf(".") != -1) {
+                colString="Number of columns must be a whole number.";
+                return true;
+            }
+            if (parseInt(field, 10) > 26) {
+                colString="Number of columns cannot be greater than 26.";
+                return true;
+            }
+            return false;
         }
-        setModal(true);
     }
 
-    const hideModal = () => {
-        // TODO: need to be completed for functionality
-        setModal(false);
+    // Error check for location
+    function hasErrorLocation(field: string) {
+        if (firstName) {
+            return false;
+        } else {
+            if (field=="") {
+                nameString="This is a required field.";
+                return true;
+            }
+            return false;
+        }
     }
 
-    const onSubmit = () => {
-        // TODO: need to be completed for functionality
-        props.navigation.navigate('Manage Grids');
-    }
-
-    return (
-        <View style={{flex: 1}}>
-            <Header {...props} name="Add Grid" type="md-arrow-round-back"/>
-            <KeyboardAwareScrollView 
-                style={{ backgroundColor: '#ffffff' }}
-                resetScrollToCoords={{ x: 0, y: 0 }}
-                contentContainerStyle={styles.container}
-                scrollEnabled={true}>
-                <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Enter New Grid Information</Label>
-                    <Item style={styles.label}>
-                        <Label style={styles.field}>Location:</Label>
-                        <Input style={styles.text} placeholder="South" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLocation(text)} />
-                    </Item>
-                    <Item style={styles.label}>
-                        <Label style={styles.field}>Number of Rows:</Label>
-                        <Input style={styles.text} placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempRows(text)} />
-                    </Item>
-                    <Item style={styles.label}>
-                        <Label style={styles.field}>Number of Columns:</Label>
-                        <Input style={styles.text} placeholder="9" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTempColumns(text)} />
-                    </Item>
-                    <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => showModal()} >
-                            <Text style={styles.button}>Submit</Text>
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Add Grid" type="md-arrow-round-back"/>
+                <KeyboardAwareScrollView 
+                    style={{ backgroundColor: '#ffffff' }}
+                    resetScrollToCoords={{ x: 0, y: 0 }}
+                    contentContainerStyle={styles.container}
+                    scrollEnabled={true}>
+                    <Form style={styles.form}>
+                        <Label style={styles.titleLabel}>Add Grid Info</Label>
+                        <TextInput
+                            label='Grid Name'
+                            mode={'outlined'}
+                            value={location}
+                            error={hasErrorLocation(location)}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorLocation(location)}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {nameString}
+                        </HelperText>
+                        <TextInput
+                            label='Number of Rows'
+                            mode={'outlined'}
+                            value={rows}
+                            error={hasErrorRows(rows)}
+                            keyboardType={'numeric'}
+                            returnKeyType="done"
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterRows(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorRows(rows)}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {rowString} 
+                        </HelperText>
+                        <TextInput
+                            label='Number of Columns'
+                            mode={'outlined'}
+                            value={cols}
+                            error={hasErrorCols(cols)}
+                            keyboardType={'decimal-pad'}
+                            returnKeyType="done"
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterCols(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorCols(cols)}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {colString}
+                        </HelperText>
+                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
+                            <Text style={styles.buttonText}>Submit</Text>
                         </Button>
-                    </View>
-                    <Modal visible={modal}>
-                            <View style={styles.container}>
-                                <Text style={styles.label1}>Are you sure that you want to create the {location} Grid with {rows} rows and {columns} columns? </Text>
-                                <Button style={styles.buttonCont1} onPress={() => onSubmit()} >
-                                    <Text style={styles.button1}>Add {location}</Text>
-                                </Button>
-                                <Text></Text>
-                                <Button style={styles.buttonCont1} onPress={() => hideModal()} >
-                                    <Text style={styles.button1}>Oops, that was a mistake!</Text>
-                                </Button>
-                            </View>
-                    </Modal>
-                </Form>
-            </KeyboardAwareScrollView>
-        </View>
-    );
+                    </Form>
+                </KeyboardAwareScrollView>
+            </View>
+        );
+    }
 }

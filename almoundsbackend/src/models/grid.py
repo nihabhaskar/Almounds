@@ -15,7 +15,7 @@ class Grid(db.Model):
     @author tiffany-meng
     '''
     __tablename__ = 'GRID'
-    id = db.Column(db.Integer, primary_key=True, nullable=False)
+    id = db.Column(db.Integer, primary_key=True)
     cells = db.Column(db.Integer, nullable=False)
     is_deleted = db.Column(db.Boolean, nullable=False)
     location = db.Column(db.String, nullable=False)
@@ -51,6 +51,7 @@ class Grid(db.Model):
         ret['location'] = self.location
         ret['rows'] = self.rows
         ret['columns'] = self.columns
+        ret['is_deleted'] = self.is_deleted
         return ret
 
     def get_grid_location(self) -> str:
