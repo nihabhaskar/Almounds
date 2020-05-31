@@ -5,6 +5,10 @@ import Header from '../components/Header';
 import { Form, Label, Button, Item, Input } from 'native-base';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import Spinner from 'react-native-loading-spinner-overlay';
+
+
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -21,7 +25,7 @@ const styles = StyleSheet.create({
       flex: 1,
       backgroundColor: '#fff',
       alignItems: 'center',
-      marginTop: "15%",
+      marginTop: "25%",
     },
     field: {
       fontWeight: "bold",
@@ -34,6 +38,14 @@ const styles = StyleSheet.create({
       position: 'absolute',
       justifyContent: 'space-between'
     },
+    input: {
+      alignSelf: 'flex-end',
+      marginTop: "4.05%",
+      justifyContent: 'center',
+      width: "100%",
+      backgroundColor: "#FFFFFF",
+      flex: 1,
+  },
     button: {
       fontSize: 0.05 * width,
       fontFamily: "Quicksand-Medium",
@@ -52,13 +64,21 @@ const styles = StyleSheet.create({
     },
     modalText: {
       alignSelf: 'center',
-      fontSize: 0.05 * width,
+      fontSize: 0.075 * width,
       fontFamily: "Quicksand-Bold",
       fontWeight: "bold",
       bottom: "2%"
     },
     label: {
       alignSelf: 'center',
+    },
+    helper: {
+      alignSelf: 'flex-end',
+      justifyContent: 'center',
+      width: "100%",
+      backgroundColor: "#FFFFFF",
+      marginTop: "1%",
+      flex: 1,
     },
     titleLabel: {
       alignSelf: 'center',
@@ -78,18 +98,85 @@ const styles = StyleSheet.create({
       textAlign: 'center'
 
     },
+    submitContainer: {
+      width: "90%",
+      height: "30%",
+      backgroundColor: "#24E056",
+      alignSelf: 'center',
+      justifyContent: "center",
+      borderRadius: .02 * height,
+      marginTop: .02 * height,
+  },
+  disabledContainer: {
+      width: "90%",
+      height: "30%",
+      backgroundColor: "#B3B3B3",
+      alignSelf: 'center',
+      justifyContent: "center",
+      borderRadius: .02 * height,
+      marginTop: .02 * height,
+  },
+    buttonCont1: {
+      top: "2%",
+      width: "90%",
+      height: "22.5%",
+      backgroundColor: "#24E056",
+      flexDirection: "row",
+      alignSelf: 'center',
+      justifyContent: "center",
+      borderRadius: .02 * height,
+      marginBottom: .02 * height,
+  },
+  
+  // Edit button
+  buttonCont2: {
+      top: "2%",
+      bottom: "50%",
+      width: "90%",
+      height: "22.5%",
+      backgroundColor: "#E03024",
+      flexDirection: "row",
+      alignSelf: 'center',
+      justifyContent: "center",
+      borderRadius: .02 * height,
+      marginBottom: .02 * height,
+  },
+  spinnerTextStyle: {
+    color: '#FFF'
+  },
     text: {
       fontFamily: 'Quicksand-Medium',
     }
 
     });
 
+    const theme = {
+      ...DefaultTheme,
+      colors: { 
+          primary: 'black' 
+      },
+      roundness: 0.02 * height,
+      fonts: { 
+          regular: { 
+              fontFamily: 'Quicksand-Medium' 
+          }
+      }
+  }
+
+
+let weightString = "";
 export default function EnterFinalWeight(props) { 
     
-
-    const [textFinalWeight, setTextFinalWeight] = useState(props.route.params.loadToEdit.final_weight.toString());
+    const [isLoaded] = useFonts(customFonts);
     const [hullerTicket, setHullerTicket] = useState(props.route.params.loadToEdit.huller_ticket);
     const [showModal, setModal] = useState(false);
+    const [firstWeight, setFirstWeight] = useState(true)
+    const [nothingChanged, setNothingChanged] = useState(true);
+    const [weightError, setWeightError] = useState(true)
+    const [weight, setWeight] = useState('');
+    const [spinner, setSpinner] = useState(false);
+
+
 
  
     const createAlert = (title: string, body: string) =>
@@ -107,35 +194,44 @@ export default function EnterFinalWeight(props) {
         setModal(false);
     }
 
-    const onUpdate  = () => {
-        
-        if (isNaN(parseInt(textFinalWeight, 10))){
-                createAlert("Weight is not a number", "The truck weight must be a number.");
-                return;
-        }
-        if (textFinalWeight === "0") {
-            createAlert("Load Final Weight Missing", "Please enter the final weight.");
-            return;
-        }
-        if(props.route.params.loadToEdit.initial_weight < parseFloat(textFinalWeight)) {
-            createAlert("Final Weight Greater Than Initial Weight", "The final weight you entered is larger than the intial weight that the truck came in with. Please revise this.");
-            return;
-        }
+
     
 
-        setModal(true);
-    }
+    const enterName = (text: string) => {
+      setWeight(text);
+      setFirstWeight(false);
+      setNothingChanged(false);
+  }
 
+  function hasErrorWeight(weight: string) {
+    if (firstWeight) {
+        return false;
+    } else {
+        if (weight == "") {
+            weightString="Missing Weight.";
+            return true;
+        }
+        if (isNaN(parseInt(weight, 10))) {
+            weightString="Weight must be a number.";
+            return true;
+        }
+        if (props.route.params.loadToEdit.initial_weight < parseFloat(weight)) {
+            weightString="Final weight greater than intial weight.";
+            return true;
+        }
+        return false;
+    }
+}
 
 
     async function update_load () {
-        setModal(false);
+        setSpinner(true)
+
         let apiBaseUrl: string = '/api/loads/enterfinweight';
-        Alert.alert("Updating", "Please Wait.");
 
         let payload : object = {
             "id": props.route.params.loadToEdit.loadinfo_id,
-            "final_weight": parseFloat(textFinalWeight),
+            "final_weight": parseFloat(weight),
         };
 
         await api.put(apiBaseUrl, payload)
@@ -147,7 +243,7 @@ export default function EnterFinalWeight(props) {
             
         })
 
-        setTextFinalWeight('');
+        setSpinner(false)
 
 
         props.navigation.navigate('Current Loads');
@@ -164,39 +260,36 @@ export default function EnterFinalWeight(props) {
                contentContainerStyle={styles.container}
                scrollEnabled={true}>
             <View style={styles.container}>
+            <Spinner
+                  visible={spinner}
+                  textContent="Updating..."
+                  textStyle={styles.spinnerTextStyle}
+                />
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Weight for Load with ID: {hullerTicket} </Label>
-                    <Item style={styles.label}>
-                        <Label style={styles.field}>Final Weight:</Label>
-                        <Input style={styles.text} placeholder="2000 lbs" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextFinalWeight(text)} />
-                    </Item>
-                    <Button style={styles.buttonCont} onPress={() => onUpdate()} >
-                        <Text style={styles.button}>Update</Text>
-                    </Button>
+                    <Text style={styles.modalText}>Huller ID: {hullerTicket}</Text>
+                        <TextInput
+                               label='Final Weight'
+                                mode={'outlined'}
+                                value={weight}
+                                error={hasErrorWeight(weight)}
+                                 style={styles.input}
+                                 keyboardType={'numeric'}
+                                 theme={theme}
+                                 onChangeText={text => enterName(text)}/>
+                        <HelperText
+                                  type="error"
+                                  visible={hasErrorWeight(weight)}
+                                  style={styles.helper}
+                                  theme={theme}
+                                  >
+                              {weightString}
+                         </HelperText>                        
+                         <Button style={(nothingChanged || hasErrorWeight(weight) || firstWeight ) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorWeight(weight) || firstWeight} onPress={() => update_load()} >
+                                <Text style={styles.button}>Submit</Text>
+                           </Button>
                 </Form>
             </View>
-            <View style={styles.container}>
-                    <Modal visible={showModal}>
-                        <View style={{flex: 1}}>
-                            <Header {...props} name="Edit Load" type="md-arrow-round-back"/>
-                            <View style={styles.container}>
-                                <Form style={styles.form}>
-                                        <Label style={styles.modalLabel}>Confirm Final Weight</Label>
-                                        <Text style={styles.modalText}>Final Weight (lbs.): <Text style={styles.text}>{textFinalWeight}</Text></Text>
-                                        <Button style={styles.buttonCont} onPress={() => update_load()} >
-                                            <Text style={styles.button}>Update</Text>
-                                        </Button>
-                                        <Text></Text>
-                                        <Button style={styles.buttonCont} onPress={() => setModal(false)} >
-                                            <Text style={styles.button}>Cancel</Text>
-                                        </Button>
-                                </Form>
-                            </View>
-                        </View>
-                    </Modal>
-                </View>
             </KeyboardAwareScrollView>
-
         </View>
     );
 };
