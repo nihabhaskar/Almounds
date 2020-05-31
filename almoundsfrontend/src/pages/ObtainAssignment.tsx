@@ -152,7 +152,7 @@ export default function ViewAllAssignments(props) {
 
     const obtainLoads = () => {
         Alert.alert(
-            "You are about to assign yourself to escort loads",
+            "Assign Confirmation",
             "Are you sure you want to assign " + numberLoads + " loads to yourself?",
             [
               { text: "Yes", onPress: function () { setSpinner(true);
@@ -192,7 +192,7 @@ export default function ViewAllAssignments(props) {
     return (
         <View style={styles.topview}>
             <Header {...props} name="Obtain Assignment" type="md-menu"/>
-            <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
+            <SearchBar placeholder={"HullerTicket"} value={search} onChangeText={(text) => updateFilter(text)} />
             <Spinner
                 visible={spinner}
                 textContent={'Assigning...'}
@@ -213,6 +213,7 @@ export default function ViewAllAssignments(props) {
                                 item.assigned_to ? (
                                 <ListItem 
                                     containerStyle={{backgroundColor: "#32CD32"}}
+                                    titleStyle={styles.bold}
                                     title={`Huller Ticket: ${item.huller_ticket}`}
                                     subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
                                     onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
@@ -220,6 +221,7 @@ export default function ViewAllAssignments(props) {
                                 />) :
                                 <ListItem 
                                     title={`Huller Ticket: ${item.huller_ticket}`}
+                                    titleStyle={styles.bold}
                                     subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
                                     onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
                                 />)}
@@ -229,7 +231,7 @@ export default function ViewAllAssignments(props) {
                     </List>
                 </ScrollView>
             </View>
-            <Button style={styles.buttonCont} disabled={assigning} onPress={() => obtainLoads()}>
+            <Button style={numberLoads == 0 ? styles.buttonCont2 : styles.buttonCont1} disabled={assigning} onPress={() => obtainLoads()}>
                     <Text style={styles.button}>Assign {numberLoads} loads</Text>
             </Button>
         </View>
@@ -238,7 +240,6 @@ export default function ViewAllAssignments(props) {
 
 let height = Dimensions.get('window').height;
 let width = Dimensions.get('window').width;
-console.log(height);
 
 const styles = StyleSheet.create({
     topview: {
@@ -256,6 +257,9 @@ const styles = StyleSheet.create({
         justifyContent: 'center', 
         paddingBottom: "30%",
         paddingTop: "50%"
+    },
+    bold: {
+        fontFamily: 'Quicksand-Bold',
     },
     text: {
         fontFamily: 'Optima',
@@ -275,11 +279,17 @@ const styles = StyleSheet.create({
       height: .049 * height,
       fontSize: .016 * height
     },
-    buttonCont: {
+    buttonCont1: {
+        width: "100%",
+        backgroundColor: "#24E056",
+        justifyContent: "center",
+        marginBottom: ".33%",
+    },
+    buttonCont2: {
         width: "100%",
         backgroundColor: "#A8A8A8",
         justifyContent: "center",
-        marginBottom: ".33%"
+        marginBottom: ".33%",
     },
     button: {
         fontSize: 0.05 * width,
