@@ -1,12 +1,113 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
-import { View, Text, Modal, Alert} from 'react-native';
-import { styles } from '../style/AddUserStyle';
+import { View, Text, Modal, Alert, StyleSheet, Dimensions} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+export const styles = StyleSheet.create({
+  topview: {
+    flex:1
+  },
+  keyboardscroll: {
+    backgroundColor: '#874c16'
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '-5%',
+  },
+  field: {
+    fontWeight: "bold",
+    fontFamily: 'Quicksand-Medium',
+  },
+  form: {
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
+    justifyContent: 'space-between'
+  },
+  button: {
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+  },
+  buttonCont: {
+      top: "2%",
+      width: "100%",
+      backgroundColor: "#A8A8A8",
+      flexDirection: "row",
+      justifyContent: "center",
+      borderRadius: .011 * height,
+      marginBottom: '1%',
+      marginTop: '1%',
+  },
+  modalText: {
+    alignSelf: 'center',
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "bold",
+    bottom: "2%"
+  },
+  modalLabel: {
+    alignSelf: 'center',
+    fontSize: 0.10 * width,
+    fontFamily: "Quicksand-Bold",
+    fontWeight: "500",
+    bottom: "5%"
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    width: "50%",
+  },
+  label: {
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+  },
+  language: {
+    paddingLeft: 0.04 * width,
+    fontFamily: "Quicksand-Medium",
+  },
+  outer: {
+    flexDirection: 'row',
+    paddingBottom: '5%',
+  },
+  pane: {
+    width: '50%',
+  },
+  pane1: {
+    width: '50%',
+  },
+  text: {
+    fontFamily: 'Quicksand-Medium',
+    fontWeight: 'normal',
+  },
+  titleLabel: {
+    alignSelf: 'center',
+    fontSize: 0.13 * width,
+    fontFamily: "Quicksand-Bold",
+    fontWeight: "500",
+    bottom: "2%"
+  }
+});
 
 export default function AddUser(props) { 
     //current user information
