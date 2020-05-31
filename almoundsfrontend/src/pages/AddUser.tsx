@@ -1,18 +1,181 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
-import { View, Text, Modal, Alert} from 'react-native';
-import { styles } from '../style/AddUserStyle';
+import { View, Text, Modal, Alert, StyleSheet, Dimensions} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import api from '../conf';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+export const styles = StyleSheet.create({
+  topview: {
+    flex:1
+  },
+  keyboardscroll: {
+    backgroundColor: '#874c16'
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '-5%',
+  },
+  field: {
+    fontWeight: "bold",
+    fontFamily: 'Quicksand-Medium',
+  },
+  form: {
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
+    justifyContent: 'space-between'
+  },
+  button: {
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+  },
+  blueButton: {
+      top: "2%",
+      width: "100%",
+      backgroundColor: "#4DC1F7",
+      flexDirection: "row",
+      justifyContent: "center",
+      borderRadius: .011 * height,
+      marginBottom: '1%',
+      marginTop: '1%',
+  },
+  greenButton: {
+    top: "2%",
+    width: "100%",
+    backgroundColor: "#24E056",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    marginBottom: '1%',
+    marginTop: '1%',
+  },
+  redButton: {
+    top: "2%",
+    width: "100%",
+    backgroundColor: "#E03024",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    marginBottom: '1%',
+    marginTop: '1%',
+  },
+  grayButton: {
+    top: "2%",
+    width: "100%",
+    backgroundColor: "#B3B3B3",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    marginBottom: '1%',
+    marginTop: '1%',
+  },
+  modalText: {
+    alignSelf: 'center',
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "bold",
+    bottom: "2%"
+  },
+  modalLabel: {
+    alignSelf: 'center',
+    fontSize: 0.10 * width,
+    fontFamily: "Quicksand-Bold",
+    fontWeight: "500",
+    bottom: "5%"
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    width: "50%",
+  },
+  label: {
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+  },
+  language: {
+    paddingLeft: 0.04 * width,
+    fontFamily: "Quicksand-Medium",
+  },
+  outer: {
+    flexDirection: 'row',
+    paddingBottom: '5%',
+  },
+  pane: {
+    width: '50%',
+  },
+  pane1: {
+    width: '50%',
+  },
+  text: {
+    fontFamily: 'Quicksand-Medium',
+    fontWeight: 'normal',
+  },
+  titleLabel: {
+    alignSelf: 'center',
+    fontSize: 0.13 * width,
+    fontFamily: "Quicksand-SemiBold",
+    fontWeight: "500",
+    bottom: "2%"
+  }, 
+  input: {
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+    backgroundColor: "#FFFFFF",
+    flex: 1,
+    },
+});
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
+
+
+// Error strings
+let unameString = "";
+let fnameString = "";
+let lnameString = "";
 
 export default function AddUser(props) { 
     //current user information
     const { getCurrUser } = React.useContext(AuthContext);
     let curruser = getCurrUser();
     changeLocaleLanguage(curruser.language);
+    const [isLoaded] = useFonts(customFonts);
 
     const [user, setUser] = useState("");
     const [password, setPass] = useState("");
@@ -25,6 +188,16 @@ export default function AddUser(props) {
     const [isSacler, setIsScaler] = useState(false);
     const [isEscort, setIsEscort] = useState(false);
     const [showModal, setModal] = useState(false);
+
+
+    // Error booleans
+    const [firstUName, setFirstUname] = useState(true)
+    const [firstFName, setFirstFName] = useState(true)
+    const [firstLName, setFirstLName] = useState(true)
+    const [missingPass, setMissingPass] = useState(false);
+    const [passString, setPassString] = useState("");
+
+
 
     function changeRole(role) {
         if (role === "admin") {
@@ -43,10 +216,10 @@ export default function AddUser(props) {
         setRole(role);
     }
     
-    const createAlert = () =>
+    const createAlert = (title: string, body: string) =>
     Alert.alert(
-      i18n.t('AddUser.ErrorAlertTitle'),
-      i18n.t('AddUser.ErrorAlertBody'),
+      title,
+      body,
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -68,6 +241,8 @@ export default function AddUser(props) {
     }
 
     function generatePassword() {
+        setMissingPass(false);
+        setPassString("");
         let password = generate()
         setPass(password);
     }
@@ -82,11 +257,66 @@ export default function AddUser(props) {
         setLanguage("en");
     }
 
-    function openModal() {
-        if (user === "" || password === "" || firstname === "" || lastname === "") {
-            createAlert()
+    async function openModal() {
+        let error = 0;
+
+        let apiCheckUrl: string = '/api/users/getuserbyusername';
+        await api.get(apiCheckUrl, {params: {username: user } })
+                .then(function(response) {
+                    error = 1;
+                    createAlert("Username already exists", "Enter a different username to continue.")
+                }).catch(function(response) {
+                    console.log("username does not exist");
+                })
+            
+        if(error === 0 ) {
+
+            if ( password === '') {
+                error = 1;
+                setMissingPass(true);
+                setPassString('This is a required field.');
+            }
+
+            if (error === 0) {
+                setMissingPass(false);
+                setModal(true)
+            }  
+        }
+    }
+
+    function hasErrorUName(field: string) {
+        if(firstUName) {
+            return false;
         } else {
-            setModal(true);
+            if ( user === '') {
+                unameString="This is a required field."
+                return true;
+            } 
+            return false;
+        }
+    }
+
+    function hasErrorFName(field: string) {
+        if(firstFName) {
+            return false;
+        } else {
+            if ( firstname === '') {
+                fnameString="This is a required field."
+                return true;
+            } 
+            return false;
+        }
+    }
+
+    function hasErrorLName(field: string) {
+        if(firstLName) {
+            return false;
+        } else {
+            if ( lastname === '') {
+                lnameString="This is a required field."
+                return true;
+            } 
+            return false;
         }
     }
 
@@ -94,9 +324,20 @@ export default function AddUser(props) {
         setModal(false);
     }
 
+    const enterUName = (text: string) => {
+        setUser(text);
+        setFirstUname(false);
+    }
+    const enterFName = (text: string) => {
+        setFirstName(text);
+        setFirstFName(false);
+    }
+    const enterLName = (text: string) => {
+        setLastName(text);
+        setFirstLName(false);
+    }
 
     function onSubmit () {
-        setModal(false);
         let apiBaseUrl: string = '/api/users/createuser';
 
         let payload : object = {
@@ -123,9 +364,19 @@ export default function AddUser(props) {
         setLastName('');
         setLanguage('en');
         setRole('admin');
+        showMessage({
+            message: "Success!",
+            description: "The new user has been created.",
+            type: "success"
+        });
+        setModal(false);
+        props.navigation.navigate('Home Navigation');
     }
 
-    return (
+    if (!isLoaded) {
+        return <AppLoading/>; 
+    } else {
+        return (
         <View style={styles.topview}>
             <Header {...props} name={i18n.t('AddUser.Header')} type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
@@ -136,18 +387,54 @@ export default function AddUser(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>{i18n.t('AddUser.Header')}</Label>
                     <View>
-                    <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>{i18n.t('AddUser.Username')}</Label>
-                            <Input style={styles.text} value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>{i18n.t('AddUser.FName')}</Label>
-                            <Input style={styles.text} value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>{i18n.t('AddUser.LName')}</Label>
-                            <Input style={styles.text} value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
-                        </Item>
+                        <TextInput
+                            label={i18n.t('AddUser.Username')}
+                            value={user}
+                            error={hasErrorUName(user)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterUName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorUName(user)}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {unameString}
+                        </HelperText>
+                        <TextInput
+                            label={i18n.t('AddUser.FName')}
+                            value={firstname}
+                            error={hasErrorFName(firstname)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterFName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorFName(firstname)}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {fnameString}
+                        </HelperText>
+                        <TextInput
+                            label={i18n.t('AddUser.LName')}
+                            value={lastname}
+                            error={hasErrorLName(lastname)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterLName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorLName(lastname)}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {lnameString}
+                        </HelperText>
                     </View>
                     <View style={styles.outer}>
                         <View style={styles.pane}>
@@ -193,14 +480,22 @@ export default function AddUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.buttonCont} onPress={() => generatePassword()} >
+                    <Button style={styles.blueButton} onPress={() => generatePassword()} >
                             <Text style={styles.button}>{i18n.t('AddUser.GenPass')}</Text>
                     </Button>
                     <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>{i18n.t('AddUser.GendPass')}</Label>
                             <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
+                            <HelperText
+                                type="error"
+                                visible={missingPass}
+                                style={styles.text}
+                                theme={theme}
+                                >
+                                {passString}
+                            </HelperText>
                     </Item>
-                    <Button style={styles.buttonCont} onPress={() => openModal()} >
+                    <Button style={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName) ? styles.grayButton : styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} onPress={() => openModal()} >
                             <Text style={styles.button}>{i18n.t('AddUser.AddUser')}</Text>
                     </Button>  
                 </Form>
@@ -216,12 +511,12 @@ export default function AddUser(props) {
                                     <Text style={styles.modalText}>{i18n.t('AddUser.Password')} <Text style={styles.text}>{password}</Text></Text>
                                     <Text style={styles.modalText}>{i18n.t('AddUser.Language')} <Text style={styles.text}>{language}</Text></Text>
                                     <Text style={styles.modalText}>{i18n.t('AddUser.Role')} <Text style={styles.text}>{role}</Text></Text>
-                                    <Button style={styles.buttonCont} onPress={() => onSubmit()} >
+                                    <Button style={styles.greenButton} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>{i18n.t('AddUser.Submit')}</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={() => closeModal()} >
+                                <Button style={styles.redButton} onPress={() => closeModal()} >
                                     <Text style={styles.button}>{i18n.t('AddUser.Cancel')}</Text>
                                 </Button>
                             </Form>
@@ -231,4 +526,4 @@ export default function AddUser(props) {
             </KeyboardAwareScrollView>
         </View>
     );
-};
+}};

@@ -1,11 +1,165 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
-import { View, Text, Modal, Alert} from 'react-native';
-import { styles } from '../style/EditUserStyle';
+import { View, Text, Modal, Alert, Dimensions, StyleSheet} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+  topview: {
+    flex:1
+  },
+  keyboardscroll: {
+    backgroundColor: '#874c16'
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: '-5%',
+  },
+  field: {
+    fontWeight: "bold",
+    fontFamily: 'Quicksand-Medium',
+  },
+  form: {
+    backgroundColor: "#fff",
+    width: "90%",
+    alignSelf: 'center',
+    position: 'absolute',
+    justifyContent: 'space-between'
+  },
+  button: {
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "500",
+    alignItems: 'center',
+    textAlign: 'center',
+    color: "#fff",
+  },
+  modalText: {
+    alignSelf: 'center',
+    fontSize: 0.05 * width,
+    fontFamily: "Quicksand-Medium",
+    fontWeight: "bold",
+    bottom: "2%"
+  },
+  modalLabel: {
+    alignSelf: 'center',
+    fontSize: 0.10 * width,
+    fontFamily: "Quicksand-SemiBold",
+    fontWeight: "500",
+    bottom: "5%"
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    width: "50%",
+  },
+  label: {
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+  },
+  language: {
+    paddingLeft: 0.04 * width,
+    fontFamily: "Quicksand-Medium",
+  },
+  outer: {
+    flexDirection: 'row',
+    paddingBottom: '5%',
+  },
+  pane: {
+    width: '50%',
+  },
+  pane1: {
+    width: '50%',
+  },
+  text: {
+    fontFamily: 'Quicksand-Medium',
+    fontWeight: 'normal',
+  },
+  titleLabel: {
+    alignSelf: 'center',
+    fontSize: 0.13 * width,
+    fontFamily: "Quicksand-Bold",
+    fontWeight: "500",
+    bottom: "2%"
+  },
+  input: {
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+    backgroundColor: "#FFFFFF",
+    flex: 1,
+    },
+    blueButton: {
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#4DC1F7",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
+    },
+    greenButton: {
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#24E056",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
+    },
+    redButton: {
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
+    },
+    grayButton: {
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#B3B3B3",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
+        },
+});
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
 
 export default function EditUser(props) { 
 
@@ -21,6 +175,18 @@ export default function EditUser(props) {
     const [isEscort, setIsEscort] = useState((props.route.params.userToEdit.role === "escort"));
     const [showModal, setModal] = useState(false);
     const [showDelete, setDelete] = useState(false);
+    const [isLoaded] = useFonts(customFonts);
+
+    //error handling
+    const [missingUName, setMissingUName] = useState(false);
+    const [sameUName, setSameUName] = useState(false);
+    const [unameString, setUNameString] = useState("");
+    const [missingFName, setMissingFName] = useState(false);
+    const [fnameString, setFNameString] = useState("");
+    const [missingLName, setMissingLName] = useState(false);
+    const [lnameString, setLNameString] = useState("");
+    const [missingPass, setMissingPass] = useState(false);
+    const [passString, setPassString] = useState("");
 
     function changeRole(role) {
         if (role === "admin") {
@@ -39,10 +205,10 @@ export default function EditUser(props) {
         setRole(role);
     }
     
-    const createAlert = () =>
+    const createAlert = (title: string, body: string) =>
     Alert.alert(
-      "Empty Fields",
-      "Please make sure all fields are filled in",
+      title,
+      body,
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -51,31 +217,55 @@ export default function EditUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("spanish")
+        setLanguage("sp")
     }
 
     function changeToEnglish () {
         setSelection(false);
-        setLanguage("english");
+        setLanguage("en");
     }
 
-    function openModal() {
-        if (user === "" || firstname === "" || lastname === "") {
-            createAlert()
-        } else {
-            setModal(true);
+    async function openModal() {
+        let error = 0;
+
+
+        if(user != props.route.params.userToEdit.username) {
+            let apiCheckUrl: string = '/api/users/getuserbyusername';
+            await api.get(apiCheckUrl, {params: {username: user } })
+                    .then(function(response) {
+                        error = 1;
+                        createAlert("Username already exists", "Enter a different username to continue.")
+                    }).catch(function(response) {
+                        console.log("username does not exist");
+                    })
         }
+        
+        if (error === 0) {
+            setModal(true)
+        }  
     }
 
     function closeModal() {
         setModal(false);
     }
 
+    const enterUName = (text: string) => {
+        setUser(text);
+        setMissingUName(false);
+        setSameUName(false);
+    }
+    const enterFName = (text: string) => {
+        setFirstName(text);
+        setMissingFName(false);
+    }
+    const enterLName = (text: string) => {
+        setLastName(text);
+        setMissingLName(false);
+    }
+
 
     async function onSubmit () {
-        setModal(false);
         let apiBaseUrl: string = '/api/users/updateuser';
-        Alert.alert("Updating", "Please Wait");
 
         let payload : object = {
             "role": role,
@@ -101,7 +291,7 @@ export default function EditUser(props) {
             }
             await api.put(apiLanguageUrl, languagePayload)
                 .then( function(response) {
-                    console.log("User's languag is updated");
+                    console.log("User's language is updated");
                 })
                 .catch(function(error) {
                     console.log("User does not exist");
@@ -114,7 +304,14 @@ export default function EditUser(props) {
         setLanguage('english');
         setRole('admin');
 
-        props.navigation.navigate('Edit Users');
+        showMessage({
+            message: "Success!",
+            description: "The new user has been created.",
+            type: "success"
+        });
+        setModal(false);
+
+        props.navigation.navigate('Manage Users');
     }
 
     const onDelete = () => {
@@ -157,7 +354,12 @@ export default function EditUser(props) {
         props.navigation.navigate('Edit Users');
     }
 
-    return (
+    function hasErrors(field: string) {
+        return field==""
+    }
+    if (!isLoaded) {
+        return <AppLoading/>; 
+    }return (
         <View style={styles.topview}>
             <Header {...props} name="Edit User" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
@@ -168,18 +370,54 @@ export default function EditUser(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Edit User</Label>
                     <View>
-                    <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Username:</Label>
-                            <Input style={styles.text} value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>First Name:</Label>
-                            <Input style={styles.text} value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Last Name:</Label>
-                            <Input style={styles.text} value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
-                        </Item>
+                    <TextInput
+                            label={"Username:"}
+                            value={user}
+                            error={hasErrors(user)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setUser(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(user)}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            This is a required field.
+                    </HelperText>
+                    <TextInput
+                            label={"First Name:"}
+                            value={firstname}
+                            error={hasErrors(firstname)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setFirstName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(firstname)}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            This is a required field.
+                    </HelperText>
+                    <TextInput
+                            label={"Last Name:"}
+                            value={lastname}
+                            error={hasErrors(lastname)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setLastName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(lastname)}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            This is a required field.
+                    </HelperText>
                     </View>
                     <View style={styles.outer}>
                         <View style={styles.pane}>
@@ -225,10 +463,10 @@ export default function EditUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.buttonCont} onPress={() => openModal()} >
+                    <Button style={(hasErrors(user) || hasErrors(lastname) || hasErrors(firstname) )? styles.grayButton : styles.greenButton} disabled={(hasErrors(user) || hasErrors(lastname) || hasErrors(firstname))} onPress={() => openModal()} >
                             <Text style={styles.button}>Update</Text>
                     </Button> 
-                    <Button style={styles.buttonCont} onPress={() => onDelete()} >
+                    <Button style={styles.redButton} onPress={() => onDelete()} >
                             <Text style={styles.button}>Delete</Text>
                     </Button> 
                 </Form>
@@ -243,12 +481,12 @@ export default function EditUser(props) {
                                     <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
                                     <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
                                     <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
-                                    <Button style={styles.buttonCont} onPress={() => onSubmit()} >
+                                    <Button style={styles.greenButton} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>Update</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={() => closeModal()} >
+                                <Button style={styles.redButton} onPress={() => closeModal()} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>
@@ -260,13 +498,13 @@ export default function EditUser(props) {
                         <View style={styles.container}>
                             <Form style={styles.form}>
                                 <View>
-                                    <Label style={styles.modalLabel}>Do you want to delete {originalName}?</Label>
-                                    <Button style={styles.buttonCont} onPress={() => deleteUser()} >
-                                        <Text style={styles.button}>Delete</Text>
+                                    <Label style={styles.modalLabel}>Delete {originalName}</Label>
+                                    <Button style={styles.greenButton} onPress={() => deleteUser()} >
+                                        <Text style={styles.button}>Confirm</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={() => setDelete(false)} >
+                                <Button style={styles.redButton} onPress={() => setDelete(false)} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>
