@@ -152,24 +152,13 @@ def case4():
     case4: does not exist in grid, can place wherever (with constraints duh)
     --> "Block"
     '''
-    q = []
-    elevators = Elevator.find_all_available_elevators()
-    q = elevators
 
-    next_item = heapq.heappop(q)
-    empty_cells_E = findBlock(next_item)  # finds empty cells in block
-    if empty_cells_E is not None:
-        CellNeighbor = empty_cells_E[0]
-    return CellNeighbor
+    closeECells = []
+    closeECells = distanceFromElevator(empty_cells)
+    next_item = heapq.heappop(closeECells)
 
-
-def case5():
-    elevators = Elevator.find_all_available_elevators()
-    q = elevators
-    cell = Grid_Cell.find_grid_cell_by_id(q[0].grid_cell)
-
-    list_possible = distToCell(cell)
-    return list_possible[0]
+    cellNeighbor = next_item[2]
+    return cellNeighbor
 
 
 def findBlock(elevator: Elevator):
@@ -232,11 +221,6 @@ def findGridCell(load: Load_Info):
     else:
         '''
         CASE 4 --> doesn’t exist but block empty
-        CASE 5 --> doesn't exist but block fuull
         '''
-        CellNeighbor = case4()
-        '''
-        if CellNeighbor is None:
-            return case5()
-        '''
-        return CellNeighbor
+        return case4()
+
