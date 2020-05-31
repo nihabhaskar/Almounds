@@ -2,7 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { AuthContext, LocalizationContext } from './context';
+import { AuthContext } from './context';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -25,14 +25,16 @@ import EditElevator from '../pages/EditElevator';
 import EditElevators from '../pages/EditElevators';
 import ManageGrids from '../pages/ManageGrids';
 import AddGrid from '../pages/AddGrid';
+import AddGridDetails from '../pages/AddGridDetails';
 import EditGrid from '../pages/EditGrid';
 import EditGrids from '../pages/EditGrids';
 import ManageUsers from '../pages/ManageUsers';
 import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
+import EditGridCells from '../pages/EditGridCells';
+import { loadLocale } from '../locales/translations';
 import CurrentLoads from '../pages/CurrentLoads';
-import { loadLocale } from '../locales/translations'
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -80,8 +82,10 @@ const ManageGridsNavScreen = () => (
     <ManageGridsNav.Navigator initialRouteName="Manage Grids" headerMode="none">
         <ManageGridsNav.Screen name="Manage Grids" component={ManageGrids}/>
         <ManageGridsNav.Screen name="Add Grid" component={AddGrid}/>
+        <ManageGridsNav.Screen name="Add Grid Details" component={AddGridDetails}/>
         <ManageGridsNav.Screen name="Edit Grids" component={EditGrids}/>
         <ManageGridsNav.Screen name="Edit Grid" component={EditGrid}/>
+        <ManageGridsNav.Screen name= "Edit Grid Cells" component={EditGridCells}/>
     </ManageGridsNav.Navigator>
 );
 
@@ -162,14 +166,17 @@ const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
 );
 
 export default function Navigation() {
-    // loading, and user role tokens
+    // Loading and User Role Tokens
     const [isLoading, setIsLoading] = React.useState(true);
     const [escortToken, setEscortToken] = React.useState(null);
     const [adminToken, setAdminToken] = React.useState(null);
     const [scalerToken, setScalerToken] = React.useState(null);
     let currentUser = null;
 
-    // functions that are called to change these variables
+    // Disable warnings
+    console.disableYellowBox = true;
+
+    // Functions that are called to change these variables
     const authContext = React.useMemo(() => {
         return {
             admin: () => {
@@ -199,31 +206,32 @@ export default function Navigation() {
             }
         }
     }, [])
+
     const init = async () => {
         await loadLocale()
     }
 
-    // load for a certain amount of time, never try to reset the isLoading variable
+    // Load for a certain amount of time, never try to reset the isLoading variable
     React.useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
-        }, 1000) 
+        }, 500) 
         init()
     }, [])
 
-    // display splash screen before rendering
+    // Display splash screen before rendering
     if (isLoading) {
         return (
             <Splash/>
         );
+    // Display the root stack, passing in the user tokens
+    } else {
+        return (
+            <AuthContext.Provider value={authContext}>
+                    <NavigationContainer>
+                        <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
+                    </NavigationContainer>
+            </AuthContext.Provider>
+        );
     }
-    
-    return (
-        // Display the root stack, passing in the user tokens
-        <AuthContext.Provider value={authContext}>
-                <NavigationContainer>
-                    <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
-                </NavigationContainer>
-        </AuthContext.Provider>
-    );
 }

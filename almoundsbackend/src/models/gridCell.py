@@ -85,7 +85,7 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding id\n
       '''
-      return Grid_Cell.query.filter_by(id=id, is_deleted=False).first()
+      return Grid_Cell.query.filter_by(id=id).first()
     
     @staticmethod
     def find_grid_cell_by_location(row:int, 
@@ -230,6 +230,15 @@ class Grid_Cell(db.Model):
       None\n
       '''
       self.is_deleted = True
+      self.save()
+
+    def restore_grid_cell(self) -> None:
+      '''
+      Sets the deleted flag of the grid to false.\n
+      Params: None.\n
+      Returns: None.\n
+      '''
+      self.is_deleted = False
       self.save()
 
     def get_fullness(self) -> int:
