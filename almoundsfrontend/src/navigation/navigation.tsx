@@ -24,7 +24,7 @@ import EditPriorLoads from '../pages/EditPriorLoads';
 import EditCurrentLoads from '../pages/EditCurrentLoads'
 import ManageElevators from '../pages/ManageElevators';
 import AddElevator from '../pages/AddElevator';
-import EditElevator from '../pages/EditElevator';
+import MoveElevator from '../pages/MoveElevator';
 import EditElevators from '../pages/EditElevators';
 import ManageGrids from '../pages/ManageGrids';
 import AddGrid from '../pages/AddGrid';
@@ -106,7 +106,7 @@ const ManageElevatorsNavScreen = () => (
         <ManageElevatorsNav.Screen name="Manage Elevators" component={ManageElevators}/>
         <ManageElevatorsNav.Screen name="Add Elevator" component={AddElevator}/>
         <ManageElevatorsNav.Screen name="Edit Elevators" component={EditElevators}/>
-        <ManageElevatorsNav.Screen name="Edit Elevator" component={EditElevator}/>
+        <ManageElevatorsNav.Screen name="Move Elevator" component={MoveElevator}/>
     </ManageElevatorsNav.Navigator>
 );
 
@@ -185,6 +185,7 @@ const EscortDrawerScreen = () => (
 
 // Overall Stack
 const RootStack = createDrawerNavigator();
+
 const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
     <RootStack.Navigator>
         {adminToken? (
