@@ -1,10 +1,11 @@
 import React, {useState} from 'react';
 import { useFonts } from '@use-expo/font';
-import { Form, Label, Button } from 'native-base';
+import { Form, Label, Button, Item, Input } from 'native-base';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions } from 'react-native';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { AppLoading } from 'expo';
+import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import api from '../conf'
 
@@ -18,23 +19,36 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
+    // Button text
     buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
+        width: "90%",
     },
     container: {
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
     },
+    // Entry form
+    form1: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+        justifyContent: 'space-between'
+    },
+    // Entry form
     form: {
         backgroundColor: "#fff",
-        position: 'absolute',
-        paddingTop: '20%',
         width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+        justifyContent: 'space-between',
+        marginTop: '20%',
     },
     helper: {
         alignSelf: 'flex-end',
@@ -72,6 +86,18 @@ const styles = StyleSheet.create({
     text: {
         fontFamily: 'Quicksand-Medium',
     },
+    // Field names
+    field: {
+        fontFamily: "Quicksand-Bold",
+    },
+    label: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Medium",
+        fontSize: 0.045 * width,
+        textAlign: 'center',
+        
+    },
     titleLabel: {
         alignSelf: 'center',
         fontSize: 0.13 * width,
@@ -79,6 +105,46 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         paddingBottom: 0.05 * height,
     },
+    // Stockpile title
+    title: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        bottom: "5%",
+        textAlign: 'center',
+        paddingTop: "50%",
+    },
+    subtitle: {
+        alignSelf: 'center',
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Medium",
+        bottom: "5%",
+        textAlign: 'center',
+        paddingTop: "5%",
+},
+confirmContainer: {
+    top: "10%",
+    width: "80%",
+    backgroundColor: "#24E056",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+    marginBottom: .03 * height,
+},
+// Cancel button
+cancelContainer: {
+    top: "10%",
+    width: "80%",
+    backgroundColor: "#E03024",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+},
+spinnerTextStyle: {
+    color: '#FFF'
+},
   });
 
 const theme = {
@@ -104,6 +170,8 @@ export default function AddGrid(props) {
     const [location, setLocation] = useState('');
     const [rows, setRows] = useState('');
     const [cols, setCols] = useState('');
+    const [modal, setModal] = useState(false);
+    const [spinner, setSpinner] = useState(false);
 
     // Error booleans
     const [firstRows, setFirstRows] = useState(true)
@@ -135,7 +203,7 @@ export default function AddGrid(props) {
                 // Ask if they want to restore this grid
                 if (response.data.grid.is_deleted) {
                     console.log("This grid exists, but it has been deleted")
-
+                    setModal(true);
                 // Ask if they want to edit that grid instead
                 } else {
                     console.log("This grid already exists");
@@ -154,6 +222,52 @@ export default function AddGrid(props) {
                 console.log("No grid with the same name, woohoo")
                 props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
             })
+    }
+
+    const reAdd = async () => {
+        setSpinner(true);
+        let apiBaseUrl: string = '/api/grids/restoregrid';
+        let apiCellUrl: string = '/api/grid_cells/restoregridcell';  
+        let apiGridUrl: string = '/api/grids/getgrid';  
+        let payload : object = {
+            "location": location
+        };
+        await api.put(apiBaseUrl, payload)
+        .then(async function(response) {
+            console.log("Grid is restored");
+            let payloadGrid: object = {
+                params: {
+                    location: location
+                }
+            }
+            await api.get(apiGridUrl, payloadGrid)
+            .then( async function(response) {
+                let apifindGridUrl: string = '/api/grid_cells/findallcellsofgrid';
+                let payloadfind: object = {
+                    params: {
+                        grid: response.data.grid.id,
+                    }
+                };
+                await api.get(apifindGridUrl, payloadfind)
+                .then (async function(response) {
+                    for (let i = 0; i < response.data.grid_cells.length; i++) {
+                        let payloadCell : object = {
+                            "id": response.data.grid_cells[i].id
+                        }
+                        await api.put(apiCellUrl, payloadCell)
+                        .then (function(response) {
+                            console.log("Successfully restored grid cell")
+                        })
+                    }
+                        
+                })
+            })
+            .catch(function(error) {
+                console.log("Grid is not restored");
+            })
+        })
+        setModal(false);
+        props.navigation.navigate("Manage Grids")
     }
 
     // Entering text functions
@@ -313,6 +427,37 @@ export default function AddGrid(props) {
                             <Text style={styles.buttonText}>Submit</Text>
                         </Button>
                     </Form>
+                    <Modal visible={modal}>
+                        <Form style={styles.form1}>
+                            <Label style={styles.title}>Grid Has Been Deleted</Label>
+                            <Label style={styles.subtitle}>This grid has been deleted, you can either restore this grid if it is of the same name, or choose another name for your new grid. </Label>
+                            <View>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Input placeholder={location} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Rows:</Label>
+                                    <Input placeholder={rows.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Cols:</Label>
+                                    <Input placeholder={cols.toString()} disabled={true} />
+                                </Item>
+                                <Button style={styles.confirmContainer} onPress={() => reAdd()} >
+                                    <Text style={styles.buttonText}>Restore</Text>
+                                </Button>
+                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                                    <Text style={styles.buttonText}>Cancel</Text>
+                                </Button>
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={'Restoring Grid...'}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
+                            </View>
+                        </Form>
+                    </Modal>
                 </KeyboardAwareScrollView>
             </View>
         );
