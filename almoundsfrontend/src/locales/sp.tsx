@@ -131,6 +131,7 @@ export default {
         PassLengthTitle: 'La Contraseña Debe Cumplir los Siguientes Requisitos',
         PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres'
     },
+
     ChangeLocation: {
         SameLocationTitle: 'Ubicación Diferente',
         SameLocationBody: 'No se puede asignar esta carga a esta celda porque ya se dirige hacia allí. Elija otra ubicación.',
@@ -162,11 +163,18 @@ export default {
         Search: 'Busca por el Boleto de Huller',
         AlmondType: 'Tipo de Almendra',
         Updating: 'Actualización...'
+    },
 
-
-
-
-        
-
+    EnterFinalWeight: {
+        MissingWeight: 'Falta de peso.',
+        WeightNumber: 'El peso debe ser un número.',
+        GreaterThan: 'El peso final es mayor que el peso inicial.',
+        Title: 'Introduzca Peso Final',
+        FinalWeight: 'Peso Final',
+        CurrentLoads: 'Cargas Actuales',
+        Search: 'Busca por el Boleto de Huller',
+        Grower: 'Cultivador:',
+        Handler: 'Manejador:',
+        Variety: 'Variedad:'
     }
 }

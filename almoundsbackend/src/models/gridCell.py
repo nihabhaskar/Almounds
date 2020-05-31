@@ -94,7 +94,7 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding id\n
       '''
-      return Grid_Cell.query.filter_by(id=id, is_deleted=False).first()
+      return Grid_Cell.query.filter_by(id=id).first()
     
     @staticmethod
     def find_grid_cell_by_location(row:int, 
@@ -143,6 +143,30 @@ class Grid_Cell(db.Model):
         Returns an int representing the fullness\n
         '''
         return self.fullness
+
+    @staticmethod
+    def get_blocked_cells_in_grid(grid:int) -> List[Grid_Cell]:
+      '''
+      Finds all the grid cells that are in a specified grid.\n
+      Params:\n
+      None\n
+      Return:\n
+      Returns a list of all the grid cells in the specified grid.\n
+      '''
+      return Grid_Cell.query.filter_by(is_deleted=True)
+
+    @staticmethod
+    def get_empty_cells_in_same_block(block:str) -> List[Grid_Cell]:
+      '''
+      Finds all the grid cells that are in the same block.\n
+      Params:\n
+      block --> The block which we need to find grid cells in
+      Return:\n
+      Returns a list of all the empty grid cells that are in a given block.\n
+      '''
+      return Grid_Cell.query.filter_by(fullness=0, block=block, 
+                                        is_deleted=False)
+
 
     def update_fullness(self, fullness: int) -> None:
         '''
@@ -198,6 +222,36 @@ class Grid_Cell(db.Model):
 
         self.save()
 
+    def restore_grid_cell(self) -> None:
+      '''
+      Sets the deleted flag of the grid to false.\n
+      Params: None.\n
+      Returns: None.\n
+      '''
+      self.is_deleted = False
+      self.save()
+
+    def get_fullness(self) -> int:
+      ''' 
+      Gets the fullness of a grid cell in the database.\n
+      Params:\n
+      None\n
+      Returns:\n
+      Returns an int representing the fullness\n
+      '''
+      return self.fullness
+    
+    def update_fullness(self, fullness:int) -> None:
+      '''
+      Updates the fullness of a grid cell in the database.\n
+      Params:\n
+      fullness --> The new fullness of the grid cell\n
+      Return:\n
+      None\n
+      '''
+      self.fullness = fullness
+      self.save()
+   
     def get_grower(self) -> str:
         '''
         Gets the grower of a grid cell in the database.\n

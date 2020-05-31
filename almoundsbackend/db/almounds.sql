@@ -371,6 +371,7 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, algo_fullness, curr_gro
 267	2	8	2	10	1	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
 \.
 
+
 COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weight, final_weight, total_weight, date_entered, license_plate, huller_ticket, is_dropped_off, assigned_to, cell, is_deleted) FROM stdin;
 1	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	6000	1000	5000	2020-05-14	AO43T29J	9QB4FC50	t	\N	1	f
 2	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	4000	1000	3000	2020-05-14	IONRUWQB	15Z8DHSG	t	\N	1	f

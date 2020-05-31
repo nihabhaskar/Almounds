@@ -3,7 +3,9 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { AuthContext } from './context';
+import { AuthContext, LocalizationContext } from './context';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Dimensions } from 'react-native';
 import Splash from '../pages/Splash';
 import Login from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
@@ -20,12 +22,14 @@ import EmptyCell from '../pages/EmptyCell';
 import Home from '../pages/Home';
 import EditLoad from '../pages/EditLoad';
 import EditPriorLoads from '../pages/EditPriorLoads';
+import EditCurrentLoads from '../pages/EditCurrentLoads'
 import ManageElevators from '../pages/ManageElevators';
 import AddElevator from '../pages/AddElevator';
-import EditElevator from '../pages/EditElevator';
+import MoveElevator from '../pages/MoveElevator';
 import EditElevators from '../pages/EditElevators';
 import ManageGrids from '../pages/ManageGrids';
 import AddGrid from '../pages/AddGrid';
+import AddGridDetails from '../pages/AddGridDetails';
 import EditGrid from '../pages/EditGrid';
 import EditGrids from '../pages/EditGrids';
 import ManageUsers from '../pages/ManageUsers';
@@ -33,7 +37,12 @@ import AddUser from '../pages/AddUser';
 import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
 import ChangeLocation from '../pages/ChangeLocation';
-import { loadLocale } from '../locales/translations'
+import { loadLocale } from '../locales/translations';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+let width = Dimensions.get('window').width;
+import EditGridCells from '../pages/EditGridCells';
+import CurrentLoads from '../pages/CurrentLoads';
+
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -47,12 +56,50 @@ const HomeNavScreen = () => (
 );
 
 // Edit Prior Loads Stack
-const EditLoadsNav = createStackNavigator();
-const EditLoadsNavScreen = () => (
-    <EditLoadsNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
-        <EditLoadsNav.Screen name="Edit Prior Loads" component={EditPriorLoads}/>
+const EditLoadsNav = createBottomTabNavigator();
+const EditLoadNav = createStackNavigator();
+
+const EditLoadNavScreen = () => (
+    <EditLoadNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
+        <EditLoadsNav.Screen name="Edit Prior Loads" component={EditLoadsNavScreen}/>
         <EditLoadsNav.Screen name="Edit Load" component={EditLoad}/>
+    </EditLoadNav.Navigator>
+)
+
+const EditLoadsNavScreen = () => (
+    <EditLoadsNav.Navigator tabBarOptions={{
+        activeTintColor: '#e91e63',
+        labelStyle: {
+            fontSize: 0.03 * width,
+            margin: 0,
+            padding: 0,
+        },
+        
+      }}>
+    <EditLoadsNav.Screen name="Edit Current Loads" 
+        component={EditCurrentLoads} options={{
+            tabBarLabel: 'Unassigned Loads',
+            tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons name="clipboard-outline" color={color} size={size} />
+            ),
+            }}/>
+    <EditLoadsNav.Screen name="Edit Prior Loads" 
+        component={EditPriorLoads} options={{
+            tabBarLabel: 'Finalized Loads',
+            tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons name="clipboard" color={color} size={size} />
+            ),
+            }}/>
     </EditLoadsNav.Navigator>
+)
+
+// Final Weight Stack
+const FinalWeightNav = createStackNavigator();
+const FinalWeightNavScreen = () => (
+    <FinalWeightNav.Navigator initialRouteName="Current Loads" headerMode="none">
+        <FinalWeightNav.Screen name="Current Loads" component={CurrentLoads}/>
+        <FinalWeightNav.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+    </FinalWeightNav.Navigator>
 );
 // Manual Override Stack
 const ManualOverrideNav = createStackNavigator();
@@ -70,7 +117,7 @@ const ManageElevatorsNavScreen = () => (
         <ManageElevatorsNav.Screen name="Manage Elevators" component={ManageElevators}/>
         <ManageElevatorsNav.Screen name="Add Elevator" component={AddElevator}/>
         <ManageElevatorsNav.Screen name="Edit Elevators" component={EditElevators}/>
-        <ManageElevatorsNav.Screen name="Edit Elevator" component={EditElevator}/>
+        <ManageElevatorsNav.Screen name="Move Elevator" component={MoveElevator}/>
     </ManageElevatorsNav.Navigator>
 );
 
@@ -80,8 +127,10 @@ const ManageGridsNavScreen = () => (
     <ManageGridsNav.Navigator initialRouteName="Manage Grids" headerMode="none">
         <ManageGridsNav.Screen name="Manage Grids" component={ManageGrids}/>
         <ManageGridsNav.Screen name="Add Grid" component={AddGrid}/>
+        <ManageGridsNav.Screen name="Add Grid Details" component={AddGridDetails}/>
         <ManageGridsNav.Screen name="Edit Grids" component={EditGrids}/>
         <ManageGridsNav.Screen name="Edit Grid" component={EditGrid}/>
+        <ManageGridsNav.Screen name= "Edit Grid Cells" component={EditGridCells}/>
     </ManageGridsNav.Navigator>
 );
 
@@ -117,7 +166,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </AdminDrawer.Navigator> 
 );
@@ -129,7 +178,7 @@ const ScalerDrawerScreen = () => (
         <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
-        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </ScalerDrawer.Navigator> 
 );
@@ -147,6 +196,7 @@ const EscortDrawerScreen = () => (
 
 // Overall Stack
 const RootStack = createDrawerNavigator();
+
 const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
     <RootStack.Navigator>
         {adminToken? (
@@ -162,14 +212,17 @@ const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
 );
 
 export default function Navigation() {
-    // loading, and user role tokens
+    // Loading and User Role Tokens
     const [isLoading, setIsLoading] = React.useState(true);
     const [escortToken, setEscortToken] = React.useState(null);
     const [adminToken, setAdminToken] = React.useState(null);
     const [scalerToken, setScalerToken] = React.useState(null);
     let currentUser = null;
 
-    // functions that are called to change these variables
+    // Disable warnings
+    console.disableYellowBox = true;
+
+    // Functions that are called to change these variables
     const authContext = React.useMemo(() => {
         return {
             admin: () => {
@@ -199,22 +252,32 @@ export default function Navigation() {
             }
         }
     }, [])
+
     const init = async () => {
         await loadLocale()
     }
 
-    // load for a certain amount of time, never try to reset the isLoading variable
+    // Load for a certain amount of time, never try to reset the isLoading variable
     React.useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
-        }, 1000) 
+        }, 500) 
         init()
     }, [])
 
-    // display splash screen before rendering
+    // Display splash screen before rendering
     if (isLoading) {
         return (
             <Splash/>
+        );
+    // Display the root stack, passing in the user tokens
+    } else {
+        return (
+            <AuthContext.Provider value={authContext}>
+                    <NavigationContainer>
+                        <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
+                    </NavigationContainer>
+            </AuthContext.Provider>
         );
     }
     
@@ -226,4 +289,5 @@ export default function Navigation() {
                 </NavigationContainer>
         </AuthContext.Provider>
     );
+
 }

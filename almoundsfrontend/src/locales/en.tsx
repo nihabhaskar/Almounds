@@ -55,7 +55,7 @@ export default {
     },
     EditElevators: {
         Header: 'Edit Elevators',
-        Select: 'Select an Elevator',
+        Select: 'Select Elevator',
         Dropdown: 'Elevator Selection',
         Confirm: 'Confirm',
         AlertTitle: 'No Elevator Selected',
@@ -68,7 +68,7 @@ export default {
         Header: 'Home',
     },
     ManageElevators: {
-        Header: 'Manage Eelevators',
+        Header: 'Manage Elevators',
         Add_Elevator: 'Add Elevator',
         Edit_Elevators: 'Edit Elevators',
     },
@@ -131,6 +131,7 @@ export default {
         PassLengthTitle: 'Password Must Fulfill the Following Requirements',
         PassLengthBody: '6 character minimum \n20 character maximum'
     }, 
+
     ChangeLocation: {
         SameLocationTitle: 'Same Location',
         SameLocationBody: 'You cannot assign this load to this cell because it is already headed there. Choose another location.',
@@ -162,6 +163,19 @@ export default {
         Search: 'Search by Huller Ticket',
         AlmondType: 'Almond Type',
         Updating: 'Updating...'
+    },
+
+    EnterFinalWeight: {
+        MissingWeight: 'Missing weight.',
+        WeightNumber: 'Weight must be a number',
+        GreaterThan: "Final weight greater than initial weight",
+        Title: 'Enter Final Weight',
+        FinalWeight: 'Final Weight',
+        CurrentLoads: 'Current Loads',
+        Search: 'Search by Huller Ticket',
+        Grower: 'Grower:',
+        Handler: 'Handler:',
+        Variety: 'Variety:'
 
     }
 }
