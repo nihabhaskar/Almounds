@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
-        color: "#000",
+        color: "#fff",
         width: "90%",
         left: "4%"
     },
@@ -531,7 +531,7 @@ export default function AddElevator(props) {
                             <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
                             
                         </View>
-                        <Text style={styles.button1}>Pick the grid and the cell you would like to add elevator SR-{newId} to</Text>
+                        <Text style={styles.mainText}>Pick the grid and the cell you would like to add elevator SR-{newId} to</Text>
                         <Body1/>
                         <Body2/>
                     </ScrollView>

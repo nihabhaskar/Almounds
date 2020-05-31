@@ -54,7 +54,7 @@ export default function ViewAllAssignments(props) {
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                     await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
                     .then(function(response1) {
-                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col - 1] + response1.data.grid_cell.row);
                         response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
                     }).catch(function(error) {
                         console.log("sad")
@@ -141,7 +141,7 @@ export default function ViewAllAssignments(props) {
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                     await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
                     .then(function(response1) {
-                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col - 1] + response1.data.grid_cell.row);
                         response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
                     }).catch(function(error) {
                         console.log("sad")

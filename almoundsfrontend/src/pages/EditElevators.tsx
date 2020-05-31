@@ -151,7 +151,6 @@ export default function EditElevators(props) {
     let user = getCurrUser();
     changeLocaleLanguage(user.language);
     const [isLoaded] = useFonts(customFonts);
-    const [currElevator, setActiveElevator] = useState(null);
     const [allElevators, setAllElevators] = useState([])
     const [deleteModal, setDeleteModal] = useState(false);
     const [whichDeleted, setWhichDeleted] = useState(-1);
@@ -183,6 +182,7 @@ export default function EditElevators(props) {
     let gridValue = -1;
 
     const [elevator, setElevator] = useState("SR-" + elevatorName);
+    const [currElevator, setActiveElevator] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
     const [elevatorObject, setElevatorObject] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
 
     const createAlert = () =>

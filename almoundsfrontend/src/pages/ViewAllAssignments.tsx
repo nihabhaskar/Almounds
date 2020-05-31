@@ -52,7 +52,7 @@ export default function ViewAllAssignments(props) {
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                     await api.get(apiCellUrl, {params: {id: newLoads[i].cell}})
                     .then(function(response1) {
-                        newLoads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                        newLoads[i].cellLocation = (charList[response1.data.grid_cell.col - 1] + response1.data.grid_cell.row);
                         newLoads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
                         newLoads[i].assignedUser = (activeUsers[((newLoads[i].assigned_to) - 1)].first_name + " " + activeUsers[((newLoads[i].assigned_to) - 1)].last_name);
                     }).catch(function(error) {
@@ -113,7 +113,7 @@ export default function ViewAllAssignments(props) {
                 let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                 await api.get(apiCellUrl, {params: {id: newLoads[i].cell}})
                 .then(function(response1) {
-                    newLoads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                    newLoads[i].cellLocation = (charList[response1.data.grid_cell.col - 1] + response1.data.grid_cell.row);
                     newLoads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
                     newLoads[i].assignedUser = (activeUsers[((newLoads[i].assigned_to) - 1)].first_name + " " + activeUsers[((newLoads[i].assigned_to) - 1)].last_name);
                 }).catch(function(error) {

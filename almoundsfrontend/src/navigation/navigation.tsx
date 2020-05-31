@@ -39,14 +39,12 @@ import EditUsers from '../pages/EditUsers';
 import ViewsAssignments from '../pages/ViewAssignments'
 import ViewAllAssignments from '../pages/ViewAllAssignments'
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-let width = Dimensions.get('window').width;
 import ChangeLocation from '../pages/ChangeLocation';
 import { loadLocale } from '../locales/translations';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-let width = Dimensions.get('window').width;
 import EditGridCells from '../pages/EditGridCells';
 import CurrentLoads from '../pages/CurrentLoads';
-        
+let width = Dimensions.get('window').width;
+
 // Home Stack
 const HomeNav = createStackNavigator();
 const HomeNavScreen = () => (
@@ -87,7 +85,7 @@ const EditLoadsNavScreen = () => (
             ),
             }}/>
     <EditLoadsNav.Screen name="Edit Prior Loads" 
-        component={EditPriorLoads} options={{
+        component={EditLoadNavScreen} options={{
             tabBarLabel: 'Finalized Loads',
             tabBarIcon: ({ color, size }) => (
                 <MaterialCommunityIcons name="clipboard" color={color} size={size} />
@@ -236,7 +234,6 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Assignments" component={AssignmentNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manual Override Navigation" component={ManualOverrideNavScreen} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
