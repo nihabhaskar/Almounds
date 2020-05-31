@@ -9,6 +9,7 @@ import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
 import { AppLoading } from 'expo';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -178,7 +179,7 @@ export default function UserSettings(props) {
     )
 
     //success alerts
-    function createUpdatedAlert(title: str, body: str) {
+    function createUpdatedAlert(title: string, body: string) {
         Alert.alert(
         title,
         body,
@@ -190,7 +191,7 @@ export default function UserSettings(props) {
     )};
 
     //error allerts
-    function createErrorAlert (title: str, body: str) {
+    function createErrorAlert (title: string, body: string) {
         Alert.alert(
         title,
         body,
@@ -276,7 +277,18 @@ export default function UserSettings(props) {
                 })
 
             //success message
-            await createUpdatedAlert(i18n.t('UserSettings.UpdatedAlertTitle'), i18n.t('UserSettings.UpdatedAlertBody')); 
+
+            setCurrentPassword("");
+            setNewPassword1("");
+            setNewPassword2("");
+            setInnerModal(false);
+            setModal(false);
+            showMessage({
+                message: "Success!",
+                description: "User settings updated.",
+                type: "success"
+            });
+
             await changeLocaleLanguage(language);
             await forceUpdate();
         }   
@@ -330,7 +342,17 @@ export default function UserSettings(props) {
 
             api.put(apiBaseURL, payload)
                 .then(function() {
-                    createUpdatedAlert(i18n.t('UserSettings.SuccessPassAlertTitle'), i18n.t('UserSettings.SuccessPassAlertBody'));
+                    setCurrentPassword("");
+                    setNewPassword1("");
+                    setNewPassword2("");
+                    setInnerModal(false);
+                    setModal(false);
+                    showMessage({
+                        message: "Success!",
+                        description: "User settings updated.",
+                        type: "success"
+                    });
+
                     
                 })
         } else {
@@ -355,7 +377,6 @@ export default function UserSettings(props) {
     }
 
     function hasErrors(field: string) {
-        //setErrorRows(field.includes('.'));
         return field==""
     }
 
@@ -382,7 +403,7 @@ export default function UserSettings(props) {
                         style={styles.helper}
                         theme={theme}
                         >
-                        First Name field cannot be blank
+                        This is a required field.
                     </HelperText>
                     <TextInput
                         label={i18n.t('UserSettings.LName')}
@@ -398,7 +419,7 @@ export default function UserSettings(props) {
                         style={styles.helper}
                         theme={theme}
                         >
-                        Last Name field cannot be blank
+                        This is a required field.
                     </HelperText>
                     <TextInput
                         label={i18n.t('UserSettings.Username')}
@@ -414,7 +435,7 @@ export default function UserSettings(props) {
                         style={styles.helper}
                         theme={theme}
                         >
-                        Username field cannot be blank
+                        This is a required field.
                     </HelperText>
                     <Item style={styles.label} disabled={true}>
                         <Label style={styles.field}>{i18n.t('UserSettings.Language')}</Label>

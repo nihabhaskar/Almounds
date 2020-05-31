@@ -9,6 +9,7 @@ import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -77,6 +78,16 @@ export const styles = StyleSheet.create({
     top: "2%",
     width: "100%",
     backgroundColor: "#E03024",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    marginBottom: '1%',
+    marginTop: '1%',
+  },
+  grayButton: {
+    top: "2%",
+    width: "100%",
+    backgroundColor: "#B3B3B3",
     flexDirection: "row",
     justifyContent: "center",
     borderRadius: .011 * height,
@@ -154,6 +165,10 @@ const theme = {
 }
 
 
+// Error strings
+let unameString = "";
+let fnameString = "";
+let lnameString = "";
 
 export default function AddUser(props) { 
     //current user information
@@ -174,16 +189,14 @@ export default function AddUser(props) {
     const [isEscort, setIsEscort] = useState(false);
     const [showModal, setModal] = useState(false);
 
-    //error handling
-    const [missingUName, setMissingUName] = useState(false);
-    const [sameUName, setSameUName] = useState(false);
-    const [unameString, setUNameString] = useState("");
-    const [missingFName, setMissingFName] = useState(false);
-    const [fnameString, setFNameString] = useState("");
-    const [missingLName, setMissingLName] = useState(false);
-    const [lnameString, setLNameString] = useState("");
+
+    // Error booleans
+    const [firstUName, setFirstUname] = useState(true)
+    const [firstFName, setFirstFName] = useState(true)
+    const [firstLName, setFirstLName] = useState(true)
     const [missingPass, setMissingPass] = useState(false);
     const [passString, setPassString] = useState("");
+
 
 
     function changeRole(role) {
@@ -203,10 +216,10 @@ export default function AddUser(props) {
         setRole(role);
     }
     
-    const createAlert = () =>
+    const createAlert = (title: string, body: string) =>
     Alert.alert(
-      i18n.t('AddUser.ErrorAlertTitle'),
-      i18n.t('AddUser.ErrorAlertBody'),
+      title,
+      body,
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -246,48 +259,65 @@ export default function AddUser(props) {
 
     async function openModal() {
         let error = 0;
-        if (user === '') {
-            error = 1;
-            setMissingUName(true);
-            setUNameString('Username field cannot be empty.');
-        } 
 
-        else {
         let apiCheckUrl: string = '/api/users/getuserbyusername';
         await api.get(apiCheckUrl, {params: {username: user } })
                 .then(function(response) {
                     error = 1;
-                    setSameUName(true);
-                    setUNameString('Username already exists.')
+                    createAlert("Username already exists", "Enter a different username to continue.")
                 }).catch(function(response) {
                     console.log("username does not exist");
                 })
+            
+        if(error === 0 ) {
+
+            if ( password === '') {
+                error = 1;
+                setMissingPass(true);
+                setPassString('This is a required field.');
             }
 
-        if ( firstname === '') {
-            error = 1;
-            setMissingFName(true);
-            setFNameString('First Name field cannot be empty.');
-        } 
-        if ( lastname === '') {
-            error = 1;
-            setMissingLName(true);
-            setLNameString('Last Name field cannot be empty.');
-        } 
-
-        if ( password === '') {
-            error = 1;
-            setMissingPass(true);
-            setPassString('Password field cannot be empty.');
+            if (error === 0) {
+                setMissingPass(false);
+                setModal(true)
+            }  
         }
+    }
 
-        if (error === 0) {
-            setSameUName(false);
-            setMissingUName(false);
-            setMissingLName(false);
-            setMissingFName(false);
-            setModal(true)
-        }  
+    function hasErrorUName(field: string) {
+        if(firstUName) {
+            return false;
+        } else {
+            if ( user === '') {
+                unameString="This is a required field."
+                return true;
+            } 
+            return false;
+        }
+    }
+
+    function hasErrorFName(field: string) {
+        if(firstFName) {
+            return false;
+        } else {
+            if ( firstname === '') {
+                fnameString="This is a required field."
+                return true;
+            } 
+            return false;
+        }
+    }
+
+    function hasErrorLName(field: string) {
+        if(firstLName) {
+            return false;
+        } else {
+            if ( lastname === '') {
+                lnameString="This is a required field."
+                return true;
+            } 
+            return false;
+        }
     }
 
     function closeModal() {
@@ -296,20 +326,18 @@ export default function AddUser(props) {
 
     const enterUName = (text: string) => {
         setUser(text);
-        setMissingUName(false);
-        setSameUName(false);
+        setFirstUname(false);
     }
     const enterFName = (text: string) => {
         setFirstName(text);
-        setMissingFName(false);
+        setFirstFName(false);
     }
     const enterLName = (text: string) => {
         setLastName(text);
-        setMissingLName(false);
+        setFirstLName(false);
     }
 
     function onSubmit () {
-        setModal(false);
         let apiBaseUrl: string = '/api/users/createuser';
 
         let payload : object = {
@@ -336,6 +364,13 @@ export default function AddUser(props) {
         setLastName('');
         setLanguage('en');
         setRole('admin');
+        showMessage({
+            message: "Success!",
+            description: "The new user has been created.",
+            type: "success"
+        });
+        setModal(false);
+        props.navigation.navigate('Home Navigation');
     }
 
     if (!isLoaded) {
@@ -355,14 +390,14 @@ export default function AddUser(props) {
                         <TextInput
                             label={i18n.t('AddUser.Username')}
                             value={user}
-                            error={missingUName || sameUName}
+                            error={hasErrorUName(user)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
                             onChangeText={text => enterUName(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingUName || sameUName}
+                            visible={hasErrorUName(user)}
                             style={styles.text}
                             theme={theme}
                             >
@@ -371,14 +406,14 @@ export default function AddUser(props) {
                         <TextInput
                             label={i18n.t('AddUser.FName')}
                             value={firstname}
-                            error={missingFName}
+                            error={hasErrorFName(firstname)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
                             onChangeText={text => enterFName(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingFName}
+                            visible={hasErrorFName(firstname)}
                             style={styles.text}
                             theme={theme}
                             >
@@ -387,14 +422,14 @@ export default function AddUser(props) {
                         <TextInput
                             label={i18n.t('AddUser.LName')}
                             value={lastname}
-                            error={missingLName}
+                            error={hasErrorLName(lastname)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
                             onChangeText={text => enterLName(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingLName}
+                            visible={hasErrorLName(lastname)}
                             style={styles.text}
                             theme={theme}
                             >
@@ -460,7 +495,7 @@ export default function AddUser(props) {
                                 {passString}
                             </HelperText>
                     </Item>
-                    <Button style={styles.greenButton} onPress={() => openModal()} >
+                    <Button style={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName) ? styles.grayButton : styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} onPress={() => openModal()} >
                             <Text style={styles.button}>{i18n.t('AddUser.AddUser')}</Text>
                     </Button>  
                 </Form>

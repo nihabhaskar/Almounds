@@ -7,6 +7,7 @@ import Header from '../components/Header';
 import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -116,25 +117,35 @@ const styles = StyleSheet.create({
         marginTop: '1%',
     },
     greenButton: {
-      top: "2%",
-      width: "100%",
-      backgroundColor: "#24E056",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-      marginBottom: '1%',
-      marginTop: '1%',
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#24E056",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
     },
     redButton: {
-      top: "2%",
-      width: "100%",
-      backgroundColor: "#E03024",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-      marginBottom: '1%',
-      marginTop: '1%',
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
     },
+    grayButton: {
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#B3B3B3",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
+        },
 });
 
 const theme = {
@@ -194,10 +205,10 @@ export default function EditUser(props) {
         setRole(role);
     }
     
-    const createAlert = () =>
+    const createAlert = (title: string, body: string) =>
     Alert.alert(
-      "Empty Fields",
-      "Please make sure all fields are filled in",
+      title,
+      body,
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -206,51 +217,30 @@ export default function EditUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("spanish")
+        setLanguage("sp")
     }
 
     function changeToEnglish () {
         setSelection(false);
-        setLanguage("english");
+        setLanguage("en");
     }
 
     async function openModal() {
         let error = 0;
-        if (user === '') {
-            error = 1;
-            setMissingUName(true);
-            setUNameString('Username field cannot be empty.');
-        } 
-
-        else {
-        let apiCheckUrl: string = '/api/users/getuserbyusername';
-        await api.get(apiCheckUrl, {params: {username: user } })
-                .then(function(response) {
-                    error = 1;
-                    setSameUName(true);
-                    setUNameString('Username already exists.')
-                }).catch(function(response) {
-                    console.log("username does not exist");
-                })
-            }
-
-        if ( firstname === '') {
-            error = 1;
-            setMissingFName(true);
-            setFNameString('First Name field cannot be empty.');
-        } 
-        if ( lastname === '') {
-            error = 1;
-            setMissingLName(true);
-            setLNameString('Last Name field cannot be empty.');
-        } 
 
 
+        if(user != props.route.params.userToEdit.username) {
+            let apiCheckUrl: string = '/api/users/getuserbyusername';
+            await api.get(apiCheckUrl, {params: {username: user } })
+                    .then(function(response) {
+                        error = 1;
+                        createAlert("Username already exists", "Enter a different username to continue.")
+                    }).catch(function(response) {
+                        console.log("username does not exist");
+                    })
+        }
+        
         if (error === 0) {
-            setSameUName(false);
-            setMissingUName(false);
-            setMissingLName(false);
-            setMissingFName(false);
             setModal(true)
         }  
     }
@@ -275,9 +265,7 @@ export default function EditUser(props) {
 
 
     async function onSubmit () {
-        setModal(false);
         let apiBaseUrl: string = '/api/users/updateuser';
-        Alert.alert("Updating", "Please Wait");
 
         let payload : object = {
             "role": role,
@@ -303,7 +291,7 @@ export default function EditUser(props) {
             }
             await api.put(apiLanguageUrl, languagePayload)
                 .then( function(response) {
-                    console.log("User's languag is updated");
+                    console.log("User's language is updated");
                 })
                 .catch(function(error) {
                     console.log("User does not exist");
@@ -316,7 +304,14 @@ export default function EditUser(props) {
         setLanguage('english');
         setRole('admin');
 
-        props.navigation.navigate('Edit Users');
+        showMessage({
+            message: "Success!",
+            description: "The new user has been created.",
+            type: "success"
+        });
+        setModal(false);
+
+        props.navigation.navigate('Manage Users');
     }
 
     const onDelete = () => {
@@ -359,6 +354,9 @@ export default function EditUser(props) {
         props.navigation.navigate('Edit Users');
     }
 
+    function hasErrors(field: string) {
+        return field==""
+    }
     if (!isLoaded) {
         return <AppLoading/>; 
     }return (
@@ -375,50 +373,50 @@ export default function EditUser(props) {
                     <TextInput
                             label={"Username:"}
                             value={user}
-                            error={missingUName || sameUName}
+                            error={hasErrors(user)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => enterUName(text)}/>
+                            onChangeText={text => setUser(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingUName || sameUName}
+                            visible={hasErrors(user)}
                             style={styles.text}
                             theme={theme}
                             >
-                            {unameString}
+                            This is a required field.
                     </HelperText>
                     <TextInput
                             label={"First Name:"}
                             value={firstname}
-                            error={missingFName}
+                            error={hasErrors(firstname)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => enterFName(text)}/>
+                            onChangeText={text => setFirstName(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingFName}
+                            visible={hasErrors(firstname)}
                             style={styles.text}
                             theme={theme}
                             >
-                            {fnameString}
+                            This is a required field.
                     </HelperText>
                     <TextInput
                             label={"Last Name:"}
                             value={lastname}
-                            error={missingLName}
+                            error={hasErrors(lastname)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => enterLName(text)}/>
+                            onChangeText={text => setLastName(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingLName}
+                            visible={hasErrors(lastname)}
                             style={styles.text}
                             theme={theme}
                             >
-                            {lnameString}
+                            This is a required field.
                     </HelperText>
                     </View>
                     <View style={styles.outer}>
@@ -465,7 +463,7 @@ export default function EditUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.greenButton} onPress={() => openModal()} >
+                    <Button style={(hasErrors(user) || hasErrors(lastname) || hasErrors(firstname) )? styles.grayButton : styles.greenButton} disabled={(hasErrors(user) || hasErrors(lastname) || hasErrors(firstname))} onPress={() => openModal()} >
                             <Text style={styles.button}>Update</Text>
                     </Button> 
                     <Button style={styles.redButton} onPress={() => onDelete()} >
