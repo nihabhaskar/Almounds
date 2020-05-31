@@ -28,6 +28,7 @@ import EditElevator from '../pages/EditElevator';
 import EditElevators from '../pages/EditElevators';
 import ManageGrids from '../pages/ManageGrids';
 import AddGrid from '../pages/AddGrid';
+import AddGridDetails from '../pages/AddGridDetails';
 import EditGrid from '../pages/EditGrid';
 import EditGrids from '../pages/EditGrids';
 import ManageUsers from '../pages/ManageUsers';
@@ -36,8 +37,9 @@ import EditUser from '../pages/EditUser';
 import EditUsers from '../pages/EditUsers';
 import { loadLocale } from '../locales/translations';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-
 let width = Dimensions.get('window').width;
+import EditGridCells from '../pages/EditGridCells';
+import CurrentLoads from '../pages/CurrentLoads';
 
 // Home Stack
 const HomeNav = createStackNavigator();
@@ -88,6 +90,15 @@ const EditLoadsNavScreen = () => (
     </EditLoadsNav.Navigator>
 )
 
+// Final Weight Stack
+const FinalWeightNav = createStackNavigator();
+const FinalWeightNavScreen = () => (
+    <FinalWeightNav.Navigator initialRouteName="Current Loads" headerMode="none">
+        <FinalWeightNav.Screen name="Current Loads" component={CurrentLoads}/>
+        <FinalWeightNav.Screen name="Enter Final Weight" component={EnterFinalWeight}/>
+    </FinalWeightNav.Navigator>
+);
+
 // Manage Elevators Stack
 const ManageElevatorsNav = createStackNavigator();
 const ManageElevatorsNavScreen = () => (
@@ -105,8 +116,10 @@ const ManageGridsNavScreen = () => (
     <ManageGridsNav.Navigator initialRouteName="Manage Grids" headerMode="none">
         <ManageGridsNav.Screen name="Manage Grids" component={ManageGrids}/>
         <ManageGridsNav.Screen name="Add Grid" component={AddGrid}/>
+        <ManageGridsNav.Screen name="Add Grid Details" component={AddGridDetails}/>
         <ManageGridsNav.Screen name="Edit Grids" component={EditGrids}/>
         <ManageGridsNav.Screen name="Edit Grid" component={EditGrid}/>
+        <ManageGridsNav.Screen name= "Edit Grid Cells" component={EditGridCells}/>
     </ManageGridsNav.Navigator>
 );
 
@@ -141,8 +154,8 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Manual Override" component={ManualOverride} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Get New Drop Off" component={GetNewDropOff} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Edit Loads Navigation" component={EditLoadNavScreen} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </AdminDrawer.Navigator> 
 );
@@ -153,8 +166,8 @@ const ScalerDrawerScreen = () => (
     <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
         <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <ScalerDrawer.Screen name="Edit Loads Navigation" component={EditLoadNavScreen} options={{unmountOnBlur: true}}/>
-        <ScalerDrawer.Screen name="Enter Final Weight" component={EnterFinalWeight} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </ScalerDrawer.Navigator> 
 );
@@ -187,14 +200,17 @@ const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
 );
 
 export default function Navigation() {
-    // loading, and user role tokens
+    // Loading and User Role Tokens
     const [isLoading, setIsLoading] = React.useState(true);
     const [escortToken, setEscortToken] = React.useState(null);
     const [adminToken, setAdminToken] = React.useState(null);
     const [scalerToken, setScalerToken] = React.useState(null);
     let currentUser = null;
 
-    // functions that are called to change these variables
+    // Disable warnings
+    console.disableYellowBox = true;
+
+    // Functions that are called to change these variables
     const authContext = React.useMemo(() => {
         return {
             admin: () => {
@@ -224,31 +240,32 @@ export default function Navigation() {
             }
         }
     }, [])
+
     const init = async () => {
         await loadLocale()
     }
 
-    // load for a certain amount of time, never try to reset the isLoading variable
+    // Load for a certain amount of time, never try to reset the isLoading variable
     React.useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
-        }, 1000) 
+        }, 500) 
         init()
     }, [])
 
-    // display splash screen before rendering
+    // Display splash screen before rendering
     if (isLoading) {
         return (
             <Splash/>
         );
+    // Display the root stack, passing in the user tokens
+    } else {
+        return (
+            <AuthContext.Provider value={authContext}>
+                    <NavigationContainer>
+                        <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
+                    </NavigationContainer>
+            </AuthContext.Provider>
+        );
     }
-    
-    return (
-        // Display the root stack, passing in the user tokens
-        <AuthContext.Provider value={authContext}>
-                <NavigationContainer>
-                    <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
-                </NavigationContainer>
-        </AuthContext.Provider>
-    );
 }
