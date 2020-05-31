@@ -243,6 +243,15 @@ class Grid_Cell(db.Model):
       self.is_deleted = True
       self.save()
 
+    def restore_grid_cell(self) -> None:
+      '''
+      Sets the deleted flag of the grid to false.\n
+      Params: None.\n
+      Returns: None.\n
+      '''
+      self.is_deleted = False
+      self.save()
+
     def get_fullness(self) -> int:
       ''' 
       Gets the fullness of a grid cell in the database.\n

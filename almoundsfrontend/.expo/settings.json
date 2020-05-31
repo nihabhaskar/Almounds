@@ -1,0 +1,8 @@
+{
+  "dev": true,
+  "minify": false,
+  "https": false,
+  "hostType": "lan",
+  "lanType": "ip",
+  "urlRandomness": "z6-aku"
+}

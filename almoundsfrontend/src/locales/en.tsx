@@ -131,4 +131,17 @@ export default {
         PassLengthTitle: 'Password Must Fulfill the Following Requirements',
         PassLengthBody: '6 character minimum \n20 character maximum'
     }, 
+    EnterFinalWeight: {
+        MissingWeight: 'Missing weight.',
+        WeightNumber: 'Weight must be a number',
+        GreaterThan: "Final weight greater than initial weight",
+        Title: 'Enter Final Weight',
+        FinalWeight: 'Final Weight',
+        CurrentLoads: 'Current Loads',
+        Search: 'Search by Huller Ticket',
+        Grower: 'Grower:',
+        Handler: 'Handler:',
+        Variety: 'Variety:'
+
+    }
 }

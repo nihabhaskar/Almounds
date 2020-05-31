@@ -279,6 +279,24 @@ def delete_grid_cell():
     return jsonify({'reason': 'Grid cell was successfully deleted',
                     'grid_cell': grid_cell.to_json()}), 200
 
+@grid_cell_bp.route('/restoregridcell', methods=['PUT'])
+def restore_grid():
+    '''
+    Deletes a grid in the database based on an id.\n
+    Params: None.\n
+    Returns:\n
+    400 if the grid does not exist or is not deleted\n
+    200 if the grid is deleted\n
+    '''
+    grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
+    if grid_cell is None:
+        return jsonify({'reason': 
+                        'Grid cell does not exist in the database'}), 400
+    if grid_cell.is_deleted is False:
+        return jsonify({'reason': 'grid cell has not been deleted'}), 400
+    grid_cell.restore_grid_cell()
+    return jsonify({'reason': 'grid cell restored'}), 200
+
 @grid_cell_bp.route("/getfullness", methods=['GET'])
 def get_fullness():
     '''
