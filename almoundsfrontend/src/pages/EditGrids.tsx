@@ -64,7 +64,15 @@ const styles = StyleSheet.create({
     fontSize: 0.13 * width,
     fontFamily: "Quicksand-Bold",
     textAlign: 'center',
-  }
+  },
+  confirmContainer: {
+    top: "70%",
+    width: "100%",
+    backgroundColor: "#24E056",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+},
 });
 
 export default function EditGrids(props) {
@@ -121,7 +129,7 @@ export default function EditGrids(props) {
                         <Label style={styles.titleLabel}>Choose Grid to Edit</Label>
                         <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={grid} label='Grid Selection' data={allGrids} onChangeText={(value) => setGrid(value)} />
                         <View style={styles.buttonRow}>
-                            <Button style={styles.buttonCont} onPress={() => onConfirm()} >
+                            <Button style={styles.confirmContainer} onPress={() => onConfirm()} >
                                 <Text style={styles.button}>Confirm</Text>
                             </Button>
                         </View>

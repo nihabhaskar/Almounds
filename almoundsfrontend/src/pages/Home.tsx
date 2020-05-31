@@ -110,6 +110,14 @@ const styles = StyleSheet.create({
         fontFamily: 'Quicksand-Medium',
         fontSize: 0.1 * width,
     },
+    // Subtitle
+    subtitle: {
+        width: "90%",
+        alignSelf: 'center',
+        textAlign: 'center',
+        fontFamily: 'Quicksand-Medium',
+        fontSize: 0.07 * width,
+    },
     // Header spacing
     container3: {
         marginHorizontal: 0.03 * width,
@@ -444,7 +452,8 @@ export default function Home(props) {
         if (ID === 0) {
             return (
                 <View style={styles.container4}>
-                    <Text style={styles.container2}>Hi, {user.first_name}!{"\n"}Please select a grid to proceed!</Text>
+                    <Text style={styles.container2}>Hi, {user.first_name}!</Text>
+                    <Text style={styles.subtitle}>Select a grid to proceed</Text>
                 </View>  
             )
         // Otherwise

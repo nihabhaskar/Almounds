@@ -168,7 +168,8 @@ export default function AddGrid(props) {
       "Grid already exists",
       "If you meant to edit this grid, select Edit Grid.",
       [
-        { text: "Edit Grid", onPress: () => props.navigation.navigate("Edit Grids") }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
+          // This should go to the grid page, not edit griddsssss
+        { text: "Edit Grid", onPress: () => props.navigation.navigate('Edit Grid', {gridName: location}) }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
       ],
       { cancelable: false }
     );
@@ -213,7 +214,6 @@ export default function AddGrid(props) {
     }
 
     async function gridExists() {
-        console.log(location);
         let apiBaseUrl: string = '/api/grids/getgrid';
         let payload: object = {
             params: {
@@ -223,8 +223,13 @@ export default function AddGrid(props) {
 
         await api.get(apiBaseUrl, payload)
             .then(function(response) {
-                console.log("This grid already exists");
-                createAlert();
+                // Ask if they want to restore this grid
+                if (response.data.grid.is_deleted) {
+
+                } else {
+                    console.log("This grid already exists");
+                    createAlert();
+                }
             })
             .catch(function() {
                 console.log("No grid with the same name, woohoo")

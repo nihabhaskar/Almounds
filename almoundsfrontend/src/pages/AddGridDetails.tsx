@@ -304,10 +304,14 @@ export default function EditGridCells(props) {
     const cancelGrid = () => {
         createAlert();
     }
-    function onClick() {
-        setSpinner(true)
-        createGrid();
+
+    async function onClick() {
+        setSpinner(true);
+        await createGrid();
+        //setSpinner(false);
+        props.navigation.navigate("Manage Grids");
     }
+
     async function createGrid() {
         
         let apiBaseUrl: string = '/api/grids/creategrid';
@@ -385,8 +389,6 @@ export default function EditGridCells(props) {
                     });
                 }
             }
-        await props.navigation.navigate("Manage Grids");
-        setSpinner(false)
     }
 
     return (
