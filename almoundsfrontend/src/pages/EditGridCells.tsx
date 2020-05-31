@@ -1,12 +1,11 @@
 import React, {useState, useEffect, useRef} from 'react';
 import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
-import { Button, Label } from 'native-base';
+import { Form, Button, Label, Item, Input } from 'native-base';
 import { View, Text, TouchableOpacity, FlatList, Alert, Modal, StyleSheet, Dimensions, SafeAreaView, ScrollView } from 'react-native';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
-import { setProvidesAudioData } from 'expo/build/AR';
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -28,6 +27,27 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         borderRadius: .02 * height,
         marginRight: 10,
+    },
+    // Stockpile title
+    title: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        bottom: "5%",
+        textAlign: 'center',
+        paddingTop: "50%",
+    },
+    // Field names
+    field: {
+        fontFamily: "Quicksand-Bold",
+    },
+    // Entry form
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+        justifyContent: 'space-between'
     },
     // Cancel button
     cancelContainer: {
@@ -202,22 +222,47 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         textAlign: 'center',
     },
+    // Cancel button
+    cancelContainer2: {
+        top: "2%",
+        width: "80%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "space-between",
+        borderRadius: .02 * height,
+    },
+    // Confirm button
+    updateContainer: {
+        top: '5%',
+        width: "80%",
+        backgroundColor: "#24E03A",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .03 * height,
+        marginTop: .03 * height,
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
   });
 
 export default function EditGridCells(props) { 
     const [isLoaded] = useFonts(customFonts);
     // Grid Information
     const [modal, setModal] = useState(false);
-    const [deleteModal, setDeleteModal] = useState(false);
     const [grid, currentGrid] = useState(props.route.params.currentGrid)
     const [data, setData] = useState([]);
     const [rows, setRows] = useState(props.route.params.currentGrid.rows);
     const [cols, setCols] = useState(props.route.params.currentGrid.columns);
     const [deleteCell, setDeleteCell] = useState([]);
     const [restoreCell, setRestoreCell] = useState([]);
-    const [deleteButton, setDeleteButton] = useState(false);
-    const [confirmButton, setConfirmButton] = useState(false);
     const [header, setHeader] = useState([]);
+    const [disabled, setDisabled] = useState(0);
+    const [enabled, setEnabled] = useState(0);
+    const [spinner, setSpinner] = useState(false);
     let tempHeader = [];
     let tempArray = [];
 
@@ -315,39 +360,7 @@ export default function EditGridCells(props) {
     };
 
     const cancelGrid = () => {
-        if (props.route.params.screenFrom === "addgrid") {
-            setDeleteModal(true);
-        } else {
-            props.navigation.navigate("Edit Grid", {gridToEdit: props.route.params.currentGrid})
-        }
-    }
-
-    const onDelete = async () => {
-        setDeleteButton(true);
-        Alert.alert("Grid is deleting", "Please Wait");
-        let apiBaseUrl: string = '/api/grids/deletegrid'    
-        let payload : object = {
-            "location": grid.location
-        };
-        await api.put(apiBaseUrl, payload)
-            .then( async function(response) {
-                let apiDeleteUrl: string = '/api/grid_cells/deleteallcellsofgrid'
-                let deletePayload : object = {
-                    "grid": grid.id
-                };
-                await api.put(apiDeleteUrl, deletePayload)
-                .then(function() {
-                    console.log("deleted grid cells");
-                })
-                .catch(function() {
-                    console.log("didn't delete cells");
-                })
-                console.log("Grid is deleted");
-            })
-            .catch(function(error) {
-                console.log("Grid is not deleted");
-            })
-        props.navigation.navigate("Manage Grids")
+        props.navigation.navigate("Edit Grid", {gridToEdit: props.route.params.currentGrid})
     }
 
     const renderHeaderItem = ({item}) => {
@@ -386,33 +399,16 @@ export default function EditGridCells(props) {
     };
 
     const onSubmit = async () => {
-        setConfirmButton(true);
-        Alert.alert("Grid is updating", "Please Wait");
-        let apiBaseUrl: string = '/api/grids/editgriddimensions';
-        let payload : object = {
-            "cells": grid.cells,
-            "columns": grid.columns,
-            "rows": grid.rows,
-            "location": grid.location
-        };
-
-        await api.put(apiBaseUrl, payload)
-            .then( function(response) {
-                console.log("Grid is updated");
-            })
-            .catch(function(error) {
-                console.log("Grid is not updated");
-            })
-
+        setSpinner(true);
         var i = 0;
-        let apiCellUrl: string = '/api/grid_cells/deletegridcell';
+        let apiDeleteUrl: string = '/api/grid_cells/deletegridcell';
         let apiRestoreUrl: string = 'api/grid_cells/restoregridcell'
         for (i = 0; i < deleteCell.length; i++) {
-            if (deleteCell[i].is_deleted) {
+            if (deleteCell[i].blocked) {
                 let cellPayload: object = {
-                    "id": deleteCell[i].id
+                    "id": deleteCell[i].key
                 }
-                await api.put(apiCellUrl, cellPayload)
+                await api.put(apiDeleteUrl, cellPayload)
                 .then( function(response) {
                     console.log("Grid Cell is deleted");
                 })
@@ -422,9 +418,9 @@ export default function EditGridCells(props) {
             }
         }
         for (i = 0; i < restoreCell.length; i++) {
-            if (!restoreCell[i].is_deleted) {
+            if (!restoreCell[i].blocked) {
                 let cellPayload: object = {
-                    "id": restoreCell[i].id
+                    "id": restoreCell[i].key
                 }
                 await api.put(apiRestoreUrl, cellPayload)
                 .then( function(response) {
@@ -438,14 +434,19 @@ export default function EditGridCells(props) {
         props.navigation.navigate("Manage Grids")
     }
 
-    const closeSubmitModal = () => {
-        setConfirmButton(false);
-        setModal(false);
-    }
-
-    const closeDeleteModal = () => {
-        setDeleteButton(false);
-        setModal(false);
+    async function confirm() {
+        let disabledinner = 0;
+        let enabledinner = 0;
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].blocked && data[i].full != 5) {
+                disabledinner += 1;
+            } else {
+                enabledinner += 1;
+            }
+        }
+        setDisabled(disabledinner);
+        setEnabled(enabledinner);
+        setModal(true);
     }
 
     if (!isLoaded) {
@@ -470,7 +471,7 @@ export default function EditGridCells(props) {
                         </View>
                     </ScrollView>
                     <View style={styles.bottomRow}>
-                        <Button style={styles.confirmContainer} onPress={() => setModal(true)} >
+                        <Button style={styles.confirmContainer} onPress={() => confirm()} >
                                 <Text style={styles.buttonText}>Confirm</Text>
                         </Button>
                         <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
@@ -478,28 +479,42 @@ export default function EditGridCells(props) {
                         </Button>
                     </View>
                     <Modal visible={modal}>
-                        <View style={styles.container1}>
-                            <Text style={styles.label1}>Are you sure that you want to update the {grid.location} Grid with {grid.cells} active cells?</Text>
-                            <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => onSubmit()} >
-                                <Text style={styles.buttonModal}>Update {grid.location}</Text>
-                            </Button>
-                            <Text></Text>
-                            <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => closeSubmitModal()} >
-                                <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
-                            </Button>
-                        </View>
-                    </Modal>
-                    <Modal visible={deleteModal}>
-                        <View style={styles.container1}>
-                            <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid.location} Grid?</Text>
-                            <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => onDelete()} >
-                                <Text style={styles.buttonModal}>Delete {grid.location}</Text>
-                            </Button>
-                            <Text></Text>
-                            <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => closeDeleteModal()} >
-                                <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
-                            </Button>
-                        </View>
+                        <Form style={styles.form}>
+                            <Label style={styles.title}>Confirm Grid Update</Label>
+                            <View>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Input placeholder={grid.location} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Rows:</Label>
+                                    <Input placeholder={rows.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Cols:</Label>
+                                    <Input placeholder={cols.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Active Cells:</Label>
+                                    <Input placeholder={enabled.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Disabled Cells:</Label>
+                                    <Input placeholder={disabled.toString()} disabled={true} />
+                                </Item>
+                                <Button style={styles.updateContainer} onPress={() => onSubmit()} >
+                                    <Text style={styles.buttonText}>Update</Text>
+                                </Button>
+                                <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
+                                    <Text style={styles.buttonText}>Cancel</Text>
+                                </Button>
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={'Updating Grid...'}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
+                            </View>
+                        </Form>
                     </Modal>
                 </SafeAreaView>
             </View>
