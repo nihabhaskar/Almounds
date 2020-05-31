@@ -159,6 +159,8 @@ export default function AddGrid(props) {
     const [missingName, setMissingName] = useState(false);
     const [errorRows, setErrorRows] = useState(false);
     const [errorCols, setErrorCols] = useState(false);
+    const [bigCols, setBigCols] = useState(false);
+    const [bigRows, setBigRows] = useState(false);
     const [rowString, setRowString] = useState("");
     const [colString, setColString] = useState("");
     const [nameString, setNameString] = useState("");
@@ -182,26 +184,33 @@ export default function AddGrid(props) {
             setMissingName(true);
             setNameString('Please fill out this field in order to add a grid.');
         }
-        if (rows.indexOf(".") != -1){
-            error = 1;
-            setErrorRows(true);
-            setRowString('Rows must be a whole number.');
-        }
-        if (cols.indexOf(".") != -1) {
-            error = 1;
-            setErrorCols(true);
-            setColString('Columns must be a whole number.');
-        } 
         if (rows === '') {
             error = 1;
             setMissingRows(true);
             setRowString('Please fill out this field in order to add a grid.');
+        } else if (rows.indexOf(".") != -1){
+            error = 1;
+            setErrorRows(true);
+            setRowString('Rows must be a whole number.');
+        } else if (parseInt(rows, 10) > 50) {
+            error = 1;
+            setBigRows(true);
+            setRowString('Rows cannot be greater than 50');
         }
         if (cols === '') {
             error = 1;
             setMissingCols(true);
             setColString('Please fill out this field in order to add a grid.');
+        } else if (cols.indexOf(".") != -1) {
+            error = 1;
+            setErrorCols(true);
+            setColString('Columns must be a whole number.');
+        } else if (parseInt(cols, 10) > 26) {
+            error = 1;
+            setBigCols(true);
+            setColString('Columns cannot be greater than 26');
         }
+
         // Set the modal if no errors occur
         if (error === 0) {
             setMissingCols(false);
@@ -244,11 +253,13 @@ export default function AddGrid(props) {
         setRows(text);
         setMissingRows(false);
         setErrorRows(false);
+        setBigRows(false);
     }
     const enterCols = (text: string) => {
         setCols(text);
         setMissingCols(false);
         setErrorCols(false);
+        setBigCols(false);
     }
 
     if (!isLoaded) {
@@ -266,9 +277,9 @@ export default function AddGrid(props) {
                         <Label style={styles.titleLabel}>Add Grid Info</Label>
                         <TextInput
                             label='Grid Name'
+                            mode={'outlined'}
                             value={location}
                             error={missingName}
-                            mode={'outlined'}
                             style={styles.input}
                             theme={theme}
                             onChangeText={text => enterName(text)}/>
@@ -282,9 +293,9 @@ export default function AddGrid(props) {
                         </HelperText>
                         <TextInput
                             label='Number of Rows'
-                            value={rows}
-                            error={errorRows || missingRows}
                             mode={'outlined'}
+                            value={rows}
+                            error={errorRows || missingRows || bigRows}
                             keyboardType={'numeric'}
                             returnKeyType="done"
                             style={styles.input}
@@ -292,7 +303,7 @@ export default function AddGrid(props) {
                             onChangeText={text => enterRows(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingRows || errorRows}
+                            visible={missingRows || errorRows || bigRows}
                             style={styles.helper}
                             theme={theme}
                             >
@@ -300,9 +311,9 @@ export default function AddGrid(props) {
                         </HelperText>
                         <TextInput
                             label='Number of Columns'
-                            value={cols}
                             mode={'outlined'}
-                            error={errorCols || missingCols}
+                            value={cols}
+                            error={errorCols || missingCols || bigCols}
                             keyboardType={'decimal-pad'}
                             returnKeyType="done"
                             style={styles.input}
@@ -310,7 +321,7 @@ export default function AddGrid(props) {
                             onChangeText={text => enterCols(text)}/>
                         <HelperText
                             type="error"
-                            visible={missingCols || errorCols}
+                            visible={missingCols || errorCols || bigCols}
                             style={styles.helper}
                             theme={theme}
                             >
