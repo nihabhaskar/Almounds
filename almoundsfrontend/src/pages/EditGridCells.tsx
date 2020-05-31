@@ -1,143 +1,141 @@
 import React, {useState, useEffect, useRef} from 'react';
-import { View, Text, TouchableOpacity, FlatList, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
+import { useFonts } from '@use-expo/font';
+import Spinner from 'react-native-loading-spinner-overlay';
+import { Button, Label } from 'native-base';
+import { View, Text, TouchableOpacity, FlatList, Alert, Modal, StyleSheet, Dimensions, SafeAreaView, ScrollView } from 'react-native';
+import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
-import { Button } from 'native-base';
+import { setProvidesAudioData } from 'expo/build/AR';
+
+let width = Dimensions.get('window').width
+let height = Dimensions.get('window').height
 
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
-    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
-
-// Define height and width of screen for proportions
-let width = Dimensions.get('window').width;
-let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
     // Confirm button
     confirmContainer: {
-        top: '5%',
-        width: "80%",
+        top: '2%',
+        width: "45%",
         backgroundColor: "#24E03A",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "center",
+        justifyContent: "space-between",
         borderRadius: .02 * height,
-        marginBottom: .03 * height,
+        marginRight: 10,
     },
     // Cancel button
     cancelContainer: {
         top: "2%",
-        width: "80%",
+        width: "45%",
         backgroundColor: "#E03024",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "center",
+        justifyContent: "space-between",
         borderRadius: .02 * height,
-    },
-    // Confirm button
-    addContainer: {
-        top: '5%',
-        width: "80%",
-        backgroundColor: "#24E03A",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
-        marginTop: .03 * height,
-    },
-    
-    spinner: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        top: 0,
-        bottom: 0,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    // Field names
-    field: {
-        fontFamily: "Quicksand-Bold",
     },
     label: {
         alignSelf: 'center',
-        width: "104%",
-        fontFamily: "Quicksand-Medium",
-        fontSize: 0.045 * width,
         textAlign: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Bold",
+        fontSize: 0.045 * width,
         
     },
-    enabled: {
-        backgroundColor: '#24E03A',
-        alignItems: 'center',
-        justifyContent: 'center',
-        margin: 1,
-        flex: 1,
-        height: (width - (0.03 * width)) / 9, // approximate a square
-    },
-    disabled: {
-        backgroundColor: '#B3B3B3',
-        alignItems: 'center',
-        justifyContent: 'center',
-        margin: 1,
-        flex: 1,
-        height: (width - (0.03 * width)) / 9, // approximate a square
-    },
-    // Button text
     buttonText: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-Medium",
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
         width: "90%",
+      },
+    buttonCont: {
+        width: "50%",
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        bottom: "10%"
     },
-    // Full screen
-    container: {
-        marginHorizontal: 0.03 * width,
-    },
-    // Dropdown menu
-    container1: {
-        flex: 1,
+    buttonCont1: {
+        marginLeft: 0.009 * width,
+        left:"7%",
         width: "90%",
+        backgroundColor: "#A8A8A8",
         alignSelf: 'center',
-        textAlign: 'center',
+        justifyContent: "center",
+        borderRadius: .011 * height,
     },
-    // First prompt
-    container2: {
-        width: "90%",
-        alignSelf: 'center',
-        textAlign: 'center',
-        fontFamily: 'Quicksand-Medium',
-        fontSize: 0.1 * width,
-    },
-    // Header spacing
-    container3: {
-        marginHorizontal: 0.03 * width,
-    },
-    // Wrapper for prompt
-    container4: {
-        flex: 1,
+    // Grid cells
+    full0: {
+        backgroundColor: '#00E509',
+        alignItems: 'center',
         justifyContent: 'center',
-        //marginTop: .25 * height,
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, 
     },
-    // Space above header
-    container5: {
+    full2: {
+        backgroundColor: '#E8C300',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, 
+    },
+    full3: {
+        backgroundColor: '#E97900',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, 
+    },
+    full4: {
+        backgroundColor: '#EB2E00',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, 
+    },
+    invalid: {
+        backgroundColor: '#B3B3B3',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        margin: 1,
+        height: (width - (0.03 * width)) / 10, 
+    },
+    container: {
+        flex: .9,
+        marginVertical: 0.03 * width,
         marginHorizontal: 0.03 * width,
-        borderColor: "#F2F2F2",
-        borderTopWidth: 0.03 * height,
+    },
+    container2: {
+        flex: 1,
+        marginVertical: 0.03 * width,
+        marginBottom: 0.15 * width,
     },
     label1: {
         alignSelf: 'center',
         width: "75%",
         textAlign: "center",
+        justifyContent: 'center',
+        alignItems: 'center',
         fontSize: 0.06 * width,
-        fontFamily: "Optima",
+        fontFamily: "Quicksand-Medium",
     },
+    container1: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
     buttonContModal: {
         top: "10%",
         width: "80%",
@@ -146,14 +144,6 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .011 * height,
-},
-    // Entry form
-    form: {
-        backgroundColor: "#fff",
-        width: "90%",
-        alignSelf: 'center',
-        position: 'absolute',
-        justifyContent: 'space-between'
     },
     buttonModal: {
         fontSize: 0.05 * width,
@@ -163,6 +153,11 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         color: "#fff",
         width: "90%",
+    },
+    bottomRow: {
+        flex: .1,
+        flexDirection: 'row',
+        justifyContent: "center",
     },
     header: {
         backgroundColor: '#F2F2F2',
@@ -178,6 +173,20 @@ const styles = StyleSheet.create({
         fontFamily: 'Quicksand-Bold',
         fontSize: 0.045 * width,
     },
+    // Header spacing
+    container3: {
+        marginHorizontal: 0.03 * width,
+    },
+    // Wrapper for prompt
+    container4: {
+        marginHorizontal: 0.03 * width,
+    },
+    // Space above header
+    container5: {
+        marginHorizontal: 0.03 * width,
+        borderColor: "#F2F2F2",
+        borderTopWidth: 0.03 * height,
+    },
     titleLabel: {
         alignSelf: 'center',
         fontSize: 0.13 * width,
@@ -186,31 +195,31 @@ const styles = StyleSheet.create({
         paddingTop: 0.02 * height,
         paddingBottom: 0.02 * height,
     },
-    // Stockpile title
-    title: {
+    // Dropdown menu
+    container6: {
+        flex: 1,
+        width: "90%",
         alignSelf: 'center',
-        fontSize: 0.13 * width,
-        fontFamily: "Quicksand-Bold",
-        bottom: "5%",
         textAlign: 'center',
-        paddingTop: "50%",
     },
   });
-export default function EditGridCells(props) { 
 
+export default function EditGridCells(props) { 
+    const [isLoaded] = useFonts(customFonts);
     // Grid Information
     const [modal, setModal] = useState(false);
     const [deleteModal, setDeleteModal] = useState(false);
     const [grid, currentGrid] = useState(props.route.params.currentGrid)
-    const [gridCells, setGridsCells] = useState([]);
+    const [data, setData] = useState([]);
+    const [rows, setRows] = useState(props.route.params.currentGrid.rows);
     const [cols, setCols] = useState(props.route.params.currentGrid.columns);
     const [deleteCell, setDeleteCell] = useState([]);
     const [restoreCell, setRestoreCell] = useState([]);
     const [deleteButton, setDeleteButton] = useState(false);
     const [confirmButton, setConfirmButton] = useState(false);
-
-    let charList = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    charList += "abcdefghijklmnopqrstuvwxyz";
+    const [header, setHeader] = useState([]);
+    let tempHeader = [];
+    let tempArray = [];
 
     const createAlert = () =>
     Alert.alert(
@@ -224,93 +233,85 @@ export default function EditGridCells(props) {
 
     // Rerender when we navigate to the page
     useEffect(() => {
-        async function getGrid () {
-            grid.cells = (grid.rows * grid.columns);
-            currentGrid(grid);
-            let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
-            api.get(apiBaseUrl, {
-                params: {
-                    grid: props.route.params.currentGrid.id
-                }
-            })
-            .then(
-                function(response) {
-                    for (var i = 0; i <= grid.rows; i++) {
-                        response.data.grid_cells.push({
-                            id: i * 1000000,
-                            row: i,
-                            col: 0,
-                            is_deleted: false,
-                            fullness: 5
-                        })
-                    }
-                    for (var j = 1; j <= grid.columns; j++) {
-                        response.data.grid_cells.push({
-                            id: j * 5000000,
-                            row: 0,
-                            col: j,
-                            is_deleted: false,
-                            fullness: 5
-                        })
-                    }
-                    setGridsCells(response.data.grid_cells.sort(
-                        function (a, b) { 
-                            if (a.row !== b.row) {
-                                return a.row > b.row;
-                            } else {
-                                return a.col > b.col
-                            }
-                    }).filter(
-                        function(cells) {
-                            if (cells.row <= props.route.params.currentGrid.rows) {
-                                if (cells.col <= props.route.params.currentGrid.columns) {
-                                    if (cells.is_deleted) {
-                                        grid.cells = grid.cells - 1;
-                                        currentGrid(grid)
-                                    }
-                                    return cells
-                                }
-                            }
-                        }
-                    ))}
-            ).catch(function() {
-                console.log("No existing grid cells");
-            })
-        }
-        getGrid();
+        loadGrid();
     }, []);
 
-    const onSelect = (item) => {
-        let cellToRestore = restoreCell
-        let cellToDelete = deleteCell;
-        setGridsCells(gridCells.filter(function(cells) {
-            if (cells.id === item.id) {
-                if (cells.is_deleted) {
-                    cells.is_deleted = false;
-                    grid.cells = grid.cells + 1;
-                    currentGrid(grid)
-                    if ((deleteCell.find(element => element === cells)) === undefined) {
-                        cellToRestore.push(cells);
-                    } 
-                } else {
-                    if (cells.fullness !== 0) {
-                        createAlert();
-                    } else {
-                        cells.is_deleted = true;
-                        grid.cells = grid.cells - 1;
-                        currentGrid(grid)
-                        if ((restoreCell.find(element => element === cells)) === undefined) {
-                            cellToDelete.push(cells);
-                        }
-                    }
-                }
-                return cells;
-            } else {
-                return cells;
+    // Load a specific grid
+    async function loadGrid () {
+        let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
+        let payload: object = {
+            params: {
+                grid: grid.id
             }
-        }));
-        setDeleteCell(cellToDelete); 
-        setRestoreCell(cellToRestore);
+        };
+        await api.get(apiBaseUrl, payload)
+            .then (function(response) {
+                // Adding row labels to data
+                let cells: Array<any> = response.data.grid_cells;
+                for (let i = 1; i < rows + 1; i++) {
+                    let rowLabel = (String.fromCharCode("A".charCodeAt(0) + i - 1));
+                    cells.push({id: rowLabel+rowLabel, fullness: 5, blocked: true, row: i, col: 0 });
+                }
+
+                // Sorting the cells by row and column
+                let tempCells: Array<any> = (cells.sort((a, b) => (a.row < b.row) ? -1 : (a.row === b.row && a.col < b.col) ? -1 : 1));
+                
+                // Adding column labels into separate data set
+                tempHeader.push({key: 0, full:5, blocked: true, label: "", elevatorId: 0});
+                for (let i = 1; i < cols + 1; i++){
+                    let colLabel = String.fromCharCode("A".charCodeAt(0) + i - 1);
+                    if (colLabel >= 'I') {
+                        colLabel = String.fromCharCode("A".charCodeAt(0) + i)
+                    }
+                    tempHeader.push({key: colLabel, full: 5, blocked: true, label: colLabel, elevatorId: 0});
+                }
+
+                // Setting the data for the grid to reduce latency in flatlist
+                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
+                console.log("Found cells");
+                setHeader(tempHeader);
+                setData(tempArray);
+            })
+            .catch (function(error) {
+                console.log("No cells in this grid");
+            }
+        );
+    }
+
+    const onSelect = (item) => {
+        // Lists of changed cells
+        let cellsToRestore = restoreCell;
+        let cellsToDelete = deleteCell;
+        let tempData = data.slice();
+
+        // Togglable cells
+        if (item.blocked || item.full === 0) {
+            let cell = tempData.findIndex(function(truecell) {
+                return truecell.key == item.key
+            })
+            if (tempData[cell].blocked) {
+                cellsToRestore.push(tempData[cell]);
+                let index = cellsToDelete.indexOf(tempData[cell])
+                if (index > -1) {
+                    cellsToDelete.splice(index, 1)
+                }
+            } else {
+                cellsToDelete.push(tempData[cell]);
+                let index = cellsToRestore.indexOf(tempData[cell])
+                if (index > -1) {
+                    cellsToRestore.splice(index, 1)
+                }
+            }
+            tempData[cell].blocked = !tempData[cell].blocked;
+            setData(tempData);
+            setDeleteCell(cellsToDelete);
+            setRestoreCell(cellsToRestore);
+            console.log("Delete", cellsToDelete);
+            console.log("Restore", cellsToRestore)
+        // Cells with loads in them
+        } else {
+            createAlert();
+        }
     };
 
     const cancelGrid = () => {
@@ -348,34 +349,39 @@ export default function EditGridCells(props) {
             })
         props.navigation.navigate("Manage Grids")
     }
+
+    const renderHeaderItem = ({item}) => {
+        return (
+            <View style={styles.header}>
+                <Text style={styles.headerlabel}>
+                    {item.label}
+                </Text>
+            </View>
+        );
+    }
     
     const renderItem = ({item}) => {
-        let picker;
-        if (item.is_deleted) {
-            picker = styles.item0;
-        } else {
-            picker = (item.fullness == 0 ? (styles.item1) : 
-            (item.fullness == 1 ? (styles.item2) : 
-            (item.fullness == 2 ? (styles.item3) :
-            (item.fullness == 5 ? (styles.item5) :
-            ((styles.item4)))))
-        )};
-        if (item.fullness == 5 ) {
-            if (item.row === 0 && item.col === 0) {
-                return (
-                    <Text style={picker}></Text>
-                );  
-            }
-            if (item.col === 0) {
-                return (
-                    <Text style={picker}>{item.row}</Text>
-                );
-            }
+        // Setting the color and style of the cell
+        let cellStyle: object = 
+            (item.full === 5 ? (styles.header) : 
+            (item.blocked ? (styles.invalid) :
+            (item.full === 0 ? (styles.full0) :
+            (styles.full4))));
+
+        // Cells that are row labels
+        if (item.full === 5) {
+            return (
+                <View style={cellStyle}>
+                    <Text style={styles.headerlabel}>
+                        {item.label}
+                    </Text>
+                </View>
+            );
         } else {
             return (
-                <TouchableOpacity style={picker} onPress={() => onSelect(item)}>
+                <TouchableOpacity style={cellStyle} onPress={() => onSelect(item)}>
                 </TouchableOpacity>
-            ); 
+            );
         }
     };
 
@@ -442,76 +448,61 @@ export default function EditGridCells(props) {
         setModal(false);
     }
 
-    const renderHeaderItem = ({item}) => {
-        if (item.col === 0) {
-            return (
-                <Text style={styles.item5}></Text>
-            );
-        }
-        if (item.col >= 9) {
-            return (
-                <Text style={styles.item5}>{charList[item.col]}</Text>
-            );
-        }
-        if (item.row === 0) {
-            return (
-                <Text style={styles.item5}>{charList[item.col-1]}</Text>
-            );
-        }
-    }
-    const renderHeader = () => {
-        let firstRow = (gridCells.filter(function(cells) {
-            if (cells.row === 0) {
-                return cells
-            }
-        }))
-        return <FlatList data={firstRow} keyExtractor={item => item.col}
-            renderItem={renderHeaderItem} numColumns={cols + 1}/>
-    }
-
-    return (
-        <View style={{flex: 1}}>
-            <Header name="Edit Grid Cells"/>
-            <View style={styles.container}>
-            <Text style={styles.label}>Click on the cells which you want to enable (those in grey) or disable (those not in grey).</Text>
-                <FlatList data={gridCells.filter(function(cells) { if (cells.row !== 0) {return cells}})} style={styles.container2}
-                    ListHeaderComponent={renderHeader}
-                    renderItem={renderItem} numColumns={cols + 1}
-                    stickyHeaderIndices={[0]}/>
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Edit Grid Cells" type="md-arrow-round-back"/>
+                <SafeAreaView style={{flex: 1}}>
+                    <ScrollView style={{flex: .9}} stickyHeaderIndices={[1]}>
+                        <View style={styles.container6}>
+                            <Label style={styles.titleLabel}>Edit Grid Cells</Label>
+                            <Text style={styles.label}>Click a cell to toggle whether or not it's enabled.</Text>
+                        </View>
+                        <View style={styles.container3}>
+                            <FlatList data={header} keyExtractor={item => item.key} 
+                                style={styles.container5} renderItem={renderHeaderItem} key={cols} numColumns={cols + 1}/>
+                        </View>
+                        <View style={styles.container4}>
+                            <FlatList data={data} keyExtractor={item => item.key} 
+                                style={styles.container4} renderItem={renderItem} key={cols} numColumns={cols + 1}/>
+                        </View>
+                    </ScrollView>
+                    <View style={styles.bottomRow}>
+                        <Button style={styles.confirmContainer} onPress={() => setModal(true)} >
+                                <Text style={styles.buttonText}>Confirm</Text>
+                        </Button>
+                        <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
+                                <Text style={styles.buttonText}>Cancel</Text>
+                        </Button>
+                    </View>
+                    <Modal visible={modal}>
+                        <View style={styles.container1}>
+                            <Text style={styles.label1}>Are you sure that you want to update the {grid.location} Grid with {grid.cells} active cells?</Text>
+                            <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => onSubmit()} >
+                                <Text style={styles.buttonModal}>Update {grid.location}</Text>
+                            </Button>
+                            <Text></Text>
+                            <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => closeSubmitModal()} >
+                                <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
+                            </Button>
+                        </View>
+                    </Modal>
+                    <Modal visible={deleteModal}>
+                        <View style={styles.container1}>
+                            <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid.location} Grid?</Text>
+                            <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => onDelete()} >
+                                <Text style={styles.buttonModal}>Delete {grid.location}</Text>
+                            </Button>
+                            <Text></Text>
+                            <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => closeDeleteModal()} >
+                                <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
+                            </Button>
+                        </View>
+                    </Modal>
+                </SafeAreaView>
             </View>
-            <View style={styles.buttonCont}>
-                <Button style={styles.buttonCont1} onPress={() => setModal(true)} >
-                        <Text style={styles.button1}>Confirm Grid</Text>
-                </Button>
-                <Text></Text>
-                <Button style={styles.buttonCont1} onPress={() => cancelGrid()} >
-                        <Text style={styles.button1}>Cancel</Text>
-                </Button>
-            </View>
-            <Modal visible={modal}>
-                <View style={styles.container1}>
-                    <Text style={styles.label1}>Are you sure that you want to update the {grid.location} Grid with {grid.cells} active cells?</Text>
-                    <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => onSubmit()} >
-                        <Text style={styles.buttonModal}>Update {grid.location}</Text>
-                    </Button>
-                    <Text></Text>
-                    <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => closeSubmitModal()} >
-                        <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
-                    </Button>
-                </View>
-            </Modal>
-            <Modal visible={deleteModal}>
-                <View style={styles.container1}>
-                    <Text style={styles.label1}>Are you sure that you want cancel the creation of {grid.location} Grid?</Text>
-                    <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => onDelete()} >
-                        <Text style={styles.buttonModal}>Delete {grid.location}</Text>
-                    </Button>
-                    <Text></Text>
-                    <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => closeDeleteModal()} >
-                        <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
-                    </Button>
-                </View>
-            </Modal>
-        </View>
-    );
+        );
+    };
 };

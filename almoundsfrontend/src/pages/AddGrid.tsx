@@ -182,7 +182,7 @@ export default function AddGrid(props) {
                 rowString="This is a required field.";
                 return true;
             }
-            if (isNaN(parseInt(field, 10))) {
+            if (isNaN(field)) {
                 rowString="Number of rows must be a number."
                 return true;
             }
@@ -211,7 +211,7 @@ export default function AddGrid(props) {
                 colString="This is a required field.";
                 return true;
             }
-            if (isNaN(parseInt(field, 10))) {
+            if (isNaN(field)) {
                 colString="Number of columns must be a number."
                 return true;
             }

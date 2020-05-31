@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Form, Label, Button, Text, Item, Input } from 'native-base';
 import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
+import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import api from '../conf';
@@ -15,23 +16,23 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  container1: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-  },
-  input: {
-    alignSelf: 'flex-end',
-    justifyContent: 'center',
-    width: "100%",
-    backgroundColor: "#FFFFFF",
-    flex: 1,
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    container1: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+    },
+    input: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
     },
     helper: {
         alignSelf: 'flex-end',
@@ -41,15 +42,15 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
         flex: 1,
     },
-  field: {
-    fontFamily: "Quicksand-Bold",
-  },
-  form: {
-    backgroundColor: "#fff",
-    width: "90%",
-    alignSelf: 'center',
-    position: 'absolute',
-  },
+    field: {
+        fontFamily: "Quicksand-Bold",
+    },
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+    },
     // Button text
     buttonText: {
         fontSize: 0.05 * width,
@@ -59,38 +60,38 @@ const styles = StyleSheet.create({
         color: "#fff",
         width: "90%",
     },
-  updateContainer: {
-    top: '5%',
-    width: "80%",
-    backgroundColor: "#24E03A",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-    marginBottom: .03 * height,
-  },
-disabledContainer: {
-    top: '5%',
-    width: "80%",
-    backgroundColor: "#B3B3B3",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-    marginBottom: .03 * height,
-},
-  editContainer: {
-    top: '5%',
-    width: "80%",
-    backgroundColor: "#4DC1F7",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-    marginBottom: .03 * height,
-  },
+    updateContainer: {
+        top: '5%',
+        width: "80%",
+        backgroundColor: "#24E03A",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .03 * height,
+    },
+    disabledContainer: {
+        top: '5%',
+        width: "80%",
+        backgroundColor: "#B3B3B3",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .03 * height,
+    },
+    editContainer: {
+        top: '5%',
+        width: "80%",
+        backgroundColor: "#4DC1F7",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .03 * height,
+    },
       // Stockpile title
-      title: {
+    title: {
         alignSelf: 'center',
         fontSize: 0.13 * width,
         fontFamily: "Quicksand-Bold",
@@ -98,58 +99,58 @@ disabledContainer: {
         textAlign: 'center',
         paddingTop: "50%",
     },
-  deleteContainer: {
-    top: "5%",
-    width: "80%",
-    backgroundColor: "#E03024",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-    marginBottom: .03 * height,
-  },
-  label: {
-    alignSelf: 'flex-end',
-    width: "100%",
-  },
-  text: {
-    fontFamily: 'Quicksand-Medium',
-  },
-  titleLabel: {
-    alignSelf: 'center',
-    fontSize: 0.13 * width,
-    fontFamily: "Quicksand-Bold",
-    textAlign: 'center',
-    bottom: "5%",
-  },
-  label1: {
-    alignSelf: 'center',
-    width: "75%",
-    textAlign: "center",
-    fontSize: 0.06 * width,
-    fontFamily: "Quicksand-Medium",
-    marginBottom: "10%",
-  },
-  buttonContModal: {
-    top: "10%",
-    width: "80%",
-    backgroundColor: "#A8A8A8",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .011 * height,
-  },
-  buttonModal: {
-    fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
-    fontWeight: "500",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-    width: "90%",
-  },
-      // Cancel button
-      cancelContainer: {
+    deleteContainer: {
+        top: "5%",
+        width: "80%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .03 * height,
+    },
+    label: {
+        alignSelf: 'flex-end',
+        width: "100%",
+    },
+    text: {
+        fontFamily: 'Quicksand-Medium',
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        bottom: "5%",
+    },
+    label1: {
+        alignSelf: 'center',
+        width: "75%",
+        textAlign: "center",
+        fontSize: 0.06 * width,
+        fontFamily: "Quicksand-Medium",
+        marginBottom: "10%",
+    },
+    buttonContModal: {
+        top: "10%",
+        width: "80%",
+        backgroundColor: "#A8A8A8",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .011 * height,
+    },
+    buttonModal: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Medium",
+        fontWeight: "500",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+        width: "90%",
+    },
+    // Cancel button
+    cancelContainer: {
         top: "2%",
         width: "80%",
         backgroundColor: "#E03024",
@@ -158,16 +159,16 @@ disabledContainer: {
         justifyContent: "center",
         borderRadius: .02 * height,
     },
-          // Cancel button
-          cancelContainer2: {
-            top: "2%",
-            width: "80%",
-            backgroundColor: "#B3B3B3",
-            flexDirection: "row",
-            alignSelf: 'center',
-            justifyContent: "center",
-            borderRadius: .02 * height,
-        },
+    // Cancel button
+    cancelContainer2: {
+        top: "2%",
+        width: "80%",
+        backgroundColor: "#B3B3B3",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+    },
     // Confirm button
     addContainer: {
         top: '5%',
@@ -179,8 +180,19 @@ disabledContainer: {
         borderRadius: .02 * height,
         marginBottom: .03 * height,
         marginTop: .03 * height,
+    },    
+    spinner: {
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        top: 0,
+        bottom: 0,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
-    
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
 });
 
 const theme = {
@@ -219,6 +231,8 @@ export default function EditGrid(props) {
     const [deleteButton, setDeleteButton] = useState(false);
     const [confirmButton, setConfirmButton] = useState(false);
 
+    const [spinner, setSpinner] = useState(false);
+
     const [firstRows, setFirstRows] = useState(true)
     const [firstCols, setFirstCols] = useState(true)
     const [firstName, setFirstName] = useState(true)
@@ -240,7 +254,7 @@ export default function EditGrid(props) {
     }
 
     const onSubmit = async() => {
-        createAlert("Grid is updating", "Please Wait")
+        setSpinner(true);
         setConfirmButton(true);
         let locationUpdate = 0;
         let apiBaseUrl: string = '/api/grids/editgriddimensions';
@@ -332,6 +346,11 @@ export default function EditGrid(props) {
             )
             setModal(false);
             setConfirmButton(false);
+            setNothingChanged(true);
+            setFirstName(true);
+            setFirstCols(true);
+            setFirstRows(true);
+            setSpinner(false);
         } else {
             createAlert("Invalid Location", "A grid with that name has already been created");
             setConfirmButton(false);
@@ -339,8 +358,8 @@ export default function EditGrid(props) {
     }
 
     const onDelete = async () => {
-        createAlert("Grid is being deleted", "Please Wait")
         setDeleteButton(true);
+        setSpinner(true);
         let apiBaseUrl: string = '/api/grids/deletegrid'    
         let payload : object = {
             "location": grid.location
@@ -393,7 +412,7 @@ export default function EditGrid(props) {
                 rowString="This is a required field.";
                 return true;
             }
-            if (isNaN(parseInt(field, 10))) {
+            if (isNaN(field)) {
                 rowString="Number of rows must be a number."
                 return true;
             }
@@ -422,7 +441,7 @@ export default function EditGrid(props) {
                 colString="This is a required field.";
                 return true;
             }
-            if (isNaN(parseInt(field, 10))) {
+            if (isNaN(field)) {
                 colString="Number of columns must be a number."
                 return true;
             }
@@ -597,21 +616,30 @@ export default function EditGrid(props) {
                             <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
                                 <Text style={styles.buttonText}>Cancel</Text>
                             </Button>
+                            <Spinner
+                                    visible={spinner}
+                                    textContent={'Updating Grid...'}
+                                    textStyle={styles.spinnerTextStyle}
+                            />
                         </View>
                     </Form>
                 </Modal>
                 <Modal visible={deleteModal}>
                     <View style={styles.container1}>
                         <Label style={styles.title}>Confirm Deletion</Label>
-                        <Text style={styles.label1}>Are you sure that you want to delete {grid ? grid.location : "No Grid"} Grid? {}
+                        <Text style={styles.label1}>Are you sure that you want to delete {grid.location} Grid?
                             If you want to repopulate this grid later, you can go to the Add Grid page.</Text>
                         <Button style={styles.deleteContainer} disabled={deleteButton} onPress={() => onDelete()} >
                             <Text style={styles.buttonText}>Delete Grid</Text>
                         </Button>
-                        <Text></Text>
                         <Button style={styles.cancelContainer2} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
                             <Text style={styles.buttonText}>Cancel</Text>
                         </Button>
+                        <Spinner
+                            visible={spinner}
+                            textContent={'Deleting Grid...'}
+                            textStyle={styles.spinnerTextStyle}
+                        />
                     </View>
                 </Modal>
             </View>

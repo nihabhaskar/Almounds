@@ -22,23 +22,23 @@ const styles = StyleSheet.create({
     },
     // Confirm button
     confirmContainer: {
-        top: '5%',
-        width: "80%",
+        top: '2%',
+        width: "45%",
         backgroundColor: "#24E03A",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "center",
+        justifyContent: "space-between",
         borderRadius: .02 * height,
-        marginBottom: .03 * height,
+        marginRight: 10,
     },
     // Cancel button
     cancelContainer: {
         top: "2%",
-        width: "80%",
+        width: "45%",
         backgroundColor: "#E03024",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "center",
+        justifyContent: "space-between",
         borderRadius: .02 * height,
     },
     // Confirm button
@@ -53,7 +53,6 @@ const styles = StyleSheet.create({
         marginBottom: .03 * height,
         marginTop: .03 * height,
     },
-    
     spinner: {
         position: 'absolute',
         left: 0,
@@ -150,7 +149,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .011 * height,
-},
+    },
     // Entry form
     form: {
         backgroundColor: "#fff",
@@ -199,6 +198,11 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         paddingTop: "50%",
     },
+    bottomRow: {
+        flex: .1,
+        flexDirection: 'row',
+        justifyContent: "center",
+    }
   });
 
 
@@ -389,72 +393,75 @@ export default function EditGridCells(props) {
                 }
             }
     }
-
-    return (
-        <View style={{flex: 1}}>
-            <Header {...props} name="Add Grid Cells" type="md-arrow-round-back"/>
-            <SafeAreaView style={{flex: 1}}>
-                <ScrollView style={{flex: .80}} stickyHeaderIndices={[1]}>
-                    <View style={styles.container1}>
-                        <Label style={styles.titleLabel}>Add Grid Cells</Label>
-                        <Text style={styles.label}>Click a cell to toggle whether or not it's enabled.</Text>
-                    </View>
-                    <View style={styles.container3}>
-                        <FlatList data={header} keyExtractor={item => item.key} 
-                            style={styles.container5} renderItem={renderHeaderItem} key={cols} numColumns={cols + 1}/>
-                    </View>
-                    <View style={styles.container}>
-                        <FlatList data={data} keyExtractor={item => item.key} 
-                            style={styles.container} renderItem={renderItem} key={cols} numColumns={cols + 1}/>
-                    </View>
-                </ScrollView>
-                <View style={{flex: .2}}>
-                    <Button style={styles.confirmContainer} onPress={() => setModal(true)} >
-                        <Text style={styles.buttonText}>Confirm Grid</Text>
-                    </Button>
-                    <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
-                        <Text style={styles.buttonText}>Cancel</Text>
-                    </Button>
-                </View>
-                <Modal visible={modal}>
-                    <Form style={styles.form}>
-                        <Label style={styles.title}>Confirm Grid Creation</Label>
-                        <View>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Grid Name:</Label>
-                                <Input placeholder={name} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Rows:</Label>
-                                <Input placeholder={rows.toString()} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Cols:</Label>
-                                <Input placeholder={cols.toString()} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Active Cells:</Label>
-                                <Input placeholder={(rows * cols - disabled).toString()} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Disabled Cells:</Label>
-                                <Input placeholder={disabled.toString()} disabled={true} />
-                            </Item>
-                            <Button style={styles.addContainer} onPress={() => onClick()} >
-                                <Text style={styles.buttonText}>Add {name}</Text>
-                            </Button>
-                            <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
-                                <Text style={styles.buttonText}>Cancel</Text>
-                            </Button>
-                            <Spinner
-                                visible={spinner}
-                                textContent={'Creating Grid...'}
-                                textStyle={styles.spinnerTextStyle}
-                            />
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Add Grid Cells" type="md-arrow-round-back"/>
+                <SafeAreaView style={{flex: 1}}>
+                    <ScrollView style={{flex: .9}} stickyHeaderIndices={[1]}>
+                        <View style={styles.container1}>
+                            <Label style={styles.titleLabel}>Add Grid Cells</Label>
+                            <Text style={styles.label}>Click a cell to toggle whether or not it's enabled.</Text>
                         </View>
-                    </Form>
-                </Modal>
-            </SafeAreaView>       
-        </View>
-    );
+                        <View style={styles.container3}>
+                            <FlatList data={header} keyExtractor={item => item.key} 
+                                style={styles.container5} renderItem={renderHeaderItem} key={cols} numColumns={cols + 1}/>
+                        </View>
+                        <View style={styles.container}>
+                            <FlatList data={data} keyExtractor={item => item.key} 
+                                style={styles.container} renderItem={renderItem} key={cols} numColumns={cols + 1}/>
+                        </View>
+                    </ScrollView>
+                    <View style={styles.bottomRow}>
+                        <Button style={styles.confirmContainer} onPress={() => setModal(true)} >
+                            <Text style={styles.buttonText}>Confirm Grid</Text>
+                        </Button>
+                        <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
+                            <Text style={styles.buttonText}>Cancel</Text>
+                        </Button>
+                    </View>
+                    <Modal visible={modal}>
+                        <Form style={styles.form}>
+                            <Label style={styles.title}>Confirm Grid Creation</Label>
+                            <View>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Input placeholder={name} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Rows:</Label>
+                                    <Input placeholder={rows.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Cols:</Label>
+                                    <Input placeholder={cols.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Active Cells:</Label>
+                                    <Input placeholder={(rows * cols - disabled).toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Disabled Cells:</Label>
+                                    <Input placeholder={disabled.toString()} disabled={true} />
+                                </Item>
+                                <Button style={styles.addContainer} onPress={() => onClick()} >
+                                    <Text style={styles.buttonText}>Add {name}</Text>
+                                </Button>
+                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                                    <Text style={styles.buttonText}>Cancel</Text>
+                                </Button>
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={'Creating Grid...'}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
+                            </View>
+                        </Form>
+                    </Modal>
+                </SafeAreaView>       
+            </View>
+        );
+    };
 };
