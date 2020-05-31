@@ -110,6 +110,14 @@ const styles = StyleSheet.create({
         fontFamily: 'Quicksand-Medium',
         fontSize: 0.1 * width,
     },
+    // Subtitle
+    subtitle: {
+        width: "90%",
+        alignSelf: 'center',
+        textAlign: 'center',
+        fontFamily: 'Quicksand-Medium',
+        fontSize: 0.07 * width,
+    },
     // Header spacing
     container3: {
         marginHorizontal: 0.03 * width,
@@ -169,9 +177,10 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on a cell with loads
     const createElevatorAlert = (elevatorId: number, gridCell: object) =>
     Alert.alert(
-        "There is an elevator at this cell", "If this elevator is not currently here, please move it.\nYou can also see the information about the load you selected by pressing the second option.",
+         "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nYou can also see the information about the load you selected by pressing the second option.",
         [
-        { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+        { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+
         { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
@@ -180,9 +189,9 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "There is an elevator at this cell", "If this elevator is not currently here, please move it.\nThere is no load here currently.",
+        "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nThere is no load here currently.",
         [
-            { text: "Move Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
     );
@@ -383,13 +392,7 @@ export default function Home(props) {
                     </Text>
                 </View>
             );
-
         // Cells that don't exist
-        } else if (item.blocked) {
-            return (
-                <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
-                </TouchableOpacity>
-            );
         // Cells that are empty
         } else if (item.full === 0) {
             // Display elevator id (Change later once we have elevator names) if admin
@@ -428,7 +431,11 @@ export default function Home(props) {
                         </Text>
                     </TouchableOpacity>
                 );
-            // No elevator
+            } else if (item.blocked) {
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
+                    </TouchableOpacity>
+                );
             } else {
                 return (
                     <TouchableOpacity style={cellStyle} onPress={() => onSelect(0, item.key)}>
@@ -444,7 +451,8 @@ export default function Home(props) {
         if (ID === 0) {
             return (
                 <View style={styles.container4}>
-                    <Text style={styles.container2}>Hi, {user.first_name}!{"\n"}Please select a grid to proceed!</Text>
+                    <Text style={styles.container2}>Hi, {user.first_name}!</Text>
+                    <Text style={styles.subtitle}>Select a grid to proceed</Text>
                 </View>  
             )
         // Otherwise

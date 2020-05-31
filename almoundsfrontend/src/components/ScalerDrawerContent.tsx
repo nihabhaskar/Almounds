@@ -44,8 +44,8 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label={i18n.t('SideBar.Edit_Prior_Loads')}
-                        onPress={() => {props.navigation.navigate('Edit Prior Loads Navigation')}}/>
+                        label="Edit Loads"
+                        onPress={() => {props.navigation.navigate('Edit Loads Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 
@@ -54,7 +54,7 @@ export default function ScalerDrawerContent(props) {
                                 size={size} />
                         )}
                         label={i18n.t('SideBar.Enter_Final_Weight')}
-                        onPress={() => {props.navigation.navigate('Enter Final Weight')}}/>
+                        onPress={() => {props.navigation.navigate('Enter Final Weight Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 

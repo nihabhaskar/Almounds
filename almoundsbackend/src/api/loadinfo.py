@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from ..models.loadinfo import Load_Info
 from ..models.user import User
 from ..models.gridCell import Grid_Cell
+from ..algorithm.algorithm import findGridCell
 
 load_bp = Blueprint('loads', __name__)
 CORS(load_bp, supports_credentials=True)
@@ -33,10 +34,12 @@ def create_load():
     load = Load_Info.create_load(license_plate, almond_type, grower, field,
                                  huller_ticket, initial_weight, 0, inshell,
                                  handler)
-    # ALGORITHM_STARTTER for load
 
+    item = findGridCell(load)
+    load.set_cell(item)
     return jsonify({'reason': 'Load created',
-                    'load': load.to_json()}), 200
+                    'load': load.to_json(),
+                    'grid_cell': item.to_json()}), 200
 
 # TEST
 # 1. edit a valid existing load          - pass
@@ -70,11 +73,12 @@ def update_load():
 
     load.delete_load()
     cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
-    # TEMP_FULLNESS --> cell.update_algo_fullness(cell.algo_fullness - 1)
+    cell.update_algo_fullness(cell.algo_fullness - 1)
     updated_load = Load_Info.create_load(license_plate, almond_type, grower,
                                          field, huller_ticket, initial_weight,
                                          final_weight, inshell, handler)
-    # ALGORITHM_STARTER for updated_load
+    item = findGridCell(updated_load)
+    updated_load.set_cell(item)
     return jsonify({'reason': 'Load successfully updated',
                     'load': updated_load.to_json()}), 200
 
@@ -322,15 +326,16 @@ def confirm_drop_off():
     200 for a successful update
     400 for an invalid load
     '''
-
     load = Load_Info.find_load_by_id(request.json['id'])
+    grid_cell = Grid_Cell.find_grid_cell_by_id(load.cell)
 
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(True)
     load.unassign_user()
     return jsonify({'reason': 'Drop off confirmed',
-                    'load': load.to_json()}), 200
+                    'load': load.to_json(),
+                    'grid_cell': grid_cell.to_json()}), 200
 
 # TEST
 # 1. valid load - pass
