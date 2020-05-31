@@ -92,6 +92,15 @@ const styles = StyleSheet.create({
         borderRadius: .02 * height,
         marginTop: .02 * height,
     },
+    disabledContainer: {
+        width: "80%",
+        height: "8%",
+        backgroundColor: "#B3B3B3",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .02 * height,
+    },
     addCancel: {
         width: "80%",
         height: "8%",
@@ -121,6 +130,14 @@ const styles = StyleSheet.create({
 
 export default function TruckInfo(props) {
     
+    const [error1, setError1] = useState(true);
+    const [error2, setError2] = useState(true);
+    const [error3, setError3] = useState(true);
+    const [error4, setError4] = useState(true);
+    const [error5, setError5] = useState(true);
+    const [firstHuller, setFirstHuller] = useState(true);
+    const [firstLicense, setFirstLicense] = useState(true);
+    const [firstWeight, setfirstWeight] = useState(true);
     const [grower, setGrower] = useState('');
     const [almondType, setAlmondType] = useState('');
     const [field, setField] = useState('');
@@ -135,6 +152,8 @@ export default function TruckInfo(props) {
     const [handlerData, setHandlerData] = useState([]);
     const [almondTypeData, setAlmondTypeData] = useState([]);
     const [showModal, setShowModal] = useState(false);
+    let liString = "";
+    let wString = "";
     let shell = "Outshell";
     const createAlert = (title: string, body: string) =>
     Alert.alert(
@@ -189,22 +208,6 @@ export default function TruckInfo(props) {
     const checks = () => {
         if(grower === "" || almondType === "" || handler === "" || field === "") {
             createAlert("Fields Missing", "Please select a grower, handler, vareity, adn field for this truck.");
-            return;
-        }
-        if (license === "") {
-            createAlert("License Plate Missing", "Please enter a license plate.");
-            return;
-        }
-        if(license.length < 2 || license.length > 8) {
-            createAlert("License Plate Invalid", "Please enter a valid license plate.");
-            return;
-        }
-        if (textWeight === "") {
-            createAlert("Load Weight Missing", "Please enter an intital weight.");
-            return;
-        }
-        else if (isNaN(parseFloat(textWeight))){
-            createAlert("Weight is not a number", "The truck weight must be a number.");
             return;
         }
 
@@ -268,8 +271,88 @@ export default function TruckInfo(props) {
         }
     }
 
+    function changeHuller(text) {
+        setHullerTicket(text);
+        setFirstHuller(false);
+        setError1(false);
+    }
+
+    function changeLicense(text) {
+        setLicense(text);
+        setFirstLicense(false);
+        setError1(false);
+    }
+
+    function changeWeight(text) {
+        setTextWeight(text);
+        setfirstWeight(false);
+        setError1(false);
+    }
+
+    function changeGrower(text) {
+        setGrower(text);
+        setError5(false);
+    }
+
+    function changeHandler(text) {
+        setHandler(text);
+        setError4(false);
+    }
+
+    function changeAlmondType(text) {
+        setAlmondType(text);
+        setError2(false);
+    }
+
+    function changeField(text) {
+        setField(text);
+        setError3(false);
+    }
+
+    
+
     function hasErrors(field: string) {
+        if(firstHuller) {
+            return false;
+        }
+
+        if(field == "") {
+            return field=="";
+        }
+
         return field==""
+    }
+
+    function hasErrorLicense(field: string) {
+        if(firstLicense) {
+            return false;
+        }
+        else if(field == "") {
+            liString="This is a required field.";
+            return true;
+        }
+        else if(field.length < 2 || field.length > 8) {
+            liString="A valid license plate must be 2-7 characters long.";
+            return true;
+        }
+        return false;
+    }
+
+    function hasErrorWeight(field: string) {
+        if(firstWeight) {
+            return false;
+        }
+        else if (field === "") {
+            wString="This is a required field.";
+            return true;
+        }
+        for(var i = 0; i < field.length; i++) {
+            if(isNaN(parseFloat(field[i]))) {
+                wString="Initial Weight must be number.";
+                return true;
+            }
+        }
+        return false;
     }
 
     return (
@@ -281,10 +364,10 @@ export default function TruckInfo(props) {
                 contentContainerStyle={styles.container2}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Handler' data={handlerData} onChangeText={(value) => setHandler(value)} />
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Variety' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Grower' data={growerData} onChangeText={(value) => changeGrower(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Handler' data={handlerData} onChangeText={(value) => changeHandler(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Variety' data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Field' data={fieldData} onChangeText={(value) => changeField(value)} />
                         <View style={styles.outer}>
                             <View style={styles.pane}>
                             <ListItem>
@@ -310,45 +393,45 @@ export default function TruckInfo(props) {
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setHullerTicket(text)}/>
+                            onChangeText={text => changeHuller(text)}/>
                         <HelperText
                             type="error"
                             visible={hasErrors(hullerTicket)}
                             style={styles.helper}
                             theme={theme}>
-                            Huller ticket field cannot be blank.
+                            This is a required field.
                         </HelperText>
                         <TextInput
                             label="License Plate"
                             value={license}
-                            error={hasErrors(license)}
+                            error={hasErrorLicense(license)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setLicense(text)}/>
+                            onChangeText={text => changeLicense(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrors(license)}
+                            visible={hasErrorLicense(license)}
                             style={styles.helper}
                             theme={theme}>
-                            License Plate field cannot be blank.
+                            {liString}
                         </HelperText>
                         <TextInput
                             label="Initial Weight (lbs.)"
                             value={textWeight}
-                            error={hasErrors(textWeight)}
+                            error={hasErrorWeight(textWeight)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setTextWeight(text)}/>
+                            onChangeText={text => changeWeight(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrors(textWeight)}
+                            visible={hasErrorWeight(textWeight)}
                             style={styles.helper}
                             theme={theme}>
-                            Initial Weight field cannot be blank.
+                            {wString}
                         </HelperText>
-                        <Button style={styles.addContainer} onPress={() => checks()} >
+                        <Button style={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.disabledContainer : styles.addContainer} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense} >
                             <Text style={styles.button}>Create Truck</Text>
                         </Button>
                         <Modal visible={showModal}>

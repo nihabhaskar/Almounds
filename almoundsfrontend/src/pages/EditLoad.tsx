@@ -244,10 +244,7 @@ export default function EditLoad(props) {
     }
 
     const onUpdate  = () => {
-        if (grower === "" || almondType === "" || field === "" || handler === "") {
-            createAlert("Missing Selection", "Please select a grower, handler, variety, and field.");
-            return;
-        }
+        //huller
         if (hullerTicket === "") {
             createAlert("Huller Ticket ID Missing", "Please enter a huller ticket ID.");
             return;
@@ -258,6 +255,7 @@ export default function EditLoad(props) {
                 return;
             }
         }
+        //license
         if (license === "") {
             createAlert("License Plate Missing", "Please enter a license plate.");
             return;
@@ -267,14 +265,7 @@ export default function EditLoad(props) {
             return;
         }
 
-        if (textInitialWeight === "") {
-            createAlert("Load Initial Weight Missing", "Please enter the intitial weight.");
-            return;
-        }
-        else if (isNaN(parseInt(textInitialWeight, 10))){
-                createAlert("Weight is not a number", "The truck weight must be a number.");
-                return;
-        }
+        //final weight
         if (textFinalWeight === "") {
             createAlert("Load Final Weight Missing", "Please enter the final weight.");
             return;
@@ -286,21 +277,6 @@ export default function EditLoad(props) {
         if(parseInt(textFinalWeight, 10) > parseInt(textInitialWeight, 10)) {
             createAlert("Final Weight > Initital Weight", "The final weight of a truck should be less than the initital weight.");
             return;
-        }
-        if(props.route.params.loadToEdit.is_dropped_off) {
-            if(grower != originalGrower) {
-                understandAlert("Mixing Growers", "You are attempting to change the grower for a load that has been dropped off. This may affect an exisiting stockpile.");
-                return;
-            }
-            if(almondType != originalAlmond) {
-                understandAlert("Mixing Varieties", "You are attempting to change the variety for a load that has been dropped off. This may affect an exisiting stockpile by mixing variety.");
-                return;
-            }
-            if(field != originalField) {
-                createAlert("Load Already Dropped Off", "The field cannot be changed for a load that has been dropped off.");
-                setField(originalField);
-                return;
-            }
         }
 
         setModal(true);
