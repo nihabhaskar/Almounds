@@ -219,7 +219,7 @@ export default function ViewAssignments(props) {
                                     <Input placeholder={currentItem ? currentItem.grower : "None"} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Almond Type:</Label>
+                                    <Label style={styles.field}>Variety:</Label>
                                     <Input placeholder={currentItem ? currentItem.almond_type : "None"} disabled={true} />
                                 </Item>
                                 <Button style={styles.buttonCont1} onPress={() => onConfirm()} >
