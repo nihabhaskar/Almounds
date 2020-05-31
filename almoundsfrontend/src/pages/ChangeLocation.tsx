@@ -11,6 +11,8 @@ import i18n, {changeLocaleLanguage} from '../locales/translations';
 import { Form, Label, Button, Item, Input } from 'native-base';
 import { setWorldAlignment } from 'expo/build/AR';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
 
 
 
@@ -296,6 +298,11 @@ export default function ChangeLocation(props) {
         setModal1(false)
         setRefreshing(false)
         props.navigation.navigate("Manual Override");
+        showMessage({
+            message: "Update Success!",
+            description: "The load has been assigned.",
+            type: "success"
+        });
 
 
     }
