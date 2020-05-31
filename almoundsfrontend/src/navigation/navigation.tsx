@@ -113,6 +113,7 @@ const AssignmentNavScreen = () => (
               }}/>
         <AssignmentNav.Screen name="View My Assignments" 
             component={ViewsAssignments} options={{
+                unmountOnBlur: true,
                 tabBarLabel: 'View My Assignments',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />
@@ -120,6 +121,7 @@ const AssignmentNavScreen = () => (
               }}/>
         <AssignmentNav.Screen name="View All Assignments" 
             component={ViewAllAssignments} options={{
+                unmountOnBlur: true,
                 tabBarLabel: 'View All Assignments',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-text" color={color} size={size} />
@@ -141,6 +143,7 @@ const EscortAssignmentNavScreen = () => (
       }}>
         <EscortAssignmentNav.Screen name="Obtain Assignment" 
             component={ObtainAssignment} options={{
+                unmountOnBlur: true,
                 tabBarLabel: 'Obtain Assignment',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
@@ -148,6 +151,7 @@ const EscortAssignmentNavScreen = () => (
               }}/>
         <EscortAssignmentNav.Screen name="View My Assignments" 
             component={ViewsAssignments} options={{
+                unmountOnBlur: true,
                 tabBarLabel: 'View My Assignments',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />

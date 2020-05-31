@@ -27,10 +27,11 @@ export default function ViewAssignments(props) {
     const { getCurrUser } = React.useContext(AuthContext);
     let currentUser = getCurrUser();
     const [isLoaded] = useFonts(customFonts);
+    const [spinner1, setSpinner1] = useState(false)
 
     useFocusEffect(
         React.useCallback(() => {
-            setIsRefreshing(true);
+            setIsRefreshing(true)
             let apiBaseUrl: string = '/api/loads/getassignedloads';
             api.get(apiBaseUrl)
             .then(
@@ -52,8 +53,10 @@ export default function ViewAssignments(props) {
                 }
                 setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
                 setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
-                setIsRefreshing(false);
+                setIsRefreshing(false)
+                setSpinner1(false)
             })
+            setSearch('');
         }, [])
     );
 
@@ -80,7 +83,7 @@ export default function ViewAssignments(props) {
     }
 
     const onRefresh = async () => {
-        setIsRefreshing(true);
+        setSpinner1(true);
         let apiBaseUrl: string = '/api/loads/getassignedloads';
         await api.get(apiBaseUrl)
         .then(
@@ -104,7 +107,7 @@ export default function ViewAssignments(props) {
             setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
             setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
         })
-        setIsRefreshing(false);
+        setSpinner1(false)
         setSearch('');
     }
 
@@ -163,6 +166,11 @@ export default function ViewAssignments(props) {
             <View style={styles.topview}>
                 <Header {...props} name="View My Assignments" type="md-menu"/>
                 <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <Spinner
+                        visible={spinner1}
+                        textContent={'Updating...'}
+                        textStyle={styles.spinnerTextStyle}
+                />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={
                         <RefreshControl 
@@ -173,7 +181,7 @@ export default function ViewAssignments(props) {
                         <List>
                             <FlatList
                                 keyExtractor={item => item.loadinfo_id}
-                                data={partialLoads}
+                                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
                                 renderItem={({ item }) => ( 
                                     <ListItem 
                                         chevron={{color: 'black'}}

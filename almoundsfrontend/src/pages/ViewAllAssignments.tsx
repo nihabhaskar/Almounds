@@ -192,7 +192,7 @@ export default function ViewAllAssignments(props) {
                         <List>
                             <FlatList
                                 keyExtractor={item => item.loadinfo_id}
-                                data={partialLoads}
+                                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
                                 renderItem={({ item }) => ( 
                                     <ListItem 
                                         chevron={{color: 'black'}}

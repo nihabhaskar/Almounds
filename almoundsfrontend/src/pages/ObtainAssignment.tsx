@@ -86,7 +86,6 @@ export default function ViewAllAssignments(props) {
 
     const onSubmit = async () => {
         setIsRefreshing(true);
-        isAssigning(true);
         let needsUpdate = allLoads.filter(item => item.assigned_to == user.id);
         await setAllLoads(allLoads.filter(item => item.assigned_to != user.id));
         for (var i = 0; i < needsUpdate.length; i++) {
@@ -105,7 +104,6 @@ export default function ViewAllAssignments(props) {
         }
         setNumberLoads(0);
         onRefresh();
-        isAssigning(true)
     }
 
     const onAdd = (newItem) => {
@@ -219,7 +217,7 @@ export default function ViewAllAssignments(props) {
                         <List>
                             <FlatList
                                 keyExtractor={item => item.loadinfo_id}
-                                data={partialLoads}
+                                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
                                 renderItem={({ item }) => ( 
                                     item.assigned_to ? (
                                     <ListItem 
