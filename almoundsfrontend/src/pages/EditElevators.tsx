@@ -10,6 +10,7 @@ import api from '../conf';
 import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
@@ -304,6 +305,11 @@ export default function EditElevators(props) {
                     item.is_available
                 }
             });
+            showMessage({
+                title: "Logout success!",
+                message: "Disabled the elevator",
+                type: "success"
+            });
             setActiveButton(false);
             setAllElevators(allElevators);
             setWhichDisabled(elevatorObject.id)
@@ -329,6 +335,11 @@ export default function EditElevators(props) {
         setSpinner1(false);
         setDeleteModal(false);
         setActiveElevator(null)
+        showMessage({
+            title: "Logout success!",
+            message: "Deleted the elevator",
+            type: "danger"
+        });
     } 
 
     const setCurrElevator = async (text) => {

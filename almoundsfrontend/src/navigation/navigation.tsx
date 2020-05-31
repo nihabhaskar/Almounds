@@ -137,6 +137,7 @@ const EscortDrawerScreen = () => (
 
 // Overall Stack
 const RootStack = createDrawerNavigator();
+
 const RootStackScreen = ({adminToken, scalerToken, escortToken}) => (
     <RootStack.Navigator>
         {adminToken? (

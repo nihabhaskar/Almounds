@@ -10,6 +10,8 @@ import Header from '../components/Header';
 import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -398,7 +400,6 @@ export default function MoveElevator(props) {
             }
         );
         // Set the data to trigger the re-render of the flatlist
-        console.log("setting data")
         setShownCols(cols);
         setHeader(tempHeader);
         setData(tempArray);
@@ -494,7 +495,12 @@ export default function MoveElevator(props) {
             .catch(function(error) {
                 console.log("Elevator is not updated");
             })
-        await props.navigation.navigate("Edit Elevators");
+        showMessage({
+            title: "Logout success!",
+            message: "Moved the elevator",
+            type: "success"
+        });
+        props.navigation.navigate("Edit Elevators");
     }
     // Header/Prompt (Middle section of display)
     function Body1() {
