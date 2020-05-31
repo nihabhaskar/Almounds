@@ -122,7 +122,7 @@ export default {
         SuccessPassAlertBody: 'Su contraseña ha sido modificada.',
         MatchPassAlertTitle: 'Error',
         MatchPassAlertBody: 'Las nuevas entradas de contraseña no coinciden. Por favor, inténtelo de nuevo.',
-        PassPrompt: 'Por Favor Introduzca su Contraseña Actual',
+        PassPrompt: 'Introduzca Contraseña Actual',
         NewPassPrompt: 'Introduzca una Nueva Contraseña',
         FNameErrorTitle: 'Falta Nombre de Pila',
         FNameErrorBody: 'Por favor, introduzca un nombre.',
@@ -131,6 +131,40 @@ export default {
         PassLengthTitle: 'La Contraseña Debe Cumplir los Siguientes Requisitos',
         PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres'
     },
+
+    ChangeLocation: {
+        SameLocationTitle: 'Ubicación Diferente',
+        SameLocationBody: 'No se puede asignar esta carga a esta celda porque ya se dirige hacia allí. Elija otra ubicación.',
+        DifferentGrowerTitle: 'Diferente Cultivador',
+        DifferentGrowerBody: 'No puedes asignar esta carga a esta celda porque tienen diferentes tipos de almendras.',
+        DifferentAlmondTitle: 'Diferentes Tipos de Almendras',
+        DifferentAlmondBody: 'No se puede asignar esta carga a esta reserva porque tienen diferentes tipos de almendras.',
+        InvalidStockpileTitle: 'Célula Inválida',
+        InvalidStockpileBody: 'Esta célula no existe. \n Elija otra ubicación.',
+        FullStockpileTitle: 'La Celda Está Llena',
+        FullStockpileBody: 'A esta célula no se le puede asignar otra carga porque está llena.',
+        PendingLoads: 'Tenga en cuenta que esta cuadrícula incluye todas las cargas pendientes.',
+        ConfirmAssignment: 'Confirmar la Asignación',
+        CurrentStockInfo: 'Información Sobre las Existencias Actuales',
+        Grower: 'Cultivador:',
+        Field: 'Campo:',
+        Variety: 'Variedad:',
+        Fullness: 'Plenitud:',
+        ShellType: 'Tipo de Cáscara:',
+        Handler: 'Manejador:',
+        AssignLoad: 'Asignar Carga',
+        Cancel: 'Cancelar',
+        Grid: 'Cuadrícula:',
+        GridCell: 'Célula de la Cuadrícula:',
+        EmptyStockpile: 'Se Eligió la Reserva Vacía',
+        ChangeLocation: 'Cambiar Ubicación',
+        GridSelection: 'Selección de Cuadrícula',
+        UnassignedTrucks: 'Camiones no Asignados',
+        Search: 'Busca por el Boleto de Huller',
+        AlmondType: 'Tipo de Almendra',
+        Updating: 'Actualización...'
+    },
+
     EnterFinalWeight: {
         MissingWeight: 'Falta de peso.',
         WeightNumber: 'El peso debe ser un número.',
@@ -142,8 +176,5 @@ export default {
         Grower: 'Cultivador:',
         Handler: 'Manejador:',
         Variety: 'Variedad:'
-
-        
-
     }
 }

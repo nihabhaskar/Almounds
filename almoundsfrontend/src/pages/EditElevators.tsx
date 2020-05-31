@@ -1,18 +1,189 @@
 import React, { useState } from 'react';
-import { Form, Label, Button, Text } from 'native-base';
-import { View, Alert } from 'react-native';
-import { styles } from '../style/EditElevatorsStyle';
+import { Form, Label, Button, Text, Item } from 'native-base';
+import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { useFocusEffect } from '@react-navigation/native';
+import api from '../conf';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
+import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+    form: {
+          backgroundColor: "#fff",
+          width: "90%",
+          alignSelf: 'center',
+          position: 'absolute',
+          bottom: "50%",
+    },
+    button: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        fontWeight: "500",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+    },
+    buttonCont: {
+          top: "70%",
+          width: "100%",
+          backgroundColor: "#A8A8A8",
+          flexDirection: "row",
+          justifyContent: "center",
+          borderRadius: .011 * height,
+    },
+    buttonRow: {
+        flexDirection: 'row',
+        marginTop: '5%',
+        width: "100%",
+        alignSelf: 'center',
+    },
+    label: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Medium",
+    },
+      overlay: {
+        marginTop:'11%',
+    },
+      titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.12 * width,
+        fontFamily: "Quicksand-Bold",
+        fontWeight: "500",
+        bottom: "13%"
+    }, 
+    label1: {
+        alignSelf: 'center',
+        width: "75%",
+        textAlign: "center",
+        fontSize: 0.07 * width,
+        fontFamily: "Quicksand-Bold",
+    },
+    buttonCont1: {
+      marginLeft: 0.009 * width,
+      top: '12%',
+      left: '2%',
+      width: "90%",
+      height:"22%",
+      backgroundColor: "#24E03A",
+      alignSelf: 'center',
+      justifyContent: "center",
+      borderRadius: .02 * height
+    },
+    buttonCont2: {
+        marginLeft: 0.009 * width,
+        top: '16%',
+        left: '2%',
+        width: "90%",
+        height:"22%",
+        backgroundColor: "#4DC1F7",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
+    },
+    buttonCont3: {
+        marginLeft: 0.009 * width,
+        top: '20%',
+        left: '2%',
+        width: "90%",
+        height:"22%",
+        backgroundColor: "#E03024",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
+    },
+    buttonCont4: {
+        marginLeft: 0.009 * width,
+        top: '15%',
+        width: "90%",
+        height:"7%",
+        bottom: "10%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
+    },
+    buttonCont5: {
+        marginLeft: 0.009 * width,
+        top: '19%',
+        width: "90%",
+        height:"7%",
+        backgroundColor: "#E03024",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
+    },
+    button1: {
+      fontSize: 0.05 * width,
+      fontFamily: "Quicksand-Bold",
+      fontWeight: "500",
+      alignItems: 'center',
+      textAlign: 'center',
+      color: "#fff",
+      width: "90%",
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
+});
 
 export default function EditElevators(props) {
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
     changeLocaleLanguage(user.language);
+    const [isLoaded] = useFonts(customFonts);
+    const [allElevators, setAllElevators] = useState([])
+    const [deleteModal, setDeleteModal] = useState(false);
+    const [whichDeleted, setWhichDeleted] = useState(-1);
+    const [whichDisabled, setWhichDisabled] = useState(-1)
+    const [spinner, setSpinner] = useState(false);
+    const [spinner1, setSpinner1] = useState(false);
+    let { elevatorName } = props.route.params;
+    let gridValue = -1;
+    const [elevator, setElevator] = useState("SR-" + elevatorName);
+    const [currElevator, setActiveElevator] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
+    const [elevatorObject, setElevatorObject] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
+    let beginningElevator = elevatorName ? allElevators.find(item => item.id == elevatorName) : null;
 
-    const [elevator, setElevator] = useState("");
+
+    useFocusEffect(
+        React.useCallback(() => {
+            let apiBaseUrl: string = '/api/elevators/getelevators';
+            api.get(apiBaseUrl)
+            .then(
+            function(response) {
+                let elevators = [];
+                for (var i = 0; i < response.data.elevators.length; i++) {
+                    elevators.push({value: "SR-" + response.data.elevators[i].id, grid_cell: response.data.elevators[i].grid_cell, 
+                        is_available: response.data.elevators[i].is_available, is_deleted: response.data.elevators[i].is_deleted, 
+                        id: response.data.elevators[i].id })
+                }
+                elevators.sort((item1, item2) => item1.id < item2.id ? -1 : 1);
+                setAllElevators(elevators);
+
+            })
+        }, [whichDeleted, whichDisabled])
+    );
+
     const createAlert = () =>
     Alert.alert(
         i18n.t('EditElevators.AlertTitle'),
@@ -23,41 +194,222 @@ export default function EditElevators(props) {
       { cancelable: false }
     );
 
-    /* TODO: calculate array values using queries to 
-     * complete functionality */
-    let elevatorsData = [{
-        value: 'Elie',
-        }, {
-        value: 'Eleanor',
-        }, {
-        value: 'Eliana',
-        }];
 
-    const onConfirm = () => {
-        // TODO: set props/values that can be used for Edit Elevator page
-        // HELPFUL: look at editElevator.tsx for an idea of what values are needed
-        if (elevator === "") {
+    const onConfirm = async () => {
+        if (elevator === "SR-") {
             createAlert();
             return;
         }
-
-        props.navigation.navigate('Edit Elevator', {elevatorName: elevator});
+        let realElevator = allElevators.find(item => item.value === elevator);
+        if (!realElevator.is_available) {
+            Alert.alert("Disabled Elevator", "You need to re-enable this elevator to move it");
+            return
+        }
+        let apiBaseUrl1: string = '/api/grid_cells/findgridcellbyid';
+        let payload: object = {
+            params: {
+                id: realElevator.grid_cell,
+            }
+        };
+        await api.get(apiBaseUrl1, payload)
+            .then(function(response) {
+                gridValue = response.data.grid_cell.grid;
+                props.navigation.navigate('Move Elevator', {elevatorName: realElevator, gridId: gridValue});
+            })
     }
 
-    return (
-        <View style={{flex: 1}}>
-            <Header {...props} name={i18n.t('EditElevators.Header')} type="md-arrow-round-back"/>
-            <View style={styles.container}>
-                <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
-                    <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('EditElevators.Dropdown')} data={elevatorsData} onChangeText={(value) => setElevator(value)} />
-                    <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => onConfirm()} >
-                            <Text style={styles.button}>{i18n.t('EditElevators.Confirm')}</Text>
-                        </Button>
-                    </View>
-                </Form>
+    const onDisable = () => {
+        if (elevator === "SR-") {
+            createAlert();
+            return;
+        }
+    }
+
+    const onDelete = () => {
+        if (elevator === "SR-") {
+            createAlert();
+            return;
+        }
+        setElevatorObject(allElevators.find(item => item.value === elevator));
+        setDeleteModal(true);
+    }
+
+    const reEnable = async () => {
+        setSpinner(true);
+        let shouldUpdate = 1;
+        if (elevatorObject.is_available) {
+            let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
+            await api.get(apiCellUrl, { params: {id: elevatorObject.grid_cell}})
+            .then(async function(response) {
+                let apiBlockedUrl: string = '/api/grid_cells/findblockedcellsofgrid';
+                await api.get(apiBlockedUrl, { params: { grid: response.data.grid_cell.grid}} )
+                .then(async function(response1){
+                    let realIndex = -1;
+                    let notFound = false;
+                    let newArray = response1.data.grid_cells.filter(item => item.grid === response.data.grid_cell.grid);
+                    for (var i = 0; i < newArray.length; i++) {
+                        realIndex = newArray[i].id;
+                        notFound = true
+                        for (var j = 0; j < allElevators.length; j++) {
+                            if (allElevators[j].grid_cell === newArray[i].id) {
+                                notFound = false;
+                                break;
+                            }
+                        }
+                        if (notFound) {
+                            realIndex = newArray[i].id;
+                            break;
+                        }
+                    }
+                    if (realIndex === -1 || newArray.length == 0) {
+                        Alert.alert("All disabled cells are filled", "Delete a disabled elevator on this grid or move this elevator to another grid temporarily.")
+                        shouldUpdate = 0;
+                        setSpinner(false);
+                    } else {
+                        let apiBaseUrl: string = '/api/elevators/moveelevator'
+                        let payload : object = {
+                            "grid_cell": realIndex,
+                            "id": elevatorObject.id
+                        };
+                        await api.put(apiBaseUrl, payload)
+                            .then( function(response) {
+                                console.log("Elevator is updated");
+                            })
+                            .catch(function(error) {
+                                console.log("Elevator is not updated");
+                            })
+                    }
+                })
+            })
+        };
+        if (shouldUpdate) {
+            let apiBaseUrl: string = '/api/elevators/updateavailability'
+            let payload : object = {
+                "is_available": !elevatorObject.is_available,
+                "id": elevatorObject.id
+            };
+            await api.put(apiBaseUrl, payload)
+                .then( function(response) {
+                    console.log("Elevator is updated");
+                })
+                .catch(function(error) {
+                    console.log("Elevator is not updated");
+                })
+            allElevators.find(function(item) {
+                if (item.id === elevatorObject.id) {
+                    item.is_available = !(currElevator.is_available)
+                    setElevatorObject(item);
+                    setActiveElevator(item);
+                } else {
+                    item.is_available
+                }
+            });
+            showMessage({
+                title: "Logout success!",
+                message: "Disabled the elevator",
+                type: "success"
+            });
+            setAllElevators(allElevators);
+            setWhichDisabled(elevatorObject.id)
+            setSpinner(false);
+        }
+    }
+
+    const realDelete = async () => {
+        setSpinner1(true);
+        let apiBaseUrl: string = '/api/elevators/deleteelevator';
+        let payload : object = {
+            "id": elevatorObject.id
+        };
+        await api.post(apiBaseUrl, payload)
+            .then(function(reponse) {
+            })
+            .catch(function() {
+                console.log("Username does not exist");
+            })
+        setWhichDeleted(elevatorObject.id);
+        setElevator("");
+        setSpinner1(false);
+        setDeleteModal(false);
+        setActiveElevator(null)
+        showMessage({
+            title: "Logout success!",
+            message: "Deleted the elevator",
+            type: "danger"
+        });
+    } 
+
+    const setCurrElevator = async (text) => {
+        setElevatorObject(allElevators.find(item => item.value === text));
+        setActiveElevator(allElevators.find(item => item.value === text));
+        setElevator(text);
+    }
+
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (   
+            <View style={{flex: 1}}>
+                <Header {...props} name={i18n.t('EditElevators.Header')} type="md-arrow-round-back"/>
+                <View style={styles.container}>
+                    <Spinner
+                        visible={spinner}
+                        textContent={'Updating...'}
+                        textStyle={styles.spinnerTextStyle}
+                    />
+                    <Form style={styles.form}>
+                        <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
+                        <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={elevator != "SR-" ? elevator : ""} label={i18n.t('EditElevators.Dropdown')} data={allElevators} onChangeText={(value) => setCurrElevator(value)} />
+                            <Button style={styles.buttonCont1}  onPress={() => onConfirm()} >
+                                <Text style={styles.button}>Move Elevator</Text>
+                            </Button>
+                            { currElevator ? 
+                                currElevator.is_available ? 
+                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                        <Text style={styles.button}>Disable Elevator</Text>
+                                    </Button>
+                                    :
+                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                        <Text style={styles.button}>Enable Elevator</Text>
+                                    </Button>
+                                :  beginningElevator ? 
+                                    beginningElevator.is_available ?
+                                    <Button style={styles.buttonCont2} onPress={() => reEnable()} >
+                                        <Text style={styles.button}>Disable Elevator</Text>
+                                    </Button>
+                                    :
+                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                        <Text style={styles.button}>Enable Elevator</Text>
+                                    </Button>
+                                :
+                                <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
+                                    <Text style={styles.button}>Enable/Disable Elevator</Text>
+                                </Button>
+                            }
+                            <Button style={styles.buttonCont3}  onPress={() => onDelete()} >
+                                <Text style={styles.button}>Delete Elevator</Text>
+                            </Button>
+                        <View style={styles.container}>
+                            <Modal visible={deleteModal}>
+                                <Spinner
+                                    visible={spinner1}
+                                    textContent={'Deleting...'}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
+                                <View style={styles.container}>
+                                    <Text style={styles.label1}>{elevatorObject ? "Delete Elevator " +  elevatorObject.value : "You shouldn't be here" }</Text>
+                                    <Button style={styles.buttonCont4}  onPress={() => realDelete()} >
+                                        <Text style={styles.button1}>Confirm</Text>
+                                    </Button>
+                                    <Button style={styles.buttonCont5} onPress={() => setDeleteModal(false)} >
+                                        <Text style={styles.button1}>Cancel</Text>
+                                    </Button>
+                                </View>
+                            </Modal>
+                        </View>
+                    </Form>
+                </View>
             </View>
-        </View>
-    );
+        );
+    }
 }

@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 from ..models.loadinfo import Load_Info
 from ..models.user import User
 from ..models.gridCell import Grid_Cell
+from ..algorithm.algorithm import findGridCell
 
 load_bp = Blueprint('loads', __name__)
 CORS(load_bp, supports_credentials=True)
@@ -33,10 +34,12 @@ def create_load():
     load = Load_Info.create_load(license_plate, almond_type, grower, field,
                                  huller_ticket, initial_weight, 0, inshell,
                                  handler)
-    # ALGORITHM_STARTTER for load
 
+    item = findGridCell(load)
+    load.set_cell(item)
     return jsonify({'reason': 'Load created',
-                    'load': load.to_json()}), 200
+                    'load': load.to_json(),
+                    'grid_cell': item.to_json()}), 200
 
 # TEST
 # 1. edit a valid existing load          - pass
@@ -70,11 +73,12 @@ def update_load():
 
     load.delete_load()
     cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
-    # TEMP_FULLNESS --> cell.update_algo_fullness(cell.algo_fullness - 1)
+    cell.update_algo_fullness(cell.algo_fullness - 1)
     updated_load = Load_Info.create_load(license_plate, almond_type, grower,
                                          field, huller_ticket, initial_weight,
                                          final_weight, inshell, handler)
-    # ALGORITHM_STARTER for updated_load
+    item = findGridCell(updated_load)
+    updated_load.set_cell(item)
     return jsonify({'reason': 'Load successfully updated',
                     'load': updated_load.to_json()}), 200
 
@@ -145,7 +149,7 @@ def get_load():
 # 1. valid user who is assigned to load             - pass
 # 2. valid user not assigned to a load (return 400) - pass
 # 3. invalid user (return 400)                      - pass
-@load_bp.route("/findloadbyuser", methods=["GET"])
+@load_bp.route("/findloadsbyuser", methods=["GET"])
 def find_load_by_user():
     '''
     Finds a load assigned to a specified user
@@ -157,10 +161,11 @@ def find_load_by_user():
     user = User.find_user_by_id(request.args.get('user_id'))
     if user is None:
         return jsonify({'reason': 'User does not exist'}), 400
-    load = Load_Info.find_load_by_user(user)
-    if load is not None:
+    loads = Load_Info.find_loads_by_user(user)
+    if loads is not None:
         return jsonify({'reason': 'Load exists and is returned',
-                        'load': load.to_json()}), 200
+                        'loads': list(map(lambda load: load.to_json(),
+                                      loads))}), 200
     return jsonify({'reason': 'Load does not exist'}), 400
 
 
@@ -216,6 +221,26 @@ def get_active_loads():
     200 if there are active loads
     '''
     loads = Load_Info.get_active_loads()
+    if loads is not None:
+        return jsonify({'reason': 'Active loads exist',
+                        'loads': list(map(lambda load: load.to_json(),
+                                          loads))}), 200
+    return jsonify(
+           {'reason': 'Active loads do not exist in the database'}), 400
+
+# TEST
+# 1. return 200 - pass
+@load_bp.route("/getassignedloads", methods=["GET"])
+def get_assigned_loads():
+    '''
+    Returns all loads that have not been dropped off
+    in json format
+    Params: None
+    Return:
+    400 if there are no active loads
+    200 if there are active loads
+    '''
+    loads = Load_Info.get_assigned_loads()
     if loads is not None:
         return jsonify({'reason': 'Active loads exist',
                         'loads': list(map(lambda load: load.to_json(),
@@ -301,15 +326,16 @@ def confirm_drop_off():
     200 for a successful update
     400 for an invalid load
     '''
-
     load = Load_Info.find_load_by_id(request.json['id'])
+    grid_cell = Grid_Cell.find_grid_cell_by_id(load.cell)
 
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
     load.set_dropped_off(True)
     load.unassign_user()
     return jsonify({'reason': 'Drop off confirmed',
-                    'load': load.to_json()}), 200
+                    'load': load.to_json(),
+                    'grid_cell': grid_cell.to_json()}), 200
 
 # TEST
 # 1. valid load - pass

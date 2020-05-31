@@ -177,9 +177,10 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on a cell with loads
     const createElevatorAlert = (elevatorId: number, gridCell: object) =>
     Alert.alert(
-        "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nYou can also see the information about the load you selected by pressing the second option.",
+         "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nYou can also see the information about the load you selected by pressing the second option.",
         [
-        { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+        { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+
         { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
@@ -190,7 +191,7 @@ export default function Home(props) {
     Alert.alert(
         "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nThere is no load here currently.",
         [
-            { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevator",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
     );
@@ -391,13 +392,7 @@ export default function Home(props) {
                     </Text>
                 </View>
             );
-
         // Cells that don't exist
-        } else if (item.blocked) {
-            return (
-                <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
-                </TouchableOpacity>
-            );
         // Cells that are empty
         } else if (item.full === 0) {
             // Display elevator id (Change later once we have elevator names) if admin
@@ -436,7 +431,11 @@ export default function Home(props) {
                         </Text>
                     </TouchableOpacity>
                 );
-            // No elevator
+            } else if (item.blocked) {
+                return (
+                    <TouchableOpacity style={cellStyle} onPress={() => onSelectInvalid()}>
+                    </TouchableOpacity>
+                );
             } else {
                 return (
                     <TouchableOpacity style={cellStyle} onPress={() => onSelect(0, item.key)}>

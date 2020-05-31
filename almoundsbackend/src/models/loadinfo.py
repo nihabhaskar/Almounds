@@ -156,6 +156,9 @@ class Load_Info(db.Model):
         '''
 
         self.is_dropped_off = value
+        if value is True:
+            cell = Grid_Cell.find_grid_cell_by_id(self.cell)
+            cell.update_fullness(cell.fullness+1)
         self.save()
 
     def set_cell(self, cell: Grid_Cell) -> None:
@@ -167,13 +170,20 @@ class Load_Info(db.Model):
         '''
 
         self.cell = cell.id
-        if cell.get_fullness() == 0:
+        '''
+        if there are no loads assigned or in transit then both are
+        zero so we can reset, otherwise algo would be > fullness.
+        otherwise if fullness is zero but there is something 
+        on the way, then algofullness would be 1 and we dont 
+        want to reset her
+        '''
+        if cell.algo_fullness == 0:
             cell.update_grower(self.grower)
             cell.update_handler(self.handler)
             cell.update_inshell(self.inshell)
             cell.update_almond(self.almond_type)
             cell.update_field(self.field)
-        cell.update_fullness(cell.get_fullness() + 1)
+        cell.update_algo_fullness(cell.algo_fullness + 1)
         self.save()
 
     def set_assigned_to(self, user: User) -> None:
@@ -221,7 +231,7 @@ class Load_Info(db.Model):
                                          id=load_id).first()
 
     @staticmethod
-    def find_load_by_user(user: User) -> Optional[Load_Info]:
+    def find_loads_by_user(user: User) -> List[Load_Info]:
         '''
         Finds a load in the db that is assigned to a specified user
         Params:
@@ -229,8 +239,7 @@ class Load_Info(db.Model):
         Return:
         Load object that is assigned to the user if any
         '''
-        return Load_Info.query.filter_by(is_deleted=False,
-                                         assigned_to=user.id).first()
+        return Load_Info.query.filter_by(assigned_to=user.id)
 
     @staticmethod
     def get_all_loads() -> List[Load_Info]:
@@ -252,10 +261,22 @@ class Load_Info(db.Model):
         All users whose assigned_to field is null in a list
         '''
         return Load_Info.query.filter_by(is_deleted=False,
-                                         assigned_to=None).all()
+                                         assigned_to=None,
+                                         is_dropped_off=False).all()
 
     @staticmethod
     def get_active_loads() -> List[Load_Info]:
+        '''
+        Find all loads in the database that have not yet been dropped off\n
+        Params:\n
+        Return:\n
+        All loads whose is_dropped_off field is false in a list\n
+        '''
+        return Load_Info.query.filter_by(is_deleted=False,
+                                         is_dropped_off=False).all()
+
+    @staticmethod
+    def get_assigned_loads() -> List[Load_Info]:
         '''
         Find all loads in the database that have not yet been dropped off\n
         Params:\n

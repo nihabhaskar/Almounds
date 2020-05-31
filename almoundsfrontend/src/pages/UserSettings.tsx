@@ -1,14 +1,136 @@
 import React, {useState} from 'react';
+import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
 import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem, Icon } from 'native-base';
-import { View, Text, Modal, Alert} from 'react-native';
-import { styles } from '../style/UserSettingsStyle';
+import { View, Text, Modal, Alert, StyleSheet, Dimensions} from 'react-native';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
+import { AppLoading } from 'expo';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    language: {
+        paddingLeft: 0.04 * width,
+        fontFamily: "Quicksand-Medium",
+    },
+    field: {
+        fontWeight: "bold",
+        fontFamily: "Quicksand-Medium",
+    },
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+        justifyContent: 'space-between'
+    },
+    button: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Medium",
+        fontWeight: "500",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+    },
+    blueButton: {
+        marginTop: 20,
+        width: "100%",
+        backgroundColor: "#4DC1F7",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+    },
+    greenButton: {
+        marginTop: 20,
+        width: "100%",
+        backgroundColor: "#24E056",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+    },
+    redButton: {
+        marginTop: 20,
+        width: "100%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+    },
+    buttonRow: {
+        flexDirection: 'row',
+        width: "50%",
+    },
+    label: {
+        alignSelf: 'center',
+    },
+    text: {
+        fontFamily: "Quicksand-Medium",
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-SemiBold",
+        fontWeight: "500",
+        bottom: "5%",
+    },
+    promptLabel: {
+        alignSelf: 'center',
+        fontSize: 0.08 * width,
+        fontFamily: "Quicksand-Medium",
+        fontWeight: "500",
+        bottom: "5%",
+        justifyContent: 'center',
+    },
+    input: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+    },
+    helper: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+    },
+});
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
 
 export default function UserSettings(props) {
+
+    const [isLoaded] = useFonts(customFonts);
 
     //current user information
     const { getCurrUser, setCurrUser } = React.useContext(AuthContext);
@@ -29,6 +151,9 @@ export default function UserSettings(props) {
     const [secureText, setSecureText] = useState(true);
     const [secureText2, setSecureText2] = useState(true);
     const [secureText3, setSecureText3] = useState(true);
+    const [errorFName, setErrorFName] = useState(false);
+    const [errorLName, setErrorLName] = useState(false);
+    const [errorUName, setErrorUName] = useState(false);
 
     //force update on page after language change
     const [, updateState] = React.useState();
@@ -54,18 +179,19 @@ export default function UserSettings(props) {
     )
 
     //success alerts
-    function createUpdatedAlert(title: str, body: str) {
+    function createUpdatedAlert(title: string, body: string) {
         Alert.alert(
         title,
         body,
         [
-            { text: "OK", onPress: () => onCancel() }
+            { text: "OK", onPress: () => onCancel()}
+            
         ],
         { cancelable: false }
     )};
 
     //error allerts
-    function createErrorAlert (title: str, body: str) {
+    function createErrorAlert (title: string, body: string) {
         Alert.alert(
         title,
         body,
@@ -87,6 +213,11 @@ export default function UserSettings(props) {
 
         if(lastName === "") {
             createErrorAlert(i18n.t('UserSettings.LNameErrorTitle'), i18n.t('UserSettings.LNameErrorBody'));
+            return;
+        }
+
+        if(usernm === "") {
+            createErrorAlert(i18n.t('UserSettings.BlankUNameTitle'), i18n.t('UserSettings.BlankUNameTitle'));
             return;
         }
 
@@ -146,7 +277,18 @@ export default function UserSettings(props) {
                 })
 
             //success message
-            await createUpdatedAlert(i18n.t('UserSettings.UpdatedAlertTitle'), i18n.t('UserSettings.UpdatedAlertBody')); 
+
+            setCurrentPassword("");
+            setNewPassword1("");
+            setNewPassword2("");
+            setInnerModal(false);
+            setModal(false);
+            showMessage({
+                message: "Success!",
+                description: "User settings updated.",
+                type: "success"
+            });
+
             await changeLocaleLanguage(language);
             await forceUpdate();
         }   
@@ -200,7 +342,17 @@ export default function UserSettings(props) {
 
             api.put(apiBaseURL, payload)
                 .then(function() {
-                    createUpdatedAlert(i18n.t('UserSettings.SuccessPassAlertTitle'), i18n.t('UserSettings.SuccessPassAlertBody'));
+                    setCurrentPassword("");
+                    setNewPassword1("");
+                    setNewPassword2("");
+                    setInnerModal(false);
+                    setModal(false);
+                    showMessage({
+                        message: "Success!",
+                        description: "User settings updated.",
+                        type: "success"
+                    });
+
                     
                 })
         } else {
@@ -224,24 +376,67 @@ export default function UserSettings(props) {
         setLanguage("en");
     }
 
-    return (
+    function hasErrors(field: string) {
+        return field==""
+    }
+
+    if (!isLoaded) {
+        return <AppLoading/>; 
+    } else {
+        return (
         <View style={{flex: 1}}>
             <Header {...props} name={i18n.t('UserSettings.Header')} type="md-menu"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>{i18n.t('UserSettings.Header')}</Label>
-                    <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>{i18n.t('UserSettings.FName')}</Label>
-                        <Input style={styles.text} value={firstName} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
-                    </Item>
-                    <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>{i18n.t('UserSettings.LName')}</Label>
-                        <Input style={styles.text} value={lastName} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
-                    </Item>
-                    <Item style={styles.label} disabled={true}>
-                        <Label style={styles.field}>{i18n.t('UserSettings.Username')}</Label>
-                        <Input style={styles.text} value={usernm} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUsername(text)} />
-                    </Item>
+                    <TextInput
+                        label={i18n.t('UserSettings.FName')}
+                        value={firstName}
+                        error={hasErrors(firstName)}
+                        mode={'outlined'}
+                        style={styles.input}
+                        theme={theme}
+                        onChangeText={text => setFirstName(text)}/>
+                    <HelperText
+                        type="error"
+                        visible={hasErrors(firstName)}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                        This is a required field.
+                    </HelperText>
+                    <TextInput
+                        label={i18n.t('UserSettings.LName')}
+                        value={lastName}
+                        error={hasErrors(lastName)}
+                        mode={'outlined'}
+                        style={styles.input}
+                        theme={theme}
+                        onChangeText={text => setLastName(text)}/>
+                    <HelperText
+                        type="error"
+                        visible={hasErrors(lastName)}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                        This is a required field.
+                    </HelperText>
+                    <TextInput
+                        label={i18n.t('UserSettings.Username')}
+                        value={usernm}
+                        error={hasErrors(usernm)}
+                        mode={'outlined'}
+                        style={styles.input}
+                        theme={theme}
+                        onChangeText={text => setUsername(text)}/>
+                    <HelperText
+                        type="error"
+                        visible={hasErrors(usernm)}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                        This is a required field.
+                    </HelperText>
                     <Item style={styles.label} disabled={true}>
                         <Label style={styles.field}>{i18n.t('UserSettings.Language')}</Label>
                         <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
@@ -258,11 +453,11 @@ export default function UserSettings(props) {
                             <Label style={styles.language}>{i18n.t('UserSettings.English')}</Label>
                         </Body>
                     </ListItem>
-                    <Button style={styles.buttonCont} onPress={() => changePassword()} >
-                        <Text style={styles.button}>{i18n.t('UserSettings.ChangePass')}</Text>
-                    </Button>
-                    <Button style={styles.buttonCont} onPress={() => onUpdate()} >
+                    <Button style={styles.greenButton} onPress={() => onUpdate()} disabled={firstName === "" || lastName === "" || usernm === ""} >
                             <Text style={styles.button}>{i18n.t('UserSettings.Update')}</Text>
+                    </Button>
+                    <Button style={styles.blueButton} onPress={() => changePassword()} >
+                        <Text style={styles.button}>{i18n.t('UserSettings.ChangePass')}</Text>
                     </Button>
                     <View style={styles.container}>
                         <Modal visible={showModal}>
@@ -274,10 +469,10 @@ export default function UserSettings(props) {
                                             <Input placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
                                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} /> 
                                         </Item>
-                                        <Button style={styles.buttonCont} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
+                                        <Button style={styles.greenButton} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
                                             <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
                                         </Button>
-                                        <Button style={styles.buttonCont} onPress={() => onCancel()} >
+                                        <Button style={styles.redButton} onPress={() => onCancel()} >
                                             <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
                                         </Button>
                                         <Modal visible={showInnerModal}>
@@ -292,10 +487,10 @@ export default function UserSettings(props) {
                                                         <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
                                                         <Icon type="FontAwesome" name={eye3} onPress={() => setSecureText3(!secureText3)} /> 
                                                     </Item>
-                                                    <Button style={styles.buttonCont} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
+                                                    <Button style={styles.greenButton} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
                                                         <Text style={styles.button}>{i18n.t('UserSettings.Confirm')}</Text>
                                                     </Button>
-                                                    <Button style={styles.buttonCont} onPress={() => onCancel()} >
+                                                    <Button style={styles.redButton} onPress={() => onCancel()} >
                                                         <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
                                                     </Button>
                                                 </Form>
@@ -310,4 +505,4 @@ export default function UserSettings(props) {
             </View>
         </View>
     );
-}
+}}

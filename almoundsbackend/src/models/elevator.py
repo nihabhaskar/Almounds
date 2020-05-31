@@ -19,9 +19,12 @@ class Elevator(db.Model):
     is_available = db.Column(db.Boolean, nullable=False, default=True)
     is_deleted = db.Column(db.Boolean, nullable=False, default=False)
 
+    def __lt__(self, other):
+        return self.id < other.id
+
     def __repr__(self) -> str:
-        return "Elevator ID: %s, Location: %s, Availability: %s" % (self.id, self.grid_cell, self.username)
-    
+        return "Elevator ID: %s, Location: %s, Availability: %s" % (self.id, self.grid_cell, self.is_available)
+
     def save(self) -> None:
         db.session.commit()
 
@@ -31,37 +34,35 @@ class Elevator(db.Model):
         ret['grid_cell'] = self.grid_cell
         ret['is_available'] = self.is_available
         ret['is_deleted'] = self.is_deleted
-        
         return ret
 
     @staticmethod
     def find_elevator_by_id(id: int) -> Optional[Elevator]:
         '''
-	    Finds an elevator in the database based on its id.\n
+        Finds an elevator in the database based on its id.\n
         Params:\n
         id --> The id of a specific elevator\n
         Returns:\n
         Returns an elevator with the corresponding id\n
         '''
-        
         return Elevator.query.filter_by(id=id).first()
-    
+
     @staticmethod
     def find_elevator_by_cell(grid_cell: int) -> Optional[Elevator]:
         '''
-	    Finds an elevator in the database based on its location.\n
+        Finds an elevator in the database based on its location.\n
         Params:\n
         grid_cell --> The grid_cell that contains the potential elevator\n
         Returns:\n
         Returns an elevator with the corresponding grid cell location\n
         '''
-        
+
         return Elevator.query.filter_by(grid_cell=grid_cell).first()
 
     @staticmethod
     def add_elevator(grid_cell: int, is_available: bool) -> None:
         '''
-	    Adds an elevator to the database with the corresponding information.\n
+        Adds an elevator to the database with the corresponding information.\n
         Params:\n
         grid_cell --> The grid_cell where the new elevator is located\n
         is_available --> Determines whether the new elvator is in use\n
@@ -75,13 +76,13 @@ class Elevator(db.Model):
     @staticmethod
     def find_all_available_elevators() -> List[Elevator]:
         '''
-	    Finds all the elevators that are not in use and NOT deleted.\n
+        Finds all the elevators that are not in use and NOT deleted.\n
         Params:\n
         None\n
         Return:
         Returns a list of all the available elevators. 
         '''
-        return Elevator.query.filter_by(is_available=True, is_deleted=False)
+        return Elevator.query.filter_by(is_available=True, is_deleted=False).all()
 
     @staticmethod
     def find_all_elevators() -> List[Elevator]:
@@ -92,7 +93,18 @@ class Elevator(db.Model):
         Return:
         Returns a list of all the elevators.
         '''
-        return Elevator.query.filter_by(is_deleted=False)
+        return Elevator.query.filter_by(is_deleted=False).all()
+
+    @staticmethod
+    def find_created_elevators() -> List[Elevator]:
+        '''
+        Finds all the elevators that are NOT deleted.\n
+        Params:\n
+        None\n
+        Return:
+        Returns a list of all the elevators.
+        '''
+        return Elevator.query.all()
 
     def update_elevator_availability(self, is_available: bool) -> None:
         '''
@@ -117,7 +129,7 @@ class Elevator(db.Model):
 
     def move_elevator(self, new_grid_cell) -> None:
         '''
-	    Changes an elevator's location in the database.\n
+        Changes an elevator's location in the database.\n
         Params:\n
         new_grid_cell --> The new grid cell location of a specific elevator\n
         Return:\n
