@@ -82,7 +82,7 @@ class Elevator(db.Model):
         Return:
         Returns a list of all the available elevators. 
         '''
-        return Elevator.query.filter_by(is_available=True, is_deleted=False)
+        return Elevator.query.filter_by(is_available=True, is_deleted=False).all()
 
     @staticmethod
     def find_all_elevators() -> List[Elevator]:
@@ -93,7 +93,7 @@ class Elevator(db.Model):
         Return:
         Returns a list of all the elevators.
         '''
-        return Elevator.query.filter_by(is_deleted=False)
+        return Elevator.query.filter_by(is_deleted=False).all()
 
     @staticmethod
     def find_created_elevators() -> List[Elevator]:
@@ -135,7 +135,7 @@ class Elevator(db.Model):
         Return:\n
         None
         '''
-        self.grid_cell = new_grid_cell.id
+        self.grid_cell = new_grid_cell
         self.save()
 
     def delete_elevator(self) -> None:
