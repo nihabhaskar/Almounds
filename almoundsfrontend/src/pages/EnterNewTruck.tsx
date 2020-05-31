@@ -1,12 +1,122 @@
 import React, { useState } from 'react';
 import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
-import { View, Text, Alert, ScrollView } from 'react-native';
-import { styles } from '../style/EnterNewTruckStyle';
+import { View, Text, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
 import { useFocusEffect } from '@react-navigation/native';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
+
+const styles = StyleSheet.create({
+    button: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+    },
+    container2: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        paddingBottom: '20%',
+    },
+    container: {
+        marginTop: '15%',
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        paddingBottom: '20%',
+    },
+    form: {
+        backgroundColor: "#fff",
+        position: 'absolute',
+        paddingTop: '15%',
+        width: "90%",
+    },
+    input: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+        marginTop: 0.01 * height,
+    },
+    helper: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+    },
+    text: {
+        fontFamily: 'Quicksand-Medium',
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        paddingBottom: 0.01 * height,
+    },
+    addContainer: {
+        width: "80%",
+        height: "10%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .02 * height,
+    },
+    addCancel: {
+        width: "80%",
+        height: "10%",
+        backgroundColor: "#E03024",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .02 * height,
+    },
+    outer: {
+        flexDirection: 'row',
+    },
+    pane: {
+        width: '50%',
+    },
+    language: {
+        paddingLeft: 0.04 * width,
+        fontFamily: "Quicksand-Medium",
+    },
+    label2: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Bold",
+      },
+  });
+
 
 export default function TruckInfo(props) {
     
@@ -23,6 +133,8 @@ export default function TruckInfo(props) {
     const [fieldData, setFieldData] = useState([]);
     const [handlerData, setHandlerData] = useState([]);
     const [almondTypeData, setAlmondTypeData] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    let shell = "Outshell";
     const createAlert = (title: string, body: string) =>
     Alert.alert(
         title, 
@@ -48,7 +160,6 @@ export default function TruckInfo(props) {
             .then(
             function(response) {
                 for (var i = 0; i < response.data.loads.length; i++) {
-                    console.log(response.data.loads[i]);
                     if(!(growing.includes(response.data.loads[i].grower))) {
                         newGrowers.push({value: response.data.loads[i].grower});
                         growing.push(response.data.loads[i].grower);
@@ -74,14 +185,9 @@ export default function TruckInfo(props) {
         }, [])
     );
 
-    const onSubmit = () => {
-
-        if (grower === "" || almondType === "" || field === "" || handler === "") {
-            createAlert("Missing Selection", "Please select a grower, handler, almond type, and field.");
-            return;
-        }
-        if (hullerTicket === "") {
-            createAlert("Huller Ticket ID Missing", "Please enter a huller ticket ID.");
+    const checks = () => {
+        if(grower === "" || almondType === "" || handler === "" || field === "") {
+            createAlert("Fields Missing", "Please select a grower, handler, vareity, adn field for this truck.");
             return;
         }
         if (license === "") {
@@ -100,7 +206,11 @@ export default function TruckInfo(props) {
             createAlert("Weight is not a number", "The truck weight must be a number.");
             return;
         }
-        props.navigation.navigate('Home Navigation');
+
+        setShowModal(true);
+    }
+
+    const onSubmit = () => {
 
         let apiBaseUrl: string = '/api/loads/createload';
 
@@ -123,6 +233,8 @@ export default function TruckInfo(props) {
                 console.log("Load not created");
             })
 
+        setShowModal(false);
+
         setLicense('');
         setAlmondType('');
         setGrower('');
@@ -132,16 +244,24 @@ export default function TruckInfo(props) {
         setInshell(false);
         setOutshell(false);
         setHandler('');
+
+        props.navigation.navigate('Home Navigation');
     }
 
     const changeShell = (type) => {
         if (type === "outshell") {
+            shell = "Outshell";
             setInshell(false);
             setOutshell(true);
         } else {
             setOutshell(false);
             setInshell(true);
+            shell = "Inshell"
         }
+    }
+
+    function hasErrors(field: string) {
+        return field==""
     }
 
     return (
@@ -150,15 +270,13 @@ export default function TruckInfo(props) {
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
-                contentContainerStyle={styles.container}
+                contentContainerStyle={styles.container2}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Enter New Truck Info</Label>
-                    <ScrollView overScrollMode="never" bounces={false}>
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} label='Handler' data={handlerData} onChangeText={(value) => setHandler(value)} />
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Handler' data={handlerData} onChangeText={(value) => setHandler(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Variety' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
                         <View style={styles.outer}>
                             <View style={styles.pane}>
                             <ListItem>
@@ -177,24 +295,101 @@ export default function TruckInfo(props) {
                             </ListItem>
                             </View>
                         </View>
-                        <Item style={styles.label1}>
-                            <Label style={styles.field}>Huller ID:</Label>
-                            <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setHullerTicket(text)} />
-                        </Item>
-                        <Item style={styles.label1}>
-                            <Label style={styles.field}>License Plate:</Label>
-                            <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
-                        </Item>
-                        <Item style={styles.label2}>
-                            <Label style={styles.field}>Initial Weight (lbs.):</Label>
-                            <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextWeight(text)} />
-                        </Item>
-                        <View style={styles.buttonRow}>
-                            <Button style={styles.buttonCont} onPress={() => onSubmit()} >
-                                <Text style={styles.button}>Submit</Text>
-                            </Button>
+                        <TextInput
+                            label="Huller Ticket"
+                            value={hullerTicket}
+                            error={hasErrors(hullerTicket)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setHullerTicket(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(hullerTicket)}
+                            style={styles.helper}
+                            theme={theme}>
+                            Huller ticket field cannot be blank.
+                        </HelperText>
+                        <TextInput
+                            label="License Plate"
+                            value={license}
+                            error={hasErrors(license)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setLicense(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(license)}
+                            style={styles.helper}
+                            theme={theme}>
+                            License Plate field cannot be blank.
+                        </HelperText>
+                        <TextInput
+                            label="Initial Weight (lbs.)"
+                            value={textWeight}
+                            error={hasErrors(textWeight)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setTextWeight(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(textWeight)}
+                            style={styles.helper}
+                            theme={theme}>
+                            Initial Weight field cannot be blank.
+                        </HelperText>
+                        <Button style={styles.addContainer} onPress={() => checks()} >
+                            <Text style={styles.button}>Submit</Text>
+                        </Button>
+                        <Modal visible={showModal}>
+                        <View style={{flex: 1}}>
+                            <View style={styles.container}>
+                                <Form style={styles.form}>
+                                        <Label style={styles.titleLabel}>Confirm New Truck</Label>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Grower:</Label>
+                                            <Input style={styles.text} placeholder={grower} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Handler:</Label>
+                                            <Input style={styles.text} placeholder={handler} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Variety:</Label>
+                                            <Input style={styles.text} placeholder={almondType} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Field:</Label>
+                                            <Input style={styles.text} placeholder={field} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Shell Type:</Label>
+                                            <Input style={styles.text} placeholder={shell} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Huller Ticket:</Label>
+                                            <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>License Plate:</Label>
+                                            <Input style={styles.text} placeholder={license} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Initital Weight:</Label>
+                                            <Input style={styles.text} placeholder={textWeight} disabled={true} />
+                                        </Item>
+                                        <Button style={styles.addContainer} onPress={() => onSubmit()} >
+                                            <Text style={styles.button}>Create Truck</Text>
+                                        </Button>
+                                        <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
+                                            <Text style={styles.button}>Cancel</Text>
+                                        </Button>
+                                </Form>
+                            </View>
                         </View>
-                    </ScrollView>
+                    </Modal>
                 </Form>
             </KeyboardAwareScrollView>
         </View>

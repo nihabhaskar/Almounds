@@ -1,11 +1,41 @@
 import React, { useState } from 'react';
-import {StyleSheet, View, RefreshControl, ScrollView, FlatList } from 'react-native';
+import {StyleSheet, View, RefreshControl, ScrollView, FlatList, Dimensions} from 'react-native';
 import { List } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
 import Header from '../components/Header';
-import { styles } from '../style/EditPriorLoadsStyle';
 import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let height = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+    topview: {
+        flex:1,
+        fontFamily: "Quicksand-Medium",
+    },
+    bold: {
+        fontFamily: 'Quicksand-Bold',
+    },
+    text: {
+        fontFamily: 'Quicksand-Medium',
+    },
+    seperator: {
+        height: .0011 * height,
+        width: "100%",
+        backgroundColor: "#000",
+    },
+    item: {
+      padding: .011 * height,
+      height: .049 * height,
+      fontSize: .016 * height
+    },
+});
 
 
 export default function EditPriorLoads(props) { 
@@ -43,7 +73,7 @@ export default function EditPriorLoads(props) {
     const FlatListItemSeparator = () => {
         return (
               <View
-                style={styles.dividers}
+                style={styles.seperator}
               />
             );
     }
@@ -78,9 +108,9 @@ export default function EditPriorLoads(props) {
     }
 
     return (
-        <View style={styles.container}>
+        <View style={styles.topview}>
             <Header {...props} name="Edit Loads" type="md-menu"/>
-            <SearchBar inputStyle={styles.title} placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+            <SearchBar inputStyle={styles.text} placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
             <ScrollView refreshControl={
                 <RefreshControl 
                     refreshing={refreshing}
@@ -94,10 +124,10 @@ export default function EditPriorLoads(props) {
                         renderItem={({ item }) => ( 
                             <ListItem 
                                 chevron={{color: 'black'}}
-                                title={`Huller ID: ${item.huller_ticket}`} 
-                                titleStyle={styles.title}
-                                subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nAlmond Type: ${item.almond_type}`} 
-                                subtitleStyle={styles.subtitle}
+                                title={`Huller Ticket: ${item.huller_ticket}`} 
+                                titleStyle={styles.bold}
+                                subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nVariety: ${item.almond_type}`} 
+                                subtitleStyle={styles.text}
                                 onPress={() => onSelect(item)} 
                             />)}
                         ItemSeparatorComponent = { FlatListItemSeparator }

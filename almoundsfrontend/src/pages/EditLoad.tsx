@@ -1,13 +1,142 @@
 import React, { useState } from 'react';
 import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
-import { View, Text, Alert, Modal, ScrollView } from 'react-native';
-import { styles } from '../style/EditLoadStyle';
+import { View, Text, Alert, Modal, ScrollView, Dimensions, StyleSheet } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
 import { useFocusEffect } from '@react-navigation/native';
-import { showMessage, hideMessage } from "react-native-flash-message";
+import Spinner from 'react-native-loading-spinner-overlay';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let width = Dimensions.get('window').width;
+let height = Dimensions.get('window').height;
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
+
+const styles = StyleSheet.create({
+    button: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        alignItems: 'center',
+        textAlign: 'center',
+        color: "#fff",
+    },
+    container2: {
+        marginTop: '15%',
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        paddingBottom: '20%',
+    },
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        paddingBottom: '20%',
+    },
+    form: {
+        backgroundColor: "#fff",
+        position: 'absolute',
+        paddingTop: '15%',
+        width: "90%",
+    },
+    input: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+        marginTop: 0.0075 * height,
+    },
+    text2: {
+        fontFamily: 'Quicksand-Medium',
+        color: '#adaaaa',
+    },
+    helper: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
+    },
+    text: {
+        fontFamily: 'Quicksand-Medium',
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        paddingBottom: 0.01 * height,
+    },
+    addContainer: {
+        width: "80%",
+        height: "8%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+    },
+    addContainer2: {
+        width: "80%",
+        height: "8%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .02 * height,
+    },
+    addCancel: {
+        width: "80%",
+        height: "8%",
+        backgroundColor: "#E03024",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .02 * height,
+    },
+    outer: {
+        flexDirection: 'row',
+    },
+    pane: {
+        width: '50%',
+    },
+    language: {
+        paddingLeft: 0.04 * width,
+        fontFamily: 'Quicksand-Medium',
+        color: '#adaaaa',
+    },
+    language2: {
+        paddingLeft: 0.04 * width,
+        fontFamily: 'Quicksand-Medium',
+    },
+    label2: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Bold",
+      },
+      spinnerTextStyle: {
+        color: '#FFF'
+      },
+  });
 
 export default function EditLoad(props) { 
 
@@ -27,12 +156,18 @@ export default function EditLoad(props) {
     const [almondTypeData, setAlmondTypeData] = useState([]);
     const [showModal, setModal] = useState(false);
     const [IDS, setIDS] = useState([]);
+    const [spinner, setSpinner] = useState(false);
     let originalTICKET = props.route.params.loadToEdit.huller_ticket;
     let originalGrower = props.route.params.loadToEdit.grower;
     let originalField = props.route.params.loadToEdit.field;
     let originalAlmond = props.route.params.loadToEdit.almond_type;
-    let growerNot = false;
-    let almondNot = false;
+    let shell = "";
+    if(inshell) {
+        shell = "Inshell";
+    }
+    else {
+        shell = "Outshell";
+    }
 
     useFocusEffect(
         React.useCallback(() => {
@@ -109,7 +244,7 @@ export default function EditLoad(props) {
 
     const onUpdate  = () => {
         if (grower === "" || almondType === "" || field === "" || handler === "") {
-            createAlert("Missing Selection", "Please select a grower, handler, almond type, and field.");
+            createAlert("Missing Selection", "Please select a grower, handler, variety, and field.");
             return;
         }
         if (hullerTicket === "") {
@@ -157,7 +292,7 @@ export default function EditLoad(props) {
                 return;
             }
             if(almondType != originalAlmond) {
-                understandAlert("Mixing Almonds", "You are attempting to change the almond type for a load that has been dropped off. This may affect an exisiting stockpile by mixing almond type.");
+                understandAlert("Mixing Varieties", "You are attempting to change the variety for a load that has been dropped off. This may affect an exisiting stockpile by mixing variety.");
                 return;
             }
             if(field != originalField) {
@@ -172,9 +307,8 @@ export default function EditLoad(props) {
 
 
     async function update_load () {
-        setModal(false);
+        setSpinner(true);
         let apiBaseUrl: string = '/api/loads/updateload';
-        Alert.alert("Updating", "Please Wait.");
 
         let payload : object = {
             "license_plate": license,
@@ -212,6 +346,9 @@ export default function EditLoad(props) {
         setOutshell(false);
         setHandler('');
 
+        setSpinner(false);
+        setModal(false);
+
         if(props.route.params.loadToEdit.is_dropped_off) {
             props.navigation.navigate('Edit Prior Loads');
         }
@@ -223,97 +360,178 @@ export default function EditLoad(props) {
 
     const changeShell = (type) => {
         if (type === "outshell") {
+            shell = "Outshell";
             setInshell(false);
             setOutshell(true);
         } else {
             setOutshell(false);
             setInshell(true);
+            shell = "Inshell"
         }
+    }
+
+    function hasErrors(field: string) {
+        return field==""
     }
 
     if(props.route.params.loadToEdit.is_dropped_off) {
         return (
             <View style={{flex: 1}}>
-            <Header {...props} name="Edit Load" type="md-arrow-round-back"/>
+            <Header {...props} name="Edit Finalized Load" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Edit Load</Label>
-                    <ScrollView overScrollMode="never" bounces={false}>
-                        <Dropdown disabled={true} style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={grower} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
-                        <Dropdown disabled={true} style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={handler} label='Handler' data={handlerData} onChangeText={(value) => setHandler(value)} />
-                        <Dropdown disabled={true} style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={almondType} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
-                        <Dropdown disabled={true} style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={field} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                        <Item style={styles.input} disabled={true}>
+                            <Label style={styles.text2}>Grower:</Label>
+                            <Input style={styles.text2} value={grower} disabled={true} />
+                        </Item>
+                        <Item style={styles.input} disabled={true}>
+                            <Label style={styles.text2}>Handler:</Label>
+                            <Input style={styles.text2} value={handler} disabled={true} />
+                        </Item>
+                        <Item style={styles.input} disabled={true}>
+                            <Label style={styles.text2}>Variety:</Label>
+                            <Input style={styles.text2} value={almondType} disabled={true} />
+                        </Item>
+                        <Item style={styles.input} disabled={true}>
+                            <Label style={styles.text2}>Field:</Label>
+                            <Input style={styles.text2} value={field} disabled={true} />
+                        </Item>
+                        <Item style={styles.input} disabled={true}>
+                            <Label style={styles.text2}>Shell Type:</Label>
+                            <Input style={styles.text2} value={shell} disabled={true} />
+                        </Item>
+                        <Item style={styles.input} disabled={true}>
+                            <Label style={styles.text2}>Initial weight (lbs.):</Label>
+                            <Input style={styles.text2} value={textInitialWeight} disabled={true} />
+                        </Item>
                         <View style={styles.outer}>
                             <View style={styles.pane}>
-                            <ListItem>
-                            <CheckBox disabled={true} checked={outshell} onPress={() => changeShell("outshell")} color="#00BFFF"/>
-                                <Body>
-                                    <Label style={styles.language}>Outshell</Label>
-                                </Body>
-                            </ListItem>
-                            </View>
-                            <View style={styles.pane}>
-                            <ListItem>
-                                <CheckBox disabled={true} checked={inshell} onPress={() => changeShell("inshell")} color="#00BFFF"/>
-                                <Body>
-                                    <Label style={styles.language}>Inshell</Label>
-                                </Body>
-                            </ListItem>
+                                <ListItem>
+                                <CheckBox disabled={true} checked={outshell} onPress={() => changeShell("outshell")} color="#D3D3D3"/>
+                                    <Body>
+                                        <Label style={styles.language}>Outshell</Label>
+                                    </Body>
+                                </ListItem>
+                                </View>
+                                <View style={styles.pane}>
+                                <ListItem>
+                                    <CheckBox disabled={true} checked={inshell} onPress={() => changeShell("inshell")} color="#D3D3D3"/>
+                                    <Body>
+                                        <Label style={styles.language}>Inshell</Label>
+                                    </Body>
+                                </ListItem>
                             </View>
                         </View>
-                        <Item style={styles.label1}>
-                            <Label style={styles.field}>Huller ID:</Label>
-                            <Input style={styles.text} value={hullerTicket} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setHullerTicket(text)} />
-                        </Item>
-                        <Item style={styles.label1}>
-                            <Label style={styles.field}>License Plate:</Label>
-                            <Input style={styles.text} value={license} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
-                        </Item>
-                        <Item style={styles.label2}>
-                            <Label style={styles.field2}>Initial Weight (lbs.):</Label>
-                            <Input disabled={true} style={styles.text2} value={textInitialWeight} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextInitialWeight(text)} />
-                        </Item>
-                        <Item style={styles.label2}>
-                            <Label style={styles.field}>Final Weight (lbs.):</Label>
-                            <Input style={styles.text} value={textFinalWeight} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextFinalWeight(text)} />
-                        </Item>
-                        <View style={styles.buttonRow}>
-                            <Button style={styles.buttonCont} onPress={() => onUpdate()} >
-                                <Text style={styles.button}>Update</Text>
-                            </Button>
-                        </View>
-                    </ScrollView>
+                        <TextInput
+                            label="Huller Ticket"
+                            value={hullerTicket}
+                            error={hasErrors(hullerTicket)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setHullerTicket(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(hullerTicket)}
+                            style={styles.helper}
+                            theme={theme}>
+                            Huller ticket field cannot be blank.
+                        </HelperText>
+                        <TextInput
+                            label="License Plate"
+                            value={license}
+                            error={hasErrors(license)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setLicense(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(license)}
+                            style={styles.helper}
+                            theme={theme}>
+                            License Plate field cannot be blank.
+                        </HelperText>
+                        <TextInput
+                            label="Final Weight (lbs.)"
+                            value={textFinalWeight}
+                            error={hasErrors(textFinalWeight)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setTextFinalWeight(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(textFinalWeight)}
+                            style={styles.helper}
+                            theme={theme}>
+                            Initial Weight field cannot be blank.
+                        </HelperText>
+                        <Button style={styles.addContainer} onPress={() => onUpdate()} >
+                            <Text style={styles.button}>Update Prior Load</Text>
+                        </Button>
                 </Form>
                 <View style={styles.container}>
-                        <Modal visible={showModal}>
-                            <View style={{flex: 1}}>
-                                <Header {...props} name="Edit Load" type="md-arrow-round-back"/>
-                                <View style={styles.container}>
-                                    <Form style={styles.form}>
-                                            <Label style={styles.modalLabel}>Confirm New Info</Label>
-                                            <Text style={styles.modalText}>Grower: <Text style={styles.text}>{grower}</Text></Text>
-                                            <Text style={styles.modalText}>Handler: <Text style={styles.text}>{handler}</Text></Text>
-                                            <Text style={styles.modalText}>Almond Type: <Text style={styles.text}>{almondType}</Text></Text>
-                                            <Text style={styles.modalText}>Field: <Text style={styles.text}>{field}</Text></Text>
-                                            <Text style={styles.modalText}>Huller ID: <Text style={styles.text}>{hullerTicket}</Text></Text>
-                                            <Text style={styles.modalText}>License: <Text style={styles.text}>{license}</Text></Text>
-                                            <Text style={styles.modalText}>Initial Weight (lbs.): <Text style={styles.text}>{textInitialWeight}</Text></Text>
-                                            <Text style={styles.modalText}>Final Weight (lbs.): <Text style={styles.text}>{textFinalWeight}</Text></Text>
-                                            <Button style={styles.buttonCont} onPress={() => update_load()} >
-                                                <Text style={styles.button}>Update</Text>
-                                            </Button>
-                                            <Text></Text>
-                                            <Button style={styles.buttonCont} onPress={() => setModal(false)} >
-                                                <Text style={styles.button}>Cancel</Text>
-                                            </Button>
-                                    </Form>
-                                </View>
+                <Modal visible={showModal}>
+                        <Spinner
+                            visible={spinner}
+                            textContent={'Updating...'}
+                            textStyle={styles.spinnerTextStyle}
+                        />
+                        <View style={{flex: 1}}>
+                            <View style={styles.container2}>
+                                <Form style={styles.form}>
+                                        <Label style={styles.titleLabel}>Confirm Load</Label>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Grower:</Label>
+                                            <Input placeholder={grower} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Handler:</Label>
+                                            <Input placeholder={handler} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Variety:</Label>
+                                            <Input placeholder={almondType} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Field:</Label>
+                                            <Input placeholder={field} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Shell Type:</Label>
+                                            <Input  placeholder={shell} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Huller Ticket:</Label>
+                                            <Input  placeholder={hullerTicket} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>License Plate:</Label>
+                                            <Input  placeholder={license} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Initital Weight:</Label>
+                                            <Input  placeholder={textInitialWeight} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Final Weight:</Label>
+                                            <Input  placeholder={textFinalWeight} disabled={true} />
+                                        </Item>
+                                        <Button style={styles.addContainer2} onPress={() => update_load()} >
+                                            <Text style={styles.button}>Update Prior Load</Text>
+                                        </Button>
+                                        <Button style={styles.addCancel} onPress={() => setModal(false)} >
+                                            <Text style={styles.button}>Cancel</Text>
+                                        </Button>
+                                </Form>
                             </View>
-                        </Modal>
+                        </View>
+                    </Modal>
                     </View>
             </KeyboardAwareScrollView>
         </View>
@@ -322,19 +540,17 @@ export default function EditLoad(props) {
     else {
         return (
             <View style={{flex: 1}}>
-            <Header {...props} name="Edit Load" type="md-arrow-round-back"/>
+            <Header {...props} name="Edit Current Load" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Edit Load</Label>
-                    <ScrollView overScrollMode="never" bounces={false}>
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={grower} label='Grower' data={growerData} onChangeText={(value) => setGrower(value)} />
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={handler} label='Handler' data={handlerData} onChangeText={(value) => setHandler(value)} />
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={almondType} label='Almond Type' data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
-                        <Dropdown style={styles.label2} overlayStyle={styles.overlay} labelTextStyle={styles.label2} itemTextStyle={styles.label2} value={field} label='Field' data={fieldData} onChangeText={(value) => setField(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Grower' value={grower} data={growerData} onChangeText={(value) => setGrower(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Handler' value={handler} data={handlerData} onChangeText={(value) => setHandler(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Variety' value={almondType} data={almondTypeData} onChangeText={(value) => setAlmondType(value)} />
+                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Field' value={field} data={fieldData} onChangeText={(value) => setField(value)} />
                         <View style={styles.outer}>
                             <View style={styles.pane}>
                             <ListItem>
@@ -353,51 +569,107 @@ export default function EditLoad(props) {
                             </ListItem>
                             </View>
                         </View>
-                        <Item style={styles.label1}>
-                            <Label style={styles.field}>Huller ID:</Label>
-                            <Input style={styles.text} value={hullerTicket} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setHullerTicket(text)} />
-                        </Item>
-                        <Item style={styles.label1}>
-                            <Label style={styles.field}>License Plate:</Label>
-                            <Input style={styles.text} value={license} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLicense(text)} />
-                        </Item>
-                        <Item style={styles.label2}>
-                            <Label style={styles.field}>Initial Weight (lbs.):</Label>
-                            <Input style={styles.text} value={textInitialWeight} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setTextInitialWeight(text)} />
-                        </Item>
-                        <View style={styles.buttonRow}>
-                            <Button style={styles.buttonCont} onPress={() => onUpdate()} >
-                                <Text style={styles.button}>Update</Text>
-                            </Button>
-                        </View>
-                    </ScrollView>
-                </Form>
-                <View style={styles.container}>
+                        <TextInput
+                            label="Huller Ticket"
+                            value={hullerTicket}
+                            error={hasErrors(hullerTicket)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setHullerTicket(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(hullerTicket)}
+                            style={styles.helper}
+                            theme={theme}>
+                            Huller ticket field cannot be blank.
+                        </HelperText>
+                        <TextInput
+                            label="License Plate"
+                            value={license}
+                            error={hasErrors(license)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setLicense(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(license)}
+                            style={styles.helper}
+                            theme={theme}>
+                            License Plate field cannot be blank.
+                        </HelperText>
+                        <TextInput
+                            label="Initial Weight (lbs.)"
+                            value={textInitialWeight}
+                            error={hasErrors(textInitialWeight)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => setTextInitialWeight(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrors(textInitialWeight)}
+                            style={styles.helper}
+                            theme={theme}>
+                            Initial Weight field cannot be blank.
+                        </HelperText>
+                        <Button style={styles.addContainer} onPress={() => onUpdate()} >
+                            <Text style={styles.button}>Update Current Load</Text>
+                        </Button>
                         <Modal visible={showModal}>
-                            <View style={{flex: 1}}>
-                                <Header {...props} name="Edit Load" type="md-arrow-round-back"/>
-                                <View style={styles.container}>
-                                    <Form style={styles.form}>
-                                            <Label style={styles.modalLabel}>Confirm New Info</Label>
-                                            <Text style={styles.modalText}>Grower: <Text style={styles.text}>{grower}</Text></Text>
-                                            <Text style={styles.modalText}>Handler: <Text style={styles.text}>{handler}</Text></Text>
-                                            <Text style={styles.modalText}>Almond Type: <Text style={styles.text}>{almondType}</Text></Text>
-                                            <Text style={styles.modalText}>Field: <Text style={styles.text}>{field}</Text></Text>
-                                            <Text style={styles.modalText}>Huller ID: <Text style={styles.text}>{hullerTicket}</Text></Text>
-                                            <Text style={styles.modalText}>License: <Text style={styles.text}>{license}</Text></Text>
-                                            <Text style={styles.modalText}>Initial Weight (lbs.): <Text style={styles.text}>{textInitialWeight}</Text></Text>
-                                            <Button style={styles.buttonCont} onPress={() => update_load()} >
-                                                <Text style={styles.button}>Update</Text>
-                                            </Button>
-                                            <Text></Text>
-                                            <Button style={styles.buttonCont} onPress={() => setModal(false)} >
-                                                <Text style={styles.button}>Cancel</Text>
-                                            </Button>
-                                    </Form>
-                                </View>
+                        <Spinner
+                            visible={spinner}
+                            textContent={'Updating...'}
+                            textStyle={styles.spinnerTextStyle}
+                        />
+                        <View style={{flex: 1}}>
+                            <View style={styles.container2}>
+                                <Form style={styles.form}>
+                                        <Label style={styles.titleLabel}>Confirm Load</Label>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Grower:</Label>
+                                            <Input placeholder={grower} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Handler:</Label>
+                                            <Input placeholder={handler} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Variety:</Label>
+                                            <Input placeholder={almondType} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Field:</Label>
+                                            <Input placeholder={field} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Shell Type:</Label>
+                                            <Input  placeholder={shell} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Huller Ticket:</Label>
+                                            <Input  placeholder={hullerTicket} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>License Plate:</Label>
+                                            <Input  placeholder={license} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.input} disabled={true}>
+                                            <Label style={styles.text}>Initital Weight:</Label>
+                                            <Input placeholder={textInitialWeight} disabled={true} />
+                                        </Item>
+                                        <Button style={styles.addContainer2} onPress={() => update_load()} >
+                                            <Text style={styles.button}>Update Current Load</Text>
+                                        </Button>
+                                        <Button style={styles.addCancel} onPress={() => setModal(false)} >
+                                            <Text style={styles.button}>Cancel</Text>
+                                        </Button>
+                                </Form>
                             </View>
-                        </Modal>
-                    </View>
+                        </View>
+                    </Modal>
+                </Form>
             </KeyboardAwareScrollView>
         </View>
         );
