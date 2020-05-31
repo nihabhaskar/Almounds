@@ -2,11 +2,14 @@ import React from 'react';
 import {StyleSheet, View, Text, Alert, TouchableOpacity, RefreshControl, Dimensions, ScrollView, FlatList } from 'react-native';
 import { Button, Form, Label, List, Item } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
-//import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
 import Header from '../components/Header';
 import { useState } from 'react';
 import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { AuthContext } from '../navigation/context';
+
+
 
 // Define height and width of screen for proportions
 let width = Dimensions.get('window').width;
@@ -96,15 +99,16 @@ export const styles = StyleSheet.create({
 
 export default function ManualOverride(props) { 
 
-    //const [hull, setHuller] = useState("");
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language)
 
-
-    // Needs to be changed so that a row can be dynamically added everytime there is a new load
-    // TODO: calculate using React.useEffect() for full functionality
     const [search, setSearch] = useState("");
     const [allLoads, setAllLoads] = useState([]);
     const [partialLoads, setPartialLoads] = useState([]);
     const [isRefreshing, setIsRefreshing] = useState(false);
+    
+    let currCell = null;
 
 
 
@@ -135,14 +139,34 @@ export default function ManualOverride(props) {
     })
 }
 
+  // Find a load
+  async function findLoad(cellId) {
+    let apiBaseUrl: string = '/api/grid_cells/findgridcellbyid';
+    let payload: object = {
+        params: {
+            id: cellId,
+        }
+    }
+    await api.get(apiBaseUrl, payload)
+        .then( function(response) {
+            currCell = response.data.grid_cell;
+            console.log("Grid cell found");
+        })
+        .catch( function(error) {
+            console.log("No grid cell with this ID");
+    });
+}
+
   
 
 
     // TODO: need to be completed for functionality
-    const onSelect = (item) => {
+    async function onSelect(item) {
       updateSearch("");
       setSearch("");
-      props.navigation.navigate('Change Location', {loadToEdit: item});
+      await findLoad(item.cell);
+
+      props.navigation.navigate('Change Location', {loadToEdit: item, gridId: currCell.grid});
 
     };
 
@@ -168,8 +192,8 @@ export default function ManualOverride(props) {
     return (
 
         <View style={styles.container}>
-            <Header {...props} name="Unassigned Trucks" type="md-menu"/>
-            <SearchBar placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+            <Header {...props} name={i18n.t('ChangeLocation.UnassignedTrucks')} type="md-menu"/>
+            <SearchBar placeholder={i18n.t('ChangeLocation.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
             <View style={styles.topview}>
                 <ScrollView refreshControl={
                     <RefreshControl 
@@ -186,7 +210,7 @@ export default function ManualOverride(props) {
                         chevron={{color: 'black'}}
                         title={`Huller ID: ${item.huller_ticket}`} 
                         titleStyle={styles.title}
-                        subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nAlmond Type: ${item.almond_type}`} 
+                        subtitle={`${i18n.t('ChangeLocation.Grower')} ${item.grower}\n${i18n.t('ChangeLocation.Handler')}  ${item.handler}\n${i18n.t('ChangeLocation.Variety')}  ${item.almond_type}`} 
                         subtitleStyle={styles.subtitle}
                         onPress={() => onSelect(item)} 
                     />)}
