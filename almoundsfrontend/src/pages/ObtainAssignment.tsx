@@ -6,7 +6,14 @@ import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
 import { useFocusEffect } from '@react-navigation/native';
+import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { AppLoading } from 'expo';
+
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
 
 export default function ViewAllAssignments(props) { 
     const [partialLoads, setPartialLoads] = useState([]);
@@ -18,6 +25,7 @@ export default function ViewAllAssignments(props) {
     const [assigned, setAssigned] = useState(false)
     const [spinner, setSpinner] = useState(false);
     const { getCurrUser } = React.useContext(AuthContext);
+    const [isLoaded] = useFonts(customFonts);
     let user = getCurrUser();
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
@@ -180,7 +188,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
                 <View style={styles.emptyView}>
-                    <Text>There are currently no unassigned loads. Pull down on the screen to refresh to see if any new loads have arrived.</Text>
+                    <Text style={styles.empty}>There are currently no unassigned loads. Pull down on the screen to refresh to see if any new loads have arrived.</Text>
                 </View>
             )
         }
@@ -189,53 +197,58 @@ export default function ViewAllAssignments(props) {
         )
     }
 
-    return (
-        <View style={styles.topview}>
-            <Header {...props} name="Obtain Assignment" type="md-menu"/>
-            <SearchBar placeholder={"HullerTicket"} value={search} onChangeText={(text) => updateFilter(text)} />
-            <Spinner
-                visible={spinner}
-                textContent={'Assigning...'}
-                textStyle={styles.spinnerTextStyle}
-            />
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
             <View style={styles.topview}>
-                <ScrollView refreshControl={
-                    <RefreshControl 
-                        refreshing={isRefreshing}
-                        onRefresh={() => onRefresh()}
-                    />
-                }>
-                    <List>
-                        <FlatList
-                            keyExtractor={item => item.loadinfo_id}
-                            data={partialLoads}
-                            renderItem={({ item }) => ( 
-                                item.assigned_to ? (
-                                <ListItem 
-                                    containerStyle={{backgroundColor: "#32CD32"}}
-                                    titleStyle={styles.bold}
-                                    title={`Huller Ticket: ${item.huller_ticket}`}
-                                    subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
-                                    onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
-                                    rightIcon={{name: "check"}}
-                                />) :
-                                <ListItem 
-                                    title={`Huller Ticket: ${item.huller_ticket}`}
-                                    titleStyle={styles.bold}
-                                    subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
-                                    onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
-                                />)}
-                            ItemSeparatorComponent = { FlatListItemSeparator }
-                            ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
+                <Header {...props} name="Obtain Assignment" type="md-menu"/>
+                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <Spinner
+                    visible={spinner}
+                    textContent={'Assigning...'}
+                    textStyle={styles.spinnerTextStyle}
+                />
+                <View style={styles.topview}>
+                    <ScrollView refreshControl={
+                        <RefreshControl 
+                            refreshing={isRefreshing}
+                            onRefresh={() => onRefresh()}
                         />
-                    </List>
-                </ScrollView>
+                    }>
+                        <List>
+                            <FlatList
+                                keyExtractor={item => item.loadinfo_id}
+                                data={partialLoads}
+                                renderItem={({ item }) => ( 
+                                    item.assigned_to ? (
+                                    <ListItem 
+                                        containerStyle={{backgroundColor: "#32CD32"}}
+                                        titleStyle={styles.bold}
+                                        title={`Huller Ticket: ${item.huller_ticket}`}
+                                        subtitleStyle={styles.text}
+                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
+                                        rightIcon={{name: "check"}}
+                                    />) :
+                                    <ListItem 
+                                        title={`Huller Ticket: ${item.huller_ticket}`}
+                                        titleStyle={styles.bold}
+                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
+                                    />)}
+                                ItemSeparatorComponent = { FlatListItemSeparator }
+                                ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
+                            />
+                        </List>
+                    </ScrollView>
+                </View>
+                <Button style={numberLoads == 0 ? styles.buttonCont2 : styles.buttonCont1} disabled={assigning} onPress={() => obtainLoads()}>
+                        <Text style={styles.button}>Assign {numberLoads} loads</Text>
+                </Button>
             </View>
-            <Button style={numberLoads == 0 ? styles.buttonCont2 : styles.buttonCont1} disabled={assigning} onPress={() => obtainLoads()}>
-                    <Text style={styles.button}>Assign {numberLoads} loads</Text>
-            </Button>
-        </View>
-    );
+        );
+    }
 }
 
 let height = Dimensions.get('window').height;
@@ -244,11 +257,11 @@ let width = Dimensions.get('window').width;
 const styles = StyleSheet.create({
     topview: {
         flex:1,
-        fontFamily: "Optima",
+        fontFamily: "Quicksand-Medium",
     },
     listview: {
         flex:1,
-        fontFamily: "Optima",
+        fontFamily: "Quicksand-Medium",
         marginBottom: "5%"
     },
     emptyView: {
@@ -258,11 +271,15 @@ const styles = StyleSheet.create({
         paddingBottom: "30%",
         paddingTop: "50%"
     },
+    empty: {
+        fontFamily: 'Quicksand-Medium',
+        textAlign: "center"
+    },
     bold: {
         fontFamily: 'Quicksand-Bold',
     },
     text: {
-        fontFamily: 'Optima',
+        fontFamily: 'Quicksand-Medium',
     },
     seperator: {
         height: .0011 * height,
@@ -293,7 +310,7 @@ const styles = StyleSheet.create({
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Optima",
+        fontFamily: "Quicksand-Medium",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',

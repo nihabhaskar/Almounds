@@ -8,6 +8,7 @@ import { AuthContext } from '../navigation/context';
 import { useFocusEffect } from '@react-navigation/native';
 import { AppLoading } from 'expo';
 import { useFonts } from '@use-expo/font';
+import Spinner from 'react-native-loading-spinner-overlay';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -22,6 +23,7 @@ export default function ViewAllAssignments(props) {
     const [isLoaded] = useFonts(customFonts);
     const [currentItem, setCurrentItem] = useState(null);
     const [modal, setModal] = useState(false);
+    const [spinner, setSpinner] = useState(false);
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
     useFocusEffect(
@@ -33,6 +35,7 @@ export default function ViewAllAssignments(props) {
             async function(response) {
                 let activeGrids = [];
                 let activeUsers = [];
+                let newLoads = response.data.loads.filter(item => item.assigned_to != null);
                 await api.get('/api/grids/getallactivegrids')
                 .then(function(response2) {
                     activeGrids = response2.data.grids;
@@ -40,14 +43,18 @@ export default function ViewAllAssignments(props) {
                 await api.get('/api/users/getallusers')
                 .then (function(response3) {
                     activeUsers = response3.data.users;
+                    activeUsers.sort(function(a,b) {
+                        return (a.id - b.id)
+                    })
+                    console.log(activeUsers);
                 })
-                for (var i = 0; i < response.data.loads.length; i++) {
+                for (var i = 0; i < newLoads.length; i++) {
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
-                    await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
+                    await api.get(apiCellUrl, {params: {id: newLoads[i].cell}})
                     .then(function(response1) {
-                        response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
-                        response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
-                        response.data.loads[i].assignedUser = (activeUsers[response.data.loads[i].assigned_to].first_name + " " + activeUsers[response.data.loads[i].assigned_to].last_name);
+                        newLoads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                        newLoads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                        newLoads[i].assignedUser = (activeUsers[((newLoads[i].assigned_to) - 1)].first_name + " " + activeUsers[((newLoads[i].assigned_to) - 1)].last_name);
                     }).catch(function(error) {
                         console.log("sad")
                     })
@@ -89,6 +96,7 @@ export default function ViewAllAssignments(props) {
         async function(response) {
             let activeGrids = [];
             let activeUsers = [];
+            let newLoads = response.data.loads.filter(item => item.assigned_to != null);
             await api.get('/api/grids/getallactivegrids')
             .then(function(response2) {
                 activeGrids = response2.data.grids;
@@ -96,14 +104,18 @@ export default function ViewAllAssignments(props) {
             await api.get('/api/users/getallusers')
             .then (function(response3) {
                 activeUsers = response3.data.users;
+                activeUsers.sort(function(a,b) {
+                    return (a.id - b.id)
+                })
+                console.log(activeUsers);
             })
-            for (var i = 0; i < response.data.loads.length; i++) {
+            for (var i = 0; i < newLoads.length; i++) {
                 let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
-                await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
+                await api.get(apiCellUrl, {params: {id: newLoads[i].cell}})
                 .then(function(response1) {
-                    response.data.loads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
-                    response.data.loads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
-                    response.data.loads[i].assignedUser = (activeUsers[response.data.loads[i].assigned_to].first_name + " " + activeUsers[response.data.loads[i].assigned_to].last_name);
+                    newLoads[i].cellLocation = (charList[response1.data.grid_cell.col] + response1.data.grid_cell.row);
+                    newLoads[i].gridLocation = activeGrids[response1.data.grid_cell.grid - 1].location;
+                    newLoads[i].assignedUser = (activeUsers[((newLoads[i].assigned_to) - 1)].first_name + " " + activeUsers[((newLoads[i].assigned_to) - 1)].last_name);
                 }).catch(function(error) {
                     console.log("sad")
                 })
@@ -119,7 +131,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
             <View style={styles.emptyView}>
-                <Text>There are no loads which are currently assigned to people.</Text>
+                <Text style={styles.empty}>There are no loads which are currently assigned to people.</Text>
             </View>
             ) 
         }
@@ -133,13 +145,43 @@ export default function ViewAllAssignments(props) {
         setCurrentItem(null);
     }
 
+    const onUnassign = async () => {
+        setSpinner(true);
+        let apiBaseUrl: string = '/api/loads/canceldropoff'
+        let payload: object = {
+            id: currentItem.loadinfo_id
+        }
+        await api.put(apiBaseUrl, payload)
+        setIsRefreshing(true);
+        await onRefresh();
+        setSpinner(false);
+        setCurrentItem(null);
+        setModal(false);
+        setIsRefreshing(false);
+    }
+
+    const onConfirm = async() => {
+        setSpinner(true);
+        let apiBaseUrl: string = '/api/loads/confirmdropoff'
+        let payload: object = {
+            id: currentItem.loadinfo_id
+        }
+        await api.put(apiBaseUrl, payload)
+        setIsRefreshing(true);
+        await onRefresh();
+        setSpinner(false);
+        setCurrentItem(null);
+        setIsRefreshing(false);
+        setModal(false);
+    }
+
     if (!isLoaded) {
         return <AppLoading/>
     } else {
         return (
             <View style={styles.topview}>
                 <Header {...props} name="View My Assignments" type="md-menu"/>
-                <SearchBar placeholder={"HullerTicket"} value={search} onChangeText={(text) => updateFilter(text)} />
+                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={
                         <RefreshControl 
@@ -154,7 +196,9 @@ export default function ViewAllAssignments(props) {
                                 renderItem={({ item }) => ( 
                                     <ListItem 
                                         chevron={{color: 'black'}}
+                                        titleStyle={styles.bold}
                                         title={`Huller Ticket: ${item.huller_ticket}`}
+                                        subtitleStyle={styles.text}
                                         subtitle={`Assigned To: ${item.assignedUser}\nLicense Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
                                         onPress={() => goToNextScreen(item)}
                                     />)}
@@ -165,6 +209,11 @@ export default function ViewAllAssignments(props) {
                     </ScrollView>
                 </View>
                 <Modal visible={modal}>
+                    <Spinner
+                        visible={spinner}
+                        textContent={'Updating...'}
+                        textStyle={styles.spinnerTextStyle}
+                    />
                     <View style={styles.container1}>
                         <Form style={styles.form}>
                             <View style={styles.buttonRow}>
@@ -226,6 +275,13 @@ const styles = StyleSheet.create({
     text: {
         fontFamily: 'Quicksand-Medium',
     },
+    bold: {
+        fontFamily: 'Quicksand-Bold',
+    },
+    empty: {
+        fontFamily: 'Quicksand-Medium',
+        textAlign: "center"
+    },
     seperator: {
         height: .0011 * height,
         width: "100%",
@@ -261,7 +317,7 @@ const styles = StyleSheet.create({
     },
     // Edit button
     buttonCont2: {
-        top: "6%",
+        top: "7.5%",
         bottom: "5%",
         width: "90%",
         height: "10%",
@@ -273,7 +329,7 @@ const styles = StyleSheet.create({
         marginBottom: .02 * height,
     },
     buttonCont3: {
-        top: "3%",
+        top: "5%",
         width: "90%",
         height: "10%",
         backgroundColor: "#E03024",
@@ -323,5 +379,8 @@ const styles = StyleSheet.create({
     },
     field: {
         fontFamily: "Quicksand-Bold",
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
     },
 });

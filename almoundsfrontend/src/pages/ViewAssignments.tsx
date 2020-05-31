@@ -112,7 +112,7 @@ export default function ViewAssignments(props) {
         if (search == '') {
             return (
                 <View style={styles.emptyView}>
-                    <Text>You are currently not assigned to any loads. Click on the obtain assignment tab to get more.</Text>
+                    <Text style={styles.empty}>You are currently not assigned to any loads. Click on the obtain assignment tab to get more.</Text>
                 </View>
             )
         }
@@ -162,7 +162,7 @@ export default function ViewAssignments(props) {
         return (
             <View style={styles.topview}>
                 <Header {...props} name="View My Assignments" type="md-menu"/>
-                <SearchBar placeholder={"HullerTicket"} value={search} onChangeText={(text) => updateFilter(text)} />
+                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={
                         <RefreshControl 
@@ -179,6 +179,7 @@ export default function ViewAssignments(props) {
                                         chevron={{color: 'black'}}
                                         titleStyle={styles.bold}
                                         title={`Huller Ticket: ${item.huller_ticket}`}
+                                        subtitleStyle={styles.text}
                                         subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
                                         onPress={() => goToNextScreen(item)}
                                     />)}
@@ -258,6 +259,10 @@ const styles = StyleSheet.create({
     bold: {
         fontFamily: 'Quicksand-Bold',
     },
+    empty: {
+        fontFamily: 'Quicksand-Medium',
+        textAlign: "center"
+    },
     seperator: {
         height: .0011 * height,
         width: "100%",
@@ -293,7 +298,7 @@ const styles = StyleSheet.create({
     },
     // Edit button
     buttonCont2: {
-        top: "6%",
+        top: "7.5%",
         bottom: "5%",
         width: "90%",
         height: "10%",
@@ -305,7 +310,7 @@ const styles = StyleSheet.create({
         marginBottom: .02 * height,
     },
     buttonCont3: {
-        top: "3%",
+        top: "5%",
         width: "90%",
         height: "10%",
         backgroundColor: "#E03024",
