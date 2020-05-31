@@ -152,9 +152,11 @@ export default function TruckInfo(props) {
     const [handlerData, setHandlerData] = useState([]);
     const [almondTypeData, setAlmondTypeData] = useState([]);
     const [showModal, setShowModal] = useState(false);
+    const [IDS, setIDS] = useState([]);
     let liString = "";
     let wString = "";
     let shell = "Outshell";
+    let hString="";
     const createAlert = (title: string, body: string) =>
     Alert.alert(
         title, 
@@ -176,6 +178,7 @@ export default function TruckInfo(props) {
             let handling = [];
             let newAlmonds = [];
             let almonding = [];
+            let hullerIDS = [];
             api.get(apiBaseUrl)
             .then(
             function(response) {
@@ -196,11 +199,13 @@ export default function TruckInfo(props) {
                         newAlmonds.push({value: response.data.loads[i].almond_type});
                         almonding.push(response.data.loads[i].almond_type);
                     }
+                    hullerIDS.push(response.data.loads[i].huller_ticket);
                 }
                 setGrowerData(newGrowers.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())))
                 setFieldData(newFields.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
                 setHandlerData(newHandlers.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
                 setAlmondTypeData(newAlmonds.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
+                setIDS(hullerIDS);
             })
         }, [])
     );
@@ -248,6 +253,8 @@ export default function TruckInfo(props) {
         setInshell(false);
         setOutshell(false);
         setHandler('');
+        wString="";
+        liString="";
 
 
         showMessage({
@@ -316,11 +323,18 @@ export default function TruckInfo(props) {
             return false;
         }
 
-        if(field == "") {
-            return field=="";
+        for (var i = 0; i < IDS.length; i++) {
+            if(IDS[i] === hullerTicket) {
+                hString="This huller ticket already exists."
+                return true;
+            }
         }
 
-        return field==""
+        if(field == "") {
+            hString="This is a required field."
+            return true;
+        }
+        return false;
     }
 
     function hasErrorLicense(field: string) {
@@ -399,7 +413,7 @@ export default function TruckInfo(props) {
                             visible={hasErrors(hullerTicket)}
                             style={styles.helper}
                             theme={theme}>
-                            This is a required field.
+                            {hString}
                         </HelperText>
                         <TextInput
                             label="License Plate"

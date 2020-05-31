@@ -96,10 +96,27 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         borderRadius: .02 * height,
     },
+    disabledContainer: {
+        width: "80%",
+        height: "8%",
+        backgroundColor: "#B3B3B3",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+    },
     addContainer2: {
         width: "80%",
         height: "8%",
         backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .02 * height,
+    },
+    disabledContainer2: {
+        width: "80%",
+        height: "8%",
+        backgroundColor: "#B3B3B3",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
@@ -141,6 +158,11 @@ const styles = StyleSheet.create({
 
 export default function EditLoad(props) { 
 
+    const [error1, setError1] = useState(true);
+    const [firstHuller, setFirstHuller] = useState(true);
+    const [firstLicense, setFirstLicense] = useState(true);
+    const [firstWeight, setfirstWeight] = useState(true);
+    const [firstFinalWeight, setFirstFinalWeight] = useState(true);
     const [grower, setGrower] = useState(props.route.params.loadToEdit.grower);
     const [almondType, setAlmondType] = useState(props.route.params.loadToEdit.almond_type);
     const [field, setField] = useState(props.route.params.loadToEdit.field);
@@ -159,9 +181,12 @@ export default function EditLoad(props) {
     const [IDS, setIDS] = useState([]);
     const [spinner, setSpinner] = useState(false);
     let originalTICKET = props.route.params.loadToEdit.huller_ticket;
-    let originalGrower = props.route.params.loadToEdit.grower;
-    let originalField = props.route.params.loadToEdit.field;
-    let originalAlmond = props.route.params.loadToEdit.almond_type;
+    let liString = "";
+    let wString = "";
+    let fString = "";
+    let hString="";
+
+
     let shell = "";
     if(inshell) {
         shell = "Inshell";
@@ -213,75 +238,9 @@ export default function EditLoad(props) {
         }, [])
     );
 
-    const createAlert = (title: string, body: string) =>
-    Alert.alert(
-        title, 
-        body,
-      [
-        { text: "Okay.", onPress: () => alerted() }
-      ],
-      { cancelable: false }
-    );
-
-    const understandAlert = (title: string, body: string) =>
-    Alert.alert(
-        title, 
-        body,
-      [
-        { text: "I understand.", onPress: () => underAlerted() }
-      ],
-      { cancelable: false }
-    );
-
-    const alerted = () => {
-        console.log("OK Pressed");
-        setModal(false);
-    }
-
-    const underAlerted = () => {
-        console.log("I UNDERSTAND Pressed");
-        setModal(true);
-    }
-
     const onUpdate  = () => {
-        //huller
-        if (hullerTicket === "") {
-            createAlert("Huller Ticket ID Missing", "Please enter a huller ticket ID.");
-            return;
-        }
-        for (var i = 0; i < IDS.length; i++) {
-            if(IDS[i] === hullerTicket && hullerTicket != originalTICKET) {
-                createAlert("Huller Ticket ID Already Exists", "Please enter a different huller ticket ID.");
-                return;
-            }
-        }
-        //license
-        if (license === "") {
-            createAlert("License Plate Missing", "Please enter a license plate.");
-            return;
-        }
-        if(license.length < 2 || license.length > 9) {
-            createAlert("License Plate Invalid", "Please make sure to enter a valid license plate.");
-            return;
-        }
-
-        //final weight
-        if (textFinalWeight === "") {
-            createAlert("Load Final Weight Missing", "Please enter the final weight.");
-            return;
-        }
-        else if (isNaN(parseInt(textFinalWeight, 10))){
-            createAlert("Weight is not a number", "The truck weight must be a number.");
-            return;
-        }
-        if(parseInt(textFinalWeight, 10) > parseInt(textInitialWeight, 10)) {
-            createAlert("Final Weight > Initital Weight", "The final weight of a truck should be less than the initital weight.");
-            return;
-        }
-
         setModal(true);
     }
-
 
     async function update_load () {
         setSpinner(true);
@@ -312,6 +271,23 @@ export default function EditLoad(props) {
                 
             })
 
+        if(props.route.params.loadToEdit.is_dropped_off) {
+            props.navigation.navigate('Edit Prior Loads');
+            showMessage({
+                message: "Update Success!",
+                description: "The finalized load has been updated.",
+                type: "success"
+            });
+        }
+        else {
+            props.navigation.navigate('Edit Current Loads');
+            showMessage({
+                message: "Update Success!",
+                description: "The unassgined load has been updated.",
+                type: "success"
+            });
+        }
+
         setLicense('');
         setAlmondType('');
         setGrower('');
@@ -322,26 +298,10 @@ export default function EditLoad(props) {
         setInshell(false);
         setOutshell(false);
         setHandler('');
+        shell="";
 
         setSpinner(false);
         setModal(false);
-
-        if(props.route.params.loadToEdit.is_dropped_off) {
-            showMessage({
-                message: "Update Success!",
-                description: "The finalized load has been updated.",
-                type: "success"
-            });
-            props.navigation.navigate('Edit Prior Loads');
-        }
-        else {
-            showMessage({
-                message: "Update Success!",
-                description: "The unassgined load has been updated.",
-                type: "success"
-            });
-            props.navigation.navigate('Edit Current Loads');
-        }
 
     }
 
@@ -357,8 +317,100 @@ export default function EditLoad(props) {
         }
     }
 
+    function changeHuller(text) {
+        setHullerTicket(text);
+        setFirstHuller(false);
+        setError1(false);
+    }
+
+    function changeLicense(text) {
+        setLicense(text);
+        setFirstLicense(false);
+        setError1(false);
+    }
+
+    function changeWeight(text) {
+        setTextInitialWeight(text);
+        setfirstWeight(false);
+        setError1(false);
+    }
+
+    function changeFWeight(text) {
+        setTextFinalWeight(text);
+        setFirstFinalWeight(false);
+        setError1(false);
+    }
+
+
+    
+
     function hasErrors(field: string) {
-        return field==""
+        if(firstHuller) {
+            return false;
+        }
+
+        for (var i = 0; i < IDS.length; i++) {
+            if(IDS[i] === hullerTicket && hullerTicket != originalTICKET) {
+                hString="This huller ticket already exists."
+                return true;
+            }
+        }
+
+        if(field == "") {
+            hString="This is a required field."
+            return true;
+        }
+
+        return false;
+    }
+
+    function hasErrorLicense(field: string) {
+        if(firstLicense) {
+            return false;
+        }
+        else if(field == "") {
+            liString="This is a required field.";
+            return true;
+        }
+        else if(field.length < 2 || field.length > 8) {
+            liString="A valid license plate must be 2-7 characters long.";
+            return true;
+        }
+        return false;
+    }
+
+    function hasErrorWeight(field: string) {
+        if(firstWeight) {
+            return false;
+        }
+        else if (field === "") {
+            wString="This is a required field.";
+            return true;
+        }
+        for(var i = 0; i < field.length; i++) {
+            if(isNaN(parseFloat(field[i]))) {
+                wString="Initial Weight must be number.";
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function hasErrorFWeight(field: string) {
+        if(firstFinalWeight) {
+            return false;
+        }
+        else if (field === "") {
+            fString="This is a required field.";
+            return true;
+        }
+        for(var i = 0; i < field.length; i++) {
+            if(isNaN(parseFloat(field[i]))) {
+                fString="Initial Weight must be number.";
+                return true;
+            }
+        }
+        return false;
     }
 
     if(props.route.params.loadToEdit.is_dropped_off) {
@@ -420,45 +472,45 @@ export default function EditLoad(props) {
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setHullerTicket(text)}/>
+                            onChangeText={text => changeHuller(text)}/>
                         <HelperText
                             type="error"
                             visible={hasErrors(hullerTicket)}
                             style={styles.helper}
                             theme={theme}>
-                            Huller ticket field cannot be blank.
+                            {hString}
                         </HelperText>
                         <TextInput
                             label="License Plate"
                             value={license}
-                            error={hasErrors(license)}
+                            error={hasErrorLicense(license)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setLicense(text)}/>
+                            onChangeText={text => changeLicense(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrors(license)}
+                            visible={hasErrorLicense(license)}
                             style={styles.helper}
                             theme={theme}>
-                            License Plate field cannot be blank.
+                            {liString}
                         </HelperText>
                         <TextInput
                             label="Final Weight (lbs.)"
                             value={textFinalWeight}
-                            error={hasErrors(textFinalWeight)}
+                            error={hasErrorFWeight(textFinalWeight)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setTextFinalWeight(text)}/>
+                            onChangeText={text => changeFWeight(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrors(textFinalWeight)}
+                            visible={hasErrorFWeight(textFinalWeight)}
                             style={styles.helper}
                             theme={theme}>
-                            Initial Weight field cannot be blank.
+                            {fString}
                         </HelperText>
-                        <Button style={styles.addContainer} onPress={() => onUpdate()} >
+                        <Button style={(hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} disabled={(hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license))}>
                             <Text style={styles.button}>Update Finalized Load</Text>
                         </Button>
                 </Form>
@@ -563,45 +615,45 @@ export default function EditLoad(props) {
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setHullerTicket(text)}/>
+                            onChangeText={text => changeHuller(text)}/>
                         <HelperText
                             type="error"
                             visible={hasErrors(hullerTicket)}
                             style={styles.helper}
                             theme={theme}>
-                            Huller ticket field cannot be blank.
+                            {hString}
                         </HelperText>
                         <TextInput
                             label="License Plate"
                             value={license}
-                            error={hasErrors(license)}
+                            error={hasErrorLicense(license)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setLicense(text)}/>
+                            onChangeText={text => changeLicense(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrors(license)}
+                            visible={hasErrorLicense(license)}
                             style={styles.helper}
                             theme={theme}>
-                            License Plate field cannot be blank.
+                            {liString}
                         </HelperText>
                         <TextInput
                             label="Initial Weight (lbs.)"
                             value={textInitialWeight}
-                            error={hasErrors(textInitialWeight)}
+                            error={hasErrorWeight(textInitialWeight)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setTextInitialWeight(text)}/>
+                            onChangeText={text => changeWeight(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrors(textInitialWeight)}
+                            visible={hasErrorWeight(textInitialWeight)}
                             style={styles.helper}
                             theme={theme}>
-                            Initial Weight field cannot be blank.
+                            {wString}
                         </HelperText>
-                        <Button style={styles.addContainer} onPress={() => onUpdate()} >
+                        <Button style={(hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} >
                             <Text style={styles.button}>Update Unassigned Load</Text>
                         </Button>
                         <Modal visible={showModal}>
