@@ -410,6 +410,10 @@ export default function EditLoad(props) {
                 return true;
             }
         }
+        if(parseFloat(textInitialWeight) < parseFloat(field)) {
+            fString="Final weight can not be greater than the initial weight."
+            return true;
+        }
         return false;
     }
 
