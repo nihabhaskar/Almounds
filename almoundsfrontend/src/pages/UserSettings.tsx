@@ -12,6 +12,8 @@ import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 let width = Dimensions.get('window').width;
@@ -47,10 +49,26 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         color: "#fff",
     },
-    buttonCont: {
+    blueButton: {
         marginTop: 20,
         width: "100%",
-        backgroundColor: "#A8A8A8",
+        backgroundColor: "#4DC1F7",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+    },
+    greenButton: {
+        marginTop: 20,
+        width: "100%",
+        backgroundColor: "#24E056",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+    },
+    redButton: {
+        marginTop: 20,
+        width: "100%",
+        backgroundColor: "#E03024",
         flexDirection: "row",
         justifyContent: "center",
         borderRadius: .011 * height,
@@ -68,7 +86,7 @@ const styles = StyleSheet.create({
     titleLabel: {
         alignSelf: 'center',
         fontSize: 0.13 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-SemiBold",
         fontWeight: "500",
         bottom: "5%",
     },
@@ -78,6 +96,7 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
         fontWeight: "500",
         bottom: "5%",
+        justifyContent: 'center',
     },
     input: {
         alignSelf: 'flex-end',
@@ -164,7 +183,8 @@ export default function UserSettings(props) {
         title,
         body,
         [
-            { text: "OK", onPress: () => onCancel() }
+            { text: "OK", onPress: () => onCancel()}
+            
         ],
         { cancelable: false }
     )};
@@ -412,11 +432,11 @@ export default function UserSettings(props) {
                             <Label style={styles.language}>{i18n.t('UserSettings.English')}</Label>
                         </Body>
                     </ListItem>
-                    <Button style={styles.buttonCont} onPress={() => changePassword()} >
-                        <Text style={styles.button}>{i18n.t('UserSettings.ChangePass')}</Text>
-                    </Button>
-                    <Button style={styles.buttonCont} onPress={() => onUpdate()} disabled={firstName === "" || lastName === "" || usernm === ""} >
+                    <Button style={styles.greenButton} onPress={() => onUpdate()} disabled={firstName === "" || lastName === "" || usernm === ""} >
                             <Text style={styles.button}>{i18n.t('UserSettings.Update')}</Text>
+                    </Button>
+                    <Button style={styles.blueButton} onPress={() => changePassword()} >
+                        <Text style={styles.button}>{i18n.t('UserSettings.ChangePass')}</Text>
                     </Button>
                     <View style={styles.container}>
                         <Modal visible={showModal}>
@@ -428,10 +448,10 @@ export default function UserSettings(props) {
                                             <Input placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
                                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} /> 
                                         </Item>
-                                        <Button style={styles.buttonCont} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
+                                        <Button style={styles.greenButton} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
                                             <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
                                         </Button>
-                                        <Button style={styles.buttonCont} onPress={() => onCancel()} >
+                                        <Button style={styles.redButton} onPress={() => onCancel()} >
                                             <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
                                         </Button>
                                         <Modal visible={showInnerModal}>
@@ -446,10 +466,10 @@ export default function UserSettings(props) {
                                                         <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
                                                         <Icon type="FontAwesome" name={eye3} onPress={() => setSecureText3(!secureText3)} /> 
                                                     </Item>
-                                                    <Button style={styles.buttonCont} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
+                                                    <Button style={styles.greenButton} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
                                                         <Text style={styles.button}>{i18n.t('UserSettings.Confirm')}</Text>
                                                     </Button>
-                                                    <Button style={styles.buttonCont} onPress={() => onCancel()} >
+                                                    <Button style={styles.redButton} onPress={() => onCancel()} >
                                                         <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
                                                     </Button>
                                                 </Form>

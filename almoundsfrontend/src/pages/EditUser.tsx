@@ -4,6 +4,9 @@ import { View, Text, Modal, Alert, Dimensions, StyleSheet} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
+import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -47,16 +50,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: "#fff",
   },
-  buttonCont: {
-      top: "2%",
-      width: "100%",
-      backgroundColor: "#A8A8A8",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-      marginBottom: '1%',
-      marginTop: '1%',
-  },
   modalText: {
     alignSelf: 'center',
     fontSize: 0.05 * width,
@@ -67,7 +60,7 @@ const styles = StyleSheet.create({
   modalLabel: {
     alignSelf: 'center',
     fontSize: 0.10 * width,
-    fontFamily: "Quicksand-Bold",
+    fontFamily: "Quicksand-SemiBold",
     fontWeight: "500",
     bottom: "5%"
   },
@@ -104,8 +97,58 @@ const styles = StyleSheet.create({
     fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     bottom: "2%"
-  }
+  },
+  input: {
+    alignSelf: 'flex-end',
+    justifyContent: 'center',
+    width: "100%",
+    backgroundColor: "#FFFFFF",
+    flex: 1,
+    },
+    blueButton: {
+        top: "2%",
+        width: "100%",
+        backgroundColor: "#4DC1F7",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        marginBottom: '1%',
+        marginTop: '1%',
+    },
+    greenButton: {
+      top: "2%",
+      width: "100%",
+      backgroundColor: "#24E056",
+      flexDirection: "row",
+      justifyContent: "center",
+      borderRadius: .011 * height,
+      marginBottom: '1%',
+      marginTop: '1%',
+    },
+    redButton: {
+      top: "2%",
+      width: "100%",
+      backgroundColor: "#E03024",
+      flexDirection: "row",
+      justifyContent: "center",
+      borderRadius: .011 * height,
+      marginBottom: '1%',
+      marginTop: '1%',
+    },
 });
+
+const theme = {
+    ...DefaultTheme,
+    colors: { 
+        primary: 'black' 
+    },
+    roundness: 0.02 * height,
+    fonts: { 
+        regular: { 
+            fontFamily: 'Quicksand-Medium' 
+        }
+    }
+}
 
 export default function EditUser(props) { 
 
@@ -121,6 +164,18 @@ export default function EditUser(props) {
     const [isEscort, setIsEscort] = useState((props.route.params.userToEdit.role === "escort"));
     const [showModal, setModal] = useState(false);
     const [showDelete, setDelete] = useState(false);
+    const [isLoaded] = useFonts(customFonts);
+
+    //error handling
+    const [missingUName, setMissingUName] = useState(false);
+    const [sameUName, setSameUName] = useState(false);
+    const [unameString, setUNameString] = useState("");
+    const [missingFName, setMissingFName] = useState(false);
+    const [fnameString, setFNameString] = useState("");
+    const [missingLName, setMissingLName] = useState(false);
+    const [lnameString, setLNameString] = useState("");
+    const [missingPass, setMissingPass] = useState(false);
+    const [passString, setPassString] = useState("");
 
     function changeRole(role) {
         if (role === "admin") {
@@ -159,16 +214,63 @@ export default function EditUser(props) {
         setLanguage("english");
     }
 
-    function openModal() {
-        if (user === "" || firstname === "" || lastname === "") {
-            createAlert()
-        } else {
-            setModal(true);
-        }
+    async function openModal() {
+        let error = 0;
+        if (user === '') {
+            error = 1;
+            setMissingUName(true);
+            setUNameString('Username field cannot be empty.');
+        } 
+
+        else {
+        let apiCheckUrl: string = '/api/users/getuserbyusername';
+        await api.get(apiCheckUrl, {params: {username: user } })
+                .then(function(response) {
+                    error = 1;
+                    setSameUName(true);
+                    setUNameString('Username already exists.')
+                }).catch(function(response) {
+                    console.log("username does not exist");
+                })
+            }
+
+        if ( firstname === '') {
+            error = 1;
+            setMissingFName(true);
+            setFNameString('First Name field cannot be empty.');
+        } 
+        if ( lastname === '') {
+            error = 1;
+            setMissingLName(true);
+            setLNameString('Last Name field cannot be empty.');
+        } 
+
+
+        if (error === 0) {
+            setSameUName(false);
+            setMissingUName(false);
+            setMissingLName(false);
+            setMissingFName(false);
+            setModal(true)
+        }  
     }
 
     function closeModal() {
         setModal(false);
+    }
+
+    const enterUName = (text: string) => {
+        setUser(text);
+        setMissingUName(false);
+        setSameUName(false);
+    }
+    const enterFName = (text: string) => {
+        setFirstName(text);
+        setMissingFName(false);
+    }
+    const enterLName = (text: string) => {
+        setLastName(text);
+        setMissingLName(false);
     }
 
 
@@ -257,7 +359,9 @@ export default function EditUser(props) {
         props.navigation.navigate('Edit Users');
     }
 
-    return (
+    if (!isLoaded) {
+        return <AppLoading/>; 
+    }return (
         <View style={styles.topview}>
             <Header {...props} name="Edit User" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
@@ -268,18 +372,54 @@ export default function EditUser(props) {
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>Edit User</Label>
                     <View>
-                    <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Username:</Label>
-                            <Input style={styles.text} value={user} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>First Name:</Label>
-                            <Input style={styles.text} value={firstname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setFirstName(text)} />
-                        </Item>
-                        <Item style={styles.label} disabled={true}>
-                            <Label style={styles.field}>Last Name:</Label>
-                            <Input style={styles.text} value={lastname} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setLastName(text)} />
-                        </Item>
+                    <TextInput
+                            label={"Username:"}
+                            value={user}
+                            error={missingUName || sameUName}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterUName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={missingUName || sameUName}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {unameString}
+                    </HelperText>
+                    <TextInput
+                            label={"First Name:"}
+                            value={firstname}
+                            error={missingFName}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterFName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={missingFName}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {fnameString}
+                    </HelperText>
+                    <TextInput
+                            label={"Last Name:"}
+                            value={lastname}
+                            error={missingLName}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterLName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={missingLName}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {lnameString}
+                    </HelperText>
                     </View>
                     <View style={styles.outer}>
                         <View style={styles.pane}>
@@ -325,10 +465,10 @@ export default function EditUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.buttonCont} onPress={() => openModal()} >
+                    <Button style={styles.greenButton} onPress={() => openModal()} >
                             <Text style={styles.button}>Update</Text>
                     </Button> 
-                    <Button style={styles.buttonCont} onPress={() => onDelete()} >
+                    <Button style={styles.redButton} onPress={() => onDelete()} >
                             <Text style={styles.button}>Delete</Text>
                     </Button> 
                 </Form>
@@ -343,12 +483,12 @@ export default function EditUser(props) {
                                     <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
                                     <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
                                     <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
-                                    <Button style={styles.buttonCont} onPress={() => onSubmit()} >
+                                    <Button style={styles.greenButton} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>Update</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={() => closeModal()} >
+                                <Button style={styles.redButton} onPress={() => closeModal()} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>
@@ -360,13 +500,13 @@ export default function EditUser(props) {
                         <View style={styles.container}>
                             <Form style={styles.form}>
                                 <View>
-                                    <Label style={styles.modalLabel}>Do you want to delete {originalName}?</Label>
-                                    <Button style={styles.buttonCont} onPress={() => deleteUser()} >
-                                        <Text style={styles.button}>Delete</Text>
+                                    <Label style={styles.modalLabel}>Delete {originalName}</Label>
+                                    <Button style={styles.greenButton} onPress={() => deleteUser()} >
+                                        <Text style={styles.button}>Confirm</Text>
                                     </Button>
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.buttonCont} onPress={() => setDelete(false)} >
+                                <Button style={styles.redButton} onPress={() => setDelete(false)} >
                                     <Text style={styles.button}>Cancel</Text>
                                 </Button>
                             </Form>

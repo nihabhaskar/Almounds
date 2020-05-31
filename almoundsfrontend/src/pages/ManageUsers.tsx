@@ -4,11 +4,14 @@ import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
 
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 let width = Dimensions.get('window').width;
@@ -23,11 +26,21 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: "#fff",
   },
-  buttonCont: {
+  greenButton: {
     top: "10%",
     width: "100%",
     height: "40%",
-    backgroundColor: "#A8A8A8",
+    backgroundColor: "#24E056",
+    flexDirection: "row",
+    justifyContent: "center",
+    borderRadius: .011 * height,
+    margin: "1%",
+  },
+  blueButton: {
+    top: "10%",
+    width: "100%",
+    height: "40%",
+    backgroundColor: "#4DC1F7",
     flexDirection: "row",
     justifyContent: "center",
     borderRadius: .011 * height,
@@ -60,7 +73,7 @@ const styles = StyleSheet.create({
   titleLabel: {
     alignSelf: 'center',
     fontSize: 0.13 * width,
-    fontFamily: "Quicksand-Bold",
+    fontFamily: "Quicksand-SemiBold",
     fontWeight: "500",
     textAlign: 'center',
   }
@@ -69,6 +82,7 @@ const styles = StyleSheet.create({
 export default function ManageUsers(props) {
     //current user information
     const { getCurrUser } = React.useContext(AuthContext);
+    const [isLoaded] = useFonts(customFonts);
     let user = getCurrUser();
     changeLocaleLanguage(user.language);
 
@@ -80,17 +94,20 @@ export default function ManageUsers(props) {
         props.navigation.navigate('Add User');
     }
 
-    return (
+    if (!isLoaded) {
+        return <AppLoading/>; 
+    } else {
+        return (
         <View style={{flex: 1}}>
             <Header {...props} name={i18n.t('ManageUsers.Header')} type="md-menu"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>{i18n.t('ManageUsers.Header')} </Label>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.buttonCont} onPress={() => onAdd()}>
+                        <Button style={styles.greenButton} onPress={() => onAdd()}>
                             <Text style={styles.button}>{i18n.t('ManageUsers.Add')} </Text>
                         </Button>
-                        <Button style={styles.buttonCont} onPress={() => onEdit()}>
+                        <Button style={styles.blueButton} onPress={() => onEdit()}>
                             <Text style={styles.button}>{i18n.t('ManageUsers.Edit')} </Text>
                         </Button>
                     </View>
@@ -98,4 +115,4 @@ export default function ManageUsers(props) {
             </View>
         </View>
     );
-}
+}}
