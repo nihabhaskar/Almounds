@@ -25,62 +25,16 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         color: "#fff",
     },
-    button1: {
-        fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
-        fontWeight: "500",
-        alignItems: 'center',
-        textAlign: 'center',
-        color: "#fff",
-        width: "90%",
-    },
-    submitContainer: {
-        top: "70%",
-        width: "100%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-    },
-    buttonCont1: {
-        top: "10%",
-        width: "80%",
-        backgroundColor: "#A8A8A8",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .011 * height,
-    },
-    buttonRow: {
-        width: "90%",
-        alignSelf: 'center',
-        justifyContent: "flex-end",
-    },
     container: {
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
-        justifyContent: 'center',
-    },
-    field: {
-        fontWeight: "bold",
-        fontFamily: 'Quicksand-Bold',
     },
     form: {
         backgroundColor: "#fff",
-        width: "90%",
-        alignSelf: 'center',
-        alignItems: 'center',
         position: 'absolute',
-        justifyContent: 'center',
-    },
-    noerrorinput: {
-        alignSelf: 'flex-end',
-        justifyContent: 'center',
-        width: "100%",
-        backgroundColor: "#FFFFFF",
-        flex: 1,
-        marginBottom: 20,
+        paddingTop: '20%',
+        width: "90%",
     },
     input: {
         alignSelf: 'flex-end',
@@ -96,13 +50,6 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         flex: 1,
     },
-    label1: {
-        alignSelf: 'center',
-        width: "75%",
-        textAlign: "center",
-        fontSize: 0.06 * width,
-        fontFamily: "Quicksand-Medium",
-    },
     text: {
         fontFamily: 'Quicksand-Medium',
     },
@@ -115,8 +62,8 @@ const styles = StyleSheet.create({
     },
     // Add button
     addContainer: {
-        width: "90%",
-        height: "16%",
+        width: "80%",
+        height: "13%",
         backgroundColor: "#24E056",
         alignSelf: 'center',
         justifyContent: "center",
@@ -235,6 +182,7 @@ export default function AddGrid(props) {
                 // Ask if they want to restore this grid
                 if (response.data.grid.is_deleted) {
 
+                // Take them to that grid if they want
                 } else {
                     console.log("This grid already exists");
                     createAlert();
