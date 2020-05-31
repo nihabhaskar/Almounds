@@ -179,13 +179,32 @@ def get_all_cells_in_grid():
     '''
     grid_cells = Grid_Cell.get_all_cells_in_grid(request.args.get('grid'))
     if grid_cells is None:
-        return jsonify({'reason':
-                        'Grid cells in the grid do not exist in the database'}), 400
+      return jsonify({'reason': 
+                    'Grid cells in the grid do not exist in the database'}), 400
+        
+    return jsonify({'reason': 'Grid cells of that grid exist in the database', 
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
 
-    return jsonify({'reason': 'Grid cells of that grid exist in the database',
-                    'grid_cells':
-                    list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200
-
+@grid_cell_bp.route("/findblockedcellsofgrid", methods=['GET'])
+def get_blocked_cells_in_grid():
+    '''
+    Returns all grid cells in the database in json format that belong to a grid.\n
+    Params:\n
+    None\n
+    Return:\n
+    400 if there are no grid cells belonging to that grid\n
+    200 if cells of the specified grid are in the database and 
+    the grid cells in json format\n
+    '''
+    grid_cells = Grid_Cell.get_blocked_cells_in_grid(request.args.get('grid'))
+    if grid_cells is None:
+        return jsonify({'reason': 
+                    'Grid cells in the grid do not exist in the database'}), 400
+        
+    return jsonify({'reason': 'Grid cells of that grid exist in the database', 
+                'grid_cells': 
+                list(map(lambda Grid_Cell: Grid_Cell.to_json(), grid_cells))}), 200                      
 
 @grid_cell_bp.route("/findnonfullwithsameload", methods=['GET'])
 def get_non_full_same_load():
@@ -267,6 +286,24 @@ def delete_grid_cell():
     grid_cell.delete_grid_cell()
     return jsonify({'reason': 'Grid cell was successfully deleted',
                     'grid_cell': grid_cell.to_json()}), 200
+
+@grid_cell_bp.route('/restoregridcell', methods=['PUT'])
+def restore_grid():
+    '''
+    Deletes a grid in the database based on an id.\n
+    Params: None.\n
+    Returns:\n
+    400 if the grid does not exist or is not deleted\n
+    200 if the grid is deleted\n
+    '''
+    grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
+    if grid_cell is None:
+        return jsonify({'reason': 
+                        'Grid cell does not exist in the database'}), 400
+    if grid_cell.is_deleted is False:
+        return jsonify({'reason': 'grid cell has not been deleted'}), 400
+    grid_cell.restore_grid_cell()
+    return jsonify({'reason': 'grid cell restored'}), 200
 
 @grid_cell_bp.route("/getfullness", methods=['GET'])
 def get_fullness():

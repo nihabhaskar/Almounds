@@ -94,7 +94,7 @@ class Grid_Cell(db.Model):
       Returns:\n
       Returns a grid cell with the corresponding id\n
       '''
-      return Grid_Cell.query.filter_by(id=id, is_deleted=False).first()
+      return Grid_Cell.query.filter_by(id=id).first()
     
     @staticmethod
     def find_grid_cell_by_location(row:int, 
@@ -144,6 +144,41 @@ class Grid_Cell(db.Model):
         '''
         return self.fullness
 
+    @staticmethod
+    def get_blocked_cells_in_grid(grid:int) -> List[Grid_Cell]:
+
+      '''
+      Finds all the grid cells that are in a specified grid.\n
+      Params:\n
+      None\n
+      Return:\n
+      Returns a list of all the grid cells in the specified grid.\n
+      '''
+      return Grid_Cell.query.filter_by(grid=grid, is_deleted=True).all()
+
+    # CLASS METHODS
+    def delete_grid_cell(self) -> None:
+        '''
+        Deletes a grid cell in the database.\n
+        Params:\n
+        None\n
+        Return:\n
+        None\n
+        '''
+        self.is_deleted = True
+        self.save()
+    
+    def get_fullness(self) -> int:
+        ''' 
+        Gets the fullness of a grid cell in the database.\n
+        Params:\n
+        None\n
+        Returns:\n
+        Returns an int representing the fullness\n
+        '''
+        return self.fullness
+
+
     def update_fullness(self, fullness: int) -> None:
         '''
         Updates the fullness of a grid cell to the passed in value.\n
@@ -173,6 +208,7 @@ class Grid_Cell(db.Model):
             self.update_inshell(False)
         self.save()
 
+
     def empty_cell(self) -> None:
         '''
         Updates the fullness of a grid cell to 0 in the database.\n
@@ -197,6 +233,16 @@ class Grid_Cell(db.Model):
             self.update_inshell(False)
 
         self.save()
+
+    def restore_grid_cell(self) -> None:
+      '''
+      Sets the deleted flag of the grid to false.\n
+      Params: None.\n
+      Returns: None.\n
+      '''
+      self.is_deleted = False
+      self.save()
+
 
     def get_grower(self) -> str:
         '''

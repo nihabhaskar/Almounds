@@ -100,6 +100,26 @@ def modify_grid_dimensions():
     g.set_dimensions(rows, columns, cells)
     return jsonify({'reason': 'grid dimensions modified'}), 200
 
+@grid_bp.route('/editgridlocation', methods=['PUT'])
+def modify_grid_location():
+    '''
+    Edits the number of rows and columns of a grid.\n
+    Params: None.\n
+    Returns.\n
+    400 if the grid does not exist.\n
+    200 if the dimensions of the grid are modified.\n
+    '''
+    name = request.json['location']
+
+    g = Grid.find_by_id(request.json['id'])
+    grid = Grid.find_by_location_name(name)
+    if g is None:
+        return jsonify({'reason': 'grid does not exist'}), 400
+    if grid is not None:
+        return jsonify({'reason': 'grid already exists'}), 400
+    g.set_grid_location(name)
+    return jsonify({'reason': 'grid location modified'}), 200
+
 # TESTS
 # 1. active grids exist - pass, 200 + list of active grids
 # 2. no active grids - pass, 400
