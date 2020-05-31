@@ -8,6 +8,7 @@ import Header from '../components/Header';
 import { useFocusEffect } from '@react-navigation/native';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -327,13 +328,13 @@ export default function EditLoad(props) {
         };
 
         await api.put(apiBaseUrl, payload)
-        .then( function(response) {
-            console.log("Load is updated.");
-        })
-        .catch(function(error) {
-            console.log("Load was not updated.");
-            
-        })
+            .then( function(response) {
+                console.log("Load is updated.");
+            })
+            .catch(function(error) {
+                console.log("Load was not updated.");
+                
+            })
 
         setLicense('');
         setAlmondType('');
@@ -350,9 +351,19 @@ export default function EditLoad(props) {
         setModal(false);
 
         if(props.route.params.loadToEdit.is_dropped_off) {
+            showMessage({
+                message: "Update Success!",
+                description: "The finalized load has been updated.",
+                type: "success"
+            });
             props.navigation.navigate('Edit Prior Loads');
         }
         else {
+            showMessage({
+                message: "Update Success!",
+                description: "The unassgined load has been updated.",
+                type: "success"
+            });
             props.navigation.navigate('Edit Current Loads');
         }
 
@@ -472,7 +483,7 @@ export default function EditLoad(props) {
                             Initial Weight field cannot be blank.
                         </HelperText>
                         <Button style={styles.addContainer} onPress={() => onUpdate()} >
-                            <Text style={styles.button}>Update Prior Load</Text>
+                            <Text style={styles.button}>Update Finalized Load</Text>
                         </Button>
                 </Form>
                 <View style={styles.container}>
@@ -523,7 +534,7 @@ export default function EditLoad(props) {
                                             <Input  placeholder={textFinalWeight} disabled={true} />
                                         </Item>
                                         <Button style={styles.addContainer2} onPress={() => update_load()} >
-                                            <Text style={styles.button}>Update Prior Load</Text>
+                                            <Text style={styles.button}>Update Finalized Load</Text>
                                         </Button>
                                         <Button style={styles.addCancel} onPress={() => setModal(false)} >
                                             <Text style={styles.button}>Cancel</Text>
@@ -540,7 +551,7 @@ export default function EditLoad(props) {
     else {
         return (
             <View style={{flex: 1}}>
-            <Header {...props} name="Edit Current Load" type="md-arrow-round-back"/>
+            <Header {...props} name="Edit Unassigned Load" type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
@@ -615,7 +626,7 @@ export default function EditLoad(props) {
                             Initial Weight field cannot be blank.
                         </HelperText>
                         <Button style={styles.addContainer} onPress={() => onUpdate()} >
-                            <Text style={styles.button}>Update Current Load</Text>
+                            <Text style={styles.button}>Update Unassigned Load</Text>
                         </Button>
                         <Modal visible={showModal}>
                         <Spinner
@@ -660,7 +671,7 @@ export default function EditLoad(props) {
                                             <Input placeholder={textInitialWeight} disabled={true} />
                                         </Item>
                                         <Button style={styles.addContainer2} onPress={() => update_load()} >
-                                            <Text style={styles.button}>Update Current Load</Text>
+                                            <Text style={styles.button}>Update Unassigned Load</Text>
                                         </Button>
                                         <Button style={styles.addCancel} onPress={() => setModal(false)} >
                                             <Text style={styles.button}>Cancel</Text>

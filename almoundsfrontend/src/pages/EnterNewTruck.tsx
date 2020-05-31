@@ -7,6 +7,7 @@ import api from '../conf';
 import Header from '../components/Header';
 import { useFocusEffect } from '@react-navigation/native';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
     },
     addContainer: {
         width: "80%",
-        height: "10%",
+        height: "8%",
         backgroundColor: "#24E03A",
         alignSelf: 'center',
         justifyContent: "center",
@@ -93,7 +94,7 @@ const styles = StyleSheet.create({
     },
     addCancel: {
         width: "80%",
-        height: "10%",
+        height: "8%",
         backgroundColor: "#E03024",
         alignSelf: 'center',
         justifyContent: "center",
@@ -245,6 +246,13 @@ export default function TruckInfo(props) {
         setOutshell(false);
         setHandler('');
 
+
+        showMessage({
+            message: "Success!",
+            description: "The new load has been created.",
+            type: "success"
+        });
+
         props.navigation.navigate('Home Navigation');
     }
 
@@ -341,7 +349,7 @@ export default function TruckInfo(props) {
                             Initial Weight field cannot be blank.
                         </HelperText>
                         <Button style={styles.addContainer} onPress={() => checks()} >
-                            <Text style={styles.button}>Submit</Text>
+                            <Text style={styles.button}>Create Truck</Text>
                         </Button>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
