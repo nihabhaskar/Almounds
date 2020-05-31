@@ -371,6 +371,21 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, algo_fullness, curr_gro
 267	2	8	2	10	1	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
 \.
 
+
+COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
+1	sbalasa	password	Sravya	Balasa	admin	en	f	f
+2	nmtaylor	password	Nick	Taylor	escort	en	f	f
+3	sccontre	password	Simonne	Contreras	scaler	sp	f	f
+4	nkapa	password	Nandini	Kapa	admin	en	f	f
+5	enguyen	password	Eric	Nguyen	escort	sp	f	f
+6	tmeng	password	Tiffany	Meng	scaler	en	f	f
+7	scollyer	password	Savannah	Collyer	admin	en	f	f
+8	m2lewis	password	Mckenna	Lewis	escort	sp	f	f
+9	s3yao	password	Shaeli	Yao	scaler	en	f	f
+10	n2bhaska	password	Niha	Bhaskar	admin	en	f	f
+\.
+
+
 COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weight, final_weight, total_weight, date_entered, license_plate, huller_ticket, is_dropped_off, is_deleted, assigned_to, cell) FROM stdin;
 1	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	6000	1000	5000	2020-05-14	84LYDPJC	9FURI7N2	t	f	\N	1
 2	Khosa, Jasvir S.	Monterey	Jameson Ranch A	NSENFJTS1	f	4000	1000	3000	2020-05-14	NEHDR3OW	AU8X39PH	t	f	\N	1
@@ -648,18 +663,6 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 5	40	t	f
 \.
 
-COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
-1	sbalasa	password	Sravya	Balasa	admin	en	f	f
-2	nmtaylor	password	Nick	Taylor	escort	en	f	f
-3	sccontre	password	Simonne	Contreras	scaler	sp	f	f
-4	nkapa	password	Nandini	Kapa	admin	en	f	f
-5	enguyen	password	Eric	Nguyen	escort	sp	f	f
-6	tmeng	password	Tiffany	Meng	scaler	en	f	f
-7	scollyer	password	Savannah	Collyer	admin	en	f	f
-8	m2lewis	password	Mckenna	Lewis	escort	sp	f	f
-9	s3yao	password	Shaeli	Yao	scaler	en	f	f
-10	n2bhaska	password	Niha	Bhaskar	admin	en	f	f
-\.
 
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);

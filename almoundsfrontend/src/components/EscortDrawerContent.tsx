@@ -35,8 +35,8 @@ export default function EscortDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label={i18n.t('SideBar.Get_Drop_Off')}
-                        onPress={() => {props.navigation.navigate('Get New Drop Off')}}/>
+                        label="Assignments"
+                        onPress={() => {props.navigation.navigate('Assignments')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 

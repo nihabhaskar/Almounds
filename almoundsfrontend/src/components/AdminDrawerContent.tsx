@@ -6,6 +6,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { AuthContext } from '../navigation/context';
 import { styles } from '../style/DrawerStyle';
 import i18n, {changeLocaleLanguage} from '../locales/translations'
+import ViewsAssignments from '../pages/ViewAssignments';
 
 export default function AdminDrawerContent(props) {
     // signOut function from Navigation
@@ -70,8 +71,8 @@ export default function AdminDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label={i18n.t('SideBar.Get_Drop_Off')}
-                        onPress={() => {props.navigation.navigate('Get New Drop Off')}}/>
+                        label={"Assignments"}
+                        onPress={() => {props.navigation.navigate('Assignments')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 
