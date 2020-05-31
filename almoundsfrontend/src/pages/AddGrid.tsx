@@ -41,6 +41,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         width: "100%",
         backgroundColor: "#FFFFFF",
+        fontFamily: "Quicksand-Medium",
         flex: 1,
     },
     input: {
@@ -93,16 +94,18 @@ const theme = {
     }
 }
 
+// Error strings
 let rowString = "";
 let colString = "";
 let nameString = "";
+
 export default function AddGrid(props) {
     const [isLoaded] = useFonts(customFonts);
     const [location, setLocation] = useState('');
     const [rows, setRows] = useState('');
     const [cols, setCols] = useState('');
 
-    // Error togglers
+    // Error booleans
     const [firstRows, setFirstRows] = useState(true)
     const [firstCols, setFirstCols] = useState(true)
     const [firstName, setFirstName] = useState(true)
@@ -152,6 +155,8 @@ export default function AddGrid(props) {
                 props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
             })
     }
+
+    // Entering text functions
     const enterName = (text: string) => {
         setLocation(text);
         setFirstName(false);
@@ -168,12 +173,21 @@ export default function AddGrid(props) {
         setNothingChanged(false);
     }
 
+    // Error checker for rows
     function hasErrorRows(field: string) {
         if (firstRows) {
             return false;
         } else {
             if (field=="") {
                 rowString="This is a required field.";
+                return true;
+            }
+            if (isNaN(parseInt(field, 10))) {
+                rowString="Number of rows must be a number."
+                return true;
+            }
+            if (parseInt(field, 10) == 0) {
+                rowString="Number of rows must be more than 0."
                 return true;
             }
             if (field.indexOf(".") != -1) {
@@ -188,6 +202,7 @@ export default function AddGrid(props) {
         }
     }
 
+    // Error check for cols
     function hasErrorCols(field: string) {
         if (firstCols) {
             return false;
@@ -196,11 +211,19 @@ export default function AddGrid(props) {
                 colString="This is a required field.";
                 return true;
             }
+            if (isNaN(parseInt(field, 10))) {
+                colString="Number of columns must be a number."
+                return true;
+            }
+            if (parseInt(field, 10) == 0) {
+                colString="Number of columns must be more than 0."
+                return true;
+            }
             if (field.indexOf(".") != -1) {
                 colString="Number of columns must be a whole number.";
                 return true;
             }
-            if (parseInt(field, 10) > 50) {
+            if (parseInt(field, 10) > 26) {
                 colString="Number of columns cannot be greater than 26.";
                 return true;
             }
@@ -208,7 +231,8 @@ export default function AddGrid(props) {
         }
     }
 
-    function hasErrorName(field: string) {
+    // Error check for location
+    function hasErrorLocation(field: string) {
         if (firstName) {
             return false;
         } else {
@@ -237,13 +261,13 @@ export default function AddGrid(props) {
                             label='Grid Name'
                             mode={'outlined'}
                             value={location}
-                            error={hasErrorName(location)}
+                            error={hasErrorLocation(location)}
                             style={styles.input}
                             theme={theme}
                             onChangeText={text => enterName(text)}/>
                         <HelperText
                             type="error"
-                            visible={hasErrorName(location)}
+                            visible={hasErrorLocation(location)}
                             style={styles.helper}
                             theme={theme}
                             >
@@ -285,7 +309,7 @@ export default function AddGrid(props) {
                             >
                             {colString}
                         </HelperText>
-                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorName(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorName(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
+                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
                             <Text style={styles.buttonText}>Submit</Text>
                         </Button>
                     </Form>

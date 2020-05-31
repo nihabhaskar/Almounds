@@ -21,6 +21,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  container1: {
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+  },
   input: {
     alignSelf: 'flex-end',
     justifyContent: 'center',
@@ -33,6 +38,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         width: "100%",
         backgroundColor: "#FFFFFF",
+        fontFamily: "Quicksand-Medium",
         flex: 1,
     },
   field: {
@@ -63,6 +69,16 @@ const styles = StyleSheet.create({
     borderRadius: .02 * height,
     marginBottom: .03 * height,
   },
+disabledContainer: {
+    top: '5%',
+    width: "80%",
+    backgroundColor: "#B3B3B3",
+    flexDirection: "row",
+    alignSelf: 'center',
+    justifyContent: "center",
+    borderRadius: .02 * height,
+    marginBottom: .03 * height,
+},
   editContainer: {
     top: '5%',
     width: "80%",
@@ -73,6 +89,15 @@ const styles = StyleSheet.create({
     borderRadius: .02 * height,
     marginBottom: .03 * height,
   },
+      // Stockpile title
+      title: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        bottom: "5%",
+        textAlign: 'center',
+        paddingTop: "50%",
+    },
   deleteContainer: {
     top: "5%",
     width: "80%",
@@ -103,6 +128,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 0.06 * width,
     fontFamily: "Quicksand-Medium",
+    marginBottom: "10%",
   },
   buttonContModal: {
     top: "10%",
@@ -122,6 +148,39 @@ const styles = StyleSheet.create({
     color: "#fff",
     width: "90%",
   },
+      // Cancel button
+      cancelContainer: {
+        top: "2%",
+        width: "80%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+    },
+          // Cancel button
+          cancelContainer2: {
+            top: "2%",
+            width: "80%",
+            backgroundColor: "#B3B3B3",
+            flexDirection: "row",
+            alignSelf: 'center',
+            justifyContent: "center",
+            borderRadius: .02 * height,
+        },
+    // Confirm button
+    addContainer: {
+        top: '5%',
+        width: "80%",
+        backgroundColor: "#24E03A",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .03 * height,
+        marginTop: .03 * height,
+    },
+    
 });
 
 const theme = {
@@ -137,7 +196,14 @@ const theme = {
     }
 }
 
-let errorString = ""
+// Error strings
+let rowString = "";
+let colString = "";
+let nameString = "";
+
+let disabled = 0;
+let enabled = 0;
+
 export default function EditGrid(props) { 
     const [originalLocationValue, setOriginalLocationValue] = useState(props.route.params.grid.location);
     const [originalRowsValue, setOriginalRowsValue] = useState(props.route.params.grid.rows.toString());
@@ -152,6 +218,11 @@ export default function EditGrid(props) {
     const [deleteModal, setDeleteModal] = useState(false);
     const [deleteButton, setDeleteButton] = useState(false);
     const [confirmButton, setConfirmButton] = useState(false);
+
+    const [firstRows, setFirstRows] = useState(true)
+    const [firstCols, setFirstCols] = useState(true)
+    const [firstName, setFirstName] = useState(true)
+    const [nothingChanged, setNothingChanged] = useState(true);
 
     const createAlert = (title:string, body:string) =>
     Alert.alert(
@@ -296,37 +367,128 @@ export default function EditGrid(props) {
         props.navigation.navigate("Edit Grids")
     }
 
-    function hasErrors(field: string) {
-        return (field=="")
+    // Entering text functions
+    const enterName = (text: string) => {
+        setLocation(text);
+        setFirstName(false);
+        setNothingChanged(false);
+    }
+    const enterRows = (text: string) => {
+        setRows(text);
+        setFirstRows(false);
+        setNothingChanged(false);
+    }
+    const enterCols = (text: string) => {
+        setCols(text);
+        setFirstCols(false);
+        setNothingChanged(false);
     }
 
-    function hasErrorsCol(field: string) {
-        return (field=="" || field.indexOf(".") != -1 || parseInt(field, 10) > 26)
+    // Error checker for rows
+    function hasErrorRows(field: string) {
+        if (firstRows) {
+            return false;
+        } else {
+            if (field=="") {
+                rowString="This is a required field.";
+                return true;
+            }
+            if (isNaN(parseInt(field, 10))) {
+                rowString="Number of rows must be a number."
+                return true;
+            }
+            if (parseInt(field, 10) == 0) {
+                rowString="Number of rows must be more than 0."
+                return true;
+            }
+            if (field.indexOf(".") != -1) {
+                rowString="Number of rows must be a whole number.";
+                return true;
+            }
+            if (parseInt(field, 10) > 50) {
+                rowString="Number of rows cannot be greater than 50.";
+                return true;
+            }
+            return false;
+        }
     }
 
-    function hasErrorsRow(field: string) {
-        if (field=="") {
-            errorString="This is a required field.";
-            return true;
+    // Error check for cols
+    function hasErrorCols(field: string) {
+        if (firstCols) {
+            return false;
+        } else {
+            if (field=="") {
+                colString="This is a required field.";
+                return true;
+            }
+            if (isNaN(parseInt(field, 10))) {
+                colString="Number of columns must be a number."
+                return true;
+            }
+            if (parseInt(field, 10) == 0) {
+                colString="Number of columns must be more than 0."
+                return true;
+            }
+            if (field.indexOf(".") != -1) {
+                colString="Number of columns must be a whole number.";
+                return true;
+            }
+            if (parseInt(field, 10) > 26) {
+                colString="Number of columns cannot be greater than 26.";
+                return true;
+            }
+            return false;
         }
-        if (field.indexOf(".") != -1) {
-            errorString="Number of rows must be a whole number.";
-            return true;
-        }
-        if (parseInt(field, 10) > 50) {
-            errorString="Number of rows cannot be greater than 50.";
-            return true;
-        }
-        return false;
     }
 
-    // check for decimal numbers ?? idk
-    function onUpdate() {
-        if (location === originalLocationValue && rows === originalRowsValue && cols === originalColsValue) {
-            createAlert("No change made", "There's nothing to update because you haven't made any changes!");
-            return;
+    // Error check for location
+    function hasErrorLocation(field: string) {
+        if (firstName) {
+            return false;
+        } else {
+            if (field=="") {
+                nameString="This is a required field.";
+                return true;
+            }
+            return false;
         }
+    }
+
+    function hasErrorUnchanged() {
+        if (nothingChanged) {
+            return false;
+        } else {
+            if (location === originalLocationValue && rows === originalRowsValue && cols === originalColsValue) {
+                return true;
+            }
+            return false;
+        }
+    }  
+    async function onChange() {  
+        await findDisabled();
+        console.log("here")
         setModal(true);
+    }
+    
+    async function findDisabled() {
+        let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
+        let payload: object = {
+            params: {
+                grid: grid.id
+            }
+        };
+        await api.get(apiBaseUrl, payload)
+            .then (function(response) {
+                for (let i = 0; i < response.data.grid_cells.length; i++) {
+                    if (response.data.grid_cells[i].is_deleted === true) {
+                        disabled += 1;
+                    } else {
+                        enabled += 1;
+                    }
+                }
+            })
+
     }
 
     return (
@@ -338,56 +500,64 @@ export default function EditGrid(props) {
                     <TextInput
                         label='Grid Name'
                         value={location}
-                        error={hasErrors(location)}
+                        error={hasErrorLocation(location)}
                         mode={'outlined'}
                         style={styles.input}
                         theme={theme}
-                        onChangeText={text => setLocation(text)}/>
+                        onChangeText={text => enterName(text)}/>
                     <HelperText
                         type="error"
-                        visible={hasErrors(location)}
+                        visible={hasErrorLocation(location)}
                         style={styles.helper}
                         theme={theme}
                         >
-                            UGHHH
+                        {nameString}
                     </HelperText>
                     <TextInput
                         label='Number of Rows'
                         value={rows}
-                        error={hasErrorsRow(rows)}
+                        error={hasErrorRows(rows)}
                         mode={'outlined'}
                         keyboardType={'numeric'}
                         returnKeyType="done"
                         style={styles.input}
                         theme={theme}
-                        onChangeText={text => setRows(text)}/>
+                        onChangeText={text => enterRows(text)}/>
                     <HelperText
                         type="error"
-                        visible={hasErrorsRow(rows)}
+                        visible={hasErrorRows(rows)}
                         style={styles.helper}
                         theme={theme}
                         >
-                        {errorString}
+                        {rowString}
                     </HelperText>
                     <TextInput
                         label='Number of Columns'
                         value={cols}
                         mode={'outlined'}
-                        error={hasErrorsCol(cols)}
+                        error={hasErrorCols(cols)}
                         keyboardType={'decimal-pad'}
                         returnKeyType="done"
                         style={styles.input}
                         theme={theme}
-                        onChangeText={text => setCols(text)}/>
+                        onChangeText={text => enterCols(text)}/>
                     <HelperText
                         type="error"
-                        visible={hasErrorsCol(cols)}
+                        visible={hasErrorCols(cols)}
                         style={styles.helper}
                         theme={theme}
                         >
-                        Number of columns cannot be blank.
+                        {colString}
                     </HelperText>
-                    <Button style={styles.updateContainer} onPress={() => onUpdate()} >
+                    <HelperText
+                        type="error"
+                        visible={hasErrorUnchanged()}
+                        style={styles.helper}
+                        theme={theme}
+                        >
+                        You must make a change before you can update the grid.
+                    </HelperText>
+                    <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged()) ? styles.disabledContainer : styles.updateContainer} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()} >
                         <Text style={styles.buttonText}>Update</Text>
                     </Button>
                     <Button style={styles.editContainer} onPress={() => editCells()} >
@@ -398,28 +568,49 @@ export default function EditGrid(props) {
                     </Button>
                 </Form>
                 <Modal visible={modal}>
-                    <View style={styles.container}>
-                        <Text style={styles.label1}>Are you sure that you want to update the {grid ? grid.location : "No Grid"} {}
-                            Grid to have the location {location} with {rows} rows and {cols} columns? </Text>
-                        <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => onSubmit()} >
-                            <Text style={styles.buttonModal}>Update {location}</Text>
-                        </Button>
-                        <Text></Text>
-                        <Button style={styles.buttonContModal} disabled={confirmButton} onPress={() => setModal(false)} >
-                            <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
-                        </Button>
-                    </View>
+                    <Form style={styles.form}>
+                        <Label style={styles.title}>Update Grid</Label>
+                        <View>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Grid Name:</Label>
+                                <Input placeholder={location} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Rows:</Label>
+                                <Input placeholder={rows.toString()} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Cols:</Label>
+                                <Input placeholder={cols.toString()} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Active Cells:</Label>
+                                <Input placeholder={enabled.toString()} disabled={true} />
+                            </Item>
+                            <Item style={styles.label} disabled={true}>
+                                <Label style={styles.field}>Disabled Cells:</Label>
+                                <Input placeholder={disabled.toString()} disabled={true} />
+                            </Item>
+                            <Button style={styles.addContainer} onPress={() => onSubmit()} >
+                                <Text style={styles.buttonText}>Update</Text>
+                            </Button>
+                            <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                                <Text style={styles.buttonText}>Cancel</Text>
+                            </Button>
+                        </View>
+                    </Form>
                 </Modal>
                 <Modal visible={deleteModal}>
-                    <View style={styles.container}>
+                    <View style={styles.container1}>
+                        <Label style={styles.title}>Confirm Deletion</Label>
                         <Text style={styles.label1}>Are you sure that you want to delete {grid ? grid.location : "No Grid"} Grid? {}
-                            If you want to later re-add this grid go to add grid page and attempt to add this grid again.</Text>
-                        <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => onDelete()} >
-                            <Text style={styles.buttonModal}>Delete {grid ? grid.location : "No Grid"}</Text>
+                            If you want to repopulate this grid later, you can go to the Add Grid page.</Text>
+                        <Button style={styles.deleteContainer} disabled={deleteButton} onPress={() => onDelete()} >
+                            <Text style={styles.buttonText}>Delete Grid</Text>
                         </Button>
                         <Text></Text>
-                        <Button style={styles.buttonContModal} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
-                            <Text style={styles.buttonModal}>Oops, that was a mistake!</Text>
+                        <Button style={styles.cancelContainer2} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
+                            <Text style={styles.buttonText}>Cancel</Text>
                         </Button>
                     </View>
                 </Modal>
