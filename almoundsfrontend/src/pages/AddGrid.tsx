@@ -165,10 +165,10 @@ export default function AddGrid(props) {
 
     const createAlert = () =>
     Alert.alert(
-      "The " + nameString + "Grid already exists",
-      "If you want to edit this grid, please click Edit. If you meant to enter a different name, you can cancel.",
+      "Grid already exists",
+      "If you meant to edit this grid, select Edit Grid.",
       [
-        { text: "Edit" + nameString, onPress: () => props.navigation.navigate("Edit Grids") }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
+        { text: "Edit Grid", onPress: () => props.navigation.navigate("Edit Grids") }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
       ],
       { cancelable: false }
     );
@@ -213,14 +213,14 @@ export default function AddGrid(props) {
     }
 
     async function gridExists() {
-
+        console.log(location);
         let apiBaseUrl: string = '/api/grids/getgrid';
         let payload: object = {
             params: {
-                location: nameString,
+                location: location,
             }
         };
-        console.log("hi?");
+
         await api.get(apiBaseUrl, payload)
             .then(function(response) {
                 console.log("This grid already exists");
@@ -228,7 +228,7 @@ export default function AddGrid(props) {
             })
             .catch(function() {
                 console.log("No grid with the same name, woohoo")
-                props.navigation.navigate('Edit Grid Cells', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+                props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
             })
     }
     const enterName = (text: string) => {
