@@ -5,6 +5,7 @@ import { View, Text, Modal, Alert, StyleSheet, Dimensions } from 'react-native';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { AppLoading } from 'expo';
+import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import api from '../conf'
 
@@ -33,12 +34,21 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     // Entry form
-    form: {
+    form1: {
         backgroundColor: "#fff",
         width: "90%",
         alignSelf: 'center',
         position: 'absolute',
         justifyContent: 'space-between'
+    },
+    // Entry form
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+        justifyContent: 'space-between',
+        marginTop: '20%',
     },
     helper: {
         alignSelf: 'flex-end',
@@ -132,6 +142,9 @@ cancelContainer: {
     justifyContent: "center",
     borderRadius: .02 * height,
 },
+spinnerTextStyle: {
+    color: '#FFF'
+},
   });
 
 const theme = {
@@ -158,6 +171,7 @@ export default function AddGrid(props) {
     const [rows, setRows] = useState('');
     const [cols, setCols] = useState('');
     const [modal, setModal] = useState(false);
+    const [spinner, setSpinner] = useState(false);
 
     // Error booleans
     const [firstRows, setFirstRows] = useState(true)
@@ -211,16 +225,46 @@ export default function AddGrid(props) {
     }
 
     const reAdd = async () => {
-        let apiBaseUrl: string = '/api/grids/restoregrid'    
+        setSpinner(true);
+        let apiBaseUrl: string = '/api/grids/restoregrid';
+        let apiCellUrl: string = '/api/grid_cells/restoregridcell';  
+        let apiGridUrl: string = '/api/grids/getgrid';  
         let payload : object = {
             "location": location
         };
         await api.put(apiBaseUrl, payload)
-        .then( function(response) {
+        .then(async function(response) {
             console.log("Grid is restored");
-        })
-        .catch(function(error) {
-            console.log("Grid is not restored");
+            let payloadGrid: object = {
+                params: {
+                    location: location
+                }
+            }
+            await api.get(apiGridUrl, payloadGrid)
+            .then( async function(response) {
+                let apifindGridUrl: string = '/api/grid_cells/findallcellsofgrid';
+                let payloadfind: object = {
+                    params: {
+                        grid: response.data.grid.id,
+                    }
+                };
+                await api.get(apifindGridUrl, payloadfind)
+                .then (async function(response) {
+                    for (let i = 0; i < response.data.grid_cells.length; i++) {
+                        let payloadCell : object = {
+                            "id": response.data.grid_cells[i].id
+                        }
+                        await api.put(apiCellUrl, payloadCell)
+                        .then (function(response) {
+                            console.log("Successfully restored grid cell")
+                        })
+                    }
+                        
+                })
+            })
+            .catch(function(error) {
+                console.log("Grid is not restored");
+            })
         })
         setModal(false);
         props.navigation.navigate("Manage Grids")
@@ -384,7 +428,7 @@ export default function AddGrid(props) {
                         </Button>
                     </Form>
                     <Modal visible={modal}>
-                        <Form style={styles.form}>
+                        <Form style={styles.form1}>
                             <Label style={styles.title}>Grid Has Been Deleted</Label>
                             <Label style={styles.subtitle}>This grid has been deleted, you can either restore this grid if it is of the same name, or choose another name for your new grid. </Label>
                             <View>
@@ -406,6 +450,11 @@ export default function AddGrid(props) {
                                 <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
                                     <Text style={styles.buttonText}>Cancel</Text>
                                 </Button>
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={'Restoring Grid...'}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
                             </View>
                         </Form>
                     </Modal>
