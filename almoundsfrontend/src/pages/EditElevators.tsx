@@ -159,7 +159,6 @@ export default function EditElevators(props) {
     const [spinner1, setSpinner1] = useState(false);
     let { elevatorName } = props.route.params;
     let gridValue = -1;
-    const [disabled, setDisabled] = useState(elevatorName == "" ? false : true)
 
 
     useFocusEffect(
@@ -272,9 +271,12 @@ export default function EditElevators(props) {
                         }
                     }
                     if (realIndex === -1 || newArray.length == 0) {
-                        Alert.alert("All disabled cells are filled", "Delete a disabled elevator on this grid or move this elevator to another grid temporarily.")
+                        Alert.alert("All disabled cells are filled", "Delete a disabled elevator on this grid or move this elevator to another grid temporarily.", 
+                            [
+                                { text: "OK", onPress: () => setSpinner(false) }
+                            ],
+                        )
                         shouldUpdate = 0;
-                        setSpinner(false);
                     } else {
                         let apiBaseUrl: string = '/api/elevators/moveelevator'
                         let payload : object = {

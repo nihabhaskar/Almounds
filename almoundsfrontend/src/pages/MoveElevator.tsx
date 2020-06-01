@@ -496,11 +496,11 @@ export default function MoveElevator(props) {
                 console.log("Elevator is not updated");
             })
         showMessage({
-                message: "Success",
-                description: "Moved Elevator " + realElevator.value,
+                message: "Move Success",
+                description: "Moved Elevator " + realElevator.value +  " to " + currentCell.col + currentCell.label,
                 type: "success"
         });
-        props.navigation.navigate("Edit Elevators");
+        props.navigation.navigate("Edit Elevators", {elevatorUpdate: realElevator});
     }
     // Header/Prompt (Middle section of display)
     function Body1() {

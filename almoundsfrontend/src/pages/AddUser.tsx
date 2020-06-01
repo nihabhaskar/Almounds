@@ -365,8 +365,8 @@ export default function AddUser(props) {
         setLanguage('en');
         setRole('admin');
         showMessage({
-            message: "Success!",
-            description: "The new user has been created.",
+            message: "User Creation Success",
+            description: "New user " + user + " was created.",
             type: "success"
         });
         setModal(false);
