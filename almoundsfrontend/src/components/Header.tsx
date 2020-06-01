@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     },
     text: {
         paddingRight: 20,
-        flex: 1,
+        flex: 10,
     },
     name: {
         borderStyle: 'solid',
