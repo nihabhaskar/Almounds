@@ -3,7 +3,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { AuthContext, LocalizationContext } from './context';
+import { AuthContext } from './context';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Dimensions } from 'react-native';
 import Splash from '../pages/Splash';
@@ -21,7 +21,6 @@ import LoadInfo from '../pages/LoadInfo';
 import EmptyCell from '../pages/EmptyCell';
 import Home from '../pages/Home';
 import EditLoad from '../pages/EditLoad';
-import EditPriorLoads from '../pages/EditPriorLoads';
 import EditCurrentLoads from '../pages/EditCurrentLoads'
 import ManageElevators from '../pages/ManageElevators';
 import AddElevator from '../pages/AddElevator';
@@ -74,8 +73,7 @@ const EditLoadsNavScreen = () => (
             fontSize: 0.03 * width,
             margin: 0,
             padding: 0,
-        },
-        
+        },     
       }}>
     <EditLoadsNav.Screen name="Edit Current Loads" 
         component={EditCurrentLoads} options={{
@@ -154,8 +152,7 @@ const AssignmentNavScreen = () => (
             fontSize: 0.03 * width,
             margin: 0,
             padding: 0,
-        },
-        
+        },      
       }}>
         <AssignmentNav.Screen name="Obtain Assignment" 
             component={ObtainAssignment} options={{
@@ -192,8 +189,7 @@ const EscortAssignmentNavScreen = () => (
             fontSize: 0.03 * width,
             margin: 0,
             padding: 0,
-        },
-        
+        },   
       }}>
         <EscortAssignmentNav.Screen name="Obtain Assignment" 
             component={ObtainAssignment} options={{
@@ -256,8 +252,7 @@ const ScalerDrawerScreen = () => (
 // Escort Drawer
 const EscortDrawer = createDrawerNavigator();
 const EscortDrawerScreen = () => (
-    <EscortDrawer.Navigator initialRouteName="Home Navigation" 
-        drawerContent={props => <EscortDrawerContent{...props} />}>
+    <EscortDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <EscortDrawerContent{...props} />}>
         <EscortDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <EscortDrawer.Screen name="Assignments" component={EscortAssignmentNavScreen} options={{unmountOnBlur: true}}/>
         <EscortDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
@@ -344,20 +339,10 @@ export default function Navigation() {
     } else {
         return (
             <AuthContext.Provider value={authContext}>
-                    <NavigationContainer>
-                        <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
-                    </NavigationContainer>
-            </AuthContext.Provider>
-        );
-    }
-    
-    return (
-        // Display the root stack, passing in the user tokens
-        <AuthContext.Provider value={authContext}>
                 <NavigationContainer>
                     <RootStackScreen adminToken={adminToken} escortToken={escortToken} scalerToken={scalerToken} />
                 </NavigationContainer>
-        </AuthContext.Provider>
-    );
-
+            </AuthContext.Provider>
+        );
+    }
 }
