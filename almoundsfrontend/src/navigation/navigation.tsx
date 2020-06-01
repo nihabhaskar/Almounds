@@ -57,8 +57,8 @@ const HomeNavScreen = () => (
 );
 
 // Edit Prior Loads Stack
-const EditLoadsNav = createBottomTabNavigator();
 const EditLoadNav = createStackNavigator();
+const EditLoadsNav = createBottomTabNavigator();
 
 const EditLoadNavScreen = () => (
     <EditLoadNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
