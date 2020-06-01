@@ -1,13 +1,45 @@
 import React, { useState } from 'react';
-import { View, FlatList } from 'react-native';
+import { View, FlatList, Dimensions, StyleSheet } from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
 import { List } from 'native-base';
-import { styles } from '../style/EditUsersStyle';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
 import i18n from '../locales/translations';
 import { useFocusEffect } from '@react-navigation/native';
+
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+let height = Dimensions.get('window').height;
+
+const styles = StyleSheet.create({
+    topview: {
+        flex:1,
+        fontFamily: "Quicksand-Medium",
+    },
+    text: {
+        fontFamily: 'Quicksand-Medium',
+    },
+    seperator: {
+        height: .0011 * height,
+        width: "100%",
+        backgroundColor: "#000",
+    },
+    container: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center"
+    },
+    item: {
+      padding: 10,
+      fontSize: 18,
+      height: 44,
+    }
+})
 
 export default function EditUsers(props) {
     const [partialUser, setPartialUsers] = useState([]);
@@ -63,6 +95,7 @@ export default function EditUsers(props) {
                     renderItem={({ item }) => ( 
                         <ListItem 
                             chevron={{color: 'black'}}
+                            titleStyle={styles.text}
                             title={`${item.first_name} ${item.last_name}`} 
                             onPress={() => goToNextScreen(item)}
                         />)}

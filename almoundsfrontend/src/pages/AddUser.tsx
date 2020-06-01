@@ -371,7 +371,7 @@ export default function AddUser(props) {
         setLanguage('en');
         setRole('admin');
         setModal(false);
-        props.navigation.navigate('Home Navigation');
+        props.navigation.navigate('Manage Users');
     }
 
     if (!isLoaded) {
