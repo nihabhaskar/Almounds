@@ -159,10 +159,6 @@ export default function EditElevators(props) {
     const [spinner1, setSpinner1] = useState(false);
     let { elevatorName } = props.route.params;
     let gridValue = -1;
-    const [elevator, setElevator] = useState("SR-" + elevatorName);
-    const [currElevator, setActiveElevator] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
-    const [elevatorObject, setElevatorObject] = useState(elevatorName ? allElevators.find(item => item.id == elevatorName) : null);
-    let beginningElevator = elevatorName ? allElevators.find(item => item.id == elevatorName) : null;
 
 
     useFocusEffect(
@@ -194,6 +190,16 @@ export default function EditElevators(props) {
       { cancelable: false }
     );
 
+    let beginningElevator = elevatorName ? allElevators.find(item => item.id == elevatorName) : null;
+    const [elevator, setElevator] = useState("SR-" + elevatorName);
+    const [currElevator, setActiveElevator] = useState(beginningElevator);
+    const [elevatorObject, setElevatorObject] = useState(beginningElevator);
+
+    const setCurrElevator = async (text) => {
+        setElevatorObject(allElevators.find(item => item.value === text));
+        setActiveElevator(allElevators.find(item => item.value === text));
+        setElevator(text);
+    }
 
     const onConfirm = async () => {
         if (elevator === "SR-") {
@@ -223,6 +229,8 @@ export default function EditElevators(props) {
             createAlert();
             return;
         }
+        setElevatorObject(allElevators.find(item => item.value === elevator));
+        reEnable();
     }
 
     const onDelete = () => {
@@ -237,9 +245,10 @@ export default function EditElevators(props) {
     const reEnable = async () => {
         setSpinner(true);
         let shouldUpdate = 1;
-        if (elevatorObject.is_available) {
+        let whichToUse = elevatorObject ? elevatorObject : beginningElevator;
+        if (elevatorObject ? elevatorObject.is_available : beginningElevator.is_available) {
             let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
-            await api.get(apiCellUrl, { params: {id: elevatorObject.grid_cell}})
+            await api.get(apiCellUrl, { params: {id: whichToUse.grid_cell}})
             .then(async function(response) {
                 let apiBlockedUrl: string = '/api/grid_cells/findblockedcellsofgrid';
                 await api.get(apiBlockedUrl, { params: { grid: response.data.grid_cell.grid}} )
@@ -269,7 +278,7 @@ export default function EditElevators(props) {
                         let apiBaseUrl: string = '/api/elevators/moveelevator'
                         let payload : object = {
                             "grid_cell": realIndex,
-                            "id": elevatorObject.id
+                            "id": whichToUse.id
                         };
                         await api.put(apiBaseUrl, payload)
                             .then( function(response) {
@@ -285,8 +294,8 @@ export default function EditElevators(props) {
         if (shouldUpdate) {
             let apiBaseUrl: string = '/api/elevators/updateavailability'
             let payload : object = {
-                "is_available": !elevatorObject.is_available,
-                "id": elevatorObject.id
+                "is_available": !whichToUse.is_available,
+                "id": whichToUse.id
             };
             await api.put(apiBaseUrl, payload)
                 .then( function(response) {
@@ -296,22 +305,30 @@ export default function EditElevators(props) {
                     console.log("Elevator is not updated");
                 })
             allElevators.find(function(item) {
-                if (item.id === elevatorObject.id) {
-                    item.is_available = !(currElevator.is_available)
+                if (item.id === whichToUse.id) {
+                    item.is_available = !(whichToUse.is_available)
                     setElevatorObject(item);
                     setActiveElevator(item);
                 } else {
                     item.is_available
                 }
             });
-            showMessage({
-                title: "Logout success!",
-                message: "Disabled the elevator",
-                type: "success"
-            });
             setAllElevators(allElevators);
-            setWhichDisabled(elevatorObject.id)
+            setWhichDisabled(whichToUse.id)
             setSpinner(false);
+            if (!whichToUse.is_available) {
+                showMessage({
+                    message: "Success",
+                    description: "Disabled the elevator",
+                    type: "success"
+                });
+            } else {
+                showMessage({
+                    message: "Success",
+                    description: "Enabled the elevator",
+                    type: "success"
+                });
+            }
         }
     }
 
@@ -338,13 +355,7 @@ export default function EditElevators(props) {
             type: "danger"
         });
     } 
-
-    const setCurrElevator = async (text) => {
-        setElevatorObject(allElevators.find(item => item.value === text));
-        setActiveElevator(allElevators.find(item => item.value === text));
-        setElevator(text);
-    }
-
+    
     if (!isLoaded) {
         return <AppLoading/>
     } else {
@@ -365,20 +376,20 @@ export default function EditElevators(props) {
                             </Button>
                             { currElevator ? 
                                 currElevator.is_available ? 
-                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                    <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
                                         <Text style={styles.button}>Disable Elevator</Text>
                                     </Button>
                                     :
-                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                    <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
                                         <Text style={styles.button}>Enable Elevator</Text>
                                     </Button>
                                 :  beginningElevator ? 
                                     beginningElevator.is_available ?
-                                    <Button style={styles.buttonCont2} onPress={() => reEnable()} >
+                                    <Button style={styles.buttonCont2} onPress={() => onDisable()} >
                                         <Text style={styles.button}>Disable Elevator</Text>
                                     </Button>
                                     :
-                                    <Button style={styles.buttonCont2}  onPress={() => reEnable()} >
+                                    <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
                                         <Text style={styles.button}>Enable Elevator</Text>
                                     </Button>
                                 :

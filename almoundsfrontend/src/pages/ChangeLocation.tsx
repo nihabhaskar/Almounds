@@ -13,10 +13,6 @@ import { setWorldAlignment } from 'expo/build/AR';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
 
-
-
-
-
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
