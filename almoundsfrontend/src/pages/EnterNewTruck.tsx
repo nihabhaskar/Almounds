@@ -244,6 +244,7 @@ export default function TruckInfo(props) {
 
         setShowModal(false);
 
+        let currTicket = hullerTicket;
         setLicense('');
         setAlmondType('');
         setGrower('');
@@ -256,10 +257,9 @@ export default function TruckInfo(props) {
         wString="";
         liString="";
 
-
         showMessage({
             message: "Load created.",
-            description: "The new load has been created.",
+            description: "The new load " + currTicket + " has been created.",
             type: "success"
         });
 
