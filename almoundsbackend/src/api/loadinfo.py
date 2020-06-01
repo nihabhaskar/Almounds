@@ -76,15 +76,15 @@ def update_load():
         load.delete_load()
         cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
         cell.update_algo_fullness(cell.algo_fullness - 1)
-        updated_load = Load_Info.create_load(license_plate, almond_type, grower,
-                                            field, huller_ticket, initial_weight,
-                                            final_weight, inshell, handler)
-        item = findGridCell(updated_load)
-        updated_load.set_cell(item)
+        load = Load_Info.create_load(license_plate, almond_type, grower,
+                                     field, huller_ticket, initial_weight,
+                                     final_weight, inshell, handler)
+        item = findGridCell(load)
+        load.set_cell(item)
     else:
         load.update_finalized_load(final_weight, license_plate, huller_ticket)
     return jsonify({'reason': 'Load successfully updated',
-                    'load': updated_load.to_json()}), 200
+                    'load': load.to_json()}), 200
 
 # TEST
 # 1. Enter in valid final weight - pass
