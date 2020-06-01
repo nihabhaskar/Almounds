@@ -244,6 +244,7 @@ export default function EditLoad(props) {
 
     async function update_load () {
         setSpinner(true);
+        
         let apiBaseUrl: string = '/api/loads/updateload';
 
         let payload : object = {

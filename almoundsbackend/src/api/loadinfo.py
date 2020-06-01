@@ -66,45 +66,25 @@ def update_load():
     final_weight = request.json['final_weight']
     inshell = request.json['inshell']
     handler = request.json['handler']
+    dropped_off = request.json['is_dropped_off']
 
     load = Load_Info.find_load_by_id(request.json['load_id'])
     if load is None:
         return jsonify({'reason': 'Load does not exist'}), 400
 
-    load.delete_load()
-    cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
-    cell.update_algo_fullness(cell.algo_fullness - 1)
-    updated_load = Load_Info.create_load(license_plate, almond_type, grower,
-                                         field, huller_ticket, initial_weight,
-                                         final_weight, inshell, handler)
-    item = findGridCell(updated_load)
-    updated_load.set_cell(item)
+    if dropped_off is False:
+        load.delete_load()
+        cell = Grid_Cell.find_grid_cell_by_id(request.json['cell_id'])
+        cell.update_algo_fullness(cell.algo_fullness - 1)
+        updated_load = Load_Info.create_load(license_plate, almond_type, grower,
+                                            field, huller_ticket, initial_weight,
+                                            final_weight, inshell, handler)
+        item = findGridCell(updated_load)
+        updated_load.set_cell(item)
+    else:
+        load.update_finalized_load(final_weight, license_plate, huller_ticket)
     return jsonify({'reason': 'Load successfully updated',
                     'load': updated_load.to_json()}), 200
-
-
-@load_bp.route("/updateweights", methods=["PUT"])
-def update_weights():
-    '''
-    Updating the load's weight once it has been dropped off.\n
-    Only initial weight and final weight are editable.\n
-    Params:\n
-    None:\n
-    Return:\n
-    400 if the load is not found\n
-    200 if the load is in the database and successfully updated.\n
-    '''
-
-    initial_weight = request.json['initial_weight']
-    final_weight = request.json['final_weight']
-
-    load = Load_Info.find_load_by_id(request.json['load_id'])
-    if load is None:
-        return jsonify({'reason': 'Load does not exist'}), 400
-    load.update_weights(initial_weight, final_weight)
-    return jsonify({'reason': 'Load successfully updated',
-                    'load': load.to_json()}), 200
-
 
 # TEST
 # 1. Enter in valid final weight - pass
