@@ -298,17 +298,17 @@ export default function EditUser(props) {
                 })
         }
 
+        showMessage({
+            message: "Success!",
+            description: "The user: " + user + " has been updated",
+            type: "success"
+        });
+
         setUser('');
         setFirstName('');
         setLastName('');
         setLanguage('english');
         setRole('admin');
-
-        showMessage({
-            message: "Success!",
-            description: "The new user has been created.",
-            type: "success"
-        });
         setModal(false);
 
         props.navigation.navigate('Manage Users');
@@ -351,6 +351,13 @@ export default function EditUser(props) {
         }).catch(function() {
             console.log("user is not deleted")
         })
+
+        showMessage({
+            message: "Success!",
+            description: "The user " + user + " has been deleted",
+            type: "success"
+        });
+
         props.navigation.navigate('Edit Users');
     }
 

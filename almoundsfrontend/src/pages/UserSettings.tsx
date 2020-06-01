@@ -284,7 +284,7 @@ export default function UserSettings(props) {
             setInnerModal(false);
             setModal(false);
             showMessage({
-                message: "Success!",
+                message: "Success",
                 description: "User settings updated.",
                 type: "success"
             });
