@@ -48,11 +48,18 @@ const styles = StyleSheet.create({
         height: '40%',
         alignSelf: 'center',
     },
+    smallcontainer: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        alignSelf: 'center',
+        
+    },
     innerlabel: {
         fontFamily: 'Quicksand-Medium',
     },
     input: {
         fontFamily: 'Quicksand-Medium',
+        alignItems: 'center',
     },
     backgroundImage:{
         flex: 1,
@@ -169,7 +176,7 @@ export default function Login(props) {
                 <View style={styles.userpassword}>
                     <Card style={styles.form}>
                         <Form style={styles.useForm}>
-                            <Item floatingLabel>
+                            <Item style={styles.smallcontainer} floatingLabel>
                                 <Label style={styles.innerlabel}>Your Username</Label>
                                 <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
                             </Item> 

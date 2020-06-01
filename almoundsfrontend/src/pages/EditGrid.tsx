@@ -158,13 +158,13 @@ const styles = StyleSheet.create({
         borderRadius: .02 * height,
     },
     cancelContainer2: {
-        marginTop: '4%',
         width: "90%",
-        height: "15%",
-        backgroundColor: "#E03024",
+        height:"10%",
+        marginTop: "3%",
+        backgroundColor: "#B3B3B3",
         alignSelf: 'center',
         justifyContent: "center",
-        borderRadius: .02 * height,
+        borderRadius: .02 * height
     },
     addContainer: {
         marginTop: '4%',

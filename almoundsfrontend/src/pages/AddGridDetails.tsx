@@ -271,6 +271,7 @@ export default function EditGridCells(props) {
         }
         tempData[cell].enabled = !(tempData[cell].enabled);
         setData(tempData);
+        console.log(disabledCells)
     } 
     
     const renderItem = ({item}) => {
