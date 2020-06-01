@@ -89,7 +89,7 @@ export default {
         Manage_Elevators: 'Manejar Elevadores',
         Manual_Override: 'Anulación Manual',
         Get_Drop_Off: 'Obtener Nueva Entrega',
-        Enter_Truck: 'Entrar Camión Nuevo',
+        Enter_Truck: 'Entrar Carga Nuevo',
         Edit_Loads: 'Editar Cargas',
         Enter_Final_Weight: 'Entrar En Peso Final',
         Settings: 'Configuración',
