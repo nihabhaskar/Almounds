@@ -4,6 +4,7 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import { Form, Label, Button, Item, Input } from 'native-base';
 import { View, Text, TouchableOpacity, FlatList, Alert, Modal, SafeAreaView, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { AppLoading } from 'expo';
+import { showMessage, hideMessage } from "react-native-flash-message";
 import Header from '../components/Header';
 import api from '../conf';
 
@@ -302,6 +303,11 @@ export default function EditGridCells(props) {
     async function onClick() {
         setSpinner(true);
         await createGrid();
+        showMessage({
+            message: "Success!",
+            description: "The new grid has been created.",
+            type: "success"
+        });
         props.navigation.navigate("Manage Grids");
     }
 

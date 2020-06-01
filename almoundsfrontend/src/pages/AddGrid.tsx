@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState, useEffect } from 'react';
 import { useFonts } from '@use-expo/font';
 import { Form, Label, Button, Item, Input } from 'native-base';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions } from 'react-native';
@@ -69,6 +69,15 @@ const styles = StyleSheet.create({
         width: "80%",
         height: "13%",
         backgroundColor: "#24E056",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginTop: .03 * height,
+    },
+    editContainer: {
+        width: "80%",
+        height: "13%",
+        backgroundColor: "#4DC1F7",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
@@ -164,6 +173,8 @@ const theme = {
 let rowString = "";
 let colString = "";
 let nameString = "";
+let disabled = false;
+let type = ""
 
 export default function AddGrid(props) {
     const [isLoaded] = useFonts(customFonts);
@@ -172,6 +183,8 @@ export default function AddGrid(props) {
     const [cols, setCols] = useState('');
     const [modal, setModal] = useState(false);
     const [spinner, setSpinner] = useState(false);
+    const [activeGrids, setActiveGrids] = useState([]);
+    const [deletedGrids, setDeletedGrids] = useState([]);
 
     // Error booleans
     const [firstRows, setFirstRows] = useState(true)
@@ -190,6 +203,27 @@ export default function AddGrid(props) {
       { cancelable: false }
     );
 
+    useEffect(() => {
+        findallGrids();
+    }, [])
+
+    async function findallGrids() {
+        let apiActiveUrl: string = '/api/grids/getallactivegrids';
+        let apiDeletedUrl: string = '/api/grids/getalldeletedgrids';
+
+        await api.get(apiActiveUrl)
+        .then(function(response) {
+            console.log("Got active grids");
+            setActiveGrids(response.data.grids)
+        })
+
+        await api.get(apiDeletedUrl)
+        .then(function(response) {
+            console.log("Got deleted grids");
+            setDeletedGrids(response.data.grids)
+        })
+    }
+
     async function gridExists() {
         let apiBaseUrl: string = '/api/grids/getgrid';
         let payload: object = {
@@ -203,6 +237,8 @@ export default function AddGrid(props) {
                 // Ask if they want to restore this grid
                 if (response.data.grid.is_deleted) {
                     console.log("This grid exists, but it has been deleted")
+                    setRows(response.data.grid.rows.toString());
+                    setCols(response.data.grid.columns.toString());
                     setModal(true);
                 // Ask if they want to edit that grid instead
                 } else {
@@ -346,7 +382,25 @@ export default function AddGrid(props) {
     }
 
     // Error check for location
-    function hasErrorLocation(field: string) {
+    function hasErrorLocationBox(field: string) {
+        type = "error"
+        if (firstName) {
+            return false;
+        } else {
+            if (field=="") {
+                nameString="This is a required field.";
+                return true;
+            } else {
+                type ="info";
+            }
+            return false;
+        }
+    }
+
+    // Error check for location
+    function hasErrorLocationText(field: string) {
+        type = "error"
+        disabled = false;
         if (firstName) {
             return false;
         } else {
@@ -354,9 +408,51 @@ export default function AddGrid(props) {
                 nameString="This is a required field.";
                 return true;
             }
+            if (deletedGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
+                disabled = true;
+                type="info"
+                nameString="This grid has been deleted.";
+                return true;
+            }
+            if (activeGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
+                disabled = true;
+                type="info"
+                nameString="This grid already exists."
+                return true;
+            }
             return false;
         }
     }
+    function Button2 () {
+        if (hasErrorLocationText(location) && nameString === "This grid has been deleted.") {
+            return (
+                <Button style={styles.editContainer} onPress={() => gridExists()} >
+                    <Text style={styles.buttonText}>Restore Grid</Text>
+                </Button>
+            );
+        } else if (hasErrorLocationText(location) && nameString === "This grid already exists.") {
+            return (
+                <Button style={styles.editContainer} onPress={() => goToEdit()} >
+                    <Text style={styles.buttonText}>Edit Grid</Text>
+                </Button>
+            );
+        } else {
+            return <></>
+        }
+    }
+
+    async function goToEdit() {
+        let apiBaseUrl: string = '/api/grids/getgrid';
+        let payload: object = {
+            params: {
+                location: location,
+            }
+        }
+        api.get(apiBaseUrl, payload)
+        .then(function(response) {
+            props.navigation.navigate('Edit Grid', {grid: response.data.grid})
+        })
+    };
 
     if (!isLoaded) {
         return <AppLoading/>
@@ -375,13 +471,13 @@ export default function AddGrid(props) {
                             label='Grid Name'
                             mode={'outlined'}
                             value={location}
-                            error={hasErrorLocation(location)}
+                            error={hasErrorLocationBox(location)}
                             style={styles.input}
                             theme={theme}
                             onChangeText={text => enterName(text)}/>
                         <HelperText
-                            type="error"
-                            visible={hasErrorLocation(location)}
+                            type={type}
+                            visible={hasErrorLocationText(location)}
                             style={styles.helper}
                             theme={theme}
                             >
@@ -390,6 +486,7 @@ export default function AddGrid(props) {
                         <TextInput
                             label='Number of Rows'
                             mode={'outlined'}
+                            disabled={disabled}
                             value={rows}
                             error={hasErrorRows(rows)}
                             keyboardType={'numeric'}
@@ -408,6 +505,7 @@ export default function AddGrid(props) {
                         <TextInput
                             label='Number of Columns'
                             mode={'outlined'}
+                            disabled={disabled}
                             value={cols}
                             error={hasErrorCols(cols)}
                             keyboardType={'decimal-pad'}
@@ -423,9 +521,10 @@ export default function AddGrid(props) {
                             >
                             {colString}
                         </HelperText>
-                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
+                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
                             <Text style={styles.buttonText}>Submit</Text>
                         </Button>
+                        <Button2/>
                     </Form>
                     <Modal visible={modal}>
                         <Form style={styles.form1}>
