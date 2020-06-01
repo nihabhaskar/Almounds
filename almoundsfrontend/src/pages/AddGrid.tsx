@@ -19,6 +19,30 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
+    confirmContainer: {
+        top: "14%",
+        left: ".25%",
+        width: "90%",
+        height: "20%",
+        backgroundColor: "#24E03A",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .011 * height,
+    },
+    cancelContainer: {
+        top: "14%",
+        left: ".25%",
+        width: "90%",
+        height: "20%",
+        backgroundColor: "#E03024",
+        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginBottom: .011 * height,
+    },
     // Button text
     buttonText: {
         fontSize: 0.05 * width,
@@ -66,31 +90,39 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     submitContainer: {
-        width: "80%",
-        height: "13%",
+        top: "14%",
+        left: ".25%",
+        width: "90%",
+        height: "20%",
         backgroundColor: "#24E056",
+        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
-        marginTop: .03 * height,
+        marginBottom: .011 * height,
     },
     editContainer: {
-        width: "80%",
-        height: "13%",
+        top: "14%",
+        left: ".25%",
+        width: "90%",
+        height: "20%",
         backgroundColor: "#4DC1F7",
+        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
-        marginTop: .03 * height,
+        marginBottom: .011 * height,
     },
     disabledContainer: {
-        width: "80%",
-        height: "13%",
+        marginLeft: 0.009 * width,
+        top: '10%',
+        left: '.25%',
+        width: "90%",
+        height: "20%",
         backgroundColor: "#B3B3B3",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
-        marginTop: .03 * height,
     },
     text: {
         fontFamily: 'Quicksand-Medium',
@@ -130,30 +162,10 @@ const styles = StyleSheet.create({
         bottom: "5%",
         textAlign: 'center',
         paddingTop: "5%",
-},
-confirmContainer: {
-    top: "10%",
-    width: "80%",
-    backgroundColor: "#24E056",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-    marginBottom: .03 * height,
-},
-// Cancel button
-cancelContainer: {
-    top: "10%",
-    width: "80%",
-    backgroundColor: "#E03024",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-},
-spinnerTextStyle: {
-    color: '#FFF'
-},
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
   });
 
 const theme = {
@@ -528,7 +540,7 @@ export default function AddGrid(props) {
                     </Form>
                     <Modal visible={modal}>
                         <Form style={styles.form1}>
-                            <Label style={styles.title}>Grid Has Been Deleted</Label>
+                            <Label style={styles.title}>Restoring Deleted Grid</Label>
                             <Label style={styles.subtitle}>This grid has been deleted, you can either restore this grid if it is of the same name, or choose another name for your new grid. </Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>

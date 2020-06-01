@@ -28,9 +28,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#24E03A",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
         borderRadius: .02 * height,
-        marginRight: 10,
     },
     // Cancel button
     cancelContainer: {
@@ -39,7 +37,6 @@ const styles = StyleSheet.create({
         backgroundColor: "#E03024",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
         borderRadius: .02 * height,
     },
     // Confirm button
@@ -89,7 +86,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
-        width: "90%",
+        width: "100%",
     },
     // Full screen
     container: {
@@ -193,7 +190,7 @@ const styles = StyleSheet.create({
     bottomRow: {
         flex: .1,
         flexDirection: 'row',
-        justifyContent: "center",
+        justifyContent: "space-around",
     }
   });
 
