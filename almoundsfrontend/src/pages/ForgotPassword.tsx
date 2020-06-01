@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
         marginTop: 30,
         alignItems: 'center',
         textAlign: 'center',
+        marginLeft: "6%"
     },
     container: {
       flex: 1,
@@ -157,14 +158,14 @@ export default function ForgotPassword(props) {
     } else {
         return(
             <View style={styles.container}>
-                <ImageBackground style={ styles.backgroundImage } source={require('../../assets/background-image1.jpg')}>
+                <ImageBackground style={ styles.backgroundImage } source={require('../../assets/background-image2.jpg')}>
                 <Image style={styles.lock} source={require('../../assets/padlock.png')}/>
                 <View style={styles.userpassword}>     
                     <Card style={styles.form}>
                         <Form style={styles.useForm}>
-                            <Text style={styles.label}>Forgot Your Password?</Text>
+                            <Text style={styles.label}>Forgot Password?</Text>
                             <Item floatingLabel>
-                                <Label style={styles.innerlabel}>Your Username</Label>
+                                <Label style={styles.innerlabel}>Username</Label>
                                 <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUsername(text)} value={username} />
                             </Item> 
                             <View style={styles.buttonView}>

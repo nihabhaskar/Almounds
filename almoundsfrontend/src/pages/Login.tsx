@@ -160,7 +160,7 @@ export default function Login(props) {
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={false}>
-                <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image1.jpg')}>
+                <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image2.jpg')}>
                 <Image
                 style={styles.logo}
                 source={require('../../assets/almounds.png')}
@@ -169,7 +169,7 @@ export default function Login(props) {
                     <Card style={styles.form}>
                         <Form style={styles.useForm}>
                             <Item floatingLabel>
-                                <Label style={styles.innerlabel}>Your Username</Label>
+                                <Label style={styles.innerlabel}>Username</Label>
                                 <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
                             </Item> 
                             <Item floatingLabel>
