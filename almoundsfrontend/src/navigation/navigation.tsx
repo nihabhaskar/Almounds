@@ -42,6 +42,7 @@ import ChangeLocation from '../pages/ChangeLocation';
 import { loadLocale } from '../locales/translations';
 import EditGridCells from '../pages/EditGridCells';
 import CurrentLoads from '../pages/CurrentLoads';
+import EditPriorLoads from '../pages/EditPriorLoads';
 let width = Dimensions.get('window').width;
 
 // Home Stack
