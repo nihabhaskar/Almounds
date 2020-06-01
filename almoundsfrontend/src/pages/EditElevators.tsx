@@ -159,6 +159,7 @@ export default function EditElevators(props) {
     const [spinner1, setSpinner1] = useState(false);
     let { elevatorName } = props.route.params;
     let gridValue = -1;
+    const [disabled, setDisabled] = useState(elevatorName == "" ? false : true)
 
 
     useFocusEffect(
@@ -325,7 +326,7 @@ export default function EditElevators(props) {
             } else {
                 showMessage({
                     message: "Success",
-                    description: "Enabled Elevator" + whichToUse.value,
+                    description: "Enabled Elevator " + whichToUse.value,
                     type: "success"
                 });
             }
@@ -345,10 +346,12 @@ export default function EditElevators(props) {
                 console.log("Username does not exist");
             })
         setWhichDeleted(elevatorObject.id);
-        setElevator("");
+        setElevator("SR-");
         setSpinner1(false);
         setDeleteModal(false);
         setActiveElevator(null)
+        beginningElevator = null;
+        setElevatorObject(null);
         showMessage({
             message: "Success",
             description: "Deleted Elevator " + elevatorObject.value,
@@ -371,7 +374,7 @@ export default function EditElevators(props) {
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
                         <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={elevator != "SR-" ? elevator : ""} label={i18n.t('EditElevators.Dropdown')} data={allElevators} onChangeText={(value) => setCurrElevator(value)} />
-                            <Button style={styles.buttonCont1}  onPress={() => onConfirm()} >
+                            <Button style={styles.buttonCont1}  disabled={disabled} onPress={() => onConfirm()} >
                                 <Text style={styles.button}>Move Elevator</Text>
                             </Button>
                             { currElevator ? 
