@@ -4,6 +4,8 @@ import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
 import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { AppLoading } from 'expo';
+import { useFonts } from '@use-expo/font';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
 
@@ -58,38 +60,45 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Bold",
         alignItems: 'center',
         textAlign: 'center',
+        justifyContent: 'center',
         color: "#fff",
         width: "90%",
     },
-    updateContainer: {
-        top: '5%',
-        width: "80%",
-        backgroundColor: "#24E03A",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
-    },
     disabledContainer: {
-        top: '5%',
-        width: "80%",
+        width: "90%",
+        height:"10%",
+        marginTop: "3%",
         backgroundColor: "#B3B3B3",
-        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
+        borderRadius: .02 * height
+    },
+    updateContainer: {
+        width: "90%",
+        height:"10%",
+        marginTop: "3%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
     },
     editContainer: {
-        top: '5%',
-        width: "80%",
+        width: "90%",
+        height:"10%",
+        marginTop: "3%",
         backgroundColor: "#4DC1F7",
-        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
+        borderRadius: .02 * height
+    },
+    deleteContainer: {
+        width: "90%",
+        height:"10%",
+        marginTop: "3%",
+        backgroundColor: "#E03024",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
     },
       // Stockpile title
     title: {
@@ -99,16 +108,6 @@ const styles = StyleSheet.create({
         bottom: "5%",
         textAlign: 'center',
         paddingTop: "50%",
-    },
-    deleteContainer: {
-        top: "5%",
-        width: "80%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
     },
     label: {
         alignSelf: 'flex-end',
@@ -150,38 +149,33 @@ const styles = StyleSheet.create({
         color: "#fff",
         width: "90%",
     },
-    // Cancel button
     cancelContainer: {
-        top: "2%",
-        width: "80%",
+        marginTop: '4%',
+        width: "90%",
+        height: "15%",
         backgroundColor: "#E03024",
-        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
     },
-    // Cancel button
     cancelContainer2: {
-        top: "2%",
-        width: "80%",
+        width: "90%",
+        height:"10%",
+        marginTop: "3%",
         backgroundColor: "#B3B3B3",
-        flexDirection: "row",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
+    },
+    addContainer: {
+        marginTop: '4%',
+        width: "90%",
+        height: "15%",
+        backgroundColor: "#24E03A",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
     },
-    // Confirm button
-    addContainer: {
-        top: '5%',
-        width: "80%",
-        backgroundColor: "#24E03A",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
-        marginTop: .03 * height,
-    },    
     spinner: {
         position: 'absolute',
         left: 0,
@@ -213,11 +207,11 @@ const theme = {
 let rowString = "";
 let colString = "";
 let nameString = "";
-
-let disabled = 0;
 let enabled = 0;
+let disabled = 0;
 
 export default function EditGrid(props) { 
+    const [isLoaded] = useFonts(customFonts);
     const [originalLocationValue, setOriginalLocationValue] = useState(props.route.params.grid.location);
     const [originalRowsValue, setOriginalRowsValue] = useState(props.route.params.grid.rows.toString());
     const [originalColsValue, setOriginalColsValue] = useState(props.route.params.grid.columns.toString());
@@ -507,152 +501,159 @@ export default function EditGrid(props) {
         };
         await api.get(apiBaseUrl, payload)
             .then (function(response) {
+                enabled = 0;
+                disabled = 0;
                 for (let i = 0; i < response.data.grid_cells.length; i++) {
                     if (response.data.grid_cells[i].is_deleted === true) {
-                        disabled += 1;
+                        disabled = disabled + 1;
                     } else {
-                        enabled += 1;
+                        enabled = enabled + 1;
                     }
                 }
+                enabled = (rows * cols) - disabled;
             })
         enabled = (rows * cols) - disabled;
 
 
     }
 
-    return (
-        <View style={{flex: 1}}>
-            <Header {...props} name="Edit Grid" type="md-arrow-round-back"/>
-            <View style={styles.container}>
-                <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Edit {gridName} Grid</Label>
-                    <TextInput
-                        label='Grid Name'
-                        value={location}
-                        error={hasErrorLocation(location)}
-                        mode={'outlined'}
-                        style={styles.input}
-                        theme={theme}
-                        onChangeText={text => enterName(text)}/>
-                    <HelperText
-                        type="error"
-                        visible={hasErrorLocation(location)}
-                        style={styles.helper}
-                        theme={theme}
-                        >
-                        {nameString}
-                    </HelperText>
-                    <TextInput
-                        label='Number of Rows'
-                        value={rows}
-                        error={hasErrorRows(rows)}
-                        mode={'outlined'}
-                        keyboardType={'numeric'}
-                        returnKeyType="done"
-                        style={styles.input}
-                        theme={theme}
-                        onChangeText={text => enterRows(text)}/>
-                    <HelperText
-                        type="error"
-                        visible={hasErrorRows(rows)}
-                        style={styles.helper}
-                        theme={theme}
-                        >
-                        {rowString}
-                    </HelperText>
-                    <TextInput
-                        label='Number of Columns'
-                        value={cols}
-                        mode={'outlined'}
-                        error={hasErrorCols(cols)}
-                        keyboardType={'decimal-pad'}
-                        returnKeyType="done"
-                        style={styles.input}
-                        theme={theme}
-                        onChangeText={text => enterCols(text)}/>
-                    <HelperText
-                        type="error"
-                        visible={hasErrorCols(cols)}
-                        style={styles.helper}
-                        theme={theme}
-                        >
-                        {colString}
-                    </HelperText>
-                    <HelperText
-                        type="error"
-                        visible={hasErrorUnchanged()}
-                        style={styles.helper}
-                        theme={theme}
-                        >
-                        You must make a change before you can update the grid.
-                    </HelperText>
-                    <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged()) ? styles.disabledContainer : styles.updateContainer} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()} >
-                        <Text style={styles.buttonText}>Update</Text>
-                    </Button>
-                    <Button style={styles.editContainer} onPress={() => editCells()} >
-                        <Text style={styles.buttonText}>Edit Grid Cells</Text>
-                    </Button>
-                    <Button style={styles.deleteContainer} onPress={() => setDeleteModal(true)} >
-                        <Text style={styles.buttonText}>Delete Grid</Text>
-                    </Button>
-                </Form>
-                <Modal visible={modal}>
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
+            <View style={{flex: 1}}>
+                <Header {...props} name="Edit Grid" type="md-arrow-round-back"/>
+                <View style={styles.container}>
                     <Form style={styles.form}>
-                        <Label style={styles.title}>Update Grid</Label>
-                        <View>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Grid Name:</Label>
-                                <Input placeholder={location} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Rows:</Label>
-                                <Input placeholder={rows.toString()} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Cols:</Label>
-                                <Input placeholder={cols.toString()} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Active Cells:</Label>
-                                <Input placeholder={enabled.toString()} disabled={true} />
-                            </Item>
-                            <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Disabled Cells:</Label>
-                                <Input placeholder={disabled.toString()} disabled={true} />
-                            </Item>
-                            <Button style={styles.addContainer} onPress={() => onSubmit()} >
-                                <Text style={styles.buttonText}>Update</Text>
+                        <Label style={styles.titleLabel}>Edit {gridName} Grid</Label>
+                        <TextInput
+                            label='Grid Name'
+                            value={location}
+                            error={hasErrorLocation(location)}
+                            mode={'outlined'}
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterName(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorLocation(location)}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {nameString}
+                        </HelperText>
+                        <TextInput
+                            label='Number of Rows'
+                            value={rows}
+                            error={hasErrorRows(rows)}
+                            mode={'outlined'}
+                            keyboardType={'numeric'}
+                            returnKeyType="done"
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterRows(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorRows(rows)}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {rowString}
+                        </HelperText>
+                        <TextInput
+                            label='Number of Columns'
+                            value={cols}
+                            mode={'outlined'}
+                            error={hasErrorCols(cols)}
+                            keyboardType={'decimal-pad'}
+                            returnKeyType="done"
+                            style={styles.input}
+                            theme={theme}
+                            onChangeText={text => enterCols(text)}/>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorCols(cols)}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            {colString}
+                        </HelperText>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorUnchanged()}
+                            style={styles.helper}
+                            theme={theme}
+                            >
+                            You must make a change before you can update the grid.
+                        </HelperText>
+                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged()) ? styles.disabledContainer : styles.updateContainer} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()} >
+                            <Text style={styles.buttonText}>Update</Text>
+                        </Button>
+                        <Button style={styles.editContainer} onPress={() => editCells()} >
+                            <Text style={styles.buttonText}>Edit Grid Cells</Text>
+                        </Button>
+                        <Button style={styles.deleteContainer} onPress={() => setDeleteModal(true)} >
+                            <Text style={styles.buttonText}>Delete Grid</Text>
+                        </Button>
+                    </Form>
+                    <Modal visible={modal}>
+                        <Form style={styles.form}>
+                            <Label style={styles.title}>Update Grid</Label>
+                            <View>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Input placeholder={location} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Rows:</Label>
+                                    <Input placeholder={rows.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Cols:</Label>
+                                    <Input placeholder={cols.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Active Cells:</Label>
+                                    <Input placeholder={enabled.toString()} disabled={true} />
+                                </Item>
+                                <Item style={styles.label} disabled={true}>
+                                    <Label style={styles.field}>Disabled Cells:</Label>
+                                    <Input placeholder={disabled.toString()} disabled={true} />
+                                </Item>
+                                <Button style={styles.addContainer} onPress={() => onSubmit()} >
+                                    <Text style={styles.buttonText}>Update</Text>
+                                </Button>
+                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                                    <Text style={styles.buttonText}>Cancel</Text>
+                                </Button>
+                                <Spinner
+                                        visible={spinner}
+                                        textContent={'Updating Grid...'}
+                                        textStyle={styles.spinnerTextStyle}
+                                />
+                            </View>
+                        </Form>
+                    </Modal>
+                    <Modal visible={deleteModal}>
+                        <View style={styles.container1}>
+                            <Label style={styles.title}>Confirm Deletion</Label>
+                            <Text style={styles.label1}>Are you sure that you want to delete {grid.location} Grid?
+                                If you want to repopulate this grid later, you can go to the Add Grid page.</Text>
+                            <Button style={styles.deleteContainer} disabled={deleteButton} onPress={() => onDelete()} >
+                                <Text style={styles.buttonText}>Delete Grid</Text>
                             </Button>
-                            <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                            <Button style={styles.cancelContainer2} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
                                 <Text style={styles.buttonText}>Cancel</Text>
                             </Button>
                             <Spinner
-                                    visible={spinner}
-                                    textContent={'Updating Grid...'}
-                                    textStyle={styles.spinnerTextStyle}
+                                visible={spinner}
+                                textContent={'Deleting Grid...'}
+                                textStyle={styles.spinnerTextStyle}
                             />
                         </View>
-                    </Form>
-                </Modal>
-                <Modal visible={deleteModal}>
-                    <View style={styles.container1}>
-                        <Label style={styles.title}>Confirm Deletion</Label>
-                        <Text style={styles.label1}>Are you sure that you want to delete {grid.location} Grid?
-                            If you want to repopulate this grid later, you can go to the Add Grid page.</Text>
-                        <Button style={styles.deleteContainer} disabled={deleteButton} onPress={() => onDelete()} >
-                            <Text style={styles.buttonText}>Delete Grid</Text>
-                        </Button>
-                        <Button style={styles.cancelContainer2} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
-                            <Text style={styles.buttonText}>Cancel</Text>
-                        </Button>
-                        <Spinner
-                            visible={spinner}
-                            textContent={'Deleting Grid...'}
-                            textStyle={styles.spinnerTextStyle}
-                        />
-                    </View>
-                </Modal>
+                    </Modal>
+                </View>
             </View>
-        </View>
-    );
+        );
+    };
 };

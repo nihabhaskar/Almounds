@@ -1,64 +1,99 @@
 import React from 'react';
-import { View } from 'react-native';
+import { useFonts } from '@use-expo/font';
+import { View, StyleSheet } from 'react-native';
 import { Drawer } from 'react-native-paper';
 import { DrawerItem, DrawerContentScrollView } from '@react-navigation/drawer';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
-import { styles } from '../style/DrawerStyle';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 
+// Fonts imported from ttf files. 
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
+
+const styles = StyleSheet.create({
+    drawer: {
+        flex:1, 
+    },
+    bottomSection: {
+        marginBottom: 15,
+        borderTopWidth: 1,
+        borderTopColor: '#f4f4f4',
+        borderBottomColor: '#ffffff',
+    },
+    regularSection: {
+        borderTopWidth: 1,
+        borderTopColor: '#ffffff',
+        borderBottomColor: '#ffffff',
+    },
+    text: {
+        fontFamily: "Quicksand-Medium",
+    },
+});
+
 export default function EscortDrawerContent(props) {
+    const [isLoaded] = useFonts(customFonts);
     // signOut function from Navigation
     const { signOut, getCurrUser } = React.useContext(AuthContext);
 
     let user = getCurrUser()
     changeLocaleLanguage(user.language)
-
-    // items in custom navigation drawer
-    return (
-        <View style={styles.drawer}>
-            <DrawerContentScrollView {...props}>
-                <Drawer.Section style={styles.regularSection}>
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        // items in custom navigation drawer
+        return (
+            <View style={styles.drawer}>
+                <DrawerContentScrollView {...props}>
+                    <Drawer.Section style={styles.regularSection}>
+                        <DrawerItem
+                            icon={({color, size}) =>(
+                                <Icon 
+                                    name="home-outline"
+                                    color={color}
+                                    size={size} />
+                            )}
+                            labelStyle={{fontFamily: 'Quicksand-Medium'}}
+                            label={i18n.t('SideBar.Home')}
+                            onPress={() => {props.navigation.navigate('Home Navigation')}}/>
+                        <DrawerItem
+                            icon={({color, size}) =>(
+                                <Icon 
+                                    name="clipboard-check-outline"
+                                    color={color}
+                                    size={size} />
+                            )}
+                            labelStyle={{fontFamily: 'Quicksand-Medium'}}
+                            label="Assignments"
+                            onPress={() => {props.navigation.navigate('Assignments')}}/>
+                        <DrawerItem
+                            icon={({color, size}) =>(
+                                <Icon 
+                                    name="settings-outline"
+                                    color={color}
+                                    size={size} />
+                            )}
+                            labelStyle={{fontFamily: 'Quicksand-Medium'}}
+                            label={i18n.t('SideBar.Settings')}
+                            onPress={() => {props.navigation.navigate('User Settings')}}/>
+                    </Drawer.Section>
+                </DrawerContentScrollView>
+                <Drawer.Section style={styles.bottomSection}>
                     <DrawerItem
                         icon={({color, size}) =>(
                             <Icon 
-                                name="home-outline"
+                                name="exit-to-app"
                                 color={color}
                                 size={size} />
                         )}
-                        label={i18n.t('SideBar.Home')}
-                        onPress={() => {props.navigation.navigate('Home Navigation')}}/>
-                    <DrawerItem
-                        icon={({color, size}) =>(
-                            <Icon 
-                                name="plus"
-                                color={color}
-                                size={size} />
-                        )}
-                        label="Assignments"
-                        onPress={() => {props.navigation.navigate('Assignments')}}/>
-                    <DrawerItem
-                        icon={({color, size}) =>(
-                            <Icon 
-                                name="settings-outline"
-                                color={color}
-                                size={size} />
-                        )}
-                        label={i18n.t('SideBar.Settings')}
-                        onPress={() => {props.navigation.navigate('User Settings')}}/>
+                        labelStyle={{fontFamily: 'Quicksand-Medium'}}
+                        label={i18n.t('SideBar.Logout')} 
+                        onPress={() => {signOut(props)}}/>
                 </Drawer.Section>
-            </DrawerContentScrollView>
-            <Drawer.Section style={styles.bottomSection}>
-                <DrawerItem
-                    icon={({color, size}) =>(
-                        <Icon 
-                            name="exit-to-app"
-                            color={color}
-                            size={size} />
-                    )}
-                    label={i18n.t('SideBar.Logout')} 
-                    onPress={() => {signOut(props)}}/>
-            </Drawer.Section>
-        </View>
-    );
+            </View>
+        );
+    }
 }

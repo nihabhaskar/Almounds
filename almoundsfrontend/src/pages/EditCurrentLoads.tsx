@@ -4,7 +4,9 @@ import {  List } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
 import Header from '../components/Header';
 import api from '../conf';
+import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
+import { AppLoading } from 'expo';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -38,7 +40,7 @@ const styles = StyleSheet.create({
 });
 
 export default function EditPriorLoads(props) { 
-
+    const [isLoaded] = useFonts(customFonts);
     const [search, setSearch] = useState('');
     const [allLoads, setAllLoads] = useState([]);
     const [partialLoads, setPartialLoads] = useState([]);
@@ -94,33 +96,37 @@ export default function EditPriorLoads(props) {
         setRefreshing(false);
     }
 
-    return (
-        <View style={styles.topview}>
-            <Header {...props} name="Edit Loads" type="md-menu"/>
-            <SearchBar inputStyle={styles.text} placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
-            <ScrollView refreshControl={
-                <RefreshControl 
-                    refreshing={refreshing}
-                    onRefresh={() => onRefresh()}
-                />
-            }>
-                <List>
-                    <FlatList
-                        keyExtractor={item => item.huller_ticket.toString()}
-                        data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
-                        renderItem={({ item }) => ( 
-                            <ListItem 
-                                chevron={{color: 'black'}}
-                                title={`Huller Ticket: ${item.huller_ticket}`} 
-                                titleStyle={styles.bold}
-                                subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nVariety: ${item.almond_type}`} 
-                                subtitleStyle={styles.text}
-                                onPress={() => onSelect(item)} 
-                            />)}
-                        ItemSeparatorComponent = { FlatListItemSeparator }
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
+            <View style={styles.topview}>
+                <Header {...props} name="Edit Loads" type="md-menu"/>
+                <SearchBar inputStyle={styles.text} placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+                <ScrollView refreshControl={
+                    <RefreshControl 
+                        refreshing={refreshing}
+                        onRefresh={() => onRefresh()}
                     />
-                </List>
-            </ScrollView>
-        </View>
-    );
+                }>
+                    <List>
+                        <FlatList
+                            keyExtractor={item => item.huller_ticket.toString()}
+                            data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
+                            renderItem={({ item }) => ( 
+                                <ListItem 
+                                    chevron={{color: 'black'}}
+                                    title={`Huller Ticket: ${item.huller_ticket}`} 
+                                    titleStyle={styles.bold}
+                                    subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nVariety: ${item.almond_type}`} 
+                                    subtitleStyle={styles.text}
+                                    onPress={() => onSelect(item)} 
+                                />)}
+                            ItemSeparatorComponent = { FlatListItemSeparator }
+                        />
+                    </List>
+                </ScrollView>
+            </View>
+        );
+    };
 };

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Form, Label, Button } from 'native-base';
+import { Form, Label } from 'native-base';
+import { Button } from "react-native-elements";
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
@@ -18,87 +19,50 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-  button: {
-    fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Bold",
-    fontWeight: "500",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-  },
-  greenButton: {
-    top: "10%",
-    width: "100%",
-    height: "40%",
+  addButton: {
     backgroundColor: "#24E056",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    margin: "1%",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
-  blueButton: {
-    top: "10%",
-    width: "100%",
-    height: "40%",
-    backgroundColor: "#4DC1F7",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    margin: "1%",
+  editButton: {
+      backgroundColor: "#4DC1F7",
+      borderRadius: 0.03 * height,
+      height: 0.06 * height,
   },
-   // Add button
-   addContainer: {
-    top: "10%",
-    width: "90%",
-    height: "40%",
-    backgroundColor: "#24E056",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-    marginBottom: .01 * height,
-},
-// Edit button
-editContainer: {
-    top: "10%",
-    width: "90%",
-    height: "40%",
-    backgroundColor: "#4DC1F7",
-    flexDirection: "row",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height,
-},
-buttonRow: {
-  width: "90%",
-  alignSelf: 'center',
-  justifyContent: "flex-end",
-},
+  buttonWrapper: {
+      marginTop: "7%",
+  },
+  buttonText: {
+      fontSize: 0.05 * width,
+      fontFamily: "Quicksand-Bold",
+      textAlign: 'center',
+      color: "#FFFFFF",
+  },
+  buttonRow: {
+      width: "90%",
+      alignSelf: 'center',
+      justifyContent: "flex-end",
+  },
+  title: {
+      alignSelf: 'center',
+      fontSize: 0.13 * width,
+      fontFamily: "Quicksand-Bold",
+      textAlign: 'center',
+      marginBottom: 0.05 * height,
+  },
   container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    justifyContent: 'center',
-    alignItems: 'center',
+      flex: 1,
+      backgroundColor: '#fff',
+      alignItems: 'center',
   },
   form: {
-    backgroundColor: "#fff",
-    width: "90%",
-    position: 'absolute',
-    justifyContent: 'center',
-    alignItems: 'center',
-    bottom: "50%",
+      backgroundColor: "#fff",
+      width: "90%",
+      position: 'absolute',
+      justifyContent: 'center',
+      alignItems: 'center',
+      top: "20%",
   },
-  label: {
-    alignSelf: 'center',
-    width: "104%",
-  },
-  titleLabel: {
-    alignSelf: 'center',
-    fontSize: 0.13 * width,
-    fontFamily: "Quicksand-Bold",
-    fontWeight: "500",
-    textAlign: 'center',
-  }
 });
 
 export default function ManageUsers(props) {
@@ -124,14 +88,10 @@ export default function ManageUsers(props) {
             <Header {...props} name={i18n.t('ManageUsers.Header')} type="md-menu"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>{i18n.t('ManageUsers.Header')} </Label>
+                    <Label style={styles.title}>{i18n.t('ManageUsers.Header')} </Label>
                     <View style={styles.buttonRow}>
-                        <Button style={styles.addContainer} onPress={() => onAdd()}>
-                            <Text style={styles.button}>{i18n.t('ManageUsers.Add')} </Text>
-                        </Button>
-                        <Button style={styles.editContainer} onPress={() => onEdit()}>
-                            <Text style={styles.button}>{i18n.t('ManageUsers.Edit')} </Text>
-                        </Button>
+                        <Button title={i18n.t('ManageUsers.Add')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => onAdd()}/>
+                        <Button title={i18n.t('ManageUsers.Edit')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => onEdit()}/>
                     </View>
                 </Form>
             </View>

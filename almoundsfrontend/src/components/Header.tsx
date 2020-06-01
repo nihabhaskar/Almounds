@@ -15,6 +15,10 @@ const styles = StyleSheet.create({
     button: {
         paddingLeft: 20,
     },
+    text: {
+        paddingRight: 20,
+        flex: 10,
+    },
     name: {
         borderStyle: 'solid',
         borderColor: 'black',
@@ -25,7 +29,6 @@ const styles = StyleSheet.create({
   });
 
 export default function MyHeader(props) {
-    // Font
     const [isLoaded] = useFonts(customFonts);
 
     if (!isLoaded) {
@@ -33,15 +36,15 @@ export default function MyHeader(props) {
     } else {
         return(
             <Header style={styles.button}>
-                <Left>
+                <Left style={{flex: 1}}>
                     { props.type === "md-menu" ?
                     ( <Icon name={props.type} onPress={ () => props.navigation.openDrawer() } /> ) :
                     ( <Icon name={props.type} onPress={ () => props.navigation.goBack()} /> ) }
                 </Left>
-                <Body style={{flex: 2}}>
-                    <Title style={styles.header}> {props.name} </Title>
+                <Body style={styles.text}>
+                    <Title style={styles.header}>{props.name}</Title>
                 </Body>
-                <Right/>
+                <Right style={{flex: 1}}/>
             </Header>
         );
     };

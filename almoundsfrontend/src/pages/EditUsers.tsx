@@ -7,11 +7,14 @@ import api from '../conf';
 import { AuthContext } from '../navigation/context';
 import i18n from '../locales/translations';
 import { useFocusEffect } from '@react-navigation/native';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
 
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 let height = Dimensions.get('window').height;
@@ -19,10 +22,10 @@ let height = Dimensions.get('window').height;
 const styles = StyleSheet.create({
     topview: {
         flex:1,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Optima",
     },
     text: {
-        fontFamily: 'Quicksand-Medium',
+        fontFamily: 'Optima',
     },
     seperator: {
         height: .0011 * height,
@@ -38,6 +41,13 @@ const styles = StyleSheet.create({
       padding: 10,
       fontSize: 18,
       height: 44,
+    },
+    title: {
+        fontWeight: "bold",
+        fontFamily: "Quicksand-Bold",
+    },
+    subtitle: {
+        fontFamily: "Quicksand-Medium",
     }
 })
 
@@ -46,6 +56,7 @@ export default function EditUsers(props) {
     const [allUsers, setAllUsers] = useState([]);
     const [search, setSearch] = useState('');
 
+    const [isLoaded] = useFonts(customFonts);
     const { getCurrUser } = React.useContext(AuthContext);
 
     useFocusEffect(

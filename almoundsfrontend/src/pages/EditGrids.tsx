@@ -18,9 +18,9 @@ const customFonts = {
 };
 
 const styles = StyleSheet.create({
-  button: {
+  buttonText: {
     fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
+    fontFamily: "Quicksand-Bold",
     alignItems: 'center',
     textAlign: 'center',
     color: "#fff",
@@ -51,9 +51,14 @@ const styles = StyleSheet.create({
       position: 'absolute',
       bottom: "50%",
   },
+  container1: {
+      flex: 1,
+        width: '80%',
+        alignSelf: 'center',
+  },
   label: {
     alignSelf: 'center',
-    width: "104%",
+    width: "100%",
     fontFamily: "Quicksand-Medium",
   },
   overlay: {
@@ -66,13 +71,16 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   confirmContainer: {
-    top: "70%",
-    width: "100%",
-    backgroundColor: "#24E056",
-    flexDirection: "row",
+    marginLeft: 0.009 * width,
+    top: '12%',
+    left: '2%',
+    width: "90%",
+    height:"22%",
+    backgroundColor: "#24E03A",
+    alignSelf: 'center',
     justifyContent: "center",
-    borderRadius: .011 * height,
-},
+    borderRadius: .02 * height
+  },
 });
 
 export default function EditGrids(props) {
@@ -135,12 +143,12 @@ export default function EditGrids(props) {
                 <View style={styles.container}>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>Choose Grid to Edit</Label>
-                        <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={grid} label='Grid Selection' data={allGrids} onChangeText={(value) => setGrid(value)} />
-                        <View style={styles.buttonRow}>
-                            <Button style={styles.confirmContainer} onPress={() => onConfirm()} >
-                                <Text style={styles.button}>Confirm</Text>
-                            </Button>
+                        <View style={styles.container1}>
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={grid} label='Grid Selection' data={allGrids} onChangeText={(value) => setGrid(value)} />
                         </View>
+                        <Button style={styles.confirmContainer} onPress={() => onConfirm()} >
+                            <Text style={styles.buttonText}>Confirm</Text>
+                        </Button>
                     </Form>
                 </View>
             </View>
