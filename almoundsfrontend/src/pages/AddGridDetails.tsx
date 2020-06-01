@@ -196,8 +196,6 @@ const styles = StyleSheet.create({
     }
   });
 
-
-let disabledCells = [];
 export default function EditGridCells(props) { 
     const [isLoaded] = useFonts(customFonts);
     const [modal, setModal] = useState(false);
@@ -208,6 +206,7 @@ export default function EditGridCells(props) {
     const [header, setHeader] = useState([]);
     const [disabled, setDisabled] = useState(0);
     const [spinner, setSpinner] = useState(false);
+    const [disabledCells, setDisabledCells] = useState([])
     let grid = null;
     let tempData = [];
     let tempHeader = [];
@@ -248,22 +247,22 @@ export default function EditGridCells(props) {
     }, []);
 
     function onSelect(item) {
-
         tempData = data.slice();
         let cell = tempData.findIndex(function(truecell) {
             return truecell.key == item.key
         })
         if (tempData[cell].enabled) {
             disabledCells.push(tempData[cell]);
+            setDisabledCells(disabledCells);
             setDisabled(disabled+1);
         } else {
             let disabledcell = disabledCells.findIndex(function(truecell) {
                 return truecell.key == item.key
             })
             disabledCells.splice(disabledcell, 1);
+            setDisabledCells(disabledCells);
             setDisabled(disabled-1);
         }
-        //console.log(disabledCells)
         tempData[cell].enabled = !(tempData[cell].enabled);
         setData(tempData);
     } 
@@ -307,7 +306,6 @@ export default function EditGridCells(props) {
     }
 
     async function createGrid() {
-        
         let apiBaseUrl: string = '/api/grids/creategrid';
         let payload : object = {
             "columns": cols,
