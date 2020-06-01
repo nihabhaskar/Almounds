@@ -212,7 +212,7 @@ export default function TruckInfo(props) {
 
     const checks = () => {
         if(grower === "" || almondType === "" || handler === "" || field === "") {
-            createAlert("Fields Missing", "Please select a grower, handler, vareity, adn field for this truck.");
+            createAlert("Fields Missing", "Please select a grower, handler, vareity, adn field for this load.");
             return;
         }
 
@@ -371,7 +371,7 @@ export default function TruckInfo(props) {
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Enter New Truck" type="md-menu"/>
+            <Header {...props} name="Enter New Load" type="md-menu"/>
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
@@ -446,13 +446,13 @@ export default function TruckInfo(props) {
                             {wString}
                         </HelperText>
                         <Button style={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.disabledContainer : styles.addContainer} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense} >
-                            <Text style={styles.button}>Create Truck</Text>
+                            <Text style={styles.button}>Create Load</Text>
                         </Button>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
                                 <Form style={styles.form}>
-                                        <Label style={styles.titleLabel}>Confirm New Truck</Label>
+                                        <Label style={styles.titleLabel}>Confirm New Load</Label>
                                         <Item style={styles.input} disabled={true}>
                                             <Label style={styles.text}>Grower:</Label>
                                             <Input style={styles.text} placeholder={grower} disabled={true} />
@@ -486,7 +486,7 @@ export default function TruckInfo(props) {
                                             <Input style={styles.text} placeholder={textWeight} disabled={true} />
                                         </Item>
                                         <Button style={styles.addContainer} onPress={() => onSubmit()} >
-                                            <Text style={styles.button}>Create Truck</Text>
+                                            <Text style={styles.button}>Create Load</Text>
                                         </Button>
                                         <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
                                             <Text style={styles.button}>Cancel</Text>
