@@ -374,7 +374,7 @@ export default function EditElevators(props) {
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
                         <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={elevator != "SR-" ? elevator : ""} label={i18n.t('EditElevators.Dropdown')} data={allElevators} onChangeText={(value) => setCurrElevator(value)} />
-                            <Button style={styles.buttonCont1}  disabled={disabled} onPress={() => onConfirm()} >
+                            <Button style={styles.buttonCont1} onPress={() => onConfirm()} >
                                 <Text style={styles.button}>Move Elevator</Text>
                             </Button>
                             { currElevator ? 
