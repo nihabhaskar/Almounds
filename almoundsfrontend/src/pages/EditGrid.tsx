@@ -497,6 +497,8 @@ export default function EditGrid(props) {
     }
     
     async function findDisabled() {
+        enabled = 0;
+        disabled = 0;
         let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
         let payload: object = {
             params: {
@@ -513,6 +515,8 @@ export default function EditGrid(props) {
                     }
                 }
             })
+        enabled = (rows * cols) - disabled;
+
 
     }
 

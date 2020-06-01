@@ -198,7 +198,6 @@ const styles = StyleSheet.create({
   });
 
 
-let disabledCells = [];
 export default function EditGridCells(props) { 
     const [isLoaded] = useFonts(customFonts);
     const [modal, setModal] = useState(false);
@@ -212,6 +211,8 @@ export default function EditGridCells(props) {
     let grid = null;
     let tempData = [];
     let tempHeader = [];
+    const [disabledCells, setDisabledCells] = useState([])
+
 
     const createAlert = () =>
     Alert.alert(
@@ -256,12 +257,14 @@ export default function EditGridCells(props) {
         })
         if (tempData[cell].enabled) {
             disabledCells.push(tempData[cell]);
+            setDisabledCells(disabledCells);
             setDisabled(disabled+1);
         } else {
             let disabledcell = disabledCells.findIndex(function(truecell) {
                 return truecell.key == item.key
             })
             disabledCells.splice(disabledcell, 1);
+            setDisabledCells(disabledCells);
             setDisabled(disabled-1);
         }
         //console.log(disabledCells)
