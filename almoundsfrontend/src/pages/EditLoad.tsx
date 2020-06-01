@@ -275,16 +275,16 @@ export default function EditLoad(props) {
         if(props.route.params.loadToEdit.is_dropped_off) {
             props.navigation.navigate('Edit Prior Loads');
             showMessage({
-                message: "Update Success.",
-                description: "The finalized load has been updated.",
+                message: "Update Load Success.",
+                description: "The finalized load " +  props.route.params.loadToEdit.huller_ticket + " has been updated.",
                 type: "success"
             });
         }
         else {
             props.navigation.navigate('Edit Current Loads');
             showMessage({
-                message: "Update Success.",
-                description: "The unassgined load has been updated.",
+                message: "Update Load Success.",
+                description: "The unassgined load " + props.route.params.loadToEdit.huller_ticket + " has been updated.",
                 type: "success"
             });
         }

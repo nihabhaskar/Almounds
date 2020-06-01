@@ -243,11 +243,30 @@ export default function EditElevators(props) {
     }
 
     const reEnable = async () => {
+        let whichToUse = null
         setSpinner(true);
-        let shouldUpdate = 1;
-        let whichToUse = elevatorObject ? elevatorObject : beginningElevator;
+        if (props.route.params.elevatorUpdate) {
+            let apiBaseUrl: string = '/api/elevators/getelevators';
+            await api.get(apiBaseUrl)
+            .then(
+            async function(response) {
+                let elevators = [];
+                for (var i = 0; i < response.data.elevators.length; i++) {
+                    elevators.push({value: "SR-" + response.data.elevators[i].id, grid_cell: response.data.elevators[i].grid_cell, 
+                        is_available: response.data.elevators[i].is_available, is_deleted: response.data.elevators[i].is_deleted, 
+                        id: response.data.elevators[i].id })
+                }
+                elevators.sort((item1, item2) => item1.id < item2.id ? -1 : 1);
+                setAllElevators(elevators);
+                whichToUse = elevators.find(item => item.id == props.route.params.elevatorName);
+            })
+        } else {
+            whichToUse = elevatorObject ? elevatorObject : beginningElevator;
+        }
         let usedCell = null;
-        if (elevatorObject ? elevatorObject.is_available : beginningElevator.is_available) {
+        let shouldUpdate = 1;
+        setSpinner(true);
+        if (whichToUse.is_available) {
             let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
             await api.get(apiCellUrl, { params: {id: whichToUse.grid_cell}})
             .then(async function(response) {

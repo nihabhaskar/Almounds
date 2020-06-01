@@ -53,7 +53,7 @@ export default function ChangeLocation(props) {
 
     changeLocaleLanguage(user.language)
     // Grid Information
-    let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ"; 
+    let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
     const [gridOptions, setGridOptions] = useState([]);
     const [ID, setId] = useState(0);
     const [rows, setRows] = useState(0);
@@ -297,14 +297,12 @@ export default function ChangeLocation(props) {
         setModal(false)
         setModal1(false)
         setRefreshing(false)
-        props.navigation.navigate("Manual Override");
         showMessage({
-            message: "Update Success!",
-            description: "The load has been assigned.",
+            message: "Load Update Success",
+            description: "The load has been assigned to: " + currentCell.col + currentCell.label1,
             type: "success"
         });
-
-
+        props.navigation.navigate("Manual Override");
     }
 
     // Select a cell methods - real cell

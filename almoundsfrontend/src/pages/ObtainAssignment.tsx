@@ -9,6 +9,8 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { AppLoading } from 'expo';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -102,8 +104,14 @@ export default function ViewAllAssignments(props) {
                 console.log("Failed to Assign")
             })
         }
+        let currentLoads = numberLoads
         setNumberLoads(0);
         onRefresh();
+        showMessage({
+            message: "Assign Success",
+            description: "Successfully assigned " + currentLoads + " loads",
+            type: "success"
+        });
     }
 
     const onAdd = (newItem) => {
