@@ -57,8 +57,8 @@ const HomeNavScreen = () => (
 );
 
 // Edit Prior Loads Stack
-const EditLoadNav = createStackNavigator();
 const EditLoadsNav = createBottomTabNavigator();
+const EditLoadNav = createStackNavigator();
 
 const EditLoadNavScreen = () => (
     <EditLoadNav.Navigator initialRouteName="Edit Prior Loads" headerMode="none">
@@ -85,7 +85,7 @@ const EditLoadsNavScreen = () => (
             ),
             }}/>
     <EditLoadsNav.Screen name="Edit Prior Loads" 
-        component={EditLoadNavScreen} options={{
+        component={EditPriorLoads} options={{
             tabBarLabel: 'Finalized Loads',
             tabBarIcon: ({ color, size }) => (
                 <MaterialCommunityIcons name="clipboard" color={color} size={size} />

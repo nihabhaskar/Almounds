@@ -44,7 +44,7 @@ export default function ScalerDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label="Edit Loads"
+                        label={i18n.t('SideBar.Enter_Loads')}
                         onPress={() => {props.navigation.navigate('Edit Loads Navigation')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
