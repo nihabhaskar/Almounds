@@ -4,7 +4,6 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import { Form, Label, Button, Item, Input } from 'native-base';
 import { View, Text, TouchableOpacity, FlatList, Alert, Modal, SafeAreaView, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { AppLoading } from 'expo';
-import { showMessage, hideMessage } from "react-native-flash-message";
 import Header from '../components/Header';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
@@ -203,10 +202,6 @@ const styles = StyleSheet.create({
     }
   });
 
-<<<<<<< HEAD
-=======
-
->>>>>>> master
 export default function EditGridCells(props) { 
     const [isLoaded] = useFonts(customFonts);
     const [modal, setModal] = useState(false);
@@ -221,7 +216,6 @@ export default function EditGridCells(props) {
     let grid = null;
     let tempData = [];
     let tempHeader = [];
-    const [disabledCells, setDisabledCells] = useState([])
 
 
     const createAlert = () =>
@@ -317,13 +311,8 @@ export default function EditGridCells(props) {
         setSpinner(true);
         await createGrid();
         showMessage({
-<<<<<<< HEAD
-            message: "Success!",
-            description: "The new grid has been created.",
-=======
             message: "Grid Creation Success",
             description: "New Grid " + name + " was created.",
->>>>>>> master
             type: "success"
         });
         props.navigation.navigate("Manage Grids");

@@ -450,11 +450,7 @@ export default function EditGridCells(props) {
                 enabledinner += 1;
             }
         }
-<<<<<<< HEAD
-        enabledinner = (rows * cols) - disabledinner
-=======
         enabledinner = (rows * cols) - disabledinner;
->>>>>>> master
         setDisabled(disabledinner);
         setEnabled(enabledinner);
         setModal(true);
