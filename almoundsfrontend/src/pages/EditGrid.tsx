@@ -5,6 +5,7 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -351,6 +352,11 @@ export default function EditGrid(props) {
             setFirstCols(true);
             setFirstRows(true);
             setSpinner(false);
+            showMessage({
+                message: "Grid Update Success",
+                description: "Grid " + location + " was updated.",
+                type: "success"
+            });
         } else {
             createAlert("Invalid Location", "A grid with that name has already been created");
             setConfirmButton(false);
