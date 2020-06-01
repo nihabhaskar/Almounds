@@ -39,17 +39,25 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         borderRadius: .02 * height,
     },
+        // Cancel button
+        cancelContainer2: {
+            marginTop: '4%',
+            width: "90%",
+            height: "15%",
+            backgroundColor: "#E03024",
+            alignSelf: 'center',
+            justifyContent: "center",
+            borderRadius: .02 * height,
+        },
     // Confirm button
     addContainer: {
-        top: '5%',
-        width: "80%",
+        marginTop: '4%',
+        width: "90%",
+        height: "15%",
         backgroundColor: "#24E03A",
-        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
-        marginBottom: .03 * height,
-        marginTop: .03 * height,
     },
     // Field names
     field: {
@@ -441,7 +449,7 @@ export default function EditGridCells(props) {
                                 <Button style={styles.addContainer} onPress={() => onClick()} >
                                     <Text style={styles.buttonText}>Add {name}</Text>
                                 </Button>
-                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                                <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
                                     <Text style={styles.buttonText}>Cancel</Text>
                                 </Button>
                                 <Spinner

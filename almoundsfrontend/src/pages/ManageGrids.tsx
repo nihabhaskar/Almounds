@@ -1,7 +1,8 @@
 import React from 'react';
 import { useFonts } from '@use-expo/font';
-import { Form, Label, Button } from 'native-base';
+import { Form, Label } from 'native-base';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { Button } from 'react-native-elements';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import { AppLoading } from 'expo';
@@ -17,42 +18,36 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-    // Add button
-    addContainer: {
-        top: "10%",
-        width: "90%",
-        height: "40%",
+    addButton: {
         backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .01 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    // Edit button
-    editContainer: {
-        top: "10%",
-        width: "90%",
-        height: "40%",
+    editButton: {
         backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    // Button text
+    buttonWrapper: {
+        marginTop: "7%",
+    },
     buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
+        color: "#FFFFFF",
     },
     buttonRow: {
         width: "90%",
         alignSelf: 'center',
         justifyContent: "flex-end",
+    },
+    title: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        marginBottom: 0.05 * height,
     },
     container: {
         flex: 1,
@@ -65,14 +60,8 @@ const styles = StyleSheet.create({
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
-        bottom: "50%",
+        top: "20%",
     },
-    titleLabel: {
-        alignSelf: 'center',
-        fontSize: 0.13 * width,
-        fontFamily: "Quicksand-Bold",
-        textAlign: 'center',
-    }
 });
 
 export default function ManageGrids(props) {
@@ -97,14 +86,10 @@ export default function ManageGrids(props) {
                 <Header {...props} name={i18n.t('ManageGrids.Header')} type="md-menu"/>
                 <View style={styles.container}>
                     <Form style={styles.form}>
-                        <Label style={styles.titleLabel}>{i18n.t('ManageGrids.Header')}</Label>
+                        <Label style={styles.title}>{i18n.t('ManageGrids.Header')}</Label>
                         <View style={styles.buttonRow}>
-                            <Button style={styles.addContainer} onPress={() => onAdd()}>
-                                <Text style={styles.buttonText}>{i18n.t('ManageGrids.Add')}</Text>
-                            </Button>
-                            <Button style={styles.editContainer} onPress={() => onEdit()}>
-                                <Text style={styles.buttonText}>{i18n.t('ManageGrids.Edit')}</Text>
-                            </Button>
+                            <Button title={i18n.t('ManageGrids.Add')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => onAdd()}/>
+                            <Button title={i18n.t('ManageGrids.Edit')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => onEdit()}/>
                         </View>
                     </Form>
                 </View>
