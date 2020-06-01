@@ -212,9 +212,8 @@ const theme = {
 let rowString = "";
 let colString = "";
 let nameString = "";
-
-let disabled = 0;
 let enabled = 0;
+let disabled = 0;
 
 export default function EditGrid(props) { 
     const [originalLocationValue, setOriginalLocationValue] = useState(props.route.params.grid.location);
@@ -499,13 +498,16 @@ export default function EditGrid(props) {
         };
         await api.get(apiBaseUrl, payload)
             .then (function(response) {
+                enabled = 0;
+                disabled = 0;
                 for (let i = 0; i < response.data.grid_cells.length; i++) {
                     if (response.data.grid_cells[i].is_deleted === true) {
-                        disabled += 1;
+                        disabled = disabled + 1;
                     } else {
-                        enabled += 1;
+                        enabled = enabled + 1;
                     }
                 }
+                enabled = (rows * cols) - disabled;
             })
 
     }
