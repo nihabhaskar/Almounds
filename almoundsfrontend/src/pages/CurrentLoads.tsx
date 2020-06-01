@@ -2,8 +2,10 @@ import React from 'react';
 import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet,  Modal, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
 import { Form, Label, Button, List, Item, Input } from 'native-base';
 import { SearchBar, ListItem } from "react-native-elements";
+import { useFonts } from '@use-expo/font';
 //import { Table, TableWrapper, Row, Rows, Cell } from 'react-native-table-component';
 import Header from '../components/Header';
+import { AppLoading } from 'expo';
 import { useState } from 'react';
 import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
@@ -105,7 +107,7 @@ const styles = StyleSheet.create({
 export default function CurrentLoads(props) { 
 
     //const [hull, setHuller] = useState("");
-
+    const [isLoaded] = useFonts(customFonts);
 
     // Needs to be changed so that a row can be dynamically added everytime there is a new load
     // TODO: calculate using React.useEffect() for full functionality
@@ -178,39 +180,41 @@ export default function CurrentLoads(props) {
             return itemData.startsWith(textData);
         }))
     }
+    
+    if (!isLoaded) {
+      return <AppLoading/>
+    } else {
+      return (
 
-    return (
-
-        <View style={styles.container}>
-            <Header {...props} name={i18n.t('EnterFinalWeight.CurrentLoads')} type="md-menu"/>
-            <SearchBar placeholder={i18n.t('EnterFinalWeight.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
-            <View style={styles.topview}>
-                <ScrollView refreshControl={
-                    <RefreshControl 
-                        refreshing={isRefreshing}
-                        onRefresh={() => onRefresh()}
-                    />
-                }>
-            <List>
-            <FlatList
-                keyExtractor={item => item.huller_ticket.toString()}
-                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
-                renderItem={({ item }) => ( 
-                    <ListItem 
-                        chevron={{color: 'black'}}
-                        title={`Huller ID: ${item.huller_ticket}`} 
-                        titleStyle={styles.title}
-                        subtitle={`${i18n.t('EnterFinalWeight.Grower')} ${item.grower}\n${i18n.t('EnterFinalWeight.Handler')}  ${item.handler}\n${i18n.t('EnterFinalWeight.Variety')}  ${item.almond_type}`} 
-                        subtitleStyle={styles.subtitle}
-                        onPress={() => onSelect(item)} 
-                    />)}
-                ItemSeparatorComponent = { FlatListItemSeparator }
-            />
-            </List>
-            </ScrollView>
-            </View>
-        </View>
-    );
+          <View style={styles.container}>
+              <Header {...props} name={i18n.t('EnterFinalWeight.CurrentLoads')} type="md-menu"/>
+              <SearchBar placeholder={i18n.t('EnterFinalWeight.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
+              <View style={styles.topview}>
+                  <ScrollView refreshControl={
+                      <RefreshControl 
+                          refreshing={isRefreshing}
+                          onRefresh={() => onRefresh()}
+                      />
+                  }>
+              <List>
+              <FlatList
+                  keyExtractor={item => item.huller_ticket.toString()}
+                  data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
+                  renderItem={({ item }) => ( 
+                      <ListItem 
+                          chevron={{color: 'black'}}
+                          title={`Huller ID: ${item.huller_ticket}`} 
+                          titleStyle={styles.title}
+                          subtitle={`${i18n.t('EnterFinalWeight.Grower')} ${item.grower}\n${i18n.t('EnterFinalWeight.Handler')}  ${item.handler}\n${i18n.t('EnterFinalWeight.Variety')}  ${item.almond_type}`} 
+                          subtitleStyle={styles.subtitle}
+                          onPress={() => onSelect(item)} 
+                      />)}
+                  ItemSeparatorComponent = { FlatListItemSeparator }
+              />
+              </List>
+              </ScrollView>
+              </View>
+          </View>
+      );
+  };
 };
-
-

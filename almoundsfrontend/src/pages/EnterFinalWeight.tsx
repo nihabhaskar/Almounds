@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Alert, View, Text, TouchableOpacity, FlatList, StyleSheet, Modal, Dimensions, ScrollView, SafeAreaView, RefreshControl } from 'react-native';
+import { Alert, View, Text, StyleSheet, Dimensions } from 'react-native';
 import { useFonts } from '@use-expo/font';
 import Header from '../components/Header';
-import { Form, Label, Button, Item, Input } from 'native-base';
+import { Form, Button } from 'native-base';
+import { AppLoading } from 'expo';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
@@ -10,9 +11,6 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
 import { AuthContext } from '../navigation/context';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
-
-
-
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -262,46 +260,49 @@ export default function EnterFinalWeight(props) {
     }
 
 
-
-    return (
-        <View style={{flex: 1}}>
-            <Header {...props} name={i18n.t('EnterFinalWeight.Title')}type="md-arrow-round-back"/>
-            <KeyboardAwareScrollView
-               style={{ backgroundColor: '#ffffff' }}
-               resetScrollToCoords={{ x: 0, y: 0 }}
-               contentContainerStyle={styles.container}
-               scrollEnabled={true}>
-            <View style={styles.container}>
-            <Spinner
-                  visible={spinner}
-                  textContent="Updating..."
-                  textStyle={styles.spinnerTextStyle}
-                />
-                <Form style={styles.form}>
-                    <Text style={styles.modalText}>Huller ID: {hullerTicket}</Text>
-                        <TextInput
-                               label={i18n.t('EnterFinalWeight.FinalWeight')}
-                                mode={'outlined'}
-                                value={weight}
-                                error={hasErrorWeight(weight)}
-                                 style={styles.input}
-                                 keyboardType={'numeric'}
-                                 theme={theme}
-                                 onChangeText={text => enterName(text)}/>
-                        <HelperText
-                                  type="error"
-                                  visible={hasErrorWeight(weight)}
-                                  style={styles.helper}
+    if (!isLoaded) {
+      return <AppLoading/>
+    } else {
+      return (
+          <View style={{flex: 1}}>
+              <Header {...props} name={i18n.t('EnterFinalWeight.Title')}type="md-arrow-round-back"/>
+              <KeyboardAwareScrollView
+                style={{ backgroundColor: '#ffffff' }}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={true}>
+              <View style={styles.container}>
+              <Spinner
+                    visible={spinner}
+                    textContent="Updating..."
+                    textStyle={styles.spinnerTextStyle}
+                  />
+                  <Form style={styles.form}>
+                      <Text style={styles.modalText}>Huller ID: {hullerTicket}</Text>
+                          <TextInput
+                                label={i18n.t('EnterFinalWeight.FinalWeight')}
+                                  mode={'outlined'}
+                                  value={weight}
+                                  error={hasErrorWeight(weight)}
+                                  style={styles.input}
+                                  keyboardType={'numeric'}
                                   theme={theme}
-                                  >
-                              {weightString}
-                         </HelperText>                        
-                         <Button style={(nothingChanged || hasErrorWeight(weight) || firstWeight ) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorWeight(weight) || firstWeight} onPress={() => update_load()} >
-                                <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
-                           </Button>
-                </Form>
-            </View>
-            </KeyboardAwareScrollView>
-        </View>
-    );
+                                  onChangeText={text => enterName(text)}/>
+                          <HelperText
+                                    type="error"
+                                    visible={hasErrorWeight(weight)}
+                                    style={styles.helper}
+                                    theme={theme}
+                                    >
+                                {weightString}
+                          </HelperText>                        
+                          <Button style={(nothingChanged || hasErrorWeight(weight) || firstWeight ) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorWeight(weight) || firstWeight} onPress={() => update_load()} >
+                                  <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
+                            </Button>
+                  </Form>
+              </View>
+              </KeyboardAwareScrollView>
+          </View>
+      );
+  };
 };

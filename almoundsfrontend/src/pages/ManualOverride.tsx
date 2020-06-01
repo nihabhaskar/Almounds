@@ -8,8 +8,15 @@ import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import { AuthContext } from '../navigation/context';
+import { useFonts } from '@use-expo/font';
+import { AppLoading } from 'expo';
 
-
+// Fonts imported from ttf files. 
+const customFonts = {
+  'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+  'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+  'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
+};
 
 // Define height and width of screen for proportions
 let width = Dimensions.get('window').width;
@@ -98,6 +105,7 @@ export const styles = StyleSheet.create({
 
 
 export default function ManualOverride(props) { 
+  const [isLoaded] = useFonts(customFonts);
 
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
@@ -188,37 +196,40 @@ export default function ManualOverride(props) {
             return itemData.startsWith(textData);
         }))
     }
+    if (!isLoaded) {
+      return <AppLoading/>
+    } else {
+      return (
 
-    return (
-
-        <View style={styles.container}>
-            <Header {...props} name={i18n.t('ChangeLocation.UnassignedTrucks')} type="md-menu"/>
-            <SearchBar placeholder={i18n.t('ChangeLocation.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
-            <View style={styles.topview}>
-                <ScrollView refreshControl={
-                    <RefreshControl 
-                        refreshing={isRefreshing}
-                        onRefresh={() => onRefresh()}
-                    />
-            }>
-            <List>
-            <FlatList
-                keyExtractor={item => item.huller_ticket.toString()}
-                data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
-                renderItem={({ item }) => ( 
-                    <ListItem 
-                        chevron={{color: 'black'}}
-                        title={`Huller ID: ${item.huller_ticket}`} 
-                        titleStyle={styles.title}
-                        subtitle={`${i18n.t('ChangeLocation.Grower')} ${item.grower}\n${i18n.t('ChangeLocation.Handler')}  ${item.handler}\n${i18n.t('ChangeLocation.Variety')}  ${item.almond_type}`} 
-                        subtitleStyle={styles.subtitle}
-                        onPress={() => onSelect(item)} 
-                    />)}
-                ItemSeparatorComponent = { FlatListItemSeparator }
-            />
-            </List>
-            </ScrollView>
-         </View>
-        </View>
-    );
+          <View style={styles.container}>
+              <Header {...props} name={i18n.t('ChangeLocation.UnassignedTrucks')} type="md-menu"/>
+              <SearchBar placeholder={i18n.t('ChangeLocation.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
+              <View style={styles.topview}>
+                  <ScrollView refreshControl={
+                      <RefreshControl 
+                          refreshing={isRefreshing}
+                          onRefresh={() => onRefresh()}
+                      />
+              }>
+              <List>
+              <FlatList
+                  keyExtractor={item => item.huller_ticket.toString()}
+                  data={partialLoads.sort((a,b) => b.date_entered.toString().localeCompare(a.date_entered.toString()))}
+                  renderItem={({ item }) => ( 
+                      <ListItem 
+                          chevron={{color: 'black'}}
+                          title={`Huller ID: ${item.huller_ticket}`} 
+                          titleStyle={styles.title}
+                          subtitle={`${i18n.t('ChangeLocation.Grower')} ${item.grower}\n${i18n.t('ChangeLocation.Handler')}  ${item.handler}\n${i18n.t('ChangeLocation.Variety')}  ${item.almond_type}`} 
+                          subtitleStyle={styles.subtitle}
+                          onPress={() => onSelect(item)} 
+                      />)}
+                  ItemSeparatorComponent = { FlatListItemSeparator }
+              />
+              </List>
+              </ScrollView>
+          </View>
+          </View>
+      );
+  };
 };

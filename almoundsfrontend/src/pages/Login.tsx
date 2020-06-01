@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useFonts } from '@use-expo/font';
-import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
+import { Form, Input, Item, Label, Card, Icon } from 'native-base';
+import { Button } from 'react-native-elements';
 import { View, Image, ImageBackground, Text, Alert, StyleSheet, Dimensions } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { AppLoading } from 'expo';
@@ -9,12 +10,39 @@ import api from '../conf';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
 };
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
 
 const styles = StyleSheet.create({
+    signInButton: {
+        backgroundColor: "#23a9f7",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    forgotButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+    },
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        color: "#FFFFFF",
+    },
+    buttonRow: {
+        width: "90%",
+        alignSelf: 'center',
+        justifyContent: "flex-end",
+    },
+
+
     logo: {
         width: '80%',
         height: '40%',
@@ -43,12 +71,11 @@ const styles = StyleSheet.create({
     useForm: {
         position: 'absolute', 
         width: "95%",
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
     },
-    buttonView: {
-        alignItems: 'center', 
-        position: 'relative',
-        width: "100%"
-    },
+
     form: {
         flex: 1,
         backgroundColor: "#ffffff",
@@ -56,32 +83,6 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         position: 'relative',
         borderRadius: 0.06 * width,
-    },
-    button: {
-        fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
-        fontWeight: "500",
-        alignItems: 'center',
-        textAlign: 'center',
-        color: "#ffffff",
-    },
-    loginButton: {
-        top: .027 * height,
-        width: "90%",
-        backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        left: .025 * width
-    },
-    passButton: {
-        top: .04 * height,
-        width: "90%",
-        backgroundColor: "#919799",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        left: .025 * width
     },
     userpassword: {
         flex: 1, 
@@ -177,13 +178,9 @@ export default function Login(props) {
                                 <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit()} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
                                 <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
                             </Item>
-                            <View style={styles.buttonView}>
-                                <Button style={styles.loginButton} onPress={() => onSubmit()} >
-                                    <Text style={styles.button}>Sign In</Text>
-                                </Button>
-                                <Button style={styles.passButton} onPress={() => forgotPassword()} >
-                                    <Text style={styles.button}>Forgot Password</Text>
-                                </Button>
+                            <View style={styles.buttonRow}>
+                                <Button title="Sign In" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.signInButton} onPress={() => onSubmit()}/>
+                                <Button title="Forgot Password" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.forgotButton} onPress={() => forgotPassword()}/>
                             </View>
                         </Form>
                     </Card>
