@@ -370,7 +370,7 @@ export default function AddUser(props) {
             type: "success"
         });
         setModal(false);
-        props.navigation.navigate('Home Navigation');
+        props.navigation.navigate('Manage Users');
     }
 
     if (!isLoaded) {
