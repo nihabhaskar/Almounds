@@ -121,18 +121,21 @@ class Load_Info(db.Model):
 
         return load
 
-    def update_weights(self, initial_weight: float,
-                       final_weight: float) -> None:
+    def update_finalized_load(self, final_weight: float,
+                            license_plate: str,
+                            huller_ticket: str) -> None:
         '''
         Updates the weights of the load, used after load is
         dropped off\n
         Params:\n
-        initial_weight --> updated initial weight for load
         final_weight --> updated final weight for load
+        license_plate --> updated license plate
+        huller_ticket --> updated huller ticket
         '''
-        self.initial_weight = initial_weight
         self.final_weight = final_weight
         self.total_weight = self.initial_weight - self.final_weight
+        self.huller_ticket = huller_ticket
+        self.license_plate = license_plate
         self.save()
 
     def delete_load(self) -> None:
