@@ -71,7 +71,7 @@ export default function AdminDrawerContent(props) {
                                 color={color}
                                 size={size} />
                         )}
-                        label={"Assignments"}
+                        label={i18n.t('SideBar.Assignments')}
                         onPress={() => {props.navigation.navigate('Assignments')}}/>
                     <DrawerItem
                         icon={({color, size}) =>(
