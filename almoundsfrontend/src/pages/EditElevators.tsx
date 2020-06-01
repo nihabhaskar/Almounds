@@ -350,9 +350,9 @@ export default function EditElevators(props) {
         setDeleteModal(false);
         setActiveElevator(null)
         showMessage({
-            title: "Logout success!",
-            message: "Deleted the elevator",
-            type: "danger"
+            message: "Success",
+            description: "Deleted the elevator",
+            type: "success"
         });
     } 
     

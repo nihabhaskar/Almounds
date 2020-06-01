@@ -90,7 +90,7 @@ export default {
         Manual_Override: 'Manual Override',
         Get_Drop_Off: 'Get New Drop Off',
         Enter_Truck: 'Enter New Truck',
-        Edit_Prior_Loads: 'Edit Prior Loads',
+        Edit_Loads: 'Edit Loads',
         Enter_Final_Weight: 'Enter Final Weight',
         Settings: 'Settings',
         Logout: 'Logout'

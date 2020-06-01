@@ -274,7 +274,7 @@ export default function EditLoad(props) {
         if(props.route.params.loadToEdit.is_dropped_off) {
             props.navigation.navigate('Edit Prior Loads');
             showMessage({
-                message: "Update Success!",
+                message: "Update Success.",
                 description: "The finalized load has been updated.",
                 type: "success"
             });
@@ -282,7 +282,7 @@ export default function EditLoad(props) {
         else {
             props.navigation.navigate('Edit Current Loads');
             showMessage({
-                message: "Update Success!",
+                message: "Update Success.",
                 description: "The unassgined load has been updated.",
                 type: "success"
             });

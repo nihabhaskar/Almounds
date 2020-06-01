@@ -496,9 +496,9 @@ export default function MoveElevator(props) {
                 console.log("Elevator is not updated");
             })
         showMessage({
-            title: "Logout success!",
-            message: "Moved the elevator",
-            type: "success"
+                message: "Success",
+                description: "Moved the elevator",
+                type: "success"
         });
         props.navigation.navigate("Edit Elevators");
     }
