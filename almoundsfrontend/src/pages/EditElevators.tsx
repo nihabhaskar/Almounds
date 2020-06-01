@@ -319,13 +319,13 @@ export default function EditElevators(props) {
             if (!whichToUse.is_available) {
                 showMessage({
                     message: "Success",
-                    description: "Disabled the elevator",
+                    description: "Disabled Elevator "  + whichToUse.value,
                     type: "success"
                 });
             } else {
                 showMessage({
                     message: "Success",
-                    description: "Enabled the elevator",
+                    description: "Enabled Elevator" + whichToUse.value,
                     type: "success"
                 });
             }
@@ -351,7 +351,7 @@ export default function EditElevators(props) {
         setActiveElevator(null)
         showMessage({
             message: "Success",
-            description: "Deleted the elevator",
+            description: "Deleted Elevator " + elevatorObject.value,
             type: "success"
         });
     } 

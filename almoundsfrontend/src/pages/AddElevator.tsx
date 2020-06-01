@@ -484,7 +484,7 @@ export default function AddElevator(props) {
         setActiveButton(false);
         showMessage({
             message: "Success",
-            description: "Deleted the elevator",
+            description: "Added Elevator SR-" + newId,
             type: "success"
         });
         props.navigation.navigate("Manage Elevators");

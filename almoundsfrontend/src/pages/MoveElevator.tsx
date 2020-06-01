@@ -497,7 +497,7 @@ export default function MoveElevator(props) {
             })
         showMessage({
                 message: "Success",
-                description: "Moved the elevator",
+                description: "Moved Elevator " + realElevator.value,
                 type: "success"
         });
         props.navigation.navigate("Edit Elevators");
