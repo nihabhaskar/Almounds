@@ -107,7 +107,7 @@ export default function AdminDrawerContent(props) {
                                     size={size} />
                             )}
                             labelStyle={{fontFamily: 'Quicksand-Medium'}}
-                            label={"Assignments"}
+                            label={i18n.t('SideBar.Assignments')}
                             onPress={() => {props.navigation.navigate('Assignments')}}/>
                         <DrawerItem
                             icon={({color, size}) =>(
@@ -127,7 +127,7 @@ export default function AdminDrawerContent(props) {
                                     size={size} />
                             )}
                             labelStyle={{fontFamily: 'Quicksand-Medium'}}
-                            label="Edit Loads"
+                            label={i18n.t('SideBar.Edit_Loads')}
                             onPress={() => {props.navigation.navigate('Edit Loads Navigation')}}/>
                         <DrawerItem
                             icon={({color, size}) =>(

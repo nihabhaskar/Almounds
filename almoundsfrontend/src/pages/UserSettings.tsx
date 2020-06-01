@@ -74,6 +74,14 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         borderRadius: .011 * height,
     },
+    grayButton: {
+        marginTop: 20,
+        width: "100%",
+        backgroundColor: "#B3B3B3",
+        flexDirection: "row",
+        justifyContent: "center",
+        borderRadius: .011 * height,
+        },
     buttonRow: {
         flexDirection: 'row',
         width: "50%",
@@ -87,14 +95,14 @@ const styles = StyleSheet.create({
     titleLabel: {
         alignSelf: 'center',
         fontSize: 0.13 * width,
-        fontFamily: "Quicksand-SemiBold",
+        fontFamily: "Quicksand-Bold",
         fontWeight: "500",
         bottom: "5%",
     },
     promptLabel: {
         alignSelf: 'center',
         fontSize: 0.08 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-SemiBold",
         fontWeight: "500",
         bottom: "5%",
         justifyContent: 'center',
@@ -151,9 +159,7 @@ export default function UserSettings(props) {
     const [secureText, setSecureText] = useState(true);
     const [secureText2, setSecureText2] = useState(true);
     const [secureText3, setSecureText3] = useState(true);
-    const [errorFName, setErrorFName] = useState(false);
-    const [errorLName, setErrorLName] = useState(false);
-    const [errorUName, setErrorUName] = useState(false);
+    const [unameList, setUnameList] = useState([]);
 
     //force update on page after language change
     const [, updateState] = React.useState();
@@ -164,9 +170,23 @@ export default function UserSettings(props) {
     const eye2 = (secureText2 ? "eye" : "eye-slash");
     const eye3 = (secureText3 ? "eye" : "eye-slash");
 
+    let uString = '';
+    let fString = '';
+    let lString = '';
+
     //initialize fields on page render
     useFocusEffect(
         React.useCallback(() => {
+            let apiBaseUrl: string = '/api/users/getallusers';
+            let tempunames = [];
+            api.get(apiBaseUrl)
+            .then(
+                function(response) {
+                    for (var i = 0; i < response.data.users.length; i++) {
+                        tempunames.push(response.data.users[i].username);
+                    }
+                    setUnameList(tempunames);
+                })
             console.log("updated")
             user = getCurrUser();
             setUsername(user.username);
@@ -205,21 +225,6 @@ export default function UserSettings(props) {
     async function onUpdate () {
 
         let ifContinue = true;
-
-        if(firstName === "") {
-            createErrorAlert(i18n.t('UserSettings.FNameErrorTitle'), i18n.t('UserSettings.FNameErrorBody'));
-            return;
-        }
-
-        if(lastName === "") {
-            createErrorAlert(i18n.t('UserSettings.LNameErrorTitle'), i18n.t('UserSettings.LNameErrorBody'));
-            return;
-        }
-
-        if(usernm === "") {
-            createErrorAlert(i18n.t('UserSettings.BlankUNameTitle'), i18n.t('UserSettings.BlankUNameTitle'));
-            return;
-        }
 
         //if username has been changed
         if(usernm !== user.username) {
@@ -284,7 +289,7 @@ export default function UserSettings(props) {
             setInnerModal(false);
             setModal(false);
             showMessage({
-                message: "Success!",
+                message: "Success",
                 description: "User settings updated.",
                 type: "success"
             });
@@ -380,6 +385,39 @@ export default function UserSettings(props) {
         return field==""
     }
 
+    function unameError(field: string) {
+        if(field === "") {
+            uString="This field is required."
+            return true;
+        }
+        if(field !== user.username) {
+            for (var i = 0; i < unameList.length; i++) {
+                if(unameList[i] === usernm) {
+                    uString="Username already ecists";
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    function fnameError(field: string) {
+        if(field === "") {
+            fString = "This field is required.";
+            return true;
+        }
+        return false;
+    }
+
+    function lnameError(field: string) {
+        if(field === "") {
+            lString = "This field is required.";
+            return true;
+        }
+        return false;
+    }
+
     if (!isLoaded) {
         return <AppLoading/>; 
     } else {
@@ -392,50 +430,50 @@ export default function UserSettings(props) {
                     <TextInput
                         label={i18n.t('UserSettings.FName')}
                         value={firstName}
-                        error={hasErrors(firstName)}
+                        error={fnameError(firstName)}
                         mode={'outlined'}
                         style={styles.input}
                         theme={theme}
                         onChangeText={text => setFirstName(text)}/>
                     <HelperText
                         type="error"
-                        visible={hasErrors(firstName)}
+                        visible={fnameError(firstName)}
                         style={styles.helper}
                         theme={theme}
                         >
-                        This is a required field.
+                        {fString}
                     </HelperText>
                     <TextInput
                         label={i18n.t('UserSettings.LName')}
                         value={lastName}
-                        error={hasErrors(lastName)}
+                        error={lnameError(lastName)}
                         mode={'outlined'}
                         style={styles.input}
                         theme={theme}
                         onChangeText={text => setLastName(text)}/>
                     <HelperText
                         type="error"
-                        visible={hasErrors(lastName)}
+                        visible={lnameError(lastName)}
                         style={styles.helper}
                         theme={theme}
                         >
-                        This is a required field.
+                        {lString}
                     </HelperText>
                     <TextInput
                         label={i18n.t('UserSettings.Username')}
                         value={usernm}
-                        error={hasErrors(usernm)}
+                        error={unameError(usernm)}
                         mode={'outlined'}
                         style={styles.input}
                         theme={theme}
                         onChangeText={text => setUsername(text)}/>
                     <HelperText
                         type="error"
-                        visible={hasErrors(usernm)}
+                        visible={unameError(usernm)}
                         style={styles.helper}
                         theme={theme}
                         >
-                        This is a required field.
+                        {uString}
                     </HelperText>
                     <Item style={styles.label} disabled={true}>
                         <Label style={styles.field}>{i18n.t('UserSettings.Language')}</Label>
@@ -453,7 +491,7 @@ export default function UserSettings(props) {
                             <Label style={styles.language}>{i18n.t('UserSettings.English')}</Label>
                         </Body>
                     </ListItem>
-                    <Button style={styles.greenButton} onPress={() => onUpdate()} disabled={firstName === "" || lastName === "" || usernm === ""} >
+                    <Button style={(unameError(usernm) || fnameError(firstName) || lnameError(lastName)) ? styles.grayButton : styles.greenButton} onPress={() => onUpdate()} disabled={(unameError(usernm) || fnameError(firstName) || lnameError(lastName))} >
                             <Text style={styles.button}>{i18n.t('UserSettings.Update')}</Text>
                     </Button>
                     <Button style={styles.blueButton} onPress={() => changePassword()} >
@@ -469,7 +507,7 @@ export default function UserSettings(props) {
                                             <Input placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
                                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} /> 
                                         </Item>
-                                        <Button style={styles.greenButton} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
+                                        <Button style={(currentPassword=="") ? styles.grayButton: styles.greenButton} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
                                             <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
                                         </Button>
                                         <Button style={styles.redButton} onPress={() => onCancel()} >
@@ -487,7 +525,7 @@ export default function UserSettings(props) {
                                                         <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
                                                         <Icon type="FontAwesome" name={eye3} onPress={() => setSecureText3(!secureText3)} /> 
                                                     </Item>
-                                                    <Button style={styles.greenButton} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
+                                                    <Button style={(newPassword1=="" || newPassword2=="") ? styles.grayButton:styles.greenButton} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
                                                         <Text style={styles.button}>{i18n.t('UserSettings.Confirm')}</Text>
                                                     </Button>
                                                     <Button style={styles.redButton} onPress={() => onCancel()} >

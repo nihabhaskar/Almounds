@@ -83,7 +83,7 @@ const EditLoadsNavScreen = () => (
             ),
             }}/>
     <EditLoadsNav.Screen name="Edit Prior Loads" 
-        component={EditLoadNavScreen} options={{
+        component={EditPriorLoads} options={{
             tabBarLabel: 'Finalized Loads',
             tabBarIcon: ({ color, size }) => (
                 <MaterialCommunityIcons name="clipboard" color={color} size={size} />
@@ -231,7 +231,7 @@ const AdminDrawerScreen = () => (
         <AdminDrawer.Screen name="Assignments" component={AssignmentNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Manual Override Navigation" component={ManualOverrideNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <AdminDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <AdminDrawer.Screen name="Edit Loads Navigation" component={EditLoadNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
         <AdminDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </AdminDrawer.Navigator> 
@@ -243,7 +243,7 @@ const ScalerDrawerScreen = () => (
     <ScalerDrawer.Navigator initialRouteName="Home Navigation" drawerContent={props => <ScalerDrawerContent{...props} />}>
         <ScalerDrawer.Screen name="Home Navigation" component={HomeNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter New Truck" component={EnterNewTruck} options={{unmountOnBlur: true}}/>
-        <ScalerDrawer.Screen name="Edit Prior Loads Navigation" component={EditLoadsNavScreen} options={{unmountOnBlur: true}}/>
+        <ScalerDrawer.Screen name="Edit Loads Navigation" component={EditLoadNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="Enter Final Weight Navigation" component={FinalWeightNavScreen} options={{unmountOnBlur: true}}/>
         <ScalerDrawer.Screen name="User Settings" component={UserSettings} options={{unmountOnBlur: true}}/>
     </ScalerDrawer.Navigator> 

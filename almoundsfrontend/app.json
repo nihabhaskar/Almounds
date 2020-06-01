@@ -9,9 +9,8 @@
     ],
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.jpg",
     "splash": {
-      "image": "./assets/splash.jpg",
+      "image": "./assets/almounds.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },

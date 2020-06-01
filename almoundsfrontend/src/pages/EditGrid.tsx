@@ -7,6 +7,7 @@ import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { AppLoading } from 'expo';
 import { useFonts } from '@use-expo/font';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -345,6 +346,11 @@ export default function EditGrid(props) {
             setFirstCols(true);
             setFirstRows(true);
             setSpinner(false);
+            showMessage({
+                message: "Grid Update Success",
+                description: "Grid " + location + " was updated.",
+                type: "success"
+            });
         } else {
             createAlert("Invalid Location", "A grid with that name has already been created");
             setConfirmButton(false);
@@ -485,6 +491,8 @@ export default function EditGrid(props) {
     }
     
     async function findDisabled() {
+        enabled = 0;
+        disabled = 0;
         let apiBaseUrl: string = '/api/grid_cells/findallcellsofgrid';
         let payload: object = {
             params: {
@@ -504,6 +512,8 @@ export default function EditGrid(props) {
                 }
                 enabled = (rows * cols) - disabled;
             })
+        enabled = (rows * cols) - disabled;
+
 
     }
 

@@ -7,6 +7,7 @@ import { AppLoading } from 'expo';
 import { showMessage, hideMessage } from "react-native-flash-message";
 import Header from '../components/Header';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -202,6 +203,10 @@ const styles = StyleSheet.create({
     }
   });
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> master
 export default function EditGridCells(props) { 
     const [isLoaded] = useFonts(customFonts);
     const [modal, setModal] = useState(false);
@@ -216,6 +221,8 @@ export default function EditGridCells(props) {
     let grid = null;
     let tempData = [];
     let tempHeader = [];
+    const [disabledCells, setDisabledCells] = useState([])
+
 
     const createAlert = () =>
     Alert.alert(
@@ -310,8 +317,13 @@ export default function EditGridCells(props) {
         setSpinner(true);
         await createGrid();
         showMessage({
+<<<<<<< HEAD
             message: "Success!",
             description: "The new grid has been created.",
+=======
+            message: "Grid Creation Success",
+            description: "New Grid " + name + " was created.",
+>>>>>>> master
             type: "success"
         });
         props.navigation.navigate("Manage Grids");

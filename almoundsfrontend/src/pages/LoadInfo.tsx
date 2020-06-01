@@ -6,6 +6,7 @@ import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -193,6 +194,11 @@ export default function LoadInfo(props) {
                 console.log("Invalid cell was passed");
         });
         hideModal();
+        showMessage({
+            message: "Empty Success",
+            description: "Emptied stockpile " + pile,
+            type: "success"
+        });
         props.navigation.navigate('Home');
     };
 

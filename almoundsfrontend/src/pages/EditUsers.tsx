@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Dimensions } from 'react-native';
+import { View, FlatList, Dimensions, StyleSheet } from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
 import { List } from 'native-base';
 import Header from '../components/Header';
@@ -95,29 +95,24 @@ export default function EditUsers(props) {
             );
     }
 
-    if (!isLoaded) {
-        return <AppLoading/>
-    } else {
-        return (
-            <View style={styles.topview}>
-                <Header {...props} name={i18n.t('EditUsers.Header')} type="md-arrow-round-back"/>
-                <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
-                <List>
-                    <FlatList
-                        keyExtractor={item => item.first_name.toString()}
-                        data={partialUser.sort((a, b) => a.first_name.toLowerCase().toString().localeCompare(b.first_name.toLowerCase()))}
-                        renderItem={({ item }) => ( 
-                            <ListItem 
-                                titleStyle={styles.title}
-                                subtitleStyle={styles.subtitle}
-                                chevron={{color: 'black'}}
-                                title={`${item.first_name} ${item.last_name}`} 
-                                onPress={() => goToNextScreen(item)}
-                            />)}
-                        ItemSeparatorComponent = { FlatListItemSeparator }
-                    />
-                </List>
-            </View>
-        );
-    };
+    return (
+        <View style={styles.topview}>
+            <Header {...props} name={i18n.t('EditUsers.Header')} type="md-arrow-round-back"/>
+            <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
+            <List>
+                <FlatList
+                    keyExtractor={item => item.first_name.toString()}
+                    data={partialUser.sort((a, b) => a.first_name.toLowerCase().toString().localeCompare(b.first_name.toLowerCase()))}
+                    renderItem={({ item }) => ( 
+                        <ListItem 
+                            chevron={{color: 'black'}}
+                            titleStyle={styles.text}
+                            title={`${item.first_name} ${item.last_name}`} 
+                            onPress={() => goToNextScreen(item)}
+                        />)}
+                    ItemSeparatorComponent = { FlatListItemSeparator }
+                />
+            </List>
+        </View>
+    );
 };

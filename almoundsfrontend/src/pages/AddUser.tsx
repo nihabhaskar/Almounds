@@ -358,19 +358,20 @@ export default function AddUser(props) {
                 Alert.alert("Username already used", "Please pick a new username")
             })
 
+        showMessage({
+            message: "User Creation Success",
+            description: "New user " + user + " was created.",
+            type: "success"
+        });
+        
         setUser('');
         setPass('');
         setFirstName('');
         setLastName('');
         setLanguage('en');
         setRole('admin');
-        showMessage({
-            message: "Success!",
-            description: "The new user has been created.",
-            type: "success"
-        });
         setModal(false);
-        props.navigation.navigate('Home Navigation');
+        props.navigation.navigate('Manage Users');
     }
 
     if (!isLoaded) {

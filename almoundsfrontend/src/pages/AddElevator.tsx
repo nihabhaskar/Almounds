@@ -10,6 +10,8 @@ import Header from '../components/Header';
 import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
+
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -480,6 +482,11 @@ export default function AddElevator(props) {
                 console.log("Elevator is not created");
             })
         setActiveButton(false);
+        showMessage({
+            message: "Success",
+            description: "Added Elevator SR-" + newId + " to " + currentCell.col + currentCell.label,
+            type: "success"
+        });
         props.navigation.navigate("Manage Elevators");
     }
 

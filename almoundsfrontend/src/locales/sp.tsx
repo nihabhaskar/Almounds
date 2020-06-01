@@ -89,11 +89,12 @@ export default {
         Manage_Elevators: 'Manejar Elevadores',
         Manual_Override: 'Anulación Manual',
         Get_Drop_Off: 'Obtener Nueva Entrega',
-        Enter_Truck: 'Entrar Cargas Nuevo',
-        Edit_Prior_Loads: 'Editar Cargas Anteriores',
+        Enter_Truck: 'Entrar Carga Nuevo',
+        Edit_Loads: 'Editar Cargas',
         Enter_Final_Weight: 'Entrar En Peso Final',
         Settings: 'Configuración',
-        Logout: 'Cerrar Sesión'
+        Logout: 'Cerrar Sesión',
+        Assignments: "Asignaciones"
     },
     UserSettings: {
         Header: 'Configuración',
