@@ -6,6 +6,7 @@ import { View, Text, TouchableOpacity, FlatList, Alert, Modal, StyleSheet, Dimen
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -431,6 +432,11 @@ export default function EditGridCells(props) {
                 })
             }
         }
+        showMessage({
+            message: "Grid Update Success",
+            description: "Grid " + grid.location + " was updated.",
+            type: "success"
+        });
         props.navigation.navigate("Manage Grids")
     }
 

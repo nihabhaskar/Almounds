@@ -174,9 +174,9 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, algo_fullness, curr_gro
 69	1	20	2	40	4	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
 70	1	20	1	40	4	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f
 71	1	19	1	30	4	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
-72	1	19	2	30	1	1	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
-73	1	18	2	30	3	3	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	f
-74	1	18	1	30	2	2	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	f
+72	1	19	2	30	1	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
+73	1	18	2	30	3	4	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	f
+74	1	18	1	30	2	4	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	f
 75	1	13	1	20	0	0	\N	\N	\N	\N	f	t
 76	1	14	1	20	0	0	\N	\N	\N	\N	f	t
 77	1	15	1	30	0	0	\N	\N	\N	\N	f	t
@@ -362,13 +362,13 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, algo_fullness, curr_gro
 258	2	4	1	0	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	t	f
 259	2	4	2	0	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	t	f
 260	2	5	1	10	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	t	f
-261	2	5	2	10	3	3	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	f	f
-262	2	6	1	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
-263	2	6	2	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
-264	2	7	1	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
-265	2	7	2	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
-266	2	8	1	10	4	4	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	t	f
-267	2	8	2	10	1	1	Bellach, Jay	Monterey	2020-03-04 00:00:00	NSENFJTS1	f	f
+261	2	5	2	10	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	f	f
+262	2	6	1	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	t	f
+263	2	6	2	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	t	f
+264	2	7	1	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	f	f
+265	2	7	2	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	t	f
+266	2	8	1	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	t	f
+267	2	8	2	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	f	f
 \.
 
 
@@ -653,7 +653,29 @@ COPY "LOAD_INFO" (id, grower, almond_type, field, handler, inshell, initial_weig
 264	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	6000	2000	4000	2020-05-17	HCV3CIHS	7R18HTEI	t	f	\N	73
 265	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	6000	2000	4000	2020-05-17	0WDBVTZ7	E50VC6T0	t	f	\N	74
 266	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	6000	2000	4000	2020-05-17	A9OBCVM4	VF18YC4K	t	f	\N	74
+267	Bellach, Jay	Monterey	319	NSENFJTS1	f	6000	0	6000	2020-05-17	8HNF8564	KSNFYDIS	t	f	\N	267
+268	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	f	6000	0	6000	2020-05-17	8H126589	3KS82947	t	f	\N	261
+269	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	6000	0	6000	2020-05-17	8H126589	3KS82947	f	f	\N	74
+270	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	6000	0	6000	2020-05-17	8H126589	3KS82947	f	f	\N	74
+271	Bellach, Jay	Monterey	319	NSENFJTS1	f	6000	0	6000	2020-05-17	8HNF8564	KSNFYDIS	t	f	\N	267
+272	Bellach, Jay	Monterey	319	NSENFJTS1	f	6000	0	6000	2020-05-17	8HNF8564	KSNFYDIS	t	f	\N	267
+273	Haupt & Sons  Farms	Monterey	Horton #4	NSENFJTS1	f	6000	0	6000	2020-05-17	8H126589	3KS82947	t	f	\N	261
+274	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	4000	0	4000	2020-05-17	B9R4YJ8S	PAGR1SLZ	f	f	\N	72
+275	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	4000	0	4000	2020-05-17	B9R4YJ8S	PAGR1SLZ	f	f	\N	72
+276	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	4000	0	4000	2020-05-17	B9R4YJ8S	PAGR1SLZ	f	f	\N	72
+277	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	4000	0	4000	2020-05-17	8H128299	3KS78D98	f	f	\N	73
 \.
+
+/*
+Loads 267, 268, 271, 271, 273  --> Dropped off, No final weight
+Loads 269, 270, 274, 275, 276, 277  --> Not dropped off, Unasssigned
+Modified Grid Cells:
+267	2	8	2	10	4	4	Bellach, Jay	Monterey	319	NSENFJTS1	f	f
+261	2	5	2	10	4	4	Haupt & Sons Farms	Monterey	Horton #4	NSENFJTS1	f	f
+74	1	18	1	30	2	4	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	f
+72	1	19	2	30	1	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f
+73	1	18	2	30	3	4	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	f
+*/
 
 COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 1	1	t	f
@@ -668,5 +690,5 @@ SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
 SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 268, false);
 SELECT pg_catalog.setval('public."GRID_id_seq"', 3, false);
-SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 267, false);
+SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 278, false);
 SELECT pg_catalog.setval('public."USER_id_seq"', 11, false);

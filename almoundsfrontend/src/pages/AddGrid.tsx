@@ -8,6 +8,7 @@ import { AppLoading } from 'expo';
 import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import api from '../conf'
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -267,6 +268,11 @@ export default function AddGrid(props) {
             })
         })
         setModal(false);
+        showMessage({
+            message: "Grid Restore Success",
+            description: "Grid " + location + " was restored.",
+            type: "success"
+        });
         props.navigation.navigate("Manage Grids")
     }
 

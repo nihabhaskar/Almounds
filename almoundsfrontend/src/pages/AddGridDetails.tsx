@@ -6,6 +6,7 @@ import { View, Text, TouchableOpacity, FlatList, Alert, Modal, SafeAreaView, Scr
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -303,6 +304,11 @@ export default function EditGridCells(props) {
     async function onClick() {
         setSpinner(true);
         await createGrid();
+        showMessage({
+            message: "Grid Creation Success",
+            description: "New Grid " + name + " was created.",
+            type: "success"
+        });
         props.navigation.navigate("Manage Grids");
     }
 

@@ -255,8 +255,8 @@ export default function EnterFinalWeight(props) {
 
         props.navigation.navigate('Current Loads');
         showMessage({
-          message: "Update Success!",
-          description: "The final weight has been entered.",
+          message: "Update Success",
+          description: "The final weight for load " + props.route.params.loadToEdit.huller_ticket + " has been entered.",
           type: "success"
       });
     }

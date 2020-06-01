@@ -9,6 +9,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { AppLoading } from 'expo';
 import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -131,6 +132,7 @@ export default function ViewAssignments(props) {
         let payload: object = {
             id: currentItem.loadinfo_id
         }
+        let tempObject = currentItem;
         await api.put(apiBaseUrl, payload)
         setIsRefreshing(true);
         await onRefresh();
@@ -138,6 +140,11 @@ export default function ViewAssignments(props) {
         setCurrentItem(null);
         setModal(false);
         setIsRefreshing(false);
+        showMessage({
+            message: "Unassign Success",
+            description: "Successfully unassigned load " + tempObject.huller_ticket + " from " + currentUser.first_name + " " + currentUser.last_name,
+            type: "success"
+        });
     }
 
     const onConfirm = async() => {
@@ -146,6 +153,7 @@ export default function ViewAssignments(props) {
         let payload: object = {
             id: currentItem.loadinfo_id
         }
+        let tempObject = currentItem;
         await api.put(apiBaseUrl, payload)
         setIsRefreshing(true);
         await onRefresh();
@@ -153,6 +161,11 @@ export default function ViewAssignments(props) {
         setCurrentItem(null);
         setIsRefreshing(false);
         setModal(false);
+        showMessage({
+            message: "Dropoff Success",
+            description: "Successfully dropped off load " + tempObject.huller_ticket + " at " + tempObject.cellLocation + " on Grid " + tempObject.gridLocation,
+            type: "success"
+        });
     }
 
     if (!isLoaded) {
