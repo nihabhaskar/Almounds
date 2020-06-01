@@ -10,6 +10,7 @@ import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { useFocusEffect } from '@react-navigation/native';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -36,8 +37,7 @@ export const styles = StyleSheet.create({
     marginTop: '-5%',
   },
   field: {
-    fontWeight: "bold",
-    fontFamily: 'Quicksand-Medium',
+    fontFamily: 'Quicksand-Bold',
   },
   form: {
     backgroundColor: "#fff",
@@ -149,6 +149,12 @@ export const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     flex: 1,
     },
+    listlabel: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Medium",
+    },
+    
 });
 
 const theme = {
@@ -182,12 +188,14 @@ export default function AddUser(props) {
     const [firstname, setFirstName] = useState("");
     const [lastname, setLastName] = useState("");
     const [language, setLanguage] = useState("en");
+    const [languageString, setLanguageString] = useState("English");
     const [role, setRole] = useState("admin");
     const [isSelected, setSelection] = useState(false);
     const [isAdmin, setIsAdmin] = useState(true);
     const [isSacler, setIsScaler] = useState(false);
     const [isEscort, setIsEscort] = useState(false);
     const [showModal, setModal] = useState(false);
+    const [unameList, setUNameList] = useState([]);
 
 
     // Error booleans
@@ -198,6 +206,22 @@ export default function AddUser(props) {
     const [passString, setPassString] = useState("");
 
 
+    //initialize fields on page render
+    useFocusEffect(
+        React.useCallback(() => {
+            let apiBaseUrl: string = '/api/users/getallusers';
+            let tempunames = [];
+            api.get(apiBaseUrl)
+            .then(
+                function(response) {
+                    for (var i = 0; i < response.data.users.length; i++) {
+                        tempunames.push(response.data.users[i].username);
+                    }
+                    setUNameList(tempunames);
+                })
+            console.log("updated")
+        }, [])
+    )
 
     function changeRole(role) {
         if (role === "admin") {
@@ -249,25 +273,18 @@ export default function AddUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("sp")
+        setLanguage("sp");
+        setLanguageString("Spanish");
     }
 
     function changeToEnglish () {
         setSelection(false);
         setLanguage("en");
+        setLanguageString("English");
     }
 
     async function openModal() {
         let error = 0;
-
-        let apiCheckUrl: string = '/api/users/getuserbyusername';
-        await api.get(apiCheckUrl, {params: {username: user } })
-                .then(function(response) {
-                    error = 1;
-                    createAlert("Username already exists", "Enter a different username to continue.")
-                }).catch(function(response) {
-                    console.log("username does not exist");
-                })
             
         if(error === 0 ) {
 
@@ -292,6 +309,14 @@ export default function AddUser(props) {
                 unameString="This is a required field."
                 return true;
             } 
+            else {
+                for (var i = 0; i < unameList.length; i++) {
+                    if(unameList[i] === user) {
+                        unameString="Username already exists";
+                        return true;
+                    }
+                }
+            }
             return false;
         }
     }
@@ -505,12 +530,30 @@ export default function AddUser(props) {
                             <Form style={styles.form}>
                                 <View>
                                     <Label style={styles.modalLabel}>{i18n.t('AddUser.ConfirmTitle')}</Label>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Username')} <Text style={styles.text}>{user}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.FName')} <Text style={styles.text}>{firstname}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.LName')} <Text style={styles.text}>{lastname}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Password')} <Text style={styles.text}>{password}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Language')} <Text style={styles.text}>{language}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Role')} <Text style={styles.text}>{role}</Text></Text>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Username')}</Label>
+                                            <Input placeholder={user} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.FName')}</Label>
+                                            <Input placeholder={firstname} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.LName')}</Label>
+                                            <Input placeholder={lastname} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Password')}</Label>
+                                            <Input placeholder={password} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Language')}</Label>
+                                            <Input placeholder={languageString} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Role')}</Label>
+                                            <Input placeholder={role} disabled={true} />
+                                        </Item>
                                     <Button style={styles.greenButton} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>{i18n.t('AddUser.Submit')}</Text>
                                     </Button>

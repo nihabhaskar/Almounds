@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   modalLabel: {
     alignSelf: 'center',
     fontSize: 0.10 * width,
-    fontFamily: "Quicksand-SemiBold",
+    fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     bottom: "5%"
   },
@@ -147,6 +147,11 @@ const styles = StyleSheet.create({
         marginBottom: '1%',
         marginTop: '1%',
         },
+        listlabel: {
+            alignSelf: 'center',
+            width: "104%",
+            fontFamily: "Quicksand-Medium",
+        },
 });
 
 const theme = {
@@ -170,6 +175,7 @@ export default function EditUser(props) {
     const [firstname, setFirstName] = useState(props.route.params.userToEdit.first_name);
     const [lastname, setLastName] = useState(props.route.params.userToEdit.last_name);
     const [language, setLanguage] = useState(props.route.params.userToEdit.language);
+    const [languageString, setLanguageString] = useState((props.route.params.userToEdit.language === "sp")?"Spanish":"English");
     const [role, setRole] = useState(props.route.params.userToEdit.role);
     const [isSelected, setSelection] = useState((props.route.params.userToEdit.language === "sp"));
     const [isAdmin, setIsAdmin] = useState((props.route.params.userToEdit.role === "admin"));
@@ -230,12 +236,14 @@ export default function EditUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("sp")
+        setLanguage("sp");
+        setLanguageString("Spanish");
     }
 
     function changeToEnglish () {
         setSelection(false);
         setLanguage("en");
+        setLanguageString("English");
     }
 
     async function openModal() {
@@ -288,7 +296,7 @@ export default function EditUser(props) {
         setUser('');
         setFirstName('');
         setLastName('');
-        setLanguage('english');
+        setLanguage('en');
         setRole('admin');
 
         setModal(false);
@@ -496,11 +504,26 @@ export default function EditUser(props) {
                             <Form style={styles.form}>
                                 <View>
                                     <Label style={styles.modalLabel}>Confirm New Info</Label>
-                                    <Text style={styles.modalText}>Username: <Text style={styles.text}>{user}</Text></Text>
-                                    <Text style={styles.modalText}>First Name: <Text style={styles.text}>{firstname}</Text></Text>
-                                    <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
-                                    <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
-                                    <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>Username: </Label>
+                                            <Input placeholder={user} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>First Name: </Label>
+                                            <Input placeholder={firstname} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>Last Name: </Label>
+                                            <Input placeholder={lastname} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>Language </Label>
+                                            <Input placeholder={languageString} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>Role: </Label>
+                                            <Input placeholder={role} disabled={true} />
+                                    </Item>
                                     <Button style={styles.greenButton} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>Update</Text>
                                     </Button>
