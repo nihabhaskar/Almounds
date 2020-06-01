@@ -258,7 +258,7 @@ export default function TruckInfo(props) {
 
 
         showMessage({
-            message: "Success!",
+            message: "Load created!",
             description: "The new load has been created.",
             type: "success"
         });
