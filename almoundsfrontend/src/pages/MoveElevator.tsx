@@ -500,7 +500,7 @@ export default function MoveElevator(props) {
                 description: "Moved Elevator " + realElevator.value +  " to " + currentCell.col + currentCell.label,
                 type: "success"
         });
-        props.navigation.navigate("Edit Elevators", {elevatorUpdate: realElevator});
+        props.navigation.navigate("Edit Elevators", {elevatorUpdate: realElevator, elevatorName: ""});
     }
     // Header/Prompt (Middle section of display)
     function Body1() {

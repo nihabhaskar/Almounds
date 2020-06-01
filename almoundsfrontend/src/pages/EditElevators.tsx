@@ -159,7 +159,7 @@ export default function EditElevators(props) {
     const [spinner1, setSpinner1] = useState(false);
     let { elevatorName } = props.route.params;
     let gridValue = -1;
-
+    let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
     useFocusEffect(
         React.useCallback(() => {
@@ -246,6 +246,7 @@ export default function EditElevators(props) {
         setSpinner(true);
         let shouldUpdate = 1;
         let whichToUse = elevatorObject ? elevatorObject : beginningElevator;
+        let usedCell = null;
         if (elevatorObject ? elevatorObject.is_available : beginningElevator.is_available) {
             let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
             await api.get(apiCellUrl, { params: {id: whichToUse.grid_cell}})
@@ -267,6 +268,7 @@ export default function EditElevators(props) {
                         }
                         if (notFound) {
                             realIndex = newArray[i].id;
+                            usedCell = newArray[i];
                             break;
                         }
                     }
@@ -310,6 +312,7 @@ export default function EditElevators(props) {
             allElevators.find(function(item) {
                 if (item.id === whichToUse.id) {
                     item.is_available = !(whichToUse.is_available)
+                    whichToUse.is_available = item.is_available;
                     setElevatorObject(item);
                     setActiveElevator(item);
                 } else {
@@ -322,7 +325,7 @@ export default function EditElevators(props) {
             if (!whichToUse.is_available) {
                 showMessage({
                     message: "Success",
-                    description: "Disabled Elevator "  + whichToUse.value,
+                    description: "Disabled Elevator "  + whichToUse.value + " and moved to cell " + charList[usedCell.col - 1] + usedCell.row,
                     type: "success"
                 });
             } else {
