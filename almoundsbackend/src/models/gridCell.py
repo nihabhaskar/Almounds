@@ -21,6 +21,7 @@ class Grid_Cell(db.Model):
     curr_handler --> The current handler of the load in the grid cell\n
     is_deleted --> Determines whether a specific grid cell still exists in the 
                    graph\n
+    is_invalid --> Whether a grid cell is valid or not haha
     @author ericnguyen
     """
 
@@ -37,7 +38,8 @@ class Grid_Cell(db.Model):
     curr_field = db.Column(db.String, nullable=True)
     curr_handler = db.Column(db.String, nullable=True)
     inshell = db.Column(db.Boolean, nullable=False, default=True)
-    is_deleted = db.Column(db.Boolean, nullable=False, default=True)
+    is_deleted = db.Column(db.Boolean, nullable=False, default=False)
+    is_invalid = db.Column(db.Boolean, nullable=False, default=False)
 
     def __lt__(self, other):
         return self.id < other.id
@@ -63,6 +65,7 @@ class Grid_Cell(db.Model):
         ret['curr_handler'] = self.curr_handler
         ret['inshell'] = self.inshell
         ret['is_deleted'] = self.is_deleted
+        ret['is_invalid'] = self.is_invalid
         ret['fullness'] = self.fullness
 
         return ret
@@ -81,7 +84,7 @@ class Grid_Cell(db.Model):
        grid_cell = Grid_Cell(grid=grid, row=row, col=col,block=block, fullness=0,
                              algo_fullness=0, curr_grower="", curr_almond="",
                              curr_field="", curr_handler="",inshell=False,
-                             is_deleted=False) 
+                             is_deleted=False, is_invalid=False) 
        db.session.add(grid_cell)
        grid_cell.save() 
     
@@ -122,6 +125,18 @@ class Grid_Cell(db.Model):
       '''
       return Grid_Cell.query.filter_by(grid=grid).all()
 
+    @staticmethod
+    def get_blocked_cells_in_grid(grid:int) -> List[Grid_Cell]:
+
+      '''
+      Finds all the grid cells that are in a specified grid.\n
+      Params:\n
+      None\n
+      Return:\n
+      Returns a list of all the grid cells in the specified grid.\n
+      '''
+      return Grid_Cell.query.filter_by(grid=grid, is_invalid=True).all()
+
     # CLASS METHODS
     def delete_grid_cell(self) -> None:
         '''
@@ -144,19 +159,6 @@ class Grid_Cell(db.Model):
         '''
         return self.fullness
 
-    @staticmethod
-    def get_blocked_cells_in_grid(grid:int) -> List[Grid_Cell]:
-
-      '''
-      Finds all the grid cells that are in a specified grid.\n
-      Params:\n
-      None\n
-      Return:\n
-      Returns a list of all the grid cells in the specified grid.\n
-      '''
-      return Grid_Cell.query.filter_by(grid=grid, is_deleted=True).all()
-
-    # CLASS METHODS
     def delete_grid_cell(self) -> None:
         '''
         Deletes a grid cell in the database.\n
@@ -372,7 +374,8 @@ class Grid_Cell(db.Model):
                                          curr_field=curr_field,
                                          curr_handler=curr_handler,
                                          inshell=inshell, 
-                                         is_deleted=False).all()
+                                         is_deleted=False,
+                                         is_invalid=False).all()
 
     @staticmethod
     def find_same_almond(curr_almond: str) -> List[Grid_Cell]:
@@ -385,7 +388,7 @@ class Grid_Cell(db.Model):
         nalmond type.\n
         '''
         return Grid_Cell.query.filter_by(curr_almond=curr_almond,
-                                         is_deleted=False).all()
+                                         is_deleted=False, is_invalid=False).all()
 
     @staticmethod
     def get_empty_grid_cells() -> List[Grid_Cell]:
@@ -396,7 +399,8 @@ class Grid_Cell(db.Model):
         Return:\n
         Returns a list of all the empty grid cells.\n
         '''
-        return Grid_Cell.query.filter_by(algo_fullness=0, is_deleted=False).all()
+        return Grid_Cell.query.filter_by(algo_fullness=0, is_deleted=False,
+                                         is_invalid=False).all()
 
     @staticmethod
     def get_empty_cells_in_same_block(block: str) -> List[Grid_Cell]:
@@ -408,7 +412,7 @@ class Grid_Cell(db.Model):
         Returns a list of all the empty grid cells that are in a given block.\n
         '''
         return Grid_Cell.query.filter_by(algo_fullness=0, block=block,
-                                         is_deleted=False)
+                                         is_deleted=False, is_invalid=False)
 
     @staticmethod
     def get_non_full_cells_with_same_load(curr_grower: str,
@@ -438,7 +442,8 @@ class Grid_Cell(db.Model):
                                       Grid_Cell.curr_field == curr_field,
                                       Grid_Cell.curr_handler == curr_handler,
                                       Grid_Cell.inshell == inshell,
-                                      Grid_Cell.is_deleted == False).all()
+                                      Grid_Cell.is_deleted == False,
+                                      Grid_Cell.is_invalid == False).all()
 
     @staticmethod
     def get_full_cells_with_same_load(curr_grower: str,
@@ -464,4 +469,5 @@ class Grid_Cell(db.Model):
                                          curr_field=curr_field,
                                          curr_handler=curr_handler,
                                          inshell=inshell,
-                                         is_deleted=False).all()
+                                         is_deleted=False
+                                         is_invalid=False).all()
