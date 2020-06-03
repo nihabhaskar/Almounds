@@ -428,6 +428,10 @@ export default function EditGrid(props) {
                 rowString="Number of rows cannot be greater than 50.";
                 return true;
             }
+            if (parseInt(field, 10) < parseInt(originalRowsValue, 10)) {
+                rowString="Number of rows cannot be smaller than the original."
+                return true;
+            }
             return false;
         }
     }
@@ -453,8 +457,12 @@ export default function EditGrid(props) {
                 colString="Number of columns must be a whole number.";
                 return true;
             }
-            if (parseInt(field, 10) > 26) {
-                colString="Number of columns cannot be greater than 26.";
+            if (parseInt(field, 10) > 25) {
+                colString="Number of columns cannot be greater than 25.";
+                return true;
+            }
+            if (parseInt(field, 10) < parseInt(originalColsValue, 10)) {
+                rowString="Number of columns cannot be smaller than the original."
                 return true;
             }
             return false;
