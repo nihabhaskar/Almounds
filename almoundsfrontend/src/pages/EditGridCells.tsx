@@ -310,7 +310,7 @@ export default function EditGridCells(props) {
                 }
 
                 // Setting the data for the grid to reduce latency in flatlist
-                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
+                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_invalid, label: cell.row, elevatorId: 0})));
                 console.log("Found cells");
                 setHeader(tempHeader);
                 setData(tempArray);
@@ -399,7 +399,7 @@ export default function EditGridCells(props) {
     const onSubmit = async () => {
         setSpinner(true);
         var i = 0;
-        let apiDeleteUrl: string = '/api/grid_cells/deletegridcell';
+        let apiDeleteUrl: string = '/api/grid_cells/invalidategridcell';
         let apiRestoreUrl: string = 'api/grid_cells/restoregridcell'
         for (i = 0; i < deleteCell.length; i++) {
             if (deleteCell[i].blocked) {
@@ -408,10 +408,10 @@ export default function EditGridCells(props) {
                 }
                 await api.put(apiDeleteUrl, cellPayload)
                 .then( function(response) {
-                    console.log("Grid Cell is deleted");
+                    console.log("Grid Cell is invalidated");
                 })
                 .catch(function(error) {
-                    console.log("Grid Cell failed to delete");
+                    console.log("Grid Cell failed to invalidate");
                 })
             }
         }

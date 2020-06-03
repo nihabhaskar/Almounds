@@ -267,7 +267,7 @@ export default function Home(props) {
                 }
 
                 // Setting the data for the grid to reduce latency in flatlist
-                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_deleted, label: cell.row, elevatorId: 0})));
+                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), full: cell.fullness, blocked: cell.is_invalid, label: cell.row, elevatorId: 0})));
                 console.log("Found cells");
             })
             .catch (function(error) {
@@ -357,7 +357,7 @@ export default function Home(props) {
 
     // Select a cell methods - invalid cell
     const onSelectInvalid = () => {
-        createAlert("Invalid Stockpile",  "This stockpile does not exist.\nPlease check another.");
+        createAlert("Invalid Stockpile",  "This stockpile does not exist on the grid.\nPlease check another.");
     };
 
     // Select a cell methods - empty cell
@@ -392,7 +392,6 @@ export default function Home(props) {
                     </Text>
                 </View>
             );
-        // Cells that don't exist
         // Cells that are empty
         } else if (item.full === 0 && !item.blocked) {
             // Display elevator id (Change later once we have elevator names) if admin

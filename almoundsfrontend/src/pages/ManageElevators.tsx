@@ -47,7 +47,6 @@ const styles = StyleSheet.create({
         fontSize: 0.13 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
-        marginBottom: 0.05 * height,
     },
     container: {
         flex: 1,
@@ -60,7 +59,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
-        bottom: "20%",
+        bottom: '50%',
     },
 });
 

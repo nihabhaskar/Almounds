@@ -148,6 +148,17 @@ class Grid_Cell(db.Model):
         '''
         self.is_deleted = True
         self.save()
+
+    def invalidate_grid_cell(self) -> None:
+        '''
+        Invalidates a grid cell in the database.\n
+        Params:\n
+        None\n
+        Return:\n
+        None\n
+        '''
+        self.is_invalid = True
+        self.save()
     
     def get_fullness(self) -> int:
         ''' 

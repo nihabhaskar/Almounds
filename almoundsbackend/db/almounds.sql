@@ -100,7 +100,6 @@ COPY "ADMIN" (id, email) FROM stdin;
 
 COPY "GRID" (id, cells, is_deleted, location, rows, columns) FROM stdin;
 1	250	f	South	25	10
-2	16	f	North	8	2
 \.
 
 COPY "USER" (id, username, password, first_name, last_name, role, language, logged_in, is_deleted) FROM stdin;
@@ -656,7 +655,7 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
 SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 251, false);
-SELECT pg_catalog.setval('public."GRID_id_seq"', 3, false);
+SELECT pg_catalog.setval('public."GRID_id_seq"', 2, false);
 SELECT pg_catalog.setval('public."LOAD_INFO_id_seq"', 273, false);
 SELECT pg_catalog.setval('public."USER_id_seq"', 11, false);
 

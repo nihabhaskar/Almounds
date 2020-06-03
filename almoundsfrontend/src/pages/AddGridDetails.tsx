@@ -377,13 +377,13 @@ export default function EditGridCells(props) {
                     await api.get(apiDisabledUrl, disabledPayload)
                     .then(async function(response) {
                         fakecell = response.data.grid_cell;
-                        let apiDeleteUrl: string = '/api/grid_cells/deletegridcell';
+                        let apiDeleteUrl: string = '/api/grid_cells/invalidategridcell';
                         let deletePayload: object = {
                             "id": fakecell.id,
                         }
                         await api.put(apiDeleteUrl, deletePayload)
                         .then(function(response) {
-                            console.log("Marked this cell as deleted")
+                            console.log("Marked this cell as invalid")
                         })
                         .catch(function() {
                             console.log("Something went wrong");

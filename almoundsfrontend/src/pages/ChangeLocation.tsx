@@ -172,7 +172,7 @@ export default function ChangeLocation(props) {
                 }
 
                 // Setting the data for the grid to reduce latency in flatlist
-                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), label1: cell.row, col: charList[cell.col - 1], id: cell.id, almond: cell.curr_almond, grower: cell.curr_grower, full: cell.algo_fullness, tmeng: cell.fullness, field: cell.curr_field, blocked: cell.is_deleted, handler: cell.curr_handler, shell: cell.inshell ? "Inshell" : "Meats", label: cell.row, elevatorId: 0})));
+                tempArray = (tempCells.map((cell) => ({key: cell.id.toString(), label1: cell.row, col: charList[cell.col - 1], id: cell.id, almond: cell.curr_almond, grower: cell.curr_grower, full: cell.algo_fullness, tmeng: cell.fullness, field: cell.curr_field, blocked: cell.is_invalid, handler: cell.curr_handler, shell: cell.inshell ? "Inshell" : "Meats", label: cell.row, elevatorId: 0})));
                 console.log("Found cells");
             })
             .catch (function(error) {
