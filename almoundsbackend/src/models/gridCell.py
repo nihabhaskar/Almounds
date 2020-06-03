@@ -469,5 +469,5 @@ class Grid_Cell(db.Model):
                                          curr_field=curr_field,
                                          curr_handler=curr_handler,
                                          inshell=inshell,
-                                         is_deleted=False
+                                         is_deleted=False,
                                          is_invalid=False).all()
