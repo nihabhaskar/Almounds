@@ -132,7 +132,11 @@ export default {
         BlankUNameTitle: 'Username Missing',
         BlankUNameBody: 'Please enter a username',
         PassLengthTitle: 'Password Must Fulfill the Following Requirements',
-        PassLengthBody: '6 character minimum \n20 character maximum'
+        PassLengthBody: '6 character minimum \n20 character maximum',
+        RequiredField: 'This is a required field.',
+        UserExists: 'This username already exists.',
+        Success: 'Successful Update',
+        Updated: 'User settings have been updated.'
     }, 
 
     ChangeLocation: {
@@ -165,7 +169,10 @@ export default {
         UnassignedTrucks: 'Unassigned Loads',
         Search: 'Search by Huller Ticket',
         AlmondType: 'Almond Type',
-        Updating: 'Updating...'
+        Updating: 'Updating...',
+        LoadSuccess: 'Load Update Success',
+        HullerTicket: 'Huller Ticket:',
+        Assigned: "The load has been assigned to: "
     },
 
     EnterFinalWeight: {
@@ -178,7 +185,45 @@ export default {
         Search: 'Search by Huller Ticket',
         Grower: 'Grower:',
         Handler: 'Handler:',
-        Variety: 'Variety:'
+        Variety: 'Variety:',
+        Updating: 'Updating...',
+        HullerTicket: 'Huller Ticket:',
+        UpdateSucess: 'Update Success',
+        Message1: 'The final weight for load ',
+        Message2: ' has been entered.'
+    },
 
+    EnterNewTruck: {
+        Outshell: 'Outshell',
+        Inshell: 'Inshell',
+        FieldsMissing: 'Fields Missing',
+        EmptyFields: 'Please select a grower, handler, vareity, and field for this load.',
+        LoadCreated: 'Load Created.',
+        NewLoad: 'The new load ',
+        BeenCreated: ' has been created.',
+        HullerExists: 'This huller ticket already exists.',
+        RequiredField: 'This is a required field.',
+        ValidLicense: 'A valid license plate must be 2-7 characters long.',
+        WMustBeNumber: 'Initial Weight must be number.',
+        EnterNewLoad: 'Enter New Load',
+        Grower: 'Grower:',
+        Grower1: 'Grower',
+        Field: 'Field:',
+        Field1: 'Field',
+        Variety: 'Variety:',
+        Variety1: 'Variety',
+        Fullness: 'Fullness:',
+        ShellType: 'Shell Type:',
+        Handler: 'Handler:',
+        Handler1: 'Handler',
+        HullerTicket: 'Huller Ticket',
+        HullerTicket1: 'Huller Ticket:',
+        License: 'License Plate',
+        License1: 'License Plate:',
+        InitialWeight: 'Initial Weight (lbs.)',
+        CreateLoad: 'Create Load',
+        ConfirmLoad: 'Confirm New Load',
+        InitialWeight1: 'Initial Weight (lbs.):',
+        Cancel: 'Cancel',
     }
 }

@@ -253,8 +253,8 @@ export default function EnterFinalWeight(props) {
 
         props.navigation.navigate('Current Loads');
         showMessage({
-          message: "Update Success",
-          description: "The final weight for load " + props.route.params.loadToEdit.huller_ticket + " has been entered.",
+          message: i18n.t('EnterFinalWeight.UpdateSuccess'),
+          description: i18n.t('EnterFinalWeight.Message1') + props.route.params.loadToEdit.huller_ticket + i18n.t('EnterFinalWeight.Message2'),
           type: "success"
       });
     }
@@ -265,7 +265,7 @@ export default function EnterFinalWeight(props) {
     } else {
       return (
           <View style={{flex: 1}}>
-              <Header {...props} name={i18n.t('EnterFinalWeight.Title')}type="md-arrow-round-back"/>
+              <Header {...props} name={i18n.t('EnterFinalWeight.Title')} type="md-arrow-round-back"/>
               <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
@@ -274,11 +274,11 @@ export default function EnterFinalWeight(props) {
               <View style={styles.container}>
               <Spinner
                     visible={spinner}
-                    textContent="Updating..."
+                    textContent={i18n.t('EnterFinalWeight.Updating')}
                     textStyle={styles.spinnerTextStyle}
                   />
                   <Form style={styles.form}>
-                      <Text style={styles.modalText}>Huller ID: {hullerTicket}</Text>
+                      <Text style={styles.modalText}>{i18n.t('EnterFinalWeight.HullerTicket')} {hullerTicket}</Text>
                           <TextInput
                                 label={i18n.t('EnterFinalWeight.FinalWeight')}
                                   mode={'outlined'}

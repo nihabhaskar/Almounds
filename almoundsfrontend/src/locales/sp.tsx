@@ -130,7 +130,11 @@ export default {
         LNameErrorTitle: 'Falta Apellido',
         LNameErrorBody: 'Por favor ingrese un apellido.',
         PassLengthTitle: 'La Contraseña Debe Cumplir los Siguientes Requisitos',
-        PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres'
+        PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres',
+        RequiredField: 'Este es un campo obligatorio.',
+        UserExists: 'Este nombre de usuario ya existe.',
+        Success: 'Actualización Exitosa',
+        Updated: 'La configuración del usuario ha sido actualizada.'
     },
 
     ChangeLocation: {
@@ -163,7 +167,10 @@ export default {
         UnassignedTrucks: 'Cargas no Asignados',
         Search: 'Busca por el Boleto de Huller',
         AlmondType: 'Tipo de Almendra',
-        Updating: 'Actualización...'
+        Updating: 'Actualización...',
+        LoadSuccess: 'Actualización De Carga Correcta',
+        HullerTicket: 'Boleto De Huller:',
+        Assigned: "La carga ha sido asignada a: "
     },
 
     EnterFinalWeight: {
@@ -176,6 +183,44 @@ export default {
         Search: 'Busca por el Boleto de Huller',
         Grower: 'Cultivador:',
         Handler: 'Manejador:',
-        Variety: 'Variedad:'
+        Variety: 'Variedad:',
+        Updating: 'Actualización...',
+        HullerTicket: 'Boleto De Huller:',
+        UpdateSuccess: 'Actualización Exitosa',
+        Message1: 'El peso final para carga ',
+        Message2: ' ha sido ingresado.'
+    },
+
+    EnterNewTruck: {
+        Outshell: 'Fuera De La Cáscara',
+        Inshell: 'Con Cáscara\n',
+        FieldsMissing: 'Campos Faltantes',
+        EmptyFields: 'Seleccione un productor, manejador, variedad y campo para esta carga.',
+        LoadCreated: 'Carga Creada.',
+        NewLoad: 'La nueva carga ',
+        BeenCreated: ' ha sido creado.',
+        HullerExists: 'Este boleto de casco ya existe.',
+        RequiredField: 'Este es un campo obligatorio.',
+        ValidLicense: 'Una placa válida debe tener 2-7 caracteres de longitud.',
+        WMustBeNumber: 'El peso inicial debe ser el número.',
+        EnterNewLoad: 'Ingresar Nueva Carga',
+        Grower: 'Cultivador:',
+        Grower1: 'Cultivador',
+        Field: 'Campo:',
+        Field1: 'Campo',
+        Variety: 'Variedad:',
+        Variety1: 'Variedad',
+        ShellType: 'Tipo de Cáscara:',
+        Handler: 'Manejador:',
+        Handler1: 'Manejador',
+        HullerTicket: 'Boleto De Huller',
+        HullerTicket1: 'Boleto De Huller:',
+        License: 'Placa',
+        License1: 'Placa:',
+        InitialWeight: 'Peso Inicial (lbs.)',
+        CreateLoad: 'Crear Carga',
+        ConfirmLoad: 'Confirmar Nueva Carga',
+        InitialWeight1: 'Peso Inicial (lbs.):',
+        Cancel: 'Cancelar',
     }
 }

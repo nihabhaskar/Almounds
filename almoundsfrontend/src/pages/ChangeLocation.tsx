@@ -298,8 +298,8 @@ export default function ChangeLocation(props) {
         setModal1(false)
         setRefreshing(false)
         showMessage({
-            message: "Load Update Success",
-            description: "The load has been assigned to: " + currentCell.col + currentCell.label1,
+            message: i18n.t('ChangeLocation.LoadSuccess'),
+            description: i18n.t('ChangeLocation.Assigned') + currentCell.col + currentCell.label1,
             type: "success"
         });
         props.navigation.navigate("Manual Override");
