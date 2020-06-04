@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
 import { Alert, View, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl, Modal } from 'react-native';
-import { Button, Text, Form, Label, Item, Input } from 'native-base';
+import { Text, Form, Label, Item, Input } from 'native-base';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
@@ -11,12 +11,16 @@ import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { Button } from 'react-native-elements';
+
 
 
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
+
 };
 
 // Wait for things to reload
@@ -167,31 +171,18 @@ const styles = StyleSheet.create({
         left: "4%"
     },
     buttonCont1: {
-        marginLeft: 0.009 * width,
-        top: '10%',
-        left: '.25%',
-        width: "90%",
-        height: "20%",
         backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     buttonCont3: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
+          backgroundColor: "#E03024",
     },
     form: {
         backgroundColor: "#fff",
-        width: "90%",
+        width: "100%",
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
@@ -203,16 +194,19 @@ const styles = StyleSheet.create({
     },
     titleLabel: {
         alignSelf: 'center',
-        fontSize: 0.09 * width,
+        fontSize: 0.1 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         bottom: "10%"
     },
     field: {
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-SemiBold",
     },
     spinnerTextStyle: {
         color: '#FFF'
+    },
+    buttonWrapper: {
+        marginTop: "7%",
     },
 });
 
@@ -566,12 +560,8 @@ export default function AddElevator(props) {
                                         <Label style={styles.field}>Grid Cell:</Label>
                                         <Input placeholder={currentCell ? currentCell.col + currentCell.label : "None"} disabled={true} />
                                     </Item>
-                                    <Button style={styles.buttonCont1} onPress={() => addElevator()} >
-                                        <Text style={styles.button1}>Confirm</Text>
-                                    </Button>
-                                    <Button style={styles.buttonCont3} onPress={() => setModal(false)} >
-                                        <Text style={styles.button1}>Cancel</Text>
-                                    </Button>
+                                    <Button title={"Confirm"} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => addElevator()}/>
+                                    <Button title={"Cancel"} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal(false)}/>
                                 </View>
                             </Form>
                         </View>

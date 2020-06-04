@@ -106,6 +106,7 @@ export default function ViewAllAssignments(props) {
         }
         let currentLoads = numberLoads
         setNumberLoads(0);
+        isAssigning(true);
         onRefresh();
         showMessage({
             message: "Assign Success",
@@ -159,6 +160,7 @@ export default function ViewAllAssignments(props) {
                 setPartialLoads(response.data.loads);
         })
         setNumberLoads(0);
+        isAssigning(true);
         setIsRefreshing(false);
         setSpinner(false)
         setSearch('');
@@ -194,7 +196,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
                 <View style={styles.emptyView}>
-                    <Text style={styles.empty}>There are currently no unassigned loads. Pull down on the screen to refresh to see if any new loads have arrived.</Text>
+                    <Text style={styles.empty}>{"There are currently no unassigned loads.\nPull down on the screen to refresh to see if any new loads have arrived."}</Text>
                 </View>
             )
         }
@@ -209,7 +211,7 @@ export default function ViewAllAssignments(props) {
         return (
             <View style={styles.topview}>
                 <Header {...props} name="Obtain Assignment" type="md-menu"/>
-                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <SearchBar placeholder={"Search by Huller Ticket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <Spinner
                     visible={spinner}
                     textContent={'Assigning...'}
@@ -240,7 +242,7 @@ export default function ViewAllAssignments(props) {
                                     <ListItem 
                                         title={`Huller Ticket: ${item.huller_ticket}`}
                                         titleStyle={styles.bold}
-                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Cell: ${item.cellLocation}`}
                                         onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
                                     />)}
                                 ItemSeparatorComponent = { FlatListItemSeparator }
@@ -310,13 +312,13 @@ const styles = StyleSheet.create({
     },
     buttonCont2: {
         width: "100%",
-        backgroundColor: "#A8A8A8",
+        backgroundColor: "#B3B3B3",
         justifyContent: "center",
         marginBottom: ".33%",
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-Bold",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',

@@ -1,7 +1,7 @@
 import React, { useState, useReducer } from 'react';
 import { View, FlatList, StyleSheet, Dimensions, RefreshControl, ScrollView, Alert, Modal } from 'react-native';
 import { SearchBar, ListItem, } from "react-native-elements";
-import { List, Button, Text, Form, Label, Item, Input } from 'native-base';
+import { List, Text, Form, Label, Item, Input } from 'native-base';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
@@ -10,10 +10,13 @@ import { AppLoading } from 'expo';
 import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { Button } from 'react-native-elements';
+
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 export default function ViewAllAssignments(props) { 
@@ -132,7 +135,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
             <View style={styles.emptyView}>
-                <Text style={styles.empty}>There are no loads which are currently assigned to people.</Text>
+                <Text style={styles.empty}>There are no currently assigned loads.</Text>
             </View>
             ) 
         }
@@ -194,7 +197,7 @@ export default function ViewAllAssignments(props) {
         return (
             <View style={styles.topview}>
                 <Header {...props} name="View All Assignments" type="md-menu"/>
-                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <SearchBar placeholder={"Search by Huller Ticket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={
                         <RefreshControl 
@@ -212,7 +215,7 @@ export default function ViewAllAssignments(props) {
                                         titleStyle={styles.bold}
                                         title={`Huller Ticket: ${item.huller_ticket}`}
                                         subtitleStyle={styles.text}
-                                        subtitle={`Assigned To: ${item.assignedUser}\nLicense Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        subtitle={`Assigned To: ${item.assignedUser}\nLicense Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Cell: ${item.cellLocation}`}
                                         onPress={() => goToNextScreen(item)}
                                     />)}
                                 ItemSeparatorComponent = { FlatListItemSeparator }
@@ -255,15 +258,9 @@ export default function ViewAllAssignments(props) {
                                     <Label style={styles.field}>Variety:</Label>
                                     <Input placeholder={currentItem ? currentItem.almond_type : "None"} disabled={true} />
                                 </Item>
-                                <Button style={styles.buttonCont1} onPress={() => onConfirm()} >
-                                    <Text style={styles.button}>Confirm Dropoff</Text>
-                                </Button>
-                                <Button style={styles.buttonCont2} onPress={() => onUnassign()} >
-                                    <Text style={styles.button}>Unassign Load</Text>
-                                </Button>
-                                <Button style={styles.buttonCont3} onPress={() => closeModal()} >
-                                    <Text style={styles.button}>Cancel</Text>
-                                </Button>
+                                <Button title={"Confirm Dropoff"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
+                                <Button title={"Unassign Load"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onUnassign()}/>
+                                <Button title={"Cancel"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => closeModal()}/>
                             </View>
                         </Form>
                     </View>
@@ -318,43 +315,23 @@ const styles = StyleSheet.create({
         paddingTop: "50%"
     },
     buttonCont1: {
-        top: "10%",
-        width: "90%",
-        height: "10%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .02 * height,
-    },
-    // Edit button
+        backgroundColor: "#24E03A",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+      },
     buttonCont2: {
-        top: "7.5%",
-        bottom: "5%",
-        width: "90%",
-        height: "10%",
-        backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .02 * height,
+          backgroundColor: "#4DC1F7",
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
     },
     buttonCont3: {
-        top: "5%",
-        width: "90%",
-        height: "10%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .005 * height,
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
+          backgroundColor: "#E03024",
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-Bold",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
@@ -362,7 +339,7 @@ const styles = StyleSheet.create({
     },
     form: {
         backgroundColor: "#fff",
-        width: "90%",
+        width: "100%",
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
@@ -380,7 +357,7 @@ const styles = StyleSheet.create({
     },
     titleLabel: {
         alignSelf: 'center',
-        fontSize: 0.08 * width,
+        fontSize: 0.1 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         bottom: "4%"
@@ -391,9 +368,12 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
     },
     field: {
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-SemiBold",
     },
     spinnerTextStyle: {
         color: '#FFF'
+    },
+    buttonWrapper: {
+        marginTop: "5%",
     },
 });

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Label, Button, Text, Item } from 'native-base';
+import { Form, Label, Text, Item } from 'native-base';
 import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import Header from '../components/Header';
@@ -11,6 +11,7 @@ import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { Button } from 'react-native-elements';
 
 let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
@@ -26,21 +27,24 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         alignItems: 'center',
         justifyContent: 'center',
-      },
+    },
+    container1: {
+        flex: 1,
+        width: "95%",
+        alignSelf: 'center',
+    },
     form: {
           backgroundColor: "#fff",
           width: "90%",
           alignSelf: 'center',
           position: 'absolute',
-          bottom: "50%",
+          bottom: "30%",
     },
     button: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        fontWeight: "500",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
+        color: "#FFFFFF",
     },
     buttonCont: {
           top: "70%",
@@ -51,20 +55,19 @@ const styles = StyleSheet.create({
           borderRadius: .011 * height,
     },
     buttonRow: {
-        flexDirection: 'row',
-        marginTop: '5%',
-        width: "100%",
+        width: "90%",
         alignSelf: 'center',
+        justifyContent: "flex-end",
     },
     label: {
         alignSelf: 'center',
         width: "104%",
         fontFamily: "Quicksand-Medium",
     },
-      overlay: {
+    overlay: {
         marginTop:'11%',
     },
-      titleLabel: {
+    titleLabel: {
         alignSelf: 'center',
         fontSize: 0.12 * width,
         fontFamily: "Quicksand-Bold",
@@ -75,62 +78,38 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         width: "75%",
         textAlign: "center",
-        fontSize: 0.07 * width,
+        fontSize: 0.1 * width,
         fontFamily: "Quicksand-Bold",
     },
     buttonCont1: {
-      marginLeft: 0.009 * width,
-      top: '12%',
-      left: '2%',
-      width: "90%",
-      height:"22%",
       backgroundColor: "#24E03A",
-      alignSelf: 'center',
-      justifyContent: "center",
-      borderRadius: .02 * height
+      borderRadius: 0.03 * height,
+      height: 0.06 * height,
     },
     buttonCont2: {
-        marginLeft: 0.009 * width,
-        top: '16%',
-        left: '2%',
-        width: "90%",
-        height:"22%",
         backgroundColor: "#4DC1F7",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     buttonCont3: {
-        marginLeft: 0.009 * width,
-        top: '20%',
-        left: '2%',
-        width: "90%",
-        height:"22%",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
         backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
+    },
+    buttonDisabled: {
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+        backgroundColor: "#B3B3B3",
     },
     buttonCont4: {
-        marginLeft: 0.009 * width,
-        top: '15%',
-        width: "90%",
-        height:"7%",
-        bottom: "10%",
         backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     buttonCont5: {
-        marginLeft: 0.009 * width,
-        top: '19%',
-        width: "90%",
-        height:"7%",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
         backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
     },
     button1: {
       fontSize: 0.05 * width,
@@ -143,6 +122,9 @@ const styles = StyleSheet.create({
     },
     spinnerTextStyle: {
         color: '#FFF'
+    },
+    buttonWrapper: {
+        marginTop: "7%",
     },
 });
 
@@ -392,56 +374,56 @@ export default function EditElevators(props) {
                 <View style={styles.container}>
                     <Spinner
                         visible={spinner}
-                        textContent={'Updating...'}
+                        textContent={i18n.t('EditElevators.Updating')}
                         textStyle={styles.spinnerTextStyle}
                     />
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EditElevators.Select')}</Label>
-                        <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={elevator != "SR-" ? elevator : ""} label={i18n.t('EditElevators.Dropdown')} data={allElevators} onChangeText={(value) => setCurrElevator(value)} />
-                            <Button style={styles.buttonCont1} onPress={() => onConfirm()} >
-                                <Text style={styles.button}>Move Elevator</Text>
-                            </Button>
-                            { currElevator ? 
-                                currElevator.is_available ? 
-                                    <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
-                                        <Text style={styles.button}>Disable Elevator</Text>
-                                    </Button>
+                        <View style={styles.container1}>
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={elevator != "SR-" ? elevator : ""} label={i18n.t('EditElevators.Dropdown')} data={allElevators} onChangeText={(value) => setCurrElevator(value)} />
+                        </View>
+                        { currElevator ? 
+                                currElevator.is_available ?
+                                    <Button title={i18n.t('EditElevators.Move')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
                                     :
-                                    <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
-                                        <Text style={styles.button}>Enable Elevator</Text>
-                                    </Button>
+                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
                                 :  beginningElevator ? 
                                     beginningElevator.is_available ?
-                                    <Button style={styles.buttonCont2} onPress={() => onDisable()} >
-                                        <Text style={styles.button}>Disable Elevator</Text>
-                                    </Button>
+                                    <Button title={i18n.t('EditElevators.Move')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
                                     :
-                                    <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
-                                        <Text style={styles.button}>Enable Elevator</Text>
-                                    </Button>
+                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
                                 :
-                                <Button style={styles.buttonCont2}  onPress={() => onDisable()} >
-                                    <Text style={styles.button}>Enable/Disable Elevator</Text>
-                                </Button>
-                            }
-                            <Button style={styles.buttonCont3}  onPress={() => onDelete()} >
-                                <Text style={styles.button}>Delete Elevator</Text>
-                            </Button>
+                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                        }
+                        { currElevator ? 
+                                currElevator.is_available ?
+                                    <Button title={i18n.t('EditElevators.Disable')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onDisable()}/>
+                                    :
+                                    <Button title={i18n.t('EditElevators.Enable')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onDisable()}/>
+                                :  beginningElevator ? 
+                                    beginningElevator.is_available ?
+                                    <Button title={i18n.t('EditElevators.Disable')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onDisable()}/>
+                                    :
+                                    <Button title={i18n.t('EditElevators.Enable')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onDisable()}/>
+                                :
+                                    <Button title={i18n.t('EditElevators.Mixable')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                        }
+                        { currElevator || beginningElevator ? 
+                                    <Button title={i18n.t('EditElevators.Delete')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => onDelete()}/>
+                                :
+                                    <Button title={i18n.t('EditElevators.Delete')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                        }
                         <View style={styles.container}>
                             <Modal visible={deleteModal}>
                                 <Spinner
                                     visible={spinner1}
-                                    textContent={'Deleting...'}
+                                    textContent={i18n.t('EditElevators.Deleting')}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                                 <View style={styles.container}>
-                                    <Text style={styles.label1}>{elevatorObject ? "Delete Elevator " +  elevatorObject.value : "You shouldn't be here" }</Text>
-                                    <Button style={styles.buttonCont4}  onPress={() => realDelete()} >
-                                        <Text style={styles.button1}>Confirm</Text>
-                                    </Button>
-                                    <Button style={styles.buttonCont5} onPress={() => setDeleteModal(false)} >
-                                        <Text style={styles.button1}>Cancel</Text>
-                                    </Button>
+                                    <Text style={styles.label1}>{elevatorObject ? i18n.t('EditElevators.Delete') + " " +  elevatorObject.value : "You shouldn't be here" }</Text>
+                                    <Button title={i18n.t('EditElevators.Confirm')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont4} onPress={() => realDelete()}/>
+                                    <Button title={i18n.t('EditElevators.Cancel')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont5} onPress={() => setDeleteModal(false)}/>
                                 </View>
                             </Modal>
                         </View>

@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
 import { Alert, View, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl, Modal } from 'react-native';
-import { Button, Text, Form, Label, Item, Input } from 'native-base';
+import { Text, Form, Label, Item, Input } from 'native-base';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
@@ -11,12 +11,15 @@ import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { Button } from 'react-native-elements';
+
 
 
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 // Wait for things to reload
@@ -139,15 +142,11 @@ const styles = StyleSheet.create({
         borderColor: "#F2F2F2",
         borderTopWidth: 0.03 * height,
     },
-    button1: {
+    button: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        fontWeight: "500",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
-        left: "4%"
+        color: "#FFFFFF",
     },
     mainText: {
         fontSize: 0.05 * width,
@@ -167,25 +166,14 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
     },
     buttonCont1: {
-        marginLeft: 0.009 * width,
-        top: '10%',
-        left: '.25%',
-        width: "90%",
         backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .010 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     buttonCont3: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .010 * height,
-        marginBottom: .011 * height,
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
+          backgroundColor: "#E03024",
     },
     modalContainer: {
         flex: 1,
@@ -195,7 +183,7 @@ const styles = StyleSheet.create({
     },
     form: {
         backgroundColor: "#fff",
-        width: "90%",
+        width: "100%",
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
@@ -207,16 +195,19 @@ const styles = StyleSheet.create({
     },
     titleLabel: {
         alignSelf: 'center',
-        fontSize: 0.09 * width,
+        fontSize: 0.1 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         bottom: "10%"
     },
     field: {
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-SemiBold",
     },
     spinnerTextStyle: {
         color: '#FFF'
+    },
+    buttonWrapper: {
+        marginTop: "6%",
     },
 });
 
@@ -267,9 +258,9 @@ export default function MoveElevator(props) {
     // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "Invalid placement of the elevator", "There is already another elevator at this cell",
+        "Invalid placement of the elevator", "There is already another elevator at this cell.",
         [
-            { text: "Ok", onPress: () => console.log("Ok pressed") }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: "Ok", onPress: () => console.log("Ok pressed") }
         ],
         { cancelable: false }
     );
@@ -413,9 +404,9 @@ export default function MoveElevator(props) {
             setCurrentCell(realCell);
             setModal(true);
         } else if (!realElevator.is_available) {
-            createAlert("Disabled Elevator", "You need to re-enable this elevator to move it")
+            createAlert("Disabled Elevator", "You need to re-enable this elevator to move it.")
         } else if (elevatorId == realElevator.id){ 
-            createAlert("Already Here", "The elevator already is placed at this location");
+            createAlert("Already Here", "The elevator already is placed at this location.");
         } else {
             createElevatorAlertEmpty(elevatorId);
         }
@@ -579,12 +570,8 @@ export default function MoveElevator(props) {
                                         <Label style={styles.field}>Grid Cell:</Label>
                                         <Input placeholder={currentCell ? currentCell.col + currentCell.label : "None"} disabled={true} />
                                     </Item>
-                                    <Button style={styles.buttonCont1} onPress={() => changeLocation()} >
-                                        <Text style={styles.button1}>Confirm</Text>
-                                    </Button>
-                                    <Button style={styles.buttonCont3} onPress={() => setModal(false)} >
-                                        <Text style={styles.button1}>Cancel</Text>
-                                    </Button>
+                                    <Button title={"Confirm"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => changeLocation()}/>
+                                    <Button title={"Cancel"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal(false)}/>
                                 </View>
                             </Form>
                         </View>
