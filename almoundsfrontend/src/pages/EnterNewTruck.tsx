@@ -471,7 +471,6 @@ export default function TruckInfo(props) {
                 scrollEnabled={true}>
                 <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.EnterNewLoad')}</Label>
-                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 1 * height }}>
                         <View style={styles.outer}>
                             <View style={styles.pane2}>
                             <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
@@ -570,7 +569,6 @@ export default function TruckInfo(props) {
                         <View style={styles.buttonRow}>
                             <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.greyButton : styles.addButton} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense}/>
                         </View>
-                        </ScrollView>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
