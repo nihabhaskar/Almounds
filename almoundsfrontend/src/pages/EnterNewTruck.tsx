@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import {useFonts} from '@use-expo/font';
-import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
+import { Form, Input, Item, Label, ListItem, CheckBox, Body } from 'native-base';
 import { View, Text, Alert, Modal, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
+import { Button } from 'react-native-elements';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
@@ -36,12 +37,34 @@ const theme = {
 }
 
 const styles = StyleSheet.create({
-    button: {
+    addButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    greyButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: '7%',
+    },
+    buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
+        color: "#FFFFFF",
+    },
+    buttonRow: {
+        width: "90%",
+        alignSelf: 'center',
+        justifyContent: "flex-end",
     },
     container2: {
         marginTop: '-12%',
@@ -70,6 +93,10 @@ const styles = StyleSheet.create({
         flex: 1,
         marginTop: 0.01 * height,
     },
+    input2: {
+        alignSelf: 'flex-end',
+        width: "100%",
+    },
     input1: {
         alignSelf: 'flex-end',
         justifyContent: 'center',
@@ -93,40 +120,6 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         paddingBottom: -1 * width,
-    },
-    addContainer: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-    },
-    addContainer1: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .01 * height,
-    },
-    disabledContainer: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-    },
-    addCancel: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .01 * height,
     },
     outer: {
         flexDirection: 'row',
@@ -575,56 +568,52 @@ export default function TruckInfo(props) {
                             theme={theme}>
                             {wString}
                         </HelperText>
-                        <Button style={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.disabledContainer : styles.addContainer} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense} >
-                            <Text style={styles.button}>{i18n.t('EnterNewTruck.CreateLoad')}</Text>
-                        </Button>
+                        <View style={styles.buttonRow}>
+                            <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.greyButton : styles.addButton} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense}/>
+                        </View>
                         </ScrollView>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
                                 <Form style={styles.form}>
                                     <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.ConfirmLoad')}</Label>
-                                    <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: "5%"}}>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.Grower')}</Label>
                                         <Input style={styles.text} placeholder={grower} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.Handler')}</Label>
                                         <Input style={styles.text} placeholder={handler} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.Variety')}</Label>
                                         <Input style={styles.text} placeholder={almondType} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.Field')}</Label>
                                         <Input style={styles.text} placeholder={field} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.ShellType')}</Label>
                                         <Input style={styles.text} placeholder={shell} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.HullerTicket1')}</Label>
                                         <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.License1')}</Label>
                                         <Input style={styles.text} placeholder={license} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
+                                    <Item style={styles.input2} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.InitialWeight1')}</Label>
                                         <Input style={styles.text} placeholder={textWeight} disabled={true} />
                                     </Item>
-                                    <Button style={styles.addContainer1} onPress={() => onSubmit()} >
-                                        <Text style={styles.button}>{i18n.t('EnterNewTruck.CreateLoad')}</Text>
-                                    </Button>
-                                    <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
-                                        <Text style={styles.button}>{i18n.t('EnterNewTruck.Cancel')}</Text>
-                                    </Button>
-                                </ScrollView>
-                                </Form>
+                                    <View style={styles.buttonRow}>
+                                        <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => onSubmit()} />
+                                        <Button title={i18n.t('EnterNewTruck.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setShowModal(false)} />
+                                    </View>
+                                    </Form>
                             </View>
                         </View>
                     </Modal>

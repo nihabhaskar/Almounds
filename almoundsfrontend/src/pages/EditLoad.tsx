@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
+import { Form, Input, Item, Label, ListItem, CheckBox, Body } from 'native-base';
 import { View, Text, Alert, Modal, ScrollView, SafeAreaView, Dimensions, StyleSheet } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
+import { Button } from 'react-native-elements';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
@@ -38,12 +39,34 @@ const theme = {
 }
 
 const styles = StyleSheet.create({
-    button: {
+    addButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    greyButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: '7%',
+    },
+    buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
+        color: "#FFFFFF",
+    },
+    buttonRow: {
+        width: "90%",
+        alignSelf: 'center',
+        justifyContent: "flex-end",
     },
     container2: {
         marginTop: '10%',
@@ -87,6 +110,10 @@ const styles = StyleSheet.create({
         flex: 1,
         marginTop: 0.0075 * height,
     },
+    input2: {
+        alignSelf: 'flex-end',
+        width: "100%",
+    },
     text2: {
         fontFamily: 'Quicksand-Medium',
         color: '#adaaaa',
@@ -107,49 +134,6 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         paddingBottom: 0.01 * height,
-    },
-    addContainer: {
-        width: "85%",
-        height: "8%",
-        backgroundColor: "#24E056",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-    },
-    disabledContainer: {
-        width: "85%",
-        height: "8%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-    },
-    addContainer2: {
-        width: "85%",
-        height: "8%",
-        backgroundColor: "#EB2E00",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .02 * height,
-    },
-    disabledContainer2: {
-        width: "85%",
-        height: "8%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .02 * height,
-    },
-    addCancel: {
-        width: "85%",
-        height: "8%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .02 * height,
     },
     outer: {
         flexDirection: 'row',
@@ -551,7 +535,7 @@ export default function EditLoad(props) {
                     scrollEnabled={true}>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EditLoad.Edit_Load')}</Label>
-                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 1.5 * height}}>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .1 * height}}>
                             <Item style={styles.input} disabled={true}>
                                 <Label style={styles.text2}>{i18n.t('EditLoad.Grower')}</Label>
                                 <Input style={styles.text2} value={grower} disabled={true} />
@@ -639,9 +623,7 @@ export default function EditLoad(props) {
                                 theme={theme}>
                                 {fString}
                             </HelperText>
-                            <Button style={ (error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} disabled={(error1 || hasErrorLicense(license))}>
-                                <Text style={styles.button}>{i18n.t('EditLoad.UpdateFLoad')}</Text>
-                            </Button>
+                            <Button title={i18n.t('EditLoad.UpdateFLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={(error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.greyButton : styles.addButton} onPress={() => onUpdate()} disabled={(error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license))} />
                         </ScrollView>
                     </Form>
                     <View style={styles.container}>
@@ -655,49 +637,47 @@ export default function EditLoad(props) {
                                 <View style={styles.container3}>
                                     <Form style={styles.form}>
                                             <Label style={styles.titleLabel}>{i18n.t('EditLoad.Confirm')}</Label>
-                                            <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: height}}>
-                                            <Item style={styles.input} disabled={true}>
+                                            <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .1 * height}}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Grower')}</Label>
                                                 <Input style={styles.text} placeholder={grower} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Handler')}</Label>
                                                 <Input style={styles.text} placeholder={handler} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Variety')}</Label>
                                                 <Input style={styles.text} placeholder={almondType} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Field')}</Label>
                                                 <Input style={styles.text} placeholder={field} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.ShellType')}</Label>
                                                 <Input style={styles.text} placeholder={shell} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.HullerTicket1')}</Label>
                                                 <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.License1')}</Label>
                                                 <Input style={styles.text} placeholder={license} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.InitialWeight1')}</Label>
                                                 <Input style={styles.text} placeholder={textInitialWeight} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.FinalW1')}</Label>
                                                 <Input style={styles.text} placeholder={textFinalWeight} disabled={true} />
                                             </Item>
-                                            <Button style={styles.addContainer2} onPress={() => update_load()} >
-                                                <Text style={styles.button}>{i18n.t('EditLoad.UpdateLoad')}</Text>
-                                            </Button>
-                                            <Button style={styles.addCancel} onPress={() => setModal(false)} >
-                                                <Text style={styles.button}>{i18n.t('EditLoad.Cancel')}</Text>
-                                            </Button>
+                                            <View style={styles.buttonRow}>
+                                                <Button title={i18n.t('EditLoad.UpdateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => update_load()} />
+                                                <Button title={i18n.t('EditLoad.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setModal(false)} />
+                                            </View>
                                         </ScrollView>
                                     </Form>
                                 </View>
@@ -719,7 +699,7 @@ export default function EditLoad(props) {
                     scrollEnabled={true}>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EditLoad.Edit_Load')}</Label>
-                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: height}}>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .1 * height}}>
                         <View style={styles.outer}>
                             <View style={styles.pane2}>
                             <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
@@ -814,9 +794,7 @@ export default function EditLoad(props) {
                                 theme={theme}>
                                 {wString}
                             </HelperText>
-                            <Button style={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} disabled={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license))} onPress={() => onUpdate()} >
-                                <Text style={styles.button}>{i18n.t('EditLoad.UpdateULoad')}</Text>
-                            </Button>
+                            <Button title={i18n.t('EditLoad.UpdateULoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.greyButton : styles.addButton} onPress={() => onUpdate()} disabled={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license))} />
                             </ScrollView>
                             <Modal visible={showModal}>
                             <Spinner
@@ -828,45 +806,43 @@ export default function EditLoad(props) {
                                 <View style={styles.container2}>
                                     <Form style={styles.form}>
                                             <Label style={styles.titleLabel}>{i18n.t('EditLoad.Confirm')}</Label>
-                                            <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .6 * height}}>
-                                            <Item style={styles.input} disabled={true}>
+                                            <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .1 * height}}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Grower')}</Label>
                                                 <Input style={styles.text} placeholder={grower} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Handler')}</Label>
                                                 <Input style={styles.text} placeholder={handler} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Variety')}</Label>
                                                 <Input style={styles.text} placeholder={almondType} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Field')}</Label>
                                                 <Input style={styles.text} placeholder={field} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.ShellType')}</Label>
                                                 <Input style={styles.text} placeholder={shell} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.HullerTicket1')}</Label>
                                                 <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.License1')}</Label>
                                                 <Input style={styles.text} placeholder={license} disabled={true} />
                                             </Item>
-                                            <Item style={styles.input} disabled={true}>
+                                            <Item style={styles.input2} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.InitialWeight1')}</Label>
                                                 <Input style={styles.text} placeholder={textInitialWeight} disabled={true} />
                                             </Item>
-                                            <Button style={styles.addContainer2} onPress={() => update_load()} >
-                                                <Text style={styles.button}>{i18n.t('EditLoad.UpdateLoad')}</Text>
-                                            </Button>
-                                            <Button style={styles.addCancel} onPress={() => setModal(false)} >
-                                                <Text style={styles.button}>{i18n.t('EditLoad.Cancel')}</Text>
-                                            </Button>
+                                            <View style={styles.buttonRow}>
+                                                <Button title={i18n.t('EditLoad.UpdateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => update_load()} />
+                                                <Button title={i18n.t('EditLoad.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setModal(false)} />
+                                            </View>
                                         </ScrollView>
                                     </Form>
                                 </View>
