@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
-import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem, Icon } from 'native-base';
+import { Form, Input, Item, Label, CheckBox, Body, ListItem, Icon } from 'native-base';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions} from 'react-native';
 import Header from '../components/Header';
 import api from '../conf';
@@ -10,6 +10,8 @@ import i18n, { changeLocaleLanguage } from '../locales/translations';
 import { AppLoading } from 'expo';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { Button } from "react-native-elements";
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -44,44 +46,33 @@ const styles = StyleSheet.create({
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
-        fontWeight: "500",
-        alignItems: 'center',
+        fontFamily: "Quicksand-Bold",
         textAlign: 'center',
-        color: "#fff",
+        color: "#FFFFFF",
     },
     blueButton: {
-        marginTop: 20,
-        width: "100%",
         backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-    },
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+        },
     greenButton: {
-        marginTop: 20,
-        width: "100%",
         backgroundColor: "#24E056",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     redButton: {
-        marginTop: 20,
-        width: "100%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     grayButton: {
-        marginTop: 20,
-        width: "100%",
         backgroundColor: "#B3B3B3",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-        },
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "4%",
+    },
     buttonRow: {
         flexDirection: 'row',
         width: "50%",
@@ -121,6 +112,9 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         flex: 1,
     },
+    keyboardscroll: {
+        backgroundColor: '#ffffff'
+      },
 });
 
 const theme = {
@@ -353,8 +347,8 @@ export default function UserSettings(props) {
                     setInnerModal(false);
                     setModal(false);
                     showMessage({
-                        message: "Success!",
-                        description: "User settings updated.",
+                        message: "Success",
+                        description: "Password successfully changed.",
                         type: "success"
                     });
 
@@ -393,7 +387,7 @@ export default function UserSettings(props) {
         if(field !== user.username) {
             for (var i = 0; i < unameList.length; i++) {
                 if(unameList[i] === usernm) {
-                    uString="Username already ecists";
+                    uString="Username already exists.";
                     return true;
                 }
             }
@@ -424,6 +418,11 @@ export default function UserSettings(props) {
         return (
         <View style={{flex: 1}}>
             <Header {...props} name={i18n.t('UserSettings.Header')} type="md-menu"/>
+            <KeyboardAwareScrollView
+                style={styles.keyboardscroll}
+                resetScrollToCoords={{ x: 0, y: 0 }}
+                contentContainerStyle={styles.container}
+                scrollEnabled={true}>
             <View style={styles.container}>
                 <Form style={styles.form}>
                     <Label style={styles.titleLabel}>{i18n.t('UserSettings.Header')}</Label>
@@ -491,12 +490,8 @@ export default function UserSettings(props) {
                             <Label style={styles.language}>{i18n.t('UserSettings.English')}</Label>
                         </Body>
                     </ListItem>
-                    <Button style={(unameError(usernm) || fnameError(firstName) || lnameError(lastName)) ? styles.grayButton : styles.greenButton} onPress={() => onUpdate()} disabled={(unameError(usernm) || fnameError(firstName) || lnameError(lastName))} >
-                            <Text style={styles.button}>{i18n.t('UserSettings.Update')}</Text>
-                    </Button>
-                    <Button style={styles.blueButton} onPress={() => changePassword()} >
-                        <Text style={styles.button}>{i18n.t('UserSettings.ChangePass')}</Text>
-                    </Button>
+                    <Button title={i18n.t('UserSettings.Update')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} onPress={() => onUpdate()} disabled={(unameError(usernm) || fnameError(firstName) || lnameError(lastName))} disabledStyle={styles.grayButton} disabledTitleStyle={styles.button} />
+                    <Button title={i18n.t('UserSettings.ChangePass')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.blueButton} onPress={() => changePassword()} />
                     <View style={styles.container}>
                         <Modal visible={showModal}>
                             <View style={styles.container}>
@@ -504,15 +499,11 @@ export default function UserSettings(props) {
                                     <View>
                                         <Label style={styles.promptLabel}>{i18n.t('UserSettings.PassPrompt')}</Label>
                                         <Item style={styles.label} disabled={true}>
-                                            <Input placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
+                                            <Input style={styles.field} placeholder={i18n.t('UserSettings.CurrentPass')} secureTextEntry={secureText} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setCurrentPassword(text)} value={currentPassword}/>
                                             <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} /> 
                                         </Item>
-                                        <Button style={(currentPassword=="") ? styles.grayButton: styles.greenButton} disabled={currentPassword==""} onPress={() => checkCurrentPassword()} >
-                                            <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
-                                        </Button>
-                                        <Button style={styles.redButton} onPress={() => onCancel()} >
-                                            <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
-                                        </Button>
+                                        <Button title={i18n.t('UserSettings.Submit')} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} disabled={currentPassword==""} disabledStyle={styles.grayButton} disabledTitleStyle={styles.button} onPress={() => checkCurrentPassword()} />
+                                        <Button title={i18n.t('UserSettings.Cancel')} titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => onCancel()} />
                                         <Modal visible={showInnerModal}>
                                             <View style={styles.container}>
                                                 <Form style={styles.form}>
@@ -522,15 +513,11 @@ export default function UserSettings(props) {
                                                         <Icon type="FontAwesome" name={eye2} onPress={() => setSecureText2(!secureText2)} /> 
                                                     </Item>
                                                     <Item style={styles.label} disabled={true}>
-                                                        <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
+                                                        <Input style={styles.field} placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText3} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword2(text)} value={newPassword2}/>
                                                         <Icon type="FontAwesome" name={eye3} onPress={() => setSecureText3(!secureText3)} /> 
                                                     </Item>
-                                                    <Button style={(newPassword1=="" || newPassword2=="") ? styles.grayButton:styles.greenButton} disabled={newPassword1=="" || newPassword2==""} onPress={() => getNewPassword()} >
-                                                        <Text style={styles.button}>{i18n.t('UserSettings.Confirm')}</Text>
-                                                    </Button>
-                                                    <Button style={styles.redButton} onPress={() => onCancel()} >
-                                                        <Text style={styles.button}>{i18n.t('UserSettings.Cancel')}</Text>
-                                                    </Button>
+                                                    <Button title={i18n.t('UserSettings.Confirm')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} disabled={newPassword1=="" || newPassword2==""} disabledTitleStyle={styles.button} disabledStyle={styles.grayButton} onPress={() => getNewPassword()} />
+                                                    <Button title={i18n.t('UserSettings.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.redButton} onPress={() => onCancel()} />
                                                 </Form>
                                             </View>
                                         </Modal>
@@ -541,6 +528,7 @@ export default function UserSettings(props) {
                     </View>
                 </Form>
             </View>
+            </KeyboardAwareScrollView>
         </View>
     );
 }}

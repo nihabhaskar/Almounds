@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, Dimensions, StyleSheet } from 'react-native';
+import { View, FlatList, Dimensions, StyleSheet, ScrollView, RefreshControl} from 'react-native';
 import { SearchBar, ListItem } from "react-native-elements";
 import { List } from 'native-base';
 import Header from '../components/Header';
@@ -22,10 +22,10 @@ let height = Dimensions.get('window').height;
 const styles = StyleSheet.create({
     topview: {
         flex:1,
-        fontFamily: "Optima",
+        fontFamily: "Quicksand-Medium",
     },
     text: {
-        fontFamily: 'Optima',
+        fontFamily: 'Quicksand-Medium',
     },
     seperator: {
         height: .0011 * height,
@@ -55,6 +55,7 @@ export default function EditUsers(props) {
     const [partialUser, setPartialUsers] = useState([]);
     const [allUsers, setAllUsers] = useState([]);
     const [search, setSearch] = useState('');
+    const [refreshing, setRefreshing] = useState(true);
 
     const [isLoaded] = useFonts(customFonts);
     const { getCurrUser } = React.useContext(AuthContext);
@@ -68,6 +69,7 @@ export default function EditUsers(props) {
                 let currentUser = getCurrUser();
                 setAllUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
                 setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+                setRefreshing(false);
             })
         }, [])
     );
@@ -95,24 +97,48 @@ export default function EditUsers(props) {
             );
     }
 
+    const onRefresh = async () => {
+        setRefreshing(true);
+
+        let users = [];
+        let apiBaseUrl: string = '/api/users/getallusers';
+        api.get(apiBaseUrl)
+        .then(
+        function(response) {
+            let currentUser = getCurrUser();
+                setAllUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+                setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
+                setRefreshing(false);
+        })
+
+        setRefreshing(false);
+    }
+
     return (
         <View style={styles.topview}>
             <Header {...props} name={i18n.t('EditUsers.Header')} type="md-arrow-round-back"/>
-            <SearchBar value={search} onChangeText={(text) => updateFilter(text)} />
-            <List>
-                <FlatList
-                    keyExtractor={item => item.first_name.toString()}
-                    data={partialUser.sort((a, b) => a.first_name.toLowerCase().toString().localeCompare(b.first_name.toLowerCase()))}
-                    renderItem={({ item }) => ( 
-                        <ListItem 
-                            chevron={{color: 'black'}}
-                            titleStyle={styles.text}
-                            title={`${item.first_name} ${item.last_name}`} 
-                            onPress={() => goToNextScreen(item)}
-                        />)}
-                    ItemSeparatorComponent = { FlatListItemSeparator }
-                />
-            </List>
+            <SearchBar inputStyle={styles.text} value={search} placeholder={"Search by Name"} onChangeText={(text) => updateFilter(text)} />
+            <ScrollView refreshControl={
+                    <RefreshControl 
+                        refreshing={refreshing}
+                        onRefresh={() => onRefresh()}
+                    />
+                }>  
+                <List>
+                    <FlatList
+                        keyExtractor={item => item.first_name.toString()}
+                        data={partialUser.sort((a, b) => a.first_name.toLowerCase().toString().localeCompare(b.first_name.toLowerCase()))}
+                        renderItem={({ item }) => ( 
+                            <ListItem 
+                                chevron={{color: 'black'}}
+                                titleStyle={styles.text}
+                                title={`${item.first_name} ${item.last_name}`} 
+                                onPress={() => goToNextScreen(item)}
+                            />)}
+                        ItemSeparatorComponent = { FlatListItemSeparator }
+                    />
+                </List>
+            </ScrollView>
         </View>
     );
 };

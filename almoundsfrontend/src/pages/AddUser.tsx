@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
-import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
+import { Form, Input, Item, Label, CheckBox, Body, ListItem } from 'native-base';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { Button } from "react-native-elements";
 import api from '../conf';
+import Spinner from 'react-native-loading-spinner-overlay';
 import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
@@ -51,51 +53,32 @@ export const styles = StyleSheet.create({
   },
   button: {
     fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
-    fontWeight: "500",
-    alignItems: 'center',
+    fontFamily: "Quicksand-Bold",
     textAlign: 'center',
-    color: "#fff",
+    color: "#FFFFFF",
   },
   blueButton: {
-      top: "2%",
-      width: "100%",
-      backgroundColor: "#4DC1F7",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-      marginBottom: '1%',
-      marginTop: '1%',
+    backgroundColor: "#4DC1F7",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
   greenButton: {
-    top: "2%",
-    width: "100%",
     backgroundColor: "#24E056",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    marginBottom: '1%',
-    marginTop: '1%',
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
+  },
+  buttonWrapper: {
+    marginTop: "4%",
   },
   redButton: {
-    top: "2%",
-    width: "100%",
-    backgroundColor: "#E03024",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    marginBottom: '1%',
-    marginTop: '1%',
+    backgroundColor: "#EB2E00",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
   grayButton: {
-    top: "2%",
-    width: "100%",
     backgroundColor: "#B3B3B3",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    marginBottom: '1%',
-    marginTop: '1%',
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
   modalText: {
     alignSelf: 'center',
@@ -141,7 +124,7 @@ export const styles = StyleSheet.create({
   titleLabel: {
     alignSelf: 'center',
     fontSize: 0.13 * width,
-    fontFamily: "Quicksand-SemiBold",
+    fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     bottom: "2%"
   }, 
@@ -156,6 +139,9 @@ export const styles = StyleSheet.create({
         alignSelf: 'center',
         width: "104%",
         fontFamily: "Quicksand-Medium",
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
     },
     
 });
@@ -199,6 +185,7 @@ export default function AddUser(props) {
     const [isEscort, setIsEscort] = useState(false);
     const [showModal, setModal] = useState(false);
     const [unameList, setUNameList] = useState([]);
+    const [spinner, setSpinner] = useState(false);
 
 
     // Error booleans
@@ -366,6 +353,7 @@ export default function AddUser(props) {
     }
 
     function onSubmit () {
+        setSpinner(true);
         let apiBaseUrl: string = '/api/users/createuser';
 
         let payload : object = {
@@ -502,16 +490,12 @@ export default function AddUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.blueButton} onPress={() => generatePassword()} >
-                            <Text style={styles.button}>{i18n.t('AddUser.GenPass')}</Text>
-                    </Button>
+                    <Button title={i18n.t('AddUser.GenPass')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.blueButton} onPress={() => generatePassword()} />
                     <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>{i18n.t('AddUser.GendPass')}</Label>
                             <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
                     </Item>
-                    <Button style={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName) ? styles.grayButton : styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} onPress={() => openModal()} >
-                            <Text style={styles.button}>{i18n.t('AddUser.AddUser')}</Text>
-                    </Button>  
+                    <Button title={i18n.t('AddUser.AddUser')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} disabledStyle={styles.grayButton} disabledTitleStyle={styles.button}onPress={() => openModal()} />
                 </Form>
                 <View style={styles.container}>
                     <Modal visible={showModal}>
@@ -543,14 +527,15 @@ export default function AddUser(props) {
                                             <Label style={styles.field}>{i18n.t('AddUser.Role')}:</Label>
                                             <Input style={styles.value} placeholder={role} disabled={true} />
                                         </Item>
-                                    <Button style={styles.greenButton} onPress={() => onSubmit()} >
-                                        <Text style={styles.button}>{i18n.t('AddUser.Submit')}</Text>
-                                    </Button>
+                                    <Button title={i18n.t('AddUser.Submit')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} onPress={() => onSubmit()} />
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.redButton} onPress={() => closeModal()} >
-                                    <Text style={styles.button}>{i18n.t('AddUser.Cancel')}</Text>
-                                </Button>
+                                <Button title={i18n.t('AddUser.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.redButton} onPress={() => closeModal()} />
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={'Adding User...'}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
                             </Form>
                         </View>
                     </Modal>
