@@ -195,7 +195,7 @@ export default function EditLoad(props) {
         shell = "Inshell";
     }
     else {
-        shell = "Outshell";
+        shell = "Meats";
     }
 
     useFocusEffect(
@@ -310,8 +310,8 @@ export default function EditLoad(props) {
     }
 
     const changeShell = (type) => {
-        if (type === "outshell") {
-            shell = "Outshell";
+        if (type === "Meats") {
+            shell = "Meats";
             setInshell(false);
             setOutshell(true);
         } else {
@@ -377,7 +377,7 @@ export default function EditLoad(props) {
             return true;
         }
         else if(field.length < 2 || field.length > 8) {
-            liString="A valid license plate must be 2-7 characters long.";
+            liString="A valid license plate must be 2-8 characters long.";
             return true;
         }
         return false;
@@ -415,7 +415,7 @@ export default function EditLoad(props) {
             }
         }
         if(parseFloat(textInitialWeight) < parseFloat(field)) {
-            fString="Final weight can not be greater than the initial weight."
+            fString="Final weight can not be greater than or equal to the initial weight."
             return true;
         }
         return false;
@@ -460,9 +460,9 @@ export default function EditLoad(props) {
                             <View style={styles.outer}>
                                 <View style={styles.pane}>
                                     <ListItem>
-                                    <CheckBox disabled={true} checked={outshell} onPress={() => changeShell("outshell")} color="#D3D3D3"/>
+                                    <CheckBox disabled={true} checked={outshell} onPress={() => changeShell("Meats")} color="#D3D3D3"/>
                                         <Body>
-                                            <Label style={styles.language}>Outshell</Label>
+                                            <Label style={styles.language}>Meats</Label>
                                         </Body>
                                     </ListItem>
                                     </View>
@@ -537,39 +537,39 @@ export default function EditLoad(props) {
                                             <Label style={styles.titleLabel}>Confirm Load</Label>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Grower:</Label>
-                                                <Input placeholder={grower} disabled={true} />
+                                                <Input style={styles.text} placeholder={grower} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Handler:</Label>
-                                                <Input placeholder={handler} disabled={true} />
+                                                <Input style={styles.text} placeholder={handler} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Variety:</Label>
-                                                <Input placeholder={almondType} disabled={true} />
+                                                <Input style={styles.text} placeholder={almondType} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Field:</Label>
-                                                <Input placeholder={field} disabled={true} />
+                                                <Input style={styles.text} placeholder={field} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Shell Type:</Label>
-                                                <Input  placeholder={shell} disabled={true} />
+                                                <Input style={styles.text} placeholder={shell} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Huller Ticket:</Label>
-                                                <Input  placeholder={hullerTicket} disabled={true} />
+                                                <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>License Plate:</Label>
-                                                <Input  placeholder={license} disabled={true} />
+                                                <Input style={styles.text} placeholder={license} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Initital Weight:</Label>
-                                                <Input  placeholder={textInitialWeight} disabled={true} />
+                                                <Input style={styles.text} placeholder={textInitialWeight} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Final Weight:</Label>
-                                                <Input  placeholder={textFinalWeight} disabled={true} />
+                                                <Input style={styles.text} placeholder={textFinalWeight} disabled={true} />
                                             </Item>
                                             <Button style={styles.addContainer2} onPress={() => update_load()} >
                                                 <Text style={styles.button}>Update Load</Text>
@@ -603,9 +603,9 @@ export default function EditLoad(props) {
                             <View style={styles.outer}>
                                 <View style={styles.pane}>
                                 <ListItem>
-                                <CheckBox checked={outshell} onPress={() => changeShell("outshell")} color="#00BFFF"/>
+                                <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#00BFFF"/>
                                     <Body>
-                                        <Label style={styles.language}>Outshell</Label>
+                                        <Label style={styles.language2}>Meats</Label>
                                     </Body>
                                 </ListItem>
                                 </View>
@@ -613,7 +613,7 @@ export default function EditLoad(props) {
                                 <ListItem>
                                     <CheckBox checked={inshell} onPress={() => changeShell("inshell")} color="#00BFFF"/>
                                     <Body>
-                                        <Label style={styles.language}>Inshell</Label>
+                                        <Label style={styles.language2}>Inshell</Label>
                                     </Body>
                                 </ListItem>
                                 </View>
@@ -678,35 +678,35 @@ export default function EditLoad(props) {
                                             <Label style={styles.titleLabel}>Confirm Load</Label>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Grower:</Label>
-                                                <Input placeholder={grower} disabled={true} />
+                                                <Input style={styles.text} placeholder={grower} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Handler:</Label>
-                                                <Input placeholder={handler} disabled={true} />
+                                                <Input style={styles.text} placeholder={handler} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Variety:</Label>
-                                                <Input placeholder={almondType} disabled={true} />
+                                                <Input style={styles.text} placeholder={almondType} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Field:</Label>
-                                                <Input placeholder={field} disabled={true} />
+                                                <Input style={styles.text} placeholder={field} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Shell Type:</Label>
-                                                <Input  placeholder={shell} disabled={true} />
+                                                <Input style={styles.text} placeholder={shell} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Huller Ticket:</Label>
-                                                <Input  placeholder={hullerTicket} disabled={true} />
+                                                <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>License Plate:</Label>
-                                                <Input  placeholder={license} disabled={true} />
+                                                <Input style={styles.text} placeholder={license} disabled={true} />
                                             </Item>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>Initital Weight:</Label>
-                                                <Input placeholder={textInitialWeight} disabled={true} />
+                                                <Input style={styles.text} placeholder={textInitialWeight} disabled={true} />
                                             </Item>
                                             <Button style={styles.addContainer2} onPress={() => update_load()} >
                                                 <Text style={styles.button}>Update Load</Text>
