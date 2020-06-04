@@ -83,7 +83,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         paddingTop: '15%',
         width: "90%",
-        paddingBottom: '20%',
     },
     input: {
         alignSelf: 'flex-end',
