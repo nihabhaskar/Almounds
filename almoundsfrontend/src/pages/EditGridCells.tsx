@@ -23,9 +23,8 @@ const styles = StyleSheet.create({
         top: '2%',
         width: "45%",
         backgroundColor: "#24E03A",
-        flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
+        justifyContent: "center",
         borderRadius: .02 * height,
         marginRight: 10,
     },
@@ -55,9 +54,8 @@ const styles = StyleSheet.create({
         top: "2%",
         width: "45%",
         backgroundColor: "#E03024",
-        flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
+        justifyContent: "center",
         borderRadius: .02 * height,
     },
     label: {
@@ -70,7 +68,7 @@ const styles = StyleSheet.create({
     },
     buttonText: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-Bold",
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
@@ -178,7 +176,7 @@ const styles = StyleSheet.create({
     bottomRow: {
         flex: .1,
         flexDirection: 'row',
-        justifyContent: "center",
+        justifyContent: "space-evenly",
     },
     header: {
         backgroundColor: '#F2F2F2',
@@ -228,9 +226,8 @@ const styles = StyleSheet.create({
         top: "2%",
         width: "80%",
         backgroundColor: "#E03024",
-        flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
+        justifyContent: "center",
         borderRadius: .02 * height,
     },
     // Confirm button
@@ -450,6 +447,7 @@ export default function EditGridCells(props) {
                 enabledinner += 1;
             }
         }
+        enabledinner = (rows * cols) - disabledinner;
         setDisabled(disabledinner);
         setEnabled(enabledinner);
         setModal(true);

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import {useFonts} from '@use-expo/font';
+import { AppLoading } from 'expo';
 import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
 import { View, Text, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
@@ -129,7 +131,7 @@ const styles = StyleSheet.create({
 
 
 export default function TruckInfo(props) {
-    
+    const [isLoaded] = useFonts(customFonts);
     const [error1, setError1] = useState(true);
     const [error2, setError2] = useState(true);
     const [error3, setError3] = useState(true);
@@ -384,20 +386,20 @@ export default function TruckInfo(props) {
                         <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Field' data={fieldData} onChangeText={(value) => changeField(value)} />
                         <View style={styles.outer}>
                             <View style={styles.pane}>
-                            <ListItem>
-                            <CheckBox checked={outshell} onPress={() => changeShell("outshell")} color="#00BFFF"/>
-                                <Body>
-                                    <Label style={styles.language}>Outshell</Label>
-                                </Body>
-                            </ListItem>
+                                <ListItem>
+                                    <CheckBox checked={outshell} onPress={() => changeShell("outshell")} color="#00BFFF"/>
+                                    <Body>
+                                        <Label style={styles.language}>Outshell</Label>
+                                    </Body>
+                                </ListItem>
                             </View>
                             <View style={styles.pane}>
-                            <ListItem>
-                                <CheckBox checked={inshell} onPress={() => changeShell("inshell")} color="#00BFFF"/>
-                                <Body>
-                                    <Label style={styles.language}>Inshell</Label>
-                                </Body>
-                            </ListItem>
+                                <ListItem>
+                                    <CheckBox checked={inshell} onPress={() => changeShell("inshell")} color="#00BFFF"/>
+                                    <Body>
+                                        <Label style={styles.language}>Inshell</Label>
+                                    </Body>
+                                </ListItem>
                             </View>
                         </View>
                         <TextInput
@@ -452,45 +454,45 @@ export default function TruckInfo(props) {
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
                                 <Form style={styles.form}>
-                                        <Label style={styles.titleLabel}>Confirm New Load</Label>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Grower:</Label>
-                                            <Input style={styles.text} placeholder={grower} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Handler:</Label>
-                                            <Input style={styles.text} placeholder={handler} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Variety:</Label>
-                                            <Input style={styles.text} placeholder={almondType} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Field:</Label>
-                                            <Input style={styles.text} placeholder={field} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Shell Type:</Label>
-                                            <Input style={styles.text} placeholder={shell} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Huller Ticket:</Label>
-                                            <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>License Plate:</Label>
-                                            <Input style={styles.text} placeholder={license} disabled={true} />
-                                        </Item>
-                                        <Item style={styles.input} disabled={true}>
-                                            <Label style={styles.text}>Initital Weight:</Label>
-                                            <Input style={styles.text} placeholder={textWeight} disabled={true} />
-                                        </Item>
-                                        <Button style={styles.addContainer} onPress={() => onSubmit()} >
-                                            <Text style={styles.button}>Create Load</Text>
-                                        </Button>
-                                        <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
-                                            <Text style={styles.button}>Cancel</Text>
-                                        </Button>
+                                    <Label style={styles.titleLabel}>Confirm New Load</Label>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Grower:</Label>
+                                        <Input style={styles.text} placeholder={grower} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Handler:</Label>
+                                        <Input style={styles.text} placeholder={handler} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Variety:</Label>
+                                        <Input style={styles.text} placeholder={almondType} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Field:</Label>
+                                        <Input style={styles.text} placeholder={field} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Shell Type:</Label>
+                                        <Input style={styles.text} placeholder={shell} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Huller Ticket:</Label>
+                                        <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>License Plate:</Label>
+                                        <Input style={styles.text} placeholder={license} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.input} disabled={true}>
+                                        <Label style={styles.text}>Initital Weight:</Label>
+                                        <Input style={styles.text} placeholder={textWeight} disabled={true} />
+                                    </Item>
+                                    <Button style={styles.addContainer} onPress={() => onSubmit()} >
+                                        <Text style={styles.button}>Create Load</Text>
+                                    </Button>
+                                    <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
+                                        <Text style={styles.button}>Cancel</Text>
+                                    </Button>
                                 </Form>
                             </View>
                         </View>

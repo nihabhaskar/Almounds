@@ -93,7 +93,8 @@ export default {
         Edit_Loads: 'Editar Cargas',
         Enter_Final_Weight: 'Entrar En Peso Final',
         Settings: 'Configuración',
-        Logout: 'Cerrar Sesión'
+        Logout: 'Cerrar Sesión',
+        Assignments: "Asignaciones"
     },
     UserSettings: {
         Header: 'Configuración',
@@ -159,7 +160,7 @@ export default {
         EmptyStockpile: 'Se Eligió la Reserva Vacía',
         ChangeLocation: 'Cambiar Ubicación',
         GridSelection: 'Selección de Cuadrícula',
-        UnassignedLoads: 'Cargas no Asignados',
+        UnassignedTrucks: 'Cargas no Asignados',
         Search: 'Busca por el Boleto de Huller',
         AlmondType: 'Tipo de Almendra',
         Updating: 'Actualización...'

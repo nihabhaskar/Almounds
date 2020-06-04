@@ -93,7 +93,8 @@ export default {
         Edit_Loads: 'Edit Loads',
         Enter_Final_Weight: 'Enter Final Weight',
         Settings: 'Settings',
-        Logout: 'Logout'
+        Logout: 'Logout',
+        Assignments: "Assignments"
     },
     UserSettings: {
         Header: 'User Settings',

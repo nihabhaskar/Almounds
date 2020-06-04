@@ -28,9 +28,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#24E03A",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
         borderRadius: .02 * height,
-        marginRight: 10,
     },
     // Cancel button
     cancelContainer: {
@@ -39,20 +37,27 @@ const styles = StyleSheet.create({
         backgroundColor: "#E03024",
         flexDirection: "row",
         alignSelf: 'center',
-        justifyContent: "space-between",
         borderRadius: .02 * height,
     },
+        // Cancel button
+        cancelContainer2: {
+            marginTop: '4%',
+            width: "90%",
+            height: "15%",
+            backgroundColor: "#E03024",
+            alignSelf: 'center',
+            justifyContent: "center",
+            borderRadius: .02 * height,
+        },
     // Confirm button
     addContainer: {
-        top: '5%',
-        width: "80%",
+        marginTop: '4%',
+        width: "90%",
+        height: "15%",
         backgroundColor: "#24E03A",
-        flexDirection: "row",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
-        marginBottom: .03 * height,
-        marginTop: .03 * height,
     },
     // Field names
     field: {
@@ -89,7 +94,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         textAlign: 'center',
         color: "#fff",
-        width: "90%",
+        width: "100%",
     },
     // Full screen
     container: {
@@ -193,12 +198,10 @@ const styles = StyleSheet.create({
     bottomRow: {
         flex: .1,
         flexDirection: 'row',
-        justifyContent: "center",
+        justifyContent: "space-around",
     }
   });
 
-
-let disabledCells = [];
 export default function EditGridCells(props) { 
     const [isLoaded] = useFonts(customFonts);
     const [modal, setModal] = useState(false);
@@ -209,9 +212,11 @@ export default function EditGridCells(props) {
     const [header, setHeader] = useState([]);
     const [disabled, setDisabled] = useState(0);
     const [spinner, setSpinner] = useState(false);
+    const [disabledCells, setDisabledCells] = useState([])
     let grid = null;
     let tempData = [];
     let tempHeader = [];
+
 
     const createAlert = () =>
     Alert.alert(
@@ -249,24 +254,25 @@ export default function EditGridCells(props) {
     }, []);
 
     function onSelect(item) {
-
         tempData = data.slice();
         let cell = tempData.findIndex(function(truecell) {
             return truecell.key == item.key
         })
         if (tempData[cell].enabled) {
             disabledCells.push(tempData[cell]);
+            setDisabledCells(disabledCells);
             setDisabled(disabled+1);
         } else {
             let disabledcell = disabledCells.findIndex(function(truecell) {
                 return truecell.key == item.key
             })
             disabledCells.splice(disabledcell, 1);
+            setDisabledCells(disabledCells);
             setDisabled(disabled-1);
         }
-        //console.log(disabledCells)
         tempData[cell].enabled = !(tempData[cell].enabled);
         setData(tempData);
+        console.log(disabledCells)
     } 
     
     const renderItem = ({item}) => {
@@ -313,7 +319,6 @@ export default function EditGridCells(props) {
     }
 
     async function createGrid() {
-        
         let apiBaseUrl: string = '/api/grids/creategrid';
         let payload : object = {
             "columns": cols,
@@ -446,7 +451,7 @@ export default function EditGridCells(props) {
                                 <Button style={styles.addContainer} onPress={() => onClick()} >
                                     <Text style={styles.buttonText}>Add {name}</Text>
                                 </Button>
-                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
+                                <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
                                     <Text style={styles.buttonText}>Cancel</Text>
                                 </Button>
                                 <Spinner
