@@ -240,7 +240,7 @@ export default function TruckInfo(props) {
 
     const newField = () => {
         Alert.prompt(
-            i18n.t('EnterNewTruck.Newfield'),
+            i18n.t('EnterNewTruck.NewField'),
             i18n.t('EnterNewTruck.NewFieldSub'),
             [
               {
@@ -490,7 +490,7 @@ export default function TruckInfo(props) {
                 scrollEnabled={true}>
                 <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.EnterNewLoad')}</Label>
-                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: "5%"}}>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 1 * height }}>
                         <View style={styles.outer}>
                             <View style={styles.pane2}>
                             <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />

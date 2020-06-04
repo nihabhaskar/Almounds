@@ -317,7 +317,7 @@ export default function EditLoad(props) {
 
     const newField = () => {
         Alert.prompt(
-            i18n.t('EditLoad.Newfield'),
+            i18n.t('EditLoad.NewField'),
             i18n.t('EditLoad.NewFieldSub'),
             [
               {

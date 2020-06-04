@@ -231,9 +231,9 @@ export default {
         NewVariety: 'Enter New Variety',
         NewVarietySub: 'Enter the name of the variety to be added.',
         NewField: 'Enter New Field',
-        NewFieldsub: 'Enter the name of the field to be added.',
+        NewFieldSub: 'Enter the name of the field to be added.',
         NewH: 'Enter New Handler',
-        NewHSub: '"Enter the name of the handler to be added."',
+        NewHSub: 'Enter the name of the handler to be added.',
     },
 
     EditLoads: {
@@ -289,8 +289,8 @@ export default {
         NewVariety: 'Enter New Variety',
         NewVarietySub: 'Enter the name of the variety to be added.',
         NewField: 'Enter New Field',
-        NewFieldsub: 'Enter the name of the field to be added.',
+        NewFieldSub: 'Enter the name of the field to be added.',
         NewH: 'Enter New Handler',
-        NewHSub: '"Enter the name of the handler to be added."',
+        NewHSub: 'Enter the name of the handler to be added.',
     }
 }

@@ -222,7 +222,15 @@ export default {
         ConfirmLoad: 'Confirmar Nueva Carga',
         InitialWeight1: 'Peso Inicial (lbs.):',
         Cancel: 'Cancelar',
-        NotZero: 'Initial weight can not be 0.'
+        NotZero: 'Initial weight can not be 0.',
+        NewGrower: 'Entrar En Nuevo Productor',
+        NewGrowerSub: 'Ingrese el nombre del productor que se agregará.',
+        NewVariety: 'Entrar En Nueva Variedad',
+        NewVarietySub: 'Ingrese el nombre de la variedad que se agregará.',
+        NewField: 'Ingrese Nuevo Campo',
+        NewFieldSub: 'Ingrese el nombre del campo que se agregará.',
+        NewH: 'Ingrese Nuevo Controlador',
+        NewHSub: 'Ingrese el nombre del controlador que se agregará.',
     },
 
     EditLoads: {
@@ -273,6 +281,14 @@ export default {
         TheFLoad: 'La carga finalizada ',
         TheULoad: 'La carga no asignada ',
         EditUnassigned: 'Editar Carga No Asignada',
-        NotZero: 'El peso inicial no puede ser 0.'
+        NotZero: 'El peso inicial no puede ser 0.',
+        NewGrower: 'Entrar En Nuevo Productor',
+        NewGrowerSub: 'Ingrese el nombre del productor que se agregará.',
+        NewVariety: 'Entrar En Nueva Variedad',
+        NewVarietySub: 'Ingrese el nombre de la variedad que se agregará.',
+        NewField: 'Ingrese Nuevo Campo',
+        NewFieldSub: 'Ingrese el nombre del campo que se agregará.',
+        NewH: 'Ingrese Nuevo Controlador',
+        NewHSub: 'Ingrese el nombre del controlador que se agregará.',
     }
 }
