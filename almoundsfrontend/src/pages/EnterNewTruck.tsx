@@ -181,6 +181,7 @@ export default function TruckInfo(props) {
     const [almondTypeData, setAlmondTypeData] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [IDS, setIDS] = useState([]);
+    const [shell, setShell] = useState(i18n.t('EnterNewTruck.Outshell'));
 
     // For language
     const { getCurrUser } = React.useContext(AuthContext);
@@ -189,7 +190,6 @@ export default function TruckInfo(props) {
 
     let liString = "";
     let wString = "";
-    let shell = i18n.t('EnterNewTruck.Outshell');
     let hString="";
 
     const createAlert = (title: string, body: string) =>
@@ -374,14 +374,14 @@ export default function TruckInfo(props) {
     }
 
     const changeShell = (type) => {
-        if (type === "Outshell") {
-            shell = i18n.t('EnterNewTruck.Outsehll');
+        if (type === "Meats") {
+            setShell(i18n.t('EnterNewTruck.Outshell'));
             setInshell(false);
             setOutshell(true);
         } else {
             setOutshell(false);
             setInshell(true);
-            shell = i18n.t('EnterNewTruck.Inshell');
+            setShell(i18n.t('EnterNewTruck.Inshell'));
         }
     }
 
@@ -473,7 +473,7 @@ export default function TruckInfo(props) {
                 return true;
             }
         }
-        if(field === "") {
+        if(field === "0") {
             wString=i18n.t('EnterNewTruck.NotZero');
             return true;
         }
@@ -524,7 +524,7 @@ export default function TruckInfo(props) {
                         <View style={styles.outer}>
                             <View style={styles.pane}>
                                 <ListItem>
-                                    <CheckBox checked={outshell} onPress={() => changeShell("Outshell")} color="#00BFFF"/>
+                                    <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#00BFFF"/>
                                     <Body>
                                         <Label style={styles.language}>{i18n.t('EnterNewTruck.Outshell')}</Label>
                                     </Body>
