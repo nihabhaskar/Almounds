@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
-import { View, Text, Alert, Modal, ScrollView, Dimensions, StyleSheet } from 'react-native';
+import { View, Text, Alert, Modal, ScrollView, SafeAreaView, Dimensions, StyleSheet } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
@@ -13,6 +13,7 @@ import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import { AuthContext } from '../navigation/context';
+import { Icon } from 'react-native-elements';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
         paddingBottom: '20%',
     },
     container4: {
-        marginTop: '-5%',
+        marginTop: '-10%',
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
@@ -67,6 +68,7 @@ const styles = StyleSheet.create({
     },
     container: {
         flex: 1,
+        marginTop: '-10%',
         backgroundColor: '#fff',
         alignItems: 'center',
         paddingBottom: '20%',
@@ -154,6 +156,13 @@ const styles = StyleSheet.create({
     },
     pane: {
         width: '50%',
+    },
+    pane2: {
+        width: '90%',
+    },
+    pane3: {
+        width: '15%',
+        paddingTop: "10%"
     },
     language: {
         paddingLeft: 0.04 * width,
@@ -268,6 +277,78 @@ export default function EditLoad(props) {
 
     const onUpdate  = () => {
         setModal(true);
+    }
+
+    const newGrower = () => {
+        Alert.prompt(
+            i18n.t('EditLoad.NewGrower'),
+            i18n.t('EditLoad.NewGrowerSub'),
+            [
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+                style: "cancel"
+              },
+              {
+                text: "Add",
+                onPress: (text) => changeGrower(text)
+              }
+            ],
+          );
+    }
+
+    const newVariety = () => {
+        Alert.prompt(
+            i18n.t('EditLoad.NewVariety'),
+            i18n.t('EditLoad.NewVarietySub'),
+            [
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+                style: "cancel"
+              },
+              {
+                text: "Add",
+                onPress: (text) => changeAlmondType(text)
+              }
+            ],
+          );
+    }
+
+    const newField = () => {
+        Alert.prompt(
+            i18n.t('EditLoad.Newfield'),
+            i18n.t('EditLoad.NewFieldSub'),
+            [
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+                style: "cancel"
+              },
+              {
+                text: "Add",
+                onPress: (text) => changeField(text)
+              }
+            ],
+          );
+    }
+
+    const newHandler = () => {
+        Alert.prompt(
+            i18n.t('EditLoad.NewH'),
+            i18n.t('EditLoad.NewHSub'),
+            [
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+                style: "cancel"
+              },
+              {
+                text: "Add",
+                onPress: (text) => changeHandler(text)
+              }
+            ],
+          );
     }
 
     async function update_load () {
@@ -481,6 +562,8 @@ export default function EditLoad(props) {
                     contentContainerStyle={styles.container4}
                     scrollEnabled={true}>
                     <Form style={styles.form}>
+                        <Label style={styles.titleLabel}>{i18n.t('EditLoad.Edit_Load')}</Label>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: 1.5 * height}}>
                             <Item style={styles.input} disabled={true}>
                                 <Label style={styles.text2}>{i18n.t('EditLoad.Grower')}</Label>
                                 <Input style={styles.text2} value={grower} disabled={true} />
@@ -571,6 +654,7 @@ export default function EditLoad(props) {
                             <Button style={ (error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} disabled={(error1 || hasErrorLicense(license))}>
                                 <Text style={styles.button}>{i18n.t('EditLoad.UpdateFLoad')}</Text>
                             </Button>
+                        </ScrollView>
                     </Form>
                     <View style={styles.container}>
                     <Modal visible={showModal}>
@@ -583,6 +667,7 @@ export default function EditLoad(props) {
                                 <View style={styles.container3}>
                                     <Form style={styles.form}>
                                             <Label style={styles.titleLabel}>{i18n.t('EditLoad.Confirm')}</Label>
+                                            <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: height}}>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Grower')}</Label>
                                                 <Input style={styles.text} placeholder={grower} disabled={true} />
@@ -625,6 +710,7 @@ export default function EditLoad(props) {
                                             <Button style={styles.addCancel} onPress={() => setModal(false)} >
                                                 <Text style={styles.button}>{i18n.t('EditLoad.Cancel')}</Text>
                                             </Button>
+                                        </ScrollView>
                                     </Form>
                                 </View>
                             </View>
@@ -644,11 +730,40 @@ export default function EditLoad(props) {
                     contentContainerStyle={styles.container}
                     scrollEnabled={true}>
                     <Form style={styles.form}>
-                            <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Grower1')} value={grower} data={growerData} onChangeText={(value) => changeGrower(value)} />
-                            <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Handler1')} value={handler} data={handlerData} onChangeText={(value) => changeHandler(value)} />
-                            <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Variety1')} value={almondType} data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
-                            <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Field1')} value={field} data={fieldData} onChangeText={(value) => changeField(value)} />
-                            <View style={styles.outer}>
+                        <Label style={styles.titleLabel}>{i18n.t('EditLoad.Edit_Load')}</Label>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: height}}>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                            <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newGrower()} />
+                            </View>
+                        </View>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                                <Dropdown style={styles.label2} value={handler} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Handler1')} data={handlerData} onChangeText={(value) => changeHandler(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newHandler()} />
+                            </View>
+                        </View>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                                <Dropdown style={styles.label2} value={almondType} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Variety1')} data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newVariety()} />
+                            </View>
+                        </View>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                                    <Dropdown style={styles.label2} value={field} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Field1')} data={fieldData} onChangeText={(value) => changeField(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newField()} />
+                            </View>
+                        </View><View style={styles.outer}>
                                 <View style={styles.pane}>
                                 <ListItem>
                                 <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#00BFFF"/>
@@ -714,6 +829,7 @@ export default function EditLoad(props) {
                             <Button style={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} disabled={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license))} onPress={() => onUpdate()} >
                                 <Text style={styles.button}>{i18n.t('EditLoad.UpdateULoad')}</Text>
                             </Button>
+                            </ScrollView>
                             <Modal visible={showModal}>
                             <Spinner
                                 visible={spinner}
@@ -724,6 +840,7 @@ export default function EditLoad(props) {
                                 <View style={styles.container2}>
                                     <Form style={styles.form}>
                                             <Label style={styles.titleLabel}>{i18n.t('EditLoad.Confirm')}</Label>
+                                            <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .6 * height}}>
                                             <Item style={styles.input} disabled={true}>
                                                 <Label style={styles.text}>{i18n.t('EditLoad.Grower')}</Label>
                                                 <Input style={styles.text} placeholder={grower} disabled={true} />
@@ -762,6 +879,7 @@ export default function EditLoad(props) {
                                             <Button style={styles.addCancel} onPress={() => setModal(false)} >
                                                 <Text style={styles.button}>{i18n.t('EditLoad.Cancel')}</Text>
                                             </Button>
+                                        </ScrollView>
                                     </Form>
                                 </View>
                             </View>

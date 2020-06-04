@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {useFonts} from '@use-expo/font';
 import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
-import { View, Text, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, Alert, Modal, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
@@ -11,7 +11,7 @@ import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { showMessage, hideMessage } from "react-native-flash-message";
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import { AuthContext } from '../navigation/context';
-import { Icon } from 'react-native-elements'
+import { Icon } from 'react-native-elements';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -44,23 +44,23 @@ const styles = StyleSheet.create({
         color: "#fff",
     },
     container2: {
+        marginTop: '-12%',
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
-        paddingBottom: '20%',
     },
     container: {
         marginTop: '10%',
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
-        paddingBottom: '20%',
     },
     form: {
         backgroundColor: "#fff",
         position: 'absolute',
         paddingTop: '15%',
         width: "90%",
+        paddingBottom: '20%',
     },
     input: {
         alignSelf: 'flex-end',
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
         fontSize: 0.13 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
-        paddingBottom: 0.01 * height,
+        paddingBottom: -1 * width,
     },
     addContainer: {
         width: "80%",
@@ -204,8 +204,8 @@ export default function TruckInfo(props) {
 
     const newGrower = () => {
         Alert.prompt(
-            "Enter New Grower",
-            "Enter the name of the grower to be added.",
+            i18n.t('EnterNewTruck.NewGrower'),
+            i18n.t('EnterNewTruck.NewGrowerSub'),
             [
               {
                 text: "Cancel",
@@ -222,8 +222,8 @@ export default function TruckInfo(props) {
 
     const newVariety = () => {
         Alert.prompt(
-            "Enter New Variety",
-            "Enter the name of the variety to be added.",
+            i18n.t('EnterNewTruck.NewVariety'),
+            i18n.t('EnterNewTruck.NewVarietySub'),
             [
               {
                 text: "Cancel",
@@ -240,8 +240,8 @@ export default function TruckInfo(props) {
 
     const newField = () => {
         Alert.prompt(
-            "Enter New Field",
-            "Enter the name of the field to be added.",
+            i18n.t('EnterNewTruck.Newfield'),
+            i18n.t('EnterNewTruck.NewFieldSub'),
             [
               {
                 text: "Cancel",
@@ -258,8 +258,8 @@ export default function TruckInfo(props) {
 
     const newHandler = () => {
         Alert.prompt(
-            "Enter New Handler",
-            "Enter the name of the handler to be added.",
+            i18n.t('EnterNewTruck.NewH'),
+            i18n.t('EnterNewTruck.NewHSub'),
             [
               {
                 text: "Cancel",
@@ -489,6 +489,8 @@ export default function TruckInfo(props) {
                 contentContainerStyle={styles.container2}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
+                        <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.EnterNewLoad')}</Label>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: "5%"}}>
                         <View style={styles.outer}>
                             <View style={styles.pane2}>
                             <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
@@ -587,11 +589,13 @@ export default function TruckInfo(props) {
                         <Button style={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.disabledContainer : styles.addContainer} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense} >
                             <Text style={styles.button}>{i18n.t('EnterNewTruck.CreateLoad')}</Text>
                         </Button>
+                        </ScrollView>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
                                 <Form style={styles.form}>
                                     <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.ConfirmLoad')}</Label>
+                                    <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: "5%"}}>
                                     <Item style={styles.input} disabled={true}>
                                         <Label style={styles.text}>{i18n.t('EnterNewTruck.Grower')}</Label>
                                         <Input style={styles.text} placeholder={grower} disabled={true} />
@@ -630,6 +634,7 @@ export default function TruckInfo(props) {
                                     <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
                                         <Text style={styles.button}>{i18n.t('EnterNewTruck.Cancel')}</Text>
                                     </Button>
+                                </ScrollView>
                                 </Form>
                             </View>
                         </View>

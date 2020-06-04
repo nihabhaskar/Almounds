@@ -235,6 +235,7 @@ export default {
     },
 
     EditLoad: {
+        Edit_Load: 'Editar Carga',
         Outshell: 'Fuera De La Cáscara',
         Inshell: 'Con Cáscara\n',
         HullerExists: 'Este boleto de casco ya existe.',

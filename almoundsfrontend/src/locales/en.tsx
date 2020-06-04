@@ -225,7 +225,15 @@ export default {
         ConfirmLoad: 'Confirm New Load',
         InitialWeight1: 'Initial Weight (lbs.):',
         Cancel: 'Cancel',
-        NotZero: 'El peso inicial no puede ser 0.'
+        NotZero: 'El peso inicial no puede ser 0.',
+        NewGrower: 'Enter New Grower',
+        NewGrowerSub: 'Enter the name of the grower to be added.',
+        NewVariety: 'Enter New Variety',
+        NewVarietySub: 'Enter the name of the variety to be added.',
+        NewField: 'Enter New Field',
+        NewFieldsub: 'Enter the name of the field to be added.',
+        NewH: 'Enter New Handler',
+        NewHSub: '"Enter the name of the handler to be added."',
     },
 
     EditLoads: {
@@ -238,6 +246,7 @@ export default {
     },
 
     EditLoad: {
+        Edit_Load: 'Edit Load',
         Outshell: 'Meats',
         Inshell: 'Inshell',
         HullerExists: 'This huller ticket already exists.',
@@ -275,6 +284,13 @@ export default {
         TheFLoad: 'The finalized load ',
         TheULoad: 'The unassigned load ',
         EditUnassigned: 'Edit Unassigned Load',
-
+        NewGrower: 'Enter New Grower',
+        NewGrowerSub: 'Enter the name of the grower to be added.',
+        NewVariety: 'Enter New Variety',
+        NewVarietySub: 'Enter the name of the variety to be added.',
+        NewField: 'Enter New Field',
+        NewFieldsub: 'Enter the name of the field to be added.',
+        NewH: 'Enter New Handler',
+        NewHSub: '"Enter the name of the handler to be added."',
     }
 }
