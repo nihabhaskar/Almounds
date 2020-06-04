@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
         paddingBottom: '20%',
     },
     container: {
-        marginTop: '15%',
+        marginTop: '10%',
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     label2: {
         alignSelf: 'center',
         width: "90%",
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-Medium",
     },
     icon: {
         marginLeft: .83 * width,
@@ -472,6 +472,10 @@ export default function TruckInfo(props) {
                 wString=i18n.t('EnterNewTruck.WMustBeNumber');
                 return true;
             }
+        }
+        if(field === "") {
+            wString=i18n.t('EnterNewTruck.NotZero');
+            return true;
         }
         return false;
     }

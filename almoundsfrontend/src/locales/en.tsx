@@ -203,7 +203,7 @@ export default {
         BeenCreated: ' has been created.',
         HullerExists: 'This huller ticket already exists.',
         RequiredField: 'This is a required field.',
-        ValidLicense: 'A valid license plate must be 2-7 characters long.',
+        ValidLicense: 'A valid license plate must be 2-8 characters long.',
         WMustBeNumber: 'Initial Weight must be number.',
         EnterNewLoad: 'Enter New Load',
         Grower: 'Grower:',
@@ -225,5 +225,6 @@ export default {
         ConfirmLoad: 'Confirm New Load',
         InitialWeight1: 'Initial Weight (lbs.):',
         Cancel: 'Cancel',
+        NotZero: 'El peso inicial no puede ser 0.'
     }
 }

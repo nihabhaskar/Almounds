@@ -201,7 +201,7 @@ export default {
         BeenCreated: ' ha sido creado.',
         HullerExists: 'Este boleto de casco ya existe.',
         RequiredField: 'Este es un campo obligatorio.',
-        ValidLicense: 'Una placa válida debe tener 2-7 caracteres de longitud.',
+        ValidLicense: 'Una placa válida debe tener 2-8 caracteres de longitud.',
         WMustBeNumber: 'El peso inicial debe ser el número.',
         EnterNewLoad: 'Ingresar Nueva Carga',
         Grower: 'Cultivador:',
@@ -222,5 +222,6 @@ export default {
         ConfirmLoad: 'Confirmar Nueva Carga',
         InitialWeight1: 'Peso Inicial (lbs.):',
         Cancel: 'Cancelar',
+        NotZero: 'Initial weight can not be 0.'
     }
 }

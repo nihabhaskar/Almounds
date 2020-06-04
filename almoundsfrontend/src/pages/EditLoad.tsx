@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     label2: {
         alignSelf: 'center',
         width: "104%",
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-Medium",
       },
       spinnerTextStyle: {
         color: '#FFF'
@@ -520,7 +520,7 @@ export default function EditLoad(props) {
                                 theme={theme}>
                                 {fString}
                             </HelperText>
-                            <Button style={(hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} disabled={(hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license))}>
+                            <Button style={ (error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} disabled={(error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license))}>
                                 <Text style={styles.button}>Update Finalized Load</Text>
                             </Button>
                     </Form>
@@ -572,7 +572,7 @@ export default function EditLoad(props) {
                                                 <Input  placeholder={textFinalWeight} disabled={true} />
                                             </Item>
                                             <Button style={styles.addContainer2} onPress={() => update_load()} >
-                                                <Text style={styles.button}>Update Finalized Load</Text>
+                                                <Text style={styles.button}>Update Load</Text>
                                             </Button>
                                             <Button style={styles.addCancel} onPress={() => setModal(false)} >
                                                 <Text style={styles.button}>Cancel</Text>
@@ -663,7 +663,7 @@ export default function EditLoad(props) {
                                 theme={theme}>
                                 {wString}
                             </HelperText>
-                            <Button style={(hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} onPress={() => onUpdate()} >
+                            <Button style={(error1 || hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.disabledContainer : styles.addContainer} disabled={(error1 || hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license))} onPress={() => onUpdate()} >
                                 <Text style={styles.button}>Update Unassigned Load</Text>
                             </Button>
                             <Modal visible={showModal}>
@@ -709,7 +709,7 @@ export default function EditLoad(props) {
                                                 <Input placeholder={textInitialWeight} disabled={true} />
                                             </Item>
                                             <Button style={styles.addContainer2} onPress={() => update_load()} >
-                                                <Text style={styles.button}>Update Unassigned Load</Text>
+                                                <Text style={styles.button}>Update Load</Text>
                                             </Button>
                                             <Button style={styles.addCancel} onPress={() => setModal(false)} >
                                                 <Text style={styles.button}>Cancel</Text>
