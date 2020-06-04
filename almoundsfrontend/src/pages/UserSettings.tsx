@@ -274,6 +274,7 @@ export default function UserSettings(props) {
                 .then(function(response) {
                     console.log("user language updated");
                     setCurrUser(response.data.user);
+                    changeLocaleLanguage(user.language);
                 })
                 .catch(function() {
                     console.log("user does not exist");
