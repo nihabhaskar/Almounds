@@ -352,17 +352,6 @@ export default function TruckInfo(props) {
         setShowModal(false);
 
         let currTicket = hullerTicket;
-        setLicense('');
-        setAlmondType('');
-        setGrower('');
-        setField('')
-        setHullerTicket('');
-        setTextWeight('');
-        setInshell(false);
-        setOutshell(false);
-        setHandler('');
-        wString="";
-        liString="";
 
         showMessage({
             message: i18n.t('EnterNewTruck.LoadCreated'),

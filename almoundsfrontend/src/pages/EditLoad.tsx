@@ -398,18 +398,6 @@ export default function EditLoad(props) {
             });
         }
 
-        setLicense('');
-        setAlmondType('');
-        setGrower('');
-        setField('')
-        setHullerTicket('');
-        setTextInitialWeight('');
-        setTextFinalWeight('');
-        setInshell(false);
-        setOutshell(false);
-        setHandler('');
-        shell="";
-
         setSpinner(false);
         setModal(false);
 
