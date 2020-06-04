@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     addContainer: {
         width: "85%",
         height: "8%",
-        backgroundColor: "#24E03A",
+        backgroundColor: "#24E056",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     addContainer2: {
         width: "85%",
         height: "8%",
-        backgroundColor: "#24E03A",
+        backgroundColor: "#EB2E00",
         alignSelf: 'center',
         justifyContent: "center",
         borderRadius: .02 * height,
@@ -579,7 +579,7 @@ export default function EditLoad(props) {
                             <View style={styles.outer}>
                                 <View style={styles.pane}>
                                     <ListItem>
-                                    <CheckBox disabled={true} checked={outshell} onPress={() => changeShell("Meats")} color="#D3D3D3"/>
+                                    <CheckBox disabled={true} checked={outshell} onPress={() => changeShell("Meats")} color="#4DC1F7"/>
                                         <Body>
                                             <Label style={styles.language}>{i18n.t('EditLoad.Outshell')}</Label>
                                         </Body>
@@ -587,7 +587,7 @@ export default function EditLoad(props) {
                                     </View>
                                     <View style={styles.pane}>
                                     <ListItem>
-                                        <CheckBox disabled={true} checked={inshell} onPress={() => changeShell("Inshell")} color="#D3D3D3"/>
+                                        <CheckBox disabled={true} checked={inshell} onPress={() => changeShell("Inshell")} color="#4DC1F7"/>
                                         <Body>
                                             <Label style={styles.language}>{i18n.t('EditLoad.Inshell')}</Label>
                                         </Body>
@@ -725,7 +725,7 @@ export default function EditLoad(props) {
                             <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newGrower()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newGrower()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
@@ -733,7 +733,7 @@ export default function EditLoad(props) {
                                 <Dropdown style={styles.label2} value={handler} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Handler1')} data={handlerData} onChangeText={(value) => changeHandler(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newHandler()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newHandler()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
@@ -741,7 +741,7 @@ export default function EditLoad(props) {
                                 <Dropdown style={styles.label2} value={almondType} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Variety1')} data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newVariety()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newVariety()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
@@ -749,12 +749,12 @@ export default function EditLoad(props) {
                                     <Dropdown style={styles.label2} value={field} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EditLoad.Field1')} data={fieldData} onChangeText={(value) => changeField(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newField()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newField()} />
                             </View>
                         </View><View style={styles.outer}>
                                 <View style={styles.pane}>
                                 <ListItem>
-                                <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#00BFFF"/>
+                                <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#4DC1F7"/>
                                     <Body>
                                         <Label style={styles.language2}>{i18n.t('EditLoad.Outshell')}</Label>
                                     </Body>
@@ -762,7 +762,7 @@ export default function EditLoad(props) {
                                 </View>
                                 <View style={styles.pane}>
                                 <ListItem>
-                                    <CheckBox checked={inshell} onPress={() => changeShell("inshell")} color="#00BFFF"/>
+                                    <CheckBox checked={inshell} onPress={() => changeShell("inshell")} color="#4DC1F7"/>
                                     <Body>
                                         <Label style={styles.language2}>{i18n.t('EditLoad.Inshell')}</Label>
                                     </Body>

@@ -485,7 +485,7 @@ export default function TruckInfo(props) {
                             <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newGrower()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newGrower()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
@@ -493,7 +493,7 @@ export default function TruckInfo(props) {
                                 <Dropdown style={styles.label2} value={handler} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Handler1')} data={handlerData} onChangeText={(value) => changeHandler(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newHandler()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newHandler()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
@@ -501,7 +501,7 @@ export default function TruckInfo(props) {
                                 <Dropdown style={styles.label2} value={almondType} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Variety1')} data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newVariety()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newVariety()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
@@ -509,13 +509,13 @@ export default function TruckInfo(props) {
                                     <Dropdown style={styles.label2} value={field} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Field1')} data={fieldData} onChangeText={(value) => changeField(value)} />
                             </View>
                             <View style={styles.pane3}>
-                                    <Icon name='plus-circle' type='material-community' color='#00BFFF' onPress={() => newField()} />
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newField()} />
                             </View>
                         </View>
                         <View style={styles.outer}>
                             <View style={styles.pane}>
                                 <ListItem>
-                                    <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#00BFFF"/>
+                                    <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#4DC1F7"/>
                                     <Body>
                                         <Label style={styles.language}>{i18n.t('EnterNewTruck.Outshell')}</Label>
                                     </Body>
@@ -523,7 +523,7 @@ export default function TruckInfo(props) {
                             </View>
                             <View style={styles.pane}>
                                 <ListItem>
-                                    <CheckBox checked={inshell} onPress={() => changeShell("Inshell")} color="#00BFFF"/>
+                                    <CheckBox checked={inshell} onPress={() => changeShell("Inshell")} color="#4DC1F7"/>
                                     <Body>
                                         <Label style={styles.language}>{i18n.t('EnterNewTruck.Inshell')}</Label>
                                     </Body>
