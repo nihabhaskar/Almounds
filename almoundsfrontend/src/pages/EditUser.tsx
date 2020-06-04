@@ -299,13 +299,6 @@ export default function EditUser(props) {
             type: "success"
         });
 
-        setUser('');
-        setFirstName('');
-        setLastName('');
-        setLanguage('en');
-        setRole('admin');
-        setModal(false);
-
         props.navigation.navigate('Manage Users');
     }
 

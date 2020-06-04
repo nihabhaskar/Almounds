@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     flex:1
   },
   keyboardscroll: {
-    backgroundColor: '#874c16'
+    backgroundColor: '#ffffff'
   },
   container: {
     flex: 1,
@@ -37,7 +37,10 @@ export const styles = StyleSheet.create({
     marginTop: '-5%',
   },
   field: {
-    fontFamily: 'Quicksand-Bold',
+    fontFamily: 'Quicksand-SemiBold',
+  },
+  value: {
+    fontFamily: 'Quicksand-Medium',
   },
   form: {
     backgroundColor: "#fff",
@@ -184,7 +187,7 @@ export default function AddUser(props) {
     const [isLoaded] = useFonts(customFonts);
 
     const [user, setUser] = useState("");
-    const [password, setPass] = useState("");
+    const [password, setPass] = useState(generate());
     const [firstname, setFirstName] = useState("");
     const [lastname, setLastName] = useState("");
     const [language, setLanguage] = useState("en");
@@ -388,14 +391,7 @@ export default function AddUser(props) {
             description: "New user " + user + " was created.",
             type: "success"
         });
-        
-        setUser('');
-        setPass('');
-        setFirstName('');
-        setLastName('');
-        setLanguage('en');
-        setRole('admin');
-        setModal(false);
+    
         props.navigation.navigate('Manage Users');
     }
 
@@ -512,14 +508,6 @@ export default function AddUser(props) {
                     <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>{i18n.t('AddUser.GendPass')}</Label>
                             <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
-                            <HelperText
-                                type="error"
-                                visible={missingPass}
-                                style={styles.text}
-                                theme={theme}
-                                >
-                                {passString}
-                            </HelperText>
                     </Item>
                     <Button style={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName) ? styles.grayButton : styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} onPress={() => openModal()} >
                             <Text style={styles.button}>{i18n.t('AddUser.AddUser')}</Text>
@@ -532,28 +520,28 @@ export default function AddUser(props) {
                                 <View>
                                     <Label style={styles.modalLabel}>{i18n.t('AddUser.ConfirmTitle')}</Label>
                                         <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>{i18n.t('AddUser.Username')}</Label>
-                                            <Input placeholder={user} disabled={true} />
+                                            <Label style={styles.field}>{i18n.t('AddUser.Username')}:</Label>
+                                            <Input style={styles.value} placeholder={user} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>{i18n.t('AddUser.FName')}</Label>
-                                            <Input placeholder={firstname} disabled={true} />
+                                            <Label style={styles.field}>{i18n.t('AddUser.FName')}:</Label>
+                                            <Input style={styles.value} placeholder={firstname} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>{i18n.t('AddUser.LName')}</Label>
-                                            <Input placeholder={lastname} disabled={true} />
+                                            <Label style={styles.field}>{i18n.t('AddUser.LName')}:</Label>
+                                            <Input style={styles.value} placeholder={lastname} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.Password')}</Label>
-                                            <Input placeholder={password} disabled={true} />
+                                            <Input style={styles.value} placeholder={password} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>{i18n.t('AddUser.Language')}</Label>
-                                            <Input placeholder={languageString} disabled={true} />
+                                            <Label style={styles.field}>{i18n.t('AddUser.Language')}:</Label>
+                                            <Input style={styles.value} placeholder={languageString} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>{i18n.t('AddUser.Role')}</Label>
-                                            <Input placeholder={role} disabled={true} />
+                                            <Label style={styles.field}>{i18n.t('AddUser.Role')}:</Label>
+                                            <Input style={styles.value} placeholder={role} disabled={true} />
                                         </Item>
                                     <Button style={styles.greenButton} onPress={() => onSubmit()} >
                                         <Text style={styles.button}>{i18n.t('AddUser.Submit')}</Text>
