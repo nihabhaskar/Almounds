@@ -203,7 +203,7 @@ export default function CurrentLoads(props) {
                   renderItem={({ item }) => ( 
                       <ListItem 
                           chevron={{color: 'black'}}
-                          title={`Huller ID: ${item.huller_ticket}`} 
+                          title={`${i18n.t('EnterFinalWeight.HullerTicket')} ${item.huller_ticket}`} 
                           titleStyle={styles.title}
                           subtitle={`${i18n.t('EnterFinalWeight.Grower')} ${item.grower}\n${i18n.t('EnterFinalWeight.Handler')}  ${item.handler}\n${i18n.t('EnterFinalWeight.Variety')}  ${item.almond_type}`} 
                           subtitleStyle={styles.subtitle}

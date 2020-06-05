@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import {useFonts} from '@use-expo/font';
-import { AppLoading } from 'expo';
-import { Form, Input, Item, Label, Button, ListItem, CheckBox, Body } from 'native-base';
-import { View, Text, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
+import { Form, Input, Item, Label, ListItem, CheckBox, Body } from 'native-base';
+import { View, Text, Alert, Modal, ScrollView, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
+import { Button } from 'react-native-elements';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
 import Header from '../components/Header';
 import { useFocusEffect } from '@react-navigation/native';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { AuthContext } from '../navigation/context';
+import { Icon } from 'react-native-elements';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -34,25 +37,46 @@ const theme = {
 }
 
 const styles = StyleSheet.create({
-    button: {
+    addButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    greyButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: '7%',
+    },
+    buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
+        color: "#FFFFFF",
+    },
+    buttonRow: {
+        width: "90%",
+        alignSelf: 'center',
+        justifyContent: "flex-end",
     },
     container2: {
+        marginTop: '-12%',
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
-        paddingBottom: '20%',
     },
     container: {
-        marginTop: '15%',
+        marginTop: '10%',
         flex: 1,
         backgroundColor: '#fff',
         alignItems: 'center',
-        paddingBottom: '20%',
     },
     form: {
         backgroundColor: "#fff",
@@ -67,6 +91,17 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFFFFF",
         flex: 1,
         marginTop: 0.01 * height,
+    },
+    input2: {
+        alignSelf: 'flex-end',
+        width: "100%",
+    },
+    input1: {
+        alignSelf: 'flex-end',
+        justifyContent: 'center',
+        width: "100%",
+        backgroundColor: "#FFFFFF",
+        flex: 1,
     },
     helper: {
         alignSelf: 'flex-end',
@@ -83,34 +118,7 @@ const styles = StyleSheet.create({
         fontSize: 0.13 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
-        paddingBottom: 0.01 * height,
-    },
-    addContainer: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .02 * height,
-    },
-    disabledContainer: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .02 * height,
-    },
-    addCancel: {
-        width: "80%",
-        height: "8%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginTop: .02 * height,
+        paddingBottom: -1 * width,
     },
     outer: {
         flexDirection: 'row',
@@ -118,15 +126,31 @@ const styles = StyleSheet.create({
     pane: {
         width: '50%',
     },
+    pane2: {
+        width: '90%',
+    },
+    pane3: {
+        width: '15%',
+        paddingTop: "10%"
+    },
     language: {
         paddingLeft: 0.04 * width,
         fontFamily: "Quicksand-Medium",
     },
     label2: {
         alignSelf: 'center',
-        width: "104%",
+        width: "90%",
         fontFamily: "Quicksand-Medium",
-      },
+    },
+    icon: {
+        marginLeft: .83 * width,
+    },
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    }
   });
 
 
@@ -155,10 +179,17 @@ export default function TruckInfo(props) {
     const [almondTypeData, setAlmondTypeData] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [IDS, setIDS] = useState([]);
+    const [shell, setShell] = useState(i18n.t('EnterNewTruck.Outshell'));
+
+    // For language
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
+
     let liString = "";
     let wString = "";
-    let shell = "Outshell";
     let hString="";
+
     const createAlert = (title: string, body: string) =>
     Alert.alert(
         title, 
@@ -168,6 +199,75 @@ export default function TruckInfo(props) {
       ],
       { cancelable: false }
     );
+
+    const newGrower = () => {
+        Alert.prompt(
+            i18n.t('EnterNewTruck.NewGrower'),
+            i18n.t('EnterNewTruck.NewGrowerSub'),
+            [
+                {
+                    text: "Add",
+                    onPress: (text) => changeGrower(text.trim())
+                },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              },
+            ],
+          );
+    }
+
+    const newVariety = () => {
+        Alert.prompt(
+            i18n.t('EnterNewTruck.NewVariety'),
+            i18n.t('EnterNewTruck.NewVarietySub'),
+            [
+              {
+                text: "Add",
+                onPress: (text) => changeAlmondType(text.trim())
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              }
+            ]
+          );
+    }
+
+    const newField = () => {
+        Alert.prompt(
+            i18n.t('EnterNewTruck.NewField'),
+            i18n.t('EnterNewTruck.NewFieldSub'),
+            [
+              {
+                text: "Add",
+                onPress: (text) => changeField(text.trim())
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              }
+            ]
+          );
+    }
+
+    const newHandler = () => {
+        Alert.prompt(
+            i18n.t('EnterNewTruck.NewH'),
+            i18n.t('EnterNewTruck.NewHSub'),
+            [
+              {
+                text: "Add",
+                onPress: (text) => changeHandler(text.trim())
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              },
+
+            ],
+          );
+    }
 
     useFocusEffect(
         React.useCallback(() => {
@@ -214,7 +314,7 @@ export default function TruckInfo(props) {
 
     const checks = () => {
         if(grower === "" || almondType === "" || handler === "" || field === "") {
-            createAlert("Fields Missing", "Please select a grower, handler, vareity, adn field for this load.");
+            createAlert(i18n.t('EnterNewTruck.FieldsMissing'), i18n.t('EnterNewTruck.EmptyFields'));
             return;
         }
 
@@ -247,36 +347,27 @@ export default function TruckInfo(props) {
         setShowModal(false);
 
         let currTicket = hullerTicket;
-        setLicense('');
-        setAlmondType('');
-        setGrower('');
-        setField('')
-        setHullerTicket('');
-        setTextWeight('');
-        setInshell(false);
-        setOutshell(false);
-        setHandler('');
-        wString="";
-        liString="";
 
         showMessage({
-            message: "Load created.",
-            description: "The new load " + currTicket + " has been created.",
-            type: "success"
+            message: i18n.t('EnterNewTruck.LoadCreated'),
+            description: i18n.t('EnterNewTruck.NewLoad') + currTicket + i18n.t('EnterNewTruck.BeenCreated'),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle
         });
 
         props.navigation.navigate('Home Navigation');
     }
 
     const changeShell = (type) => {
-        if (type === "outshell") {
-            shell = "Outshell";
+        if (type === "Meats") {
+            setShell(i18n.t('EnterNewTruck.Outshell'));
             setInshell(false);
             setOutshell(true);
         } else {
             setOutshell(false);
             setInshell(true);
-            shell = "Inshell"
+            setShell(i18n.t('EnterNewTruck.Inshell'));
         }
     }
 
@@ -327,13 +418,13 @@ export default function TruckInfo(props) {
 
         for (var i = 0; i < IDS.length; i++) {
             if(IDS[i] === hullerTicket) {
-                hString="This huller ticket already exists."
+                hString=i18n.t('EnterNewTruck.HullerExists');
                 return true;
             }
         }
 
         if(field == "") {
-            hString="This is a required field."
+            hString=i18n.t('EnterNewTruck.RequiredField');
             return true;
         }
         return false;
@@ -344,11 +435,11 @@ export default function TruckInfo(props) {
             return false;
         }
         else if(field == "") {
-            liString="This is a required field.";
+            liString=i18n.t('EnterNewTruck.RequiredField');
             return true;
         }
         else if(field.length < 2 || field.length > 8) {
-            liString="A valid license plate must be 2-7 characters long.";
+            liString=i18n.t('EnterNewTruck.ValidLicense');
             return true;
         }
         return false;
@@ -359,51 +450,84 @@ export default function TruckInfo(props) {
             return false;
         }
         else if (field === "") {
-            wString="This is a required field.";
+            wString=i18n.t('EnterNewTruck.RequiredField');
             return true;
         }
         for(var i = 0; i < field.length; i++) {
             if(isNaN(parseFloat(field[i]))) {
-                wString="Initial Weight must be number.";
+                wString=i18n.t('EnterNewTruck.WMustBeNumber');
                 return true;
             }
+        }
+        if(field === "0") {
+            wString=i18n.t('EnterNewTruck.NotZero');
+            return true;
         }
         return false;
     }
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name="Enter New Load" type="md-menu"/>
+            <Header {...props} name={i18n.t('EnterNewTruck.EnterNewLoad')} type="md-menu"/>
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container2}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Grower' data={growerData} onChangeText={(value) => changeGrower(value)} />
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Handler' data={handlerData} onChangeText={(value) => changeHandler(value)} />
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Variety' data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
-                        <Dropdown style={styles.label2} labelTextStyle={styles.text} itemTextStyle={styles.text} label='Field' data={fieldData} onChangeText={(value) => changeField(value)} />
+                        <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.EnterNewLoad')}</Label>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                            <Dropdown style={styles.label2} value={grower} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Grower1')} data={growerData} onChangeText={(value) => changeGrower(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newGrower()} />
+                            </View>
+                        </View>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                                <Dropdown style={styles.label2} value={handler} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Handler1')} data={handlerData} onChangeText={(value) => changeHandler(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newHandler()} />
+                            </View>
+                        </View>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                                <Dropdown style={styles.label2} value={almondType} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Variety1')} data={almondTypeData} onChangeText={(value) => changeAlmondType(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newVariety()} />
+                            </View>
+                        </View>
+                        <View style={styles.outer}>
+                            <View style={styles.pane2}>
+                                    <Dropdown style={styles.label2} value={field} labelTextStyle={styles.text} itemTextStyle={styles.text} label={i18n.t('EnterNewTruck.Field1')} data={fieldData} onChangeText={(value) => changeField(value)} />
+                            </View>
+                            <View style={styles.pane3}>
+                                    <Icon name='plus-circle' type='material-community' color='#4DC1F7' onPress={() => newField()} />
+                            </View>
+                        </View>
                         <View style={styles.outer}>
                             <View style={styles.pane}>
                                 <ListItem>
-                                    <CheckBox checked={outshell} onPress={() => changeShell("outshell")} color="#00BFFF"/>
+                                    <CheckBox checked={outshell} onPress={() => changeShell("Meats")} color="#4DC1F7"/>
                                     <Body>
-                                        <Label style={styles.language}>Outshell</Label>
+                                        <Label style={styles.language}>{i18n.t('EnterNewTruck.Outshell')}</Label>
                                     </Body>
                                 </ListItem>
                             </View>
                             <View style={styles.pane}>
                                 <ListItem>
-                                    <CheckBox checked={inshell} onPress={() => changeShell("inshell")} color="#00BFFF"/>
+                                    <CheckBox checked={inshell} onPress={() => changeShell("Inshell")} color="#4DC1F7"/>
                                     <Body>
-                                        <Label style={styles.language}>Inshell</Label>
+                                        <Label style={styles.language}>{i18n.t('EnterNewTruck.Inshell')}</Label>
                                     </Body>
                                 </ListItem>
                             </View>
                         </View>
                         <TextInput
-                            label="Huller Ticket"
+                            label={i18n.t('EnterNewTruck.HullerTicket')}
                             value={hullerTicket}
                             error={hasErrors(hullerTicket)}
                             mode={'outlined'}
@@ -418,11 +542,11 @@ export default function TruckInfo(props) {
                             {hString}
                         </HelperText>
                         <TextInput
-                            label="License Plate"
+                            label={i18n.t('EnterNewTruck.License')}
                             value={license}
                             error={hasErrorLicense(license)}
                             mode={'outlined'}
-                            style={styles.input}
+                            style={styles.input1}
                             theme={theme}
                             onChangeText={text => changeLicense(text)}/>
                         <HelperText
@@ -433,11 +557,11 @@ export default function TruckInfo(props) {
                             {liString}
                         </HelperText>
                         <TextInput
-                            label="Initial Weight (lbs.)"
+                            label={i18n.t('EnterNewTruck.InitialWeight')}
                             value={textWeight}
                             error={hasErrorWeight(textWeight)}
                             mode={'outlined'}
-                            style={styles.input}
+                            style={styles.input1}
                             theme={theme}
                             onChangeText={text => changeWeight(text)}/>
                         <HelperText
@@ -447,53 +571,51 @@ export default function TruckInfo(props) {
                             theme={theme}>
                             {wString}
                         </HelperText>
-                        <Button style={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.disabledContainer : styles.addContainer} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense} >
-                            <Text style={styles.button}>Create Load</Text>
-                        </Button>
+                        <View style={styles.buttonRow}>
+                            <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.greyButton : styles.addButton} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense}/>
+                        </View>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
                                 <Form style={styles.form}>
-                                    <Label style={styles.titleLabel}>Confirm New Load</Label>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Grower:</Label>
+                                    <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.ConfirmLoad')}</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.Grower')}</Label>
                                         <Input style={styles.text} placeholder={grower} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Handler:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.Handler')}</Label>
                                         <Input style={styles.text} placeholder={handler} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Variety:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.Variety')}</Label>
                                         <Input style={styles.text} placeholder={almondType} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Field:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.Field')}</Label>
                                         <Input style={styles.text} placeholder={field} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Shell Type:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.ShellType')}</Label>
                                         <Input style={styles.text} placeholder={shell} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Huller Ticket:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.HullerTicket1')}</Label>
                                         <Input style={styles.text} placeholder={hullerTicket} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>License Plate:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.License1')}</Label>
                                         <Input style={styles.text} placeholder={license} disabled={true} />
                                     </Item>
-                                    <Item style={styles.input} disabled={true}>
-                                        <Label style={styles.text}>Initital Weight:</Label>
+                                    <Item style={styles.input2} disabled={true}>
+                                        <Label style={styles.text}>{i18n.t('EnterNewTruck.InitialWeight1')}</Label>
                                         <Input style={styles.text} placeholder={textWeight} disabled={true} />
                                     </Item>
-                                    <Button style={styles.addContainer} onPress={() => onSubmit()} >
-                                        <Text style={styles.button}>Create Load</Text>
-                                    </Button>
-                                    <Button style={styles.addCancel} onPress={() => setShowModal(false)} >
-                                        <Text style={styles.button}>Cancel</Text>
-                                    </Button>
-                                </Form>
+                                    <View style={styles.buttonRow}>
+                                        <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => onSubmit()} />
+                                        <Button title={i18n.t('EnterNewTruck.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setShowModal(false)} />
+                                    </View>
+                                    </Form>
                             </View>
                         </View>
                     </Modal>

@@ -23,4 +23,8 @@ export const changeLocaleLanguage= async(newLanguage) => {
     await loadLocale()
 }
 
+export const getLocaleLanguage=() => {
+    return i18n.locale;
+}
+
 export default i18n

@@ -273,6 +273,7 @@ export default function UserSettings(props) {
                 .then(function(response) {
                     console.log("user language updated");
                     setCurrUser(response.data.user);
+                    changeLocaleLanguage(user.language);
                 })
                 .catch(function() {
                     console.log("user does not exist");
@@ -392,8 +393,10 @@ export default function UserSettings(props) {
     }
 
     function unameError(field: string) {
+
         if(field.trim() === "") {
             uString=i18n.t("UserSettings.Required")
+
             return true;
         }
         if(field.trim() !== user.username) {
