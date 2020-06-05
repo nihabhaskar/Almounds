@@ -170,8 +170,8 @@ const styles = StyleSheet.create({
       },
       notiftitle: {
         fontFamily: "Quicksand-Bold"
-      }
-          // Labels for each field
+      },
+     // Labels for each field
     label1: {
         alignSelf: 'center',
         width: "100%",
