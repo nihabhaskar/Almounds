@@ -218,7 +218,7 @@ export default function AddGrid(props) {
         let apiBaseUrl: string = '/api/grids/getgrid';
         let payload: object = {
             params: {
-                location: location,
+                location: location.trim(),
             }
         };
 
@@ -236,7 +236,7 @@ export default function AddGrid(props) {
                     let apiBaseUrl: string = '/api/grids/getgrid';
                     api.get(apiBaseUrl, {
                         params: {
-                            location: location
+                            location: location.trim()
                         }
                     })
                     .then(function(response) {
@@ -246,7 +246,7 @@ export default function AddGrid(props) {
             })
             .catch(function() {
                 console.log("No grid with the same name, woohoo")
-                props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+                props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location.trim()})
             })
     }
 
@@ -256,14 +256,14 @@ export default function AddGrid(props) {
         let apiCellUrl: string = '/api/grid_cells/restoregridcell';  
         let apiGridUrl: string = '/api/grids/getgrid';  
         let payload : object = {
-            "location": location
+            "location": location.trim()
         };
         await api.put(apiBaseUrl, payload)
         .then(async function(response) {
             console.log("Grid is restored");
             let payloadGrid: object = {
                 params: {
-                    location: location
+                    location: location.trim()
                 }
             }
             await api.get(apiGridUrl, payloadGrid)
@@ -384,7 +384,7 @@ export default function AddGrid(props) {
         if (firstName) {
             return false;
         } else {
-            if (field=="") {
+            if (field.trim()=="") {
                 nameString=i18n.t("AddGrid.Required");
                 return true;
             }
