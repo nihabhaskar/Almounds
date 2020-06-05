@@ -283,8 +283,8 @@ export default function UserSettings(props) {
             setInnerModal(false);
             setModal(false);
             showMessage({
-                message: "Success",
-                description: "User settings updated.",
+                message: i18n.t("UserSettings.SuccessBannerTitle"),
+                description: i18n.t("UserSettings.SuccessBannerBody"),
                 type: "success"
             });
 
@@ -347,8 +347,8 @@ export default function UserSettings(props) {
                     setInnerModal(false);
                     setModal(false);
                     showMessage({
-                        message: "Success",
-                        description: "Password successfully changed.",
+                        message: i18n.t("UserSettings.SuccessBannerTitle"),
+                        description: i18n.t("UserSettings.PassBannerBody"),
                         type: "success"
                     });
 
@@ -381,13 +381,13 @@ export default function UserSettings(props) {
 
     function unameError(field: string) {
         if(field === "") {
-            uString="This field is required."
+            uString=i18n.t("UserSettings.Required")
             return true;
         }
         if(field !== user.username) {
             for (var i = 0; i < unameList.length; i++) {
                 if(unameList[i] === usernm) {
-                    uString="Username already exists.";
+                    uString=i18n.t("UserSettings.UsernameAlertTitle");
                     return true;
                 }
             }
@@ -398,7 +398,7 @@ export default function UserSettings(props) {
 
     function fnameError(field: string) {
         if(field === "") {
-            fString = "This field is required.";
+            fString = i18n.t("UserSettings.Required");
             return true;
         }
         return false;
@@ -406,7 +406,7 @@ export default function UserSettings(props) {
 
     function lnameError(field: string) {
         if(field === "") {
-            lString = "This field is required.";
+            lString = i18n.t("UserSettings.Required");
             return true;
         }
         return false;

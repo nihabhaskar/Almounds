@@ -20,8 +20,8 @@ export default {
         ColAlertBody: 'Su ubicación de columna debe ser un número.'
     },
     AddUser: {
-        Header: 'Añadir Usario',
-        Username: 'Nombre de Usario:',
+        Header: 'Añadir Usuario',
+        Username: 'Nombre de Usuario',
         FName: 'Nombre de Pila',
         LName: 'Apellido',
         Role: 'Papel',
@@ -30,13 +30,24 @@ export default {
         English: 'Inglés',
         GenPass: 'Generar Contraseña Nueva',
         GendPass: 'Contraseña Generada:',
-        AddUser: 'Añadir Usario',
+        AddUser: 'Añadir Usuario',
         ErrorAlertTitle: 'Campos Incompletos',
         ErrorAlertBody: 'Asegúrese de introducir valores para todos los campos necesarios para un usuario.',
         ConfirmTitle: 'Confirmar Añadir Usuario',
         Password: 'Contraseña:',
         Submit: 'Enviar',
         Cancel: 'Cancelar',
+        Required: 'Este campo es obligatorio.',
+        Exists: 'Contraseña cambiada con éxito.',
+        ExistsErrorTitle: 'El Nombre de Usuario Ya Existe',
+        ExistsErrorBody: 'Introduzca un nombre de usuario diferente.',
+        SuccessTitle: 'Éxito de Creación de Usuarios',
+        SuccessBody: 'Nuevo usuario ',
+        SuccessBody2: ' fue creado.',
+        Admin: 'Administrator',
+        Escort: 'Acompañante',
+        Scaler: 'Pesador',
+        Adding: 'Añadiendo usuario...'
     },
     EditElevator: {
         Header: 'Editar Elevador',
@@ -62,7 +73,37 @@ export default {
         AlertBody: 'Por favor seleccione un elevador para editar uno.'
     },
     EditUsers: {
-        Header: 'Editar Usarios',
+        Header: 'Editar Usuarios',
+        Search: 'Buscar por Nombre'
+    },
+    EditUser: {
+        Header: 'Editar Usuario',
+        Username: 'Nombre de Usuario',
+        FName: 'Nombre',
+        LName: 'Apellido',
+        Role: 'Papel',
+        Language: 'Idioma',
+        Spanish: 'Español',
+        English: 'Inglés',
+        Update: 'Actualizar',
+        Admin: 'Administrator',
+        Escort: 'Acompañante',
+        Scaler: 'Pesador',
+        Required: 'Este campo es obligatorio.',
+        Exists: 'Contraseña cambiada con éxito.',
+        Delete: 'Eliminar',
+        Confirm: 'Confirmar',
+        Cancel: 'Cancelar',
+        ConfirmPrompt: 'Confirmar Nueva Información',
+        SuccessBannerTitle: 'Actualizar el Éxito',
+        SuccessBannerBody: 'El usuario ', 
+        SuccessBannerBody2: ' se ha actualizado',
+        Success: 'Éxito',
+        DeletedBannerBody: ' se ha eliminado',
+        MustUpdate: 'Debe realizar un cambio antes de poder actualizar la cuadrícula.',
+        Updating: 'Actualizando Usuario...',
+        Deleting: 'Eliminando Usuario...',
+
     },
     Home: {
         Header: 'Inicio',
@@ -78,9 +119,9 @@ export default {
         Edit: 'Editar Cuadrículas',
     },
     ManageUsers: {
-        Header: 'Manejar Usarios',
-        Add: 'Añadir Usario',
-        Edit: 'Editar Usarios',
+        Header: 'Manejar Usuarios',
+        Add: 'Añadir Usuario',
+        Edit: 'Editar Usuarios',
     },
     SideBar: {
         Home: 'Inicio',
@@ -98,9 +139,9 @@ export default {
     },
     UserSettings: {
         Header: 'Configuración',
-        FName: 'Nombre de Pila',
+        FName: 'Nombre',
         LName: 'Apellido',
-        Username: 'Nombre de Usario',
+        Username: 'Nombre de Usuario',
         Language: 'Idioma',
         Spanish: 'Español',
         English: 'Inglés',
@@ -130,7 +171,11 @@ export default {
         LNameErrorTitle: 'Falta Apellido',
         LNameErrorBody: 'Por favor ingrese un apellido.',
         PassLengthTitle: 'La Contraseña Debe Cumplir los Siguientes Requisitos',
-        PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres'
+        PassLengthBody: 'Mínimo de 6 caracteres\nMáximo de 20 caracteres',
+        SuccessBannerTitle: 'Éxito',
+        SuccessBannerBody: 'Configuración de usuario actualizada.',
+        PassBannerBody: 'Contraseña cambiada con éxito.',
+        Required: 'Este campo es obligatorio.'
     },
 
     ChangeLocation: {

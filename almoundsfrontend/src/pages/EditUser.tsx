@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { Form, Input, Item, Label, CheckBox, Body, ListItem } from 'native-base';
-import { View, Text, Modal, Alert, Dimensions, StyleSheet, ScrollView} from 'react-native';
+import { View, Text, Modal, Alert, Dimensions, StyleSheet, ScrollView, I18nManager} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { Button } from "react-native-elements";
 import Spinner from 'react-native-loading-spinner-overlay';
@@ -11,6 +11,7 @@ import { AppLoading } from 'expo';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { showMessage, hideMessage } from "react-native-flash-message";
 import { useFocusEffect } from '@react-navigation/native';
+import i18n from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -163,6 +164,8 @@ export default function EditUser(props) {
     const [originalName, setOriginalName] = useState(props.route.params.userToEdit.first_name + " " + props.route.params.userToEdit.last_name);
     const [originalFName, setOriginalFName] = useState(props.route.params.userToEdit.first_name);
     const [originalLName, setOriginalLName] = useState(props.route.params.userToEdit.last_name);
+    const [originalLanguage, setOriginalLanguage] = useState(props.route.params.userToEdit.language);
+    const [originalRole, setOriginalRole] = useState(props.route.params.userToEdit.role);
     const [firstname, setFirstName] = useState(props.route.params.userToEdit.first_name);
     const [lastname, setLastName] = useState(props.route.params.userToEdit.last_name);
     const [language, setLanguage] = useState(props.route.params.userToEdit.language);
@@ -220,6 +223,7 @@ export default function EditUser(props) {
             setIsEscort(true);
         }
         setRole(role);
+        setNothingChanged(false);
     }
     
     const createAlert = (title: string, body: string) =>
@@ -235,13 +239,15 @@ export default function EditUser(props) {
     function changeToSpanish () {
         setSelection(true);
         setLanguage("sp");
-        setLanguageString("Spanish");
+        setLanguageString(i18n.t("EditUser.Spanish"));
+        setNothingChanged(false);
     }
 
     function changeToEnglish () {
         setSelection(false);
         setLanguage("en");
-        setLanguageString("English");
+        setLanguageString(i18n.t("EditUser.English"));
+        setNothingChanged(false);
     }
 
     async function openModal() {
@@ -293,8 +299,8 @@ export default function EditUser(props) {
         }
 
         showMessage({
-            message: "Update Success",
-            description: "The user: " + user + " has been updated",
+            message: i18n.t("EditUser.SuccessBannerTitle"),
+            description: i18n.t("EditUser.SuccessBannerBody") + user + i18n.t("EditUser.SuccessBannerBody2"),
             type: "success"
         });
 
@@ -341,8 +347,8 @@ export default function EditUser(props) {
         })
 
         showMessage({
-            message: "Success",
-            description: "The user " + user + " has been deleted",
+            message: i18n.t("EditUser.Success"),
+            description: i18n.t("EditUser.SuccessBannerBody") + user + i18n.t("EditUser.DeletedBannerBody"),
             type: "success"
         });
 
@@ -367,15 +373,16 @@ export default function EditUser(props) {
         setNothingChanged(false);
     }
 
+
     function unameError(field: string) {
         if(field === "") {
-            uString="This field is required."
+            uString=i18n.t("EditUser.Required")
             return true;
         }
         if(field !== originalUser) {
             for (var i = 0; i < unameList.length; i++) {
                 if(unameList[i] === user) {
-                    uString="Username already exists.";
+                    uString=i18n.t("EditUser.Exists")
                     return true;
                 }
             }
@@ -386,7 +393,7 @@ export default function EditUser(props) {
 
     function fnameError(field: string) {
         if(field === "") {
-            fString = "This field is required.";
+            fString = i18n.t("EditUser.Required")
             return true;
         }
         return false;
@@ -394,7 +401,7 @@ export default function EditUser(props) {
 
     function lnameError(field: string) {
         if(field === "") {
-            lString = "This field is required.";
+            lString = i18n.t("EditUser.Required")
             return true;
         }
         return false;
@@ -404,7 +411,7 @@ export default function EditUser(props) {
         if (nothingChanged) {
             return false;
         } else {
-            if (user === originalUser && firstname === originalFName && lastname === originalLName) {
+            if (user === originalUser && firstname === originalFName && lastname === originalLName && language===originalLanguage && role===originalRole) {
                 return true;
             }
             return false;
@@ -415,17 +422,17 @@ export default function EditUser(props) {
         return <AppLoading/>; 
     }return (
         <View style={styles.topview}>
-            <Header {...props} name="Edit User" type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t("EditUser.Header")} type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                 style={styles.keyboardscroll}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Edit User</Label>
+                    <Label style={styles.titleLabel}>{i18n.t("EditUser.Header")}</Label>
                     <View>
                         <TextInput
-                            label={"Username"}
+                            label={i18n.t("EditUser.Username")}
                             value={user}
                             error={unameError(user)}
                             mode={'outlined'}
@@ -441,7 +448,7 @@ export default function EditUser(props) {
                             {uString}
                         </HelperText>
                         <TextInput
-                            label={"First Name"}
+                            label={i18n.t("EditUser.FName")} 
                             value={firstname}
                             error={fnameError(firstname)}
                             mode={'outlined'}
@@ -457,7 +464,7 @@ export default function EditUser(props) {
                             {fString}
                         </HelperText>
                         <TextInput
-                            label={"Last Name"}
+                            label={i18n.t("EditUser.LName")} 
                             value={lastname}
                             error={lnameError(lastname)}
                             mode={'outlined'}
@@ -478,55 +485,55 @@ export default function EditUser(props) {
                             style={styles.text}
                             theme={theme}
                             >
-                            You must make a change before you can update the grid.
+                            {i18n.t("EditUser.MustUpdate")}
                         </HelperText>
                     </View>
                     <View style={styles.outer}>
                         <View style={styles.pane}>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Role:</Label>
+                                <Label style={styles.field}>{i18n.t("EditUser.Role")}</Label>
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
                             <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Admin</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Admin")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Escort</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Escort")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isScaler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Scaler</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Scaler")}</Label>
                                 </Body>
                             </ListItem>
                         </View>
                         <View style={styles.pane1}>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Language:</Label>
+                                <Label style={styles.field}>{i18n.t("EditUser.Language")}</Label>
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
                                 <CheckBox checked={!isSelected} onPress={(event) => changeToEnglish()} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>English</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.English")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                             <CheckBox checked={isSelected} onPress={(event) => changeToSpanish()} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Spanish</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Spanish")}</Label>
                                 </Body>
                             </ListItem>
                         </View>
                     </View>
-                    <Button title={"Update"} titleStyle={styles.button} buttonStyle={styles.greenButton} disabled={(unameError(user) || lnameError(lastname) || fnameError(firstname) || nothingChanged || hasErrorUnchanged())} disabledStyle={styles.grayButton} containerStyle={styles.buttonWrapper} disabledTitleStyle={styles.button} onPress={() => openModal()} />
-                    <Button title={"Delete"} titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => onDelete()} />
+                    <Button title={i18n.t("EditUser.Update")} titleStyle={styles.button} buttonStyle={styles.greenButton} disabled={(unameError(user) || lnameError(lastname) || fnameError(firstname) || nothingChanged || hasErrorUnchanged())} disabledStyle={styles.grayButton} containerStyle={styles.buttonWrapper} disabledTitleStyle={styles.button} onPress={() => openModal()} />
+                    <Button title={i18n.t("EditUser.Delete")}  titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => onDelete()} />
                 </Form>
                 <View style={styles.container}>
           
@@ -534,35 +541,35 @@ export default function EditUser(props) {
                         <View style={styles.container}>
                             <Form style={styles.form}>
                     
-                                    <Label style={styles.modalLabel}>Confirm New Info</Label>
+                                    <Label style={styles.modalLabel}>{i18n.t("EditUser.ConfirmPrompt")}</Label>
                                     <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>Username: </Label>
+                                            <Label style={styles.field}>{i18n.t("EditUser.Username")}: </Label>
                                             <Input style={styles.value} placeholder={user} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>First Name: </Label>
+                                            <Label style={styles.field}>{i18n.t("EditUser.FName")}: </Label>
                                             <Input style={styles.value} placeholder={firstname} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>Last Name: </Label>
+                                            <Label style={styles.field}>{i18n.t("EditUser.LName")}: </Label>
                                             <Input style={styles.value} placeholder={lastname} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>Language </Label>
+                                            <Label style={styles.field}>{i18n.t("EditUser.Language")}: </Label>
                                             <Input style={styles.value} placeholder={languageString} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
-                                            <Label style={styles.field}>Role: </Label>
+                                            <Label style={styles.field}>{i18n.t("EditUser.Role")}: </Label>
                                             <Input style={styles.value} placeholder={role} disabled={true} />
                                     </Item>
-                                    <Button title={"Update"} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} onPress={() => onSubmit()} />
+                                    <Button title={i18n.t("EditUser.Update")} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} onPress={() => onSubmit()} />
                               
                       
                                 
-                                <Button title={"Cancel"} titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => closeModal()} />
+                                <Button title={i18n.t("EditUser.Cancel")}  titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => closeModal()} />
                                 <Spinner
                                     visible={spinner}
-                                    textContent={'Updating User...'}
+                                    textContent={i18n.t("EditUser.Updating")} 
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </Form>
@@ -577,12 +584,12 @@ export default function EditUser(props) {
          
                         <View style={styles.container}>
                             <Form style={styles.form}>
-                                <Label style={styles.modalLabel}>Delete {originalName}</Label>
-                                <Button title={"Confirm"} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} onPress={() => deleteUser()} />
-                                <Button title={"Cancel"} titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => setDelete(false)} />
+                                <Label style={styles.modalLabel}>{i18n.t("EditUser.Delete")} {originalName}</Label>
+                                <Button title={i18n.t("EditUser.Confirm")} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} onPress={() => deleteUser()} />
+                                <Button title={i18n.t("EditUser.Cancel")} titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => setDelete(false)} />
                                 <Spinner
                                     visible={spinner}
-                                    textContent={'Deleting User...'}
+                                    textContent={i18n.t("EditUser.Deleting")}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </Form>

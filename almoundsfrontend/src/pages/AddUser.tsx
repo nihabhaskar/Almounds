@@ -123,7 +123,7 @@ export const styles = StyleSheet.create({
   },
   titleLabel: {
     alignSelf: 'center',
-    fontSize: 0.13 * width,
+    fontSize: 0.12 * width,
     fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     bottom: "2%"
@@ -281,7 +281,7 @@ export default function AddUser(props) {
             if ( password === '') {
                 error = 1;
                 setMissingPass(true);
-                setPassString('This is a required field.');
+                setPassString(i18n.t("AddUser.Required"));
             }
 
             if (error === 0) {
@@ -296,13 +296,13 @@ export default function AddUser(props) {
             return false;
         } else {
             if ( user === '') {
-                unameString="This is a required field."
+                unameString=i18n.t("AddUser.Required")
                 return true;
             } 
             else {
                 for (var i = 0; i < unameList.length; i++) {
                     if(unameList[i] === user) {
-                        unameString="Username already exists";
+                        unameString=i18n.t("AddUser.Exists");
                         return true;
                     }
                 }
@@ -316,7 +316,7 @@ export default function AddUser(props) {
             return false;
         } else {
             if ( firstname === '') {
-                fnameString="This is a required field."
+                fnameString=i18n.t("AddUser.Required")
                 return true;
             } 
             return false;
@@ -328,7 +328,7 @@ export default function AddUser(props) {
             return false;
         } else {
             if ( lastname === '') {
-                lnameString="This is a required field."
+                lnameString=i18n.t("AddUser.Required")
                 return true;
             } 
             return false;
@@ -371,12 +371,12 @@ export default function AddUser(props) {
             })
             .catch(function(error) {
                 console.log("User already exists");
-                Alert.alert("Username already used", "Please pick a new username")
+                Alert.alert(i18n.t("AddUser.ExistsErrorTitle"), i18n.t("AddUser.ExistsErrorBody"))
             })
 
         showMessage({
-            message: "User Creation Success",
-            description: "New user " + user + " was created.",
+            message: i18n.t("AddUser.SuccessTitle"),
+            description: i18n.t("AddUser.SuccessBody") + user + i18n.t("AddUser.SuccessBody2"),
             type: "success"
         });
     
@@ -455,19 +455,19 @@ export default function AddUser(props) {
                             <ListItem>
                             <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Admin</Label>
+                                    <Label style={styles.language}>{i18n.t("AddUser.Admin")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Escort</Label>
+                                    <Label style={styles.language}>{i18n.t("AddUser.Escort")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isSacler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Scaler</Label>
+                                    <Label style={styles.language}>{i18n.t("AddUser.Scaler")}</Label>
                                 </Body>
                             </ListItem>
                         </View>
@@ -533,7 +533,7 @@ export default function AddUser(props) {
                                 <Button title={i18n.t('AddUser.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.redButton} onPress={() => closeModal()} />
                                 <Spinner
                                     visible={spinner}
-                                    textContent={'Adding User...'}
+                                    textContent={i18n.t("AddUser.Adding")}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </Form>

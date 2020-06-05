@@ -37,6 +37,17 @@ export default {
         Password: 'Password:',
         Submit: 'Submit',
         Cancel: 'Cancel',
+        Required: 'This field is required.',
+        Exists: 'Username already exists.',
+        ExistsErrorTitle: 'Username already exists',
+        ExistsErrorBody: 'Please pick a new username',
+        SuccessTitle: 'User Creation Success',
+        SuccessBody: 'New user ',
+        SuccessBody2: ' was created.',
+        Admin: 'Admin',
+        Escort: 'Escort',
+        Scaler: 'Scaler',
+        Adding: 'Adding user...'
     },
     EditElevator: {
         Header: 'Edit Elevator',
@@ -63,6 +74,36 @@ export default {
     },
     EditUsers: {
         Header: 'Edit Users',
+        Search: 'Search by Name'
+    },
+    EditUser: {
+        Header: 'Edit User',
+        Username: 'Username',
+        FName: 'First Name',
+        LName: 'Last Name',
+        Role: 'Role',
+        Language: 'Language',
+        Spanish: 'Spanish',
+        English: 'English',
+        Update: 'Update',
+        Admin: 'Admin',
+        Escort: 'Escort',
+        Scaler: 'Scaler',
+        Required: 'This field is required.',
+        Exists: 'Username already exists.',
+        Delete: 'Delete',
+        Confirm: 'Confirm',
+        Cancel: 'Cancel',
+        ConfirmPrompt: 'Confirm New Info',
+        SuccessBannerTitle: 'Update Success',
+        SuccessBannerBody: 'The user ', 
+        SuccessBannerBody2: ' has been updated',
+        Success: 'Success',
+        DeletedBannerBody: ' has been deleted',
+        MustUpdate: 'You must make a change before you can update the grid.',
+        Updating: 'Updating User...',
+        Deleting: 'Deleting User...',
+
     },
     Home: {
         Header: 'Home',
@@ -132,7 +173,11 @@ export default {
         BlankUNameTitle: 'Username Missing',
         BlankUNameBody: 'Please enter a username',
         PassLengthTitle: 'Password Must Fulfill the Following Requirements',
-        PassLengthBody: '6 character minimum \n20 character maximum'
+        PassLengthBody: '6 character minimum \n20 character maximum',
+        SuccessBannerTitle: 'Success',
+        SuccessBannerBody: 'User settings updated.',
+        PassBannerBody: 'Password successfully changed.',
+        Required: 'This field is required.'
     }, 
 
     ChangeLocation: {
