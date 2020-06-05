@@ -1,7 +1,9 @@
 import React, {useState} from 'react';
-import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
-import { View, Text, Modal, Alert, Dimensions, StyleSheet} from 'react-native';
+import { Form, Input, Item, Label, CheckBox, Body, ListItem } from 'native-base';
+import { View, Text, Modal, Alert, Dimensions, StyleSheet, ScrollView, I18nManager} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { Button } from "react-native-elements";
+import Spinner from 'react-native-loading-spinner-overlay';
 import api from '../conf';
 import Header from '../components/Header';
 import { useFonts } from '@use-expo/font';
@@ -9,6 +11,7 @@ import { AppLoading } from 'expo';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { showMessage, hideMessage } from "react-native-flash-message";
 import { useFocusEffect } from '@react-navigation/native';
+import i18n from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -24,7 +27,7 @@ const styles = StyleSheet.create({
     flex:1
   },
   keyboardscroll: {
-    backgroundColor: '#874c16'
+    backgroundColor: '#ffffff'
   },
   container: {
     flex: 1,
@@ -35,22 +38,20 @@ const styles = StyleSheet.create({
   },
   field: {
     fontWeight: "bold",
-    fontFamily: 'Quicksand-Medium',
+    fontFamily: 'Quicksand-SemiBold',
   },
   form: {
     backgroundColor: "#fff",
     width: "90%",
     alignSelf: 'center',
     position: 'absolute',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
   button: {
     fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
-    fontWeight: "500",
-    alignItems: 'center',
+    fontFamily: "Quicksand-Bold",
     textAlign: 'center',
-    color: "#fff",
+    color: "#FFFFFF",
   },
   modalText: {
     alignSelf: 'center',
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
   modalLabel: {
     alignSelf: 'center',
     fontSize: 0.10 * width,
-    fontFamily: "Quicksand-SemiBold",
+    fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     bottom: "5%"
   },
@@ -107,46 +108,46 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     flex: 1,
     },
-    blueButton: {
-        top: "2%",
-        width: "100%",
-        backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-        marginBottom: '1%',
-        marginTop: '1%',
+  blueButton: {
+    backgroundColor: "#4DC1F7",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
     },
-    greenButton: {
-        top: "2%",
-        width: "100%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-        marginBottom: '1%',
-        marginTop: '1%',
+  greenButton: {
+    backgroundColor: "#24E056",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
     },
-    redButton: {
-        top: "2%",
-        width: "100%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-        marginBottom: '1%',
-        marginTop: '1%',
+  redButton: {
+    backgroundColor: "#EB2E00",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
     },
-    grayButton: {
-        top: "2%",
-        width: "100%",
-        backgroundColor: "#B3B3B3",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .011 * height,
-        marginBottom: '1%',
-        marginTop: '1%',
-        },
+  grayButton: {
+    backgroundColor: "#B3B3B3",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
+    },
+  listlabel: {
+    alignSelf: 'center',
+    width: "104%",
+    fontFamily: "Quicksand-Medium",
+    },
+  buttonWrapper: {
+    marginTop: "4%",
+    },
+  value: {
+    fontFamily: 'Quicksand-Medium',
+    },
+  spinnerTextStyle: {
+    color: '#FFF'
+    },
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    }
 });
 
 const theme = {
@@ -167,18 +168,30 @@ export default function EditUser(props) {
     const [user, setUser] = useState(props.route.params.userToEdit.username);
     const [originalUser, setOriginalUser] = useState(props.route.params.userToEdit.username);
     const [originalName, setOriginalName] = useState(props.route.params.userToEdit.first_name + " " + props.route.params.userToEdit.last_name);
+    const [originalFName, setOriginalFName] = useState(props.route.params.userToEdit.first_name);
+    const [originalLName, setOriginalLName] = useState(props.route.params.userToEdit.last_name);
+    const [originalLanguage, setOriginalLanguage] = useState(props.route.params.userToEdit.language);
+    const [originalRole, setOriginalRole] = useState(props.route.params.userToEdit.role);
     const [firstname, setFirstName] = useState(props.route.params.userToEdit.first_name);
     const [lastname, setLastName] = useState(props.route.params.userToEdit.last_name);
     const [language, setLanguage] = useState(props.route.params.userToEdit.language);
+    const [languageString, setLanguageString] = useState((props.route.params.userToEdit.language === "sp")?"Spanish":"English");
     const [role, setRole] = useState(props.route.params.userToEdit.role);
     const [isSelected, setSelection] = useState((props.route.params.userToEdit.language === "sp"));
     const [isAdmin, setIsAdmin] = useState((props.route.params.userToEdit.role === "admin"));
-    const [isSacler, setIsScaler] = useState((props.route.params.userToEdit.role === "scaler"));
+    const [isScaler, setIsScaler] = useState((props.route.params.userToEdit.role === "scaler"));
     const [isEscort, setIsEscort] = useState((props.route.params.userToEdit.role === "escort"));
     const [showModal, setModal] = useState(false);
     const [showDelete, setDelete] = useState(false);
     const [isLoaded] = useFonts(customFonts);
     const [unameList, setUNameList] = useState([]);
+    const [spinner, setSpinner] = useState(false);
+
+    const [firstUName, setFirstUName] = useState(true)
+    const [firstFName, setFirstFName] = useState(true)
+    const [firstLName, setFirstLName] = useState(true)
+    const [nothingChanged, setNothingChanged] = useState(true);
+
 
     let uString = '';
     let fString = '';
@@ -196,7 +209,10 @@ export default function EditUser(props) {
                         tempunames.push(response.data.users[i].username);
                     }
                     setUNameList(tempunames);
-                })
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
             console.log("updated")
         }, [])
     )
@@ -216,6 +232,7 @@ export default function EditUser(props) {
             setIsEscort(true);
         }
         setRole(role);
+        setNothingChanged(false);
     }
     
     const createAlert = (title: string, body: string) =>
@@ -230,12 +247,16 @@ export default function EditUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("sp")
+        setLanguage("sp");
+        setLanguageString(i18n.t("EditUser.Spanish"));
+        setNothingChanged(false);
     }
 
     function changeToEnglish () {
         setSelection(false);
         setLanguage("en");
+        setLanguageString(i18n.t("EditUser.English"));
+        setNothingChanged(false);
     }
 
     async function openModal() {
@@ -252,13 +273,14 @@ export default function EditUser(props) {
 
 
     async function onSubmit () {
+        setSpinner(true);
         let apiBaseUrl: string = '/api/users/updateuser';
 
         let payload : object = {
-            "role": role,
-            "first_name": firstname,
-            "last_name": lastname,
-            "username": user,
+            "role": role.trim(),
+            "first_name": firstname.trim(),
+            "last_name": lastname.trim(),
+            "username": user.trim(),
             "id": props.route.params.userToEdit.id
         };
         
@@ -286,17 +308,12 @@ export default function EditUser(props) {
         }
 
         showMessage({
-            message: "Success!",
-            description: "The user: " + user + " has been updated",
-            type: "success"
+            message: i18n.t("EditUser.SuccessBannerTitle"),
+            description: i18n.t("EditUser.SuccessBannerBody") + user.trim() + i18n.t("EditUser.SuccessBannerBody2"),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle
         });
-
-        setUser('');
-        setFirstName('');
-        setLastName('');
-        setLanguage('english');
-        setRole('admin');
-        setModal(false);
 
         props.navigation.navigate('Manage Users');
     }
@@ -306,6 +323,7 @@ export default function EditUser(props) {
     }
 
     const deleteUser = async () => {
+        setSpinner(true);
         let apiBaseUrl: string = '/api/users/deleteuser';
         let payload : object = {
             "id": props.route.params.userToEdit.id
@@ -340,23 +358,44 @@ export default function EditUser(props) {
         })
 
         showMessage({
-            message: "Success!",
-            description: "The user " + user + " has been deleted",
-            type: "success"
+            message: i18n.t("EditUser.Success"),
+            description: i18n.t("EditUser.SuccessBannerBody") + user + i18n.t("EditUser.DeletedBannerBody"),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle
         });
 
+        setNothingChanged(true);
         props.navigation.navigate('Edit Users');
     }
 
+    // Entering text functions
+    const enterUName = (text: string) => {
+        setUser(text);
+        setFirstUName(false);
+        setNothingChanged(false);
+    }
+    const enterFName = (text: string) => {
+        setFirstName(text);
+        setFirstFName(false);
+        setNothingChanged(false);
+    }
+    const enterLName = (text: string) => {
+        setLastName(text);
+        setFirstLName(false);
+        setNothingChanged(false);
+    }
+
+
     function unameError(field: string) {
-        if(field === "") {
-            uString="This field is required."
+        if(field.trim() === "") {
+            uString=i18n.t("EditUser.Required")
             return true;
         }
-        if(field !== originalUser) {
+        if(field.trim() !== originalUser) {
             for (var i = 0; i < unameList.length; i++) {
-                if(unameList[i] === user) {
-                    uString="Username already exists";
+                if(unameList[i].trim() === user) {
+                    uString=i18n.t("EditUser.Exists")
                     return true;
                 }
             }
@@ -366,44 +405,53 @@ export default function EditUser(props) {
     }
 
     function fnameError(field: string) {
-        if(field === "") {
-            fString = "This field is required.";
+        if(field.trim() === "") {
+            fString = i18n.t("EditUser.Required")
             return true;
         }
         return false;
     }
 
     function lnameError(field: string) {
-        if(field === "") {
-            lString = "This field is required.";
+        if(field.trim() === "") {
+            lString = i18n.t("EditUser.Required")
             return true;
         }
         return false;
     }
 
-
+    function hasErrorUnchanged() {
+        if (nothingChanged) {
+            return false;
+        } else {
+            if (user.trim() === originalUser && firstname.trim() === originalFName && lastname.trim() === originalLName && language.trim() === originalLanguage && role.trim()=== originalRole) {
+                return true;
+            }
+            return false;
+        }
+    } 
 
     if (!isLoaded) {
         return <AppLoading/>; 
     }return (
         <View style={styles.topview}>
-            <Header {...props} name="Edit User" type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t("EditUser.Header")} type="md-arrow-round-back"/>
             <KeyboardAwareScrollView
                 style={styles.keyboardscroll}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
-                    <Label style={styles.titleLabel}>Edit User</Label>
+                    <Label style={styles.titleLabel}>{i18n.t("EditUser.Header")}</Label>
                     <View>
-                    <TextInput
-                            label={"Username:"}
+                        <TextInput
+                            label={i18n.t("EditUser.Username")}
                             value={user}
                             error={unameError(user)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setUser(text)}/>
+                            onChangeText={text => enterUName(text)}/>
                         <HelperText
                             type="error"
                             visible={unameError(user)}
@@ -411,15 +459,15 @@ export default function EditUser(props) {
                             theme={theme}
                             >
                             {uString}
-                    </HelperText>
-                    <TextInput
-                            label={"First Name:"}
+                        </HelperText>
+                        <TextInput
+                            label={i18n.t("EditUser.FName")} 
                             value={firstname}
                             error={fnameError(firstname)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setFirstName(text)}/>
+                            onChangeText={text => enterFName(text)}/>
                         <HelperText
                             type="error"
                             visible={fnameError(firstname)}
@@ -427,15 +475,15 @@ export default function EditUser(props) {
                             theme={theme}
                             >
                             {fString}
-                    </HelperText>
-                    <TextInput
-                            label={"Last Name:"}
+                        </HelperText>
+                        <TextInput
+                            label={i18n.t("EditUser.LName")} 
                             value={lastname}
                             error={lnameError(lastname)}
                             mode={'outlined'}
                             style={styles.input}
                             theme={theme}
-                            onChangeText={text => setLastName(text)}/>
+                            onChangeText={text => enterLName(text)}/>
                         <HelperText
                             type="error"
                             visible={lnameError(lastname)}
@@ -443,98 +491,123 @@ export default function EditUser(props) {
                             theme={theme}
                             >
                             {lString}
-                    </HelperText>
+                        </HelperText>
+                        <HelperText
+                            type="error"
+                            visible={hasErrorUnchanged()}
+                            style={styles.text}
+                            theme={theme}
+                            >
+                            {i18n.t("EditUser.MustUpdate")}
+                        </HelperText>
                     </View>
                     <View style={styles.outer}>
                         <View style={styles.pane}>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Role:</Label>
+                                <Label style={styles.field}>{i18n.t("EditUser.Role")}</Label>
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
                             <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Admin</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Admin")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Escort</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Escort")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
-                                <CheckBox checked={isSacler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
+                                <CheckBox checked={isScaler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Scaler</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Scaler")}</Label>
                                 </Body>
                             </ListItem>
                         </View>
                         <View style={styles.pane1}>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Language:</Label>
+                                <Label style={styles.field}>{i18n.t("EditUser.Language")}</Label>
                                 <Input returnKeyType="done" autoCapitalize="none" autoCorrect={false} disabled={true} />
                             </Item>
                             <ListItem>
                                 <CheckBox checked={!isSelected} onPress={(event) => changeToEnglish()} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>English</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.English")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                             <CheckBox checked={isSelected} onPress={(event) => changeToSpanish()} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Spanish</Label>
+                                    <Label style={styles.language}>{i18n.t("EditUser.Spanish")}</Label>
                                 </Body>
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={(unameError(user) || lnameError(lastname) || fnameError(firstname) )? styles.grayButton : styles.greenButton} disabled={(unameError(user) || lnameError(lastname) || fnameError(firstname))} onPress={() => openModal()} >
-                            <Text style={styles.button}>Update</Text>
-                    </Button> 
-                    <Button style={styles.redButton} onPress={() => onDelete()} >
-                            <Text style={styles.button}>Delete</Text>
-                    </Button> 
+                    <Button title={i18n.t("EditUser.Update")} titleStyle={styles.button} buttonStyle={styles.greenButton} disabled={(unameError(user) || lnameError(lastname) || fnameError(firstname) || nothingChanged || hasErrorUnchanged())} disabledStyle={styles.grayButton} containerStyle={styles.buttonWrapper} disabledTitleStyle={styles.button} onPress={() => openModal()} />
+                    <Button title={i18n.t("EditUser.Delete")}  titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => onDelete()} />
                 </Form>
                 <View style={styles.container}>
+          
                     <Modal visible={showModal}>
                         <View style={styles.container}>
                             <Form style={styles.form}>
-                                <View>
-                                    <Label style={styles.modalLabel}>Confirm New Info</Label>
-                                    <Text style={styles.modalText}>Username: <Text style={styles.text}>{user}</Text></Text>
-                                    <Text style={styles.modalText}>First Name: <Text style={styles.text}>{firstname}</Text></Text>
-                                    <Text style={styles.modalText}>Last Name: <Text style={styles.text}>{lastname}</Text></Text>
-                                    <Text style={styles.modalText}>Language: <Text style={styles.text}>{language}</Text></Text>
-                                    <Text style={styles.modalText}>Role: <Text style={styles.text}>{role}</Text></Text>
-                                    <Button style={styles.greenButton} onPress={() => onSubmit()} >
-                                        <Text style={styles.button}>Update</Text>
-                                    </Button>
-                                </View>
-                                <Text></Text>
-                                <Button style={styles.redButton} onPress={() => closeModal()} >
-                                    <Text style={styles.button}>Cancel</Text>
-                                </Button>
+                    
+                                    <Label style={styles.modalLabel}>{i18n.t("EditUser.ConfirmPrompt")}</Label>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t("EditUser.Username")}: </Label>
+                                            <Input style={styles.value} placeholder={user.trim()} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t("EditUser.FName")}: </Label>
+                                            <Input style={styles.value} placeholder={firstname.trim()} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t("EditUser.LName")}: </Label>
+                                            <Input style={styles.value} placeholder={lastname.trim()} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t("EditUser.Language")}: </Label>
+                                            <Input style={styles.value} placeholder={languageString.trim()} disabled={true} />
+                                    </Item>
+                                    <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t("EditUser.Role")}: </Label>
+                                            <Input style={styles.value} placeholder={role.slice(0,1).toUpperCase() + role.slice(1, role.length)} disabled={true} />
+                                    </Item>
+                                    <Button title={i18n.t("EditUser.Update")} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} onPress={() => onSubmit()} />
+                              
+                      
+                                
+                                <Button title={i18n.t("EditUser.Cancel")}  titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => closeModal()} />
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={i18n.t("EditUser.Updating")} 
+                                    textStyle={styles.spinnerTextStyle}
+                                />
                             </Form>
+                     
                         </View>
+                    
                     </Modal>
+                  
                 </View>
                 <View style={styles.container}>
                     <Modal visible={showDelete}>
+         
                         <View style={styles.container}>
                             <Form style={styles.form}>
-                                <View>
-                                    <Label style={styles.modalLabel}>Delete {originalName}</Label>
-                                    <Button style={styles.greenButton} onPress={() => deleteUser()} >
-                                        <Text style={styles.button}>Confirm</Text>
-                                    </Button>
-                                </View>
-                                <Text></Text>
-                                <Button style={styles.redButton} onPress={() => setDelete(false)} >
-                                    <Text style={styles.button}>Cancel</Text>
-                                </Button>
+                                <Label style={styles.modalLabel}>{i18n.t("EditUser.Delete")} {originalName}</Label>
+                                <Button title={i18n.t("EditUser.Confirm")} titleStyle={styles.button} buttonStyle={styles.greenButton} containerStyle={styles.buttonWrapper} onPress={() => deleteUser()} />
+                                <Button title={i18n.t("EditUser.Cancel")} titleStyle={styles.button} buttonStyle={styles.redButton} containerStyle={styles.buttonWrapper} onPress={() => setDelete(false)} />
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={i18n.t("EditUser.Deleting")}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
                             </Form>
                         </View>
+                     
                     </Modal>
                 </View>
             </KeyboardAwareScrollView>

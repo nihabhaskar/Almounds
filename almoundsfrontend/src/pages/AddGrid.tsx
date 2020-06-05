@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useFonts } from '@use-expo/font';
-import { Form, Label, Button, Item, Input } from 'native-base';
+import { Form, Label, Item, Input } from 'native-base';
+import { Button } from 'react-native-elements';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions } from 'react-native';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
@@ -9,6 +10,8 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import api from '../conf'
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { AuthContext } from '../navigation/context';
+import i18n, { changeLocaleLanguage } from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -20,38 +23,42 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-    confirmContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#24E03A",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
+    notif: {
+        fontFamily: "Quicksand-Medium"
     },
-    cancelContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
     },
-    // Button text
+    submitButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    editButton: {
+        backgroundColor: "#4DC1F7",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    disabledButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+        width: '90%',
+        alignSelf: 'center',
+    },
     buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
+        color: "#FFFFFF",
     },
     container: {
         flex: 1,
@@ -89,41 +96,6 @@ const styles = StyleSheet.create({
         width: "100%",
         backgroundColor: "#FFFFFF",
         flex: 1,
-    },
-    submitContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
-    },
-    editContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
-    },
-    disabledContainer: {
-        marginLeft: 0.009 * width,
-        top: '10%',
-        left: '.25%',
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
     },
     text: {
         fontFamily: 'Quicksand-Medium',
@@ -205,13 +177,18 @@ export default function AddGrid(props) {
     const [firstName, setFirstName] = useState(true)
     const [nothingChanged, setNothingChanged] = useState(true);
 
+    //language
+    const { getCurrUser, setCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
+
     const createAlert = (grid: object) =>
     Alert.alert(
-      "Grid already exists",
-      "If you meant to edit this grid, select Edit Grid.",
+      i18n.t("AddGrid.ExistsErrTitle"),
+      i18n.t("AddGrid.ExistsErrBody"),
       [
           // This should go to the grid page, not edit griddsssss
-        { text: "Edit Grid", onPress: () => props.navigation.navigate('Edit Grid', {grid: grid}) }, { text: "Cancel", onPress: () => console.log("User cancelled creation of a duplicate grid") }
+        { text: i18n.t("AddGrid.EditGrid"), onPress: () => props.navigation.navigate('Edit Grid', {grid: grid}) }, { text: i18n.t("AddGrid.Cancel"), onPress: () => console.log("User cancelled creation of a duplicate grid") }
       ],
       { cancelable: false }
     );
@@ -229,11 +206,17 @@ export default function AddGrid(props) {
             console.log("Got active grids");
             setActiveGrids(response.data.grids)
         })
+        .catch(function(response) {
+            console.log("No Active Grids Exist")
+        })
 
         await api.get(apiDeletedUrl)
         .then(function(response) {
             console.log("Got deleted grids");
             setDeletedGrids(response.data.grids)
+        })
+        .catch(function(response) {
+            console.log("No Disabled Grids Exist")
         })
     }
 
@@ -241,7 +224,7 @@ export default function AddGrid(props) {
         let apiBaseUrl: string = '/api/grids/getgrid';
         let payload: object = {
             params: {
-                location: location,
+                location: location.trim(),
             }
         };
 
@@ -259,17 +242,20 @@ export default function AddGrid(props) {
                     let apiBaseUrl: string = '/api/grids/getgrid';
                     api.get(apiBaseUrl, {
                         params: {
-                            location: location
+                            location: location.trim()
                         }
                     })
                     .then(function(response) {
                         createAlert(response.data.grid);
                     })
+                    .catch(function() {
+                        console.log("This shouldn't happen");
+                    })
                 }
             })
             .catch(function() {
                 console.log("No grid with the same name, woohoo")
-                props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location})
+                props.navigation.navigate('Add Grid Details', {rows: parseInt(rows, 10), cols: parseInt(cols, 10), name: location.trim()})
             })
     }
 
@@ -279,14 +265,14 @@ export default function AddGrid(props) {
         let apiCellUrl: string = '/api/grid_cells/restoregridcell';  
         let apiGridUrl: string = '/api/grids/getgrid';  
         let payload : object = {
-            "location": location
+            "location": location.trim()
         };
         await api.put(apiBaseUrl, payload)
         .then(async function(response) {
             console.log("Grid is restored");
             let payloadGrid: object = {
                 params: {
-                    location: location
+                    location: location.trim()
                 }
             }
             await api.get(apiGridUrl, payloadGrid)
@@ -307,19 +293,30 @@ export default function AddGrid(props) {
                         .then (function(response) {
                             console.log("Successfully restored grid cell")
                         })
+                        .catch(function() {
+                            console.log("This shouldn't happen");
+                        })
                     }
                         
+                })
+                .catch(function() {
+                    console.log("This shouldn't happen");
                 })
             })
             .catch(function(error) {
                 console.log("Grid is not restored");
             })
         })
+        .catch(function() {
+            console.log("This shouldn't happen");
+        })
         setModal(false);
         showMessage({
-            message: "Grid Restore Success",
-            description: "Grid " + location + " was restored.",
-            type: "success"
+            message: i18n.t("AddGrid.RestoreTitle"),
+            description: i18n.t("AddGrid.Grid") + " " + location.trim() + i18n.t("AddGrid.RestoreBody"),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle,
         });
         props.navigation.navigate("Manage Grids")
     }
@@ -347,23 +344,23 @@ export default function AddGrid(props) {
             return false;
         } else {
             if (field=="") {
-                rowString="This is a required field.";
+                rowString=i18n.t("AddGrid.Required");
                 return true;
             }
             if (isNaN(field)) {
-                rowString="Number of rows must be a number."
+                rowString=i18n.t("AddGrid.RowNum");
                 return true;
             }
             if (parseInt(field, 10) == 0) {
-                rowString="Number of rows must be more than 0."
+                rowString=i18n.t("AddGrid.RowMin");
                 return true;
             }
             if (field.indexOf(".") != -1) {
-                rowString="Number of rows must be a whole number.";
+                rowString=i18n.t("AddGrid.RowWhole");
                 return true;
             }
             if (parseInt(field, 10) > 50) {
-                rowString="Number of rows cannot be greater than 50.";
+                rowString=i18n.t("AddGrid.RowMax");
                 return true;
             }
             return false;
@@ -376,23 +373,23 @@ export default function AddGrid(props) {
             return false;
         } else {
             if (field=="") {
-                colString="This is a required field.";
+                colString=i18n.t("AddGrid.Required");
                 return true;
             }
             if (isNaN(field)) {
-                colString="Number of columns must be a number."
+                colString=i18n.t("AddGrid.ColNum");
                 return true;
             }
             if (parseInt(field, 10) == 0) {
-                colString="Number of columns must be more than 0."
+                colString=i18n.t("AddGrid.ColMin");
                 return true;
             }
             if (field.indexOf(".") != -1) {
-                colString="Number of columns must be a whole number.";
+                colString=i18n.t("AddGrid.ColWhole");
                 return true;
             }
-            if (parseInt(field, 10) > 26) {
-                colString="Number of columns cannot be greater than 26.";
+            if (parseInt(field, 10) > 25) {
+                colString=i18n.t("AddGrid.ColMax");
                 return true;
             }
             return false;
@@ -405,8 +402,12 @@ export default function AddGrid(props) {
         if (firstName) {
             return false;
         } else {
-            if (field=="") {
-                nameString="This is a required field.";
+            if (field.trim()=="") {
+                nameString=i18n.t("AddGrid.Required");
+                return true;
+            }
+            if (field.charAt(0).toUpperCase() != field.charAt(0)) {
+                nameString=i18n.t("AddGrid.Capital");
                 return true;
             } else {
                 type ="info";
@@ -422,37 +423,37 @@ export default function AddGrid(props) {
         if (firstName) {
             return false;
         } else {
-            if (field=="") {
-                nameString="This is a required field.";
+            if (field.trim()=="") {
+                nameString=i18n.t("AddGrid.Required");
                 return true;
             }
-            if (deletedGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
+            if (field.trim().charAt(0).toUpperCase() != field.trim().charAt(0)) {
+                nameString=i18n.t("AddGrid.Capital")
+                return true;
+            } 
+            if (deletedGrids.map(function(e) { return e.location.trim()}).indexOf(field.trim()) != -1) {
                 disabled = true;
                 type="info"
-                nameString="This grid has been deleted.";
+                nameString=i18n.t("AddGrid.BeenDeleted")
                 return true;
             }
-            if (activeGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
+            if (activeGrids.map(function(e) { return e.location}).indexOf(field.trim()) != -1) {
                 disabled = true;
                 type="info"
-                nameString="This grid already exists."
+                nameString=i18n.t("AddGrid.Exists")
                 return true;
             }
             return false;
         }
     }
     function Button2 () {
-        if (hasErrorLocationText(location) && nameString === "This grid has been deleted.") {
+        if (hasErrorLocationText(location) && nameString === i18n.t("AddGrid.BeenDeleted")) {
             return (
-                <Button style={styles.editContainer} onPress={() => gridExists()} >
-                    <Text style={styles.buttonText}>Restore Grid</Text>
-                </Button>
+                <Button title={i18n.t("AddGrid.RestoreG")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => gridExists()}/>
             );
-        } else if (hasErrorLocationText(location) && nameString === "This grid already exists.") {
+        } else if (hasErrorLocationText(location) && nameString === i18n.t("AddGrid.Exists")) {
             return (
-                <Button style={styles.editContainer} onPress={() => goToEdit()} >
-                    <Text style={styles.buttonText}>Edit Grid</Text>
-                </Button>
+                <Button title={i18n.t("AddGrid.Edit")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => goToEdit()}/>
             );
         } else {
             return <></>
@@ -470,6 +471,9 @@ export default function AddGrid(props) {
         .then(function(response) {
             props.navigation.navigate('Edit Grid', {grid: response.data.grid})
         })
+        .catch(function() {
+            console.log("This shouldn't happen");
+        })
     };
 
     if (!isLoaded) {
@@ -477,7 +481,7 @@ export default function AddGrid(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Add Grid" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t("AddGrid.Header")} type="md-arrow-round-back"/>
                 <KeyboardAwareScrollView 
                     style={{ backgroundColor: '#ffffff' }}
                     resetScrollToCoords={{ x: 0, y: 0 }}
@@ -486,7 +490,7 @@ export default function AddGrid(props) {
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>Add Grid Info</Label>
                         <TextInput
-                            label='Grid Name'
+                            label={i18n.t("AddGrid.Name")}
                             mode={'outlined'}
                             value={location}
                             error={hasErrorLocationBox(location)}
@@ -502,7 +506,7 @@ export default function AddGrid(props) {
                             {nameString}
                         </HelperText>
                         <TextInput
-                            label='Number of Rows'
+                            label={i18n.t("AddGrid.NumRows")}
                             mode={'outlined'}
                             disabled={disabled}
                             value={rows}
@@ -521,7 +525,7 @@ export default function AddGrid(props) {
                             {rowString} 
                         </HelperText>
                         <TextInput
-                            label='Number of Columns'
+                            label={i18n.t("AddGrid.NumCols")}
                             mode={'outlined'}
                             disabled={disabled}
                             value={cols}
@@ -539,37 +543,31 @@ export default function AddGrid(props) {
                             >
                             {colString}
                         </HelperText>
-                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
-                            <Text style={styles.buttonText}>Submit</Text>
-                        </Button>
+                        <Button title={i18n.t("AddGrid.Submit")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.submitButton} disabledStyle={styles.disabledButton} disabledTitleStyle={styles.buttonText} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName} onPress={() => gridExists()}/>
                         <Button2/>
                     </Form>
                     <Modal visible={modal}>
                         <Form style={styles.form1}>
-                            <Label style={styles.title}>Restoring Deleted Grid</Label>
-                            <Label style={styles.subtitle}>This grid has been deleted, you can either restore this grid if it is of the same name, or choose another name for your new grid. </Label>
+                            <Label style={styles.title}>{i18n.t("AddGrid.Restoring")}</Label>
+                            <Label style={styles.subtitle}>{i18n.t("AddGrid.DeletedSubtitle")}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Label style={styles.field}>{i18n.t("AddGrid.Name")}:</Label>
                                     <Input placeholder={location} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Rows:</Label>
+                                    <Label style={styles.field}>{i18n.t("AddGrid.Rows")}:</Label>
                                     <Input placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Cols:</Label>
+                                    <Label style={styles.field}>{i18n.t("AddGrid.Columns")}:</Label>
                                     <Input placeholder={cols.toString()} disabled={true} />
                                 </Item>
-                                <Button style={styles.confirmContainer} onPress={() => reAdd()} >
-                                    <Text style={styles.buttonText}>Restore</Text>
-                                </Button>
-                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>Cancel</Text>
-                                </Button>
+                                <Button title={i18n.t("AddGrid.Restore")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.submitButton} onPress={() => reAdd()}/>
+                                <Button title={i18n.t("AddGrid.Cancel")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setModal(false)}/>
                                 <Spinner
                                     visible={spinner}
-                                    textContent={'Restoring Grid...'}
+                                    textContent={i18n.t("AddGrid.Spinner")}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </View>

@@ -131,6 +131,9 @@ export default function ManualOverride(props) {
               setPartialLoads(response.data.loads);
               setIsRefreshing(false);
           })
+          .catch(function() {
+            console.log("This shouldn't happen");
+        })
       }, [])
   );
 
@@ -145,6 +148,9 @@ export default function ManualOverride(props) {
             setIsRefreshing(false);
 
     })
+    .catch(function() {
+      console.log("This shouldn't happen");
+  })
 }
 
   // Find a load
@@ -218,7 +224,7 @@ export default function ManualOverride(props) {
                   renderItem={({ item }) => ( 
                       <ListItem 
                           chevron={{color: 'black'}}
-                          title={`Huller ID: ${item.huller_ticket}`} 
+                          title={`${i18n.t('ChangeLocation.HullerTicket')} ${item.huller_ticket}`} 
                           titleStyle={styles.title}
                           subtitle={`${i18n.t('ChangeLocation.Grower')} ${item.grower}\n${i18n.t('ChangeLocation.Handler')}  ${item.handler}\n${i18n.t('ChangeLocation.Variety')}  ${item.almond_type}`} 
                           subtitleStyle={styles.subtitle}

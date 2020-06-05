@@ -47,6 +47,9 @@ export default function ViewAssignments(props) {
                 .then(function(response2) {
                     activeGrids = response2.data.grids;
                 })
+                .catch(function() {
+                    console.log("This shouldn't happen");
+                })
                 for (var i = 0; i < response.data.loads.length; i++) {
                     let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                     await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
@@ -60,6 +63,9 @@ export default function ViewAssignments(props) {
                 setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
                 setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
                 setIsRefreshing(false)
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
             })
             setSearch('');
         }, [])
@@ -98,6 +104,9 @@ export default function ViewAssignments(props) {
             .then(function(response2) {
                 activeGrids = response2.data.grids;
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
             for (var i = 0; i < response.data.loads.length; i++) {
                 let apiCellUrl: string = '/api/grid_cells/findgridcellbyid';
                 await api.get(apiCellUrl, {params: {id: response.data.loads[i].cell}})
@@ -110,6 +119,9 @@ export default function ViewAssignments(props) {
             }
             setAllLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id))
             setPartialLoads(response.data.loads.filter(item => item.assigned_to === currentUser.id));
+        })
+        .catch(function() {
+            console.log("This shouldn't happen");
         })
         setSearch('');
     }

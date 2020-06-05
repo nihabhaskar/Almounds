@@ -159,6 +159,9 @@ export default function EditElevators(props) {
                 setAllElevators(elevators);
 
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
         }, [whichDeleted, whichDisabled])
     );
 
@@ -204,6 +207,9 @@ export default function EditElevators(props) {
                 gridValue = response.data.grid_cell.grid;
                 props.navigation.navigate('Move Elevator', {elevatorName: realElevator, gridId: gridValue});
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
     }
 
     const onDisable = () => {
@@ -241,6 +247,9 @@ export default function EditElevators(props) {
                 elevators.sort((item1, item2) => item1.id < item2.id ? -1 : 1);
                 setAllElevators(elevators);
                 whichToUse = elevators.find(item => item.id == props.route.params.elevatorName);
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
             })
         } else {
             whichToUse = elevatorObject ? elevatorObject : beginningElevator;
@@ -295,6 +304,12 @@ export default function EditElevators(props) {
                             })
                     }
                 })
+                .catch(function() {
+                    console.log("This shouldn't happen");
+                })
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
             })
         };
         if (shouldUpdate) {

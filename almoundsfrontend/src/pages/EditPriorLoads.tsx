@@ -7,6 +7,8 @@ import api from '../conf';
 import { useFocusEffect } from '@react-navigation/native';
 import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { AuthContext } from '../navigation/context';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -55,17 +57,21 @@ export default function EditPriorLoads(props) {
             api.get(apiBaseUrl)
             .then(
             function(response) {
-                for(var i = 0; i < response.data.loads.length; i++) {
-                    if(response.data.loads[i].is_dropped_off) {
-                        loads.push(response.data.loads[i]);
-                    }
-                }
+                loads = response.data.loads.filter(item => item.is_dropped_off)
                 setAllLoads(loads);
                 setPartialLoads(loads);
                 setRefreshing(false);
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
         }, [])
     );
+
+    // For language
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
 
     const onSelect = (item) => {
         updateSearch("");
@@ -98,13 +104,12 @@ export default function EditPriorLoads(props) {
         api.get(apiBaseUrl)
         .then(
         function(response) {
-            for(var i = 0; i < response.data.loads.length; i++) {
-                if(response.data.loads[i].is_dropped_off) {
-                    loads.push(response.data.loads[i]);
-                }
-            }
+            loads = response.data.loads.filter(item => item.is_dropped_off)
             setAllLoads(loads);
             setPartialLoads(loads);
+        })
+        .catch(function() {
+            console.log("This shouldn't happen");
         })
 
         setRefreshing(false);
@@ -115,14 +120,14 @@ export default function EditPriorLoads(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name="Edit Loads" type="md-menu"/>
-                <SearchBar inputStyle={styles.text} placeholder={"Search by Huller Ticket"} value={search} onChangeText={(text) => updateSearch(text)}/>
+                <Header {...props} name={i18n.t('EditLoads.Edit_Loads')} type="md-menu"/>
+                <SearchBar inputStyle={styles.text} placeholder={i18n.t('EditLoads.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
                 <ScrollView refreshControl={
                     <RefreshControl 
                         refreshing={refreshing}
                         onRefresh={() => onRefresh()}
                     />
-                }>           
+                }>
                     <List>
                         <FlatList
                             keyExtractor={item => item.huller_ticket.toString()}
@@ -130,11 +135,12 @@ export default function EditPriorLoads(props) {
                             renderItem={({ item }) => ( 
                                 <ListItem 
                                     chevron={{color: 'black'}}
-                                    title={`Huller Ticket: ${item.huller_ticket}`} 
+                                    title={`${i18n.t('EditLoads.HullerTicket')} ${item.huller_ticket}`} 
                                     titleStyle={styles.bold}
-                                    subtitle={`Grower: ${item.grower}\nHandler: ${item.handler}\nVariety: ${item.almond_type}`} 
+                                    subtitle={`${i18n.t('EditLoads.Grower')} ${item.grower}\n${i18n.t('EditLoads.Handler')} ${item.handler}\n${i18n.t('EditLoads.Variety')} ${item.almond_type}`} 
                                     subtitleStyle={styles.text}
-                                    onPress={() => onSelect(item)} 
+                                    onPress={() => onSelect(item)}
+                                    initialNumToRender={10} 
                                 />)}
                             ItemSeparatorComponent = { FlatListItemSeparator }
                         />

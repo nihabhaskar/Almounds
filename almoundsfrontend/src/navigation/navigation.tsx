@@ -39,10 +39,11 @@ import ViewsAssignments from '../pages/ViewAssignments'
 import ViewAllAssignments from '../pages/ViewAllAssignments'
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import ChangeLocation from '../pages/ChangeLocation';
-import { loadLocale , getLocaleLanguage } from '../locales/translations';
+import { loadLocale, getLocaleLanguage } from '../locales/translations';
 import EditGridCells from '../pages/EditGridCells';
 import CurrentLoads from '../pages/CurrentLoads';
 import EditPriorLoads from '../pages/EditPriorLoads';
+
 let width = Dimensions.get('window').width;
 
 // Home Stack
@@ -78,14 +79,14 @@ const EditLoadsNavScreen = () => (
       }}>
     <EditLoadsNav.Screen name="Edit Current Loads" 
         component={EditCurrentLoads} options={{
-            tabBarLabel: 'Unassigned Loads',
+            tabBarLabel: getLocaleLanguage()==='en' ? 'Unassigned Loads' : 'Cargas No Asignadas',
             tabBarIcon: ({ color, size }) => (
                 <MaterialCommunityIcons name="clipboard-outline" color={color} size={size} />
             ),
             }}/>
     <EditLoadsNav.Screen name="Edit Prior Loads" 
         component={EditPriorLoads} options={{
-            tabBarLabel: 'Finalized Loads',
+            tabBarLabel: getLocaleLanguage()==='en' ? 'Finalized Loads' : 'Cargas Fiinalizadas',
             tabBarIcon: ({ color, size }) => (
                 <MaterialCommunityIcons name="clipboard" color={color} size={size} />
             ),

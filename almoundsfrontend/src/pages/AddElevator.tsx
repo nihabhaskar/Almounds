@@ -301,7 +301,10 @@ export default function AddElevator(props) {
         await api.get(apiBaseUrl)
             .then(async function(response) {
               setNewId(response.data.elevators.length + 1);
-        })
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
     }
 
     // Get information about chosen grid
@@ -344,7 +347,7 @@ export default function AddElevator(props) {
                 }
 
                 // Setting the data for the grid to reduce latency in flatlist
-                tempArray = (tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_deleted, label: cell.row, col: charList[cell.col - 1], elevatorId: 0, grid: cell.grid})));
+                tempArray = (tempCells.map((cell) => ({key: cell.id, full: cell.fullness, blocked: cell.is_invalid, label: cell.row, col: charList[cell.col - 1], elevatorId: 0, grid: cell.grid})));
                 console.log("Found cells");
             })
             .catch (function(error) {
@@ -422,7 +425,7 @@ export default function AddElevator(props) {
             (item.blocked ? (styles.invalid) :
             (item.full === 0 ? (styles.full0) :
             (item.full === 1 ? (styles.full2) :
-            (item.full === 2 ? (styles.full2) : 
+            (item.full === 2 ? (styles.full3) : 
             (item.full === 3 ? (styles.full3) :
             ((styles.full4))))))));
 
