@@ -385,13 +385,13 @@ export default function EditUser(props) {
 
 
     function unameError(field: string) {
-        if(field === "") {
+        if(field.trim() === "") {
             uString=i18n.t("EditUser.Required")
             return true;
         }
-        if(field !== originalUser) {
+        if(field.trim() !== originalUser) {
             for (var i = 0; i < unameList.length; i++) {
-                if(unameList[i] === user) {
+                if(unameList[i].trim() === user) {
                     uString=i18n.t("EditUser.Exists")
                     return true;
                 }
@@ -402,7 +402,7 @@ export default function EditUser(props) {
     }
 
     function fnameError(field: string) {
-        if(field === "") {
+        if(field.trim() === "") {
             fString = i18n.t("EditUser.Required")
             return true;
         }
@@ -410,7 +410,7 @@ export default function EditUser(props) {
     }
 
     function lnameError(field: string) {
-        if(field === "") {
+        if(field.trim() === "") {
             lString = i18n.t("EditUser.Required")
             return true;
         }
@@ -421,7 +421,7 @@ export default function EditUser(props) {
         if (nothingChanged) {
             return false;
         } else {
-            if (user === originalUser && firstname === originalFName && lastname === originalLName && language===originalLanguage && role===originalRole) {
+            if (user.trim() === originalUser && firstname.trim() === originalFName && lastname.trim() === originalLName && language.trim() === originalLanguage && role.trim()=== originalRole) {
                 return true;
             }
             return false;
@@ -554,19 +554,19 @@ export default function EditUser(props) {
                                     <Label style={styles.modalLabel}>{i18n.t("EditUser.ConfirmPrompt")}</Label>
                                     <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t("EditUser.Username")}: </Label>
-                                            <Input style={styles.value} placeholder={user} disabled={true} />
+                                            <Input style={styles.value} placeholder={user.trim()} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t("EditUser.FName")}: </Label>
-                                            <Input style={styles.value} placeholder={firstname} disabled={true} />
+                                            <Input style={styles.value} placeholder={firstname.trim()} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t("EditUser.LName")}: </Label>
-                                            <Input style={styles.value} placeholder={lastname} disabled={true} />
+                                            <Input style={styles.value} placeholder={lastname.trim()} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t("EditUser.Language")}: </Label>
-                                            <Input style={styles.value} placeholder={languageString} disabled={true} />
+                                            <Input style={styles.value} placeholder={languageString.trim()} disabled={true} />
                                     </Item>
                                     <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t("EditUser.Role")}: </Label>

@@ -281,6 +281,9 @@ export default function UserSettings(props) {
                 })
 
             //success message
+            setUsername(usernm.trim());
+            setFirstName(firstName.trim());
+            setLastName(lastName.trim());
 
             setCurrentPassword("");
             setNewPassword1("");
@@ -385,15 +388,15 @@ export default function UserSettings(props) {
     }
 
     function hasErrors(field: string) {
-        return field==""
+        return field.trim() == ""
     }
 
     function unameError(field: string) {
-        if(field === "") {
+        if(field.trim() === "") {
             uString=i18n.t("UserSettings.Required")
             return true;
         }
-        if(field !== user.username) {
+        if(field.trim() !== user.username) {
             for (var i = 0; i < unameList.length; i++) {
                 if(unameList[i] === usernm) {
                     uString=i18n.t("UserSettings.UsernameAlertTitle");
@@ -406,7 +409,7 @@ export default function UserSettings(props) {
     }
 
     function fnameError(field: string) {
-        if(field === "") {
+        if(field.trim() === "") {
             fString = i18n.t("UserSettings.Required");
             return true;
         }
@@ -414,7 +417,7 @@ export default function UserSettings(props) {
     }
 
     function lnameError(field: string) {
-        if(field === "") {
+        if(field.trim() === "") {
             lString = i18n.t("UserSettings.Required");
             return true;
         }

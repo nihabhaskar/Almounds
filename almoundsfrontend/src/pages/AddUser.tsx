@@ -297,16 +297,16 @@ export default function AddUser(props) {
     }
 
     function hasErrorUName(field: string) {
-        if(firstUName) {
+        if(firstUName.trim()) {
             return false;
         } else {
-            if ( user === '') {
+            if ( user.trim() === '') {
                 unameString=i18n.t("AddUser.Required")
                 return true;
             } 
             else {
                 for (var i = 0; i < unameList.length; i++) {
-                    if(unameList[i] === user) {
+                    if(unameList[i].trim() === user) {
                         unameString=i18n.t("AddUser.Exists");
                         return true;
                     }
@@ -317,7 +317,7 @@ export default function AddUser(props) {
     }
 
     function hasErrorFName(field: string) {
-        if(firstFName) {
+        if(firstFName.trim()) {
             return false;
         } else {
             if ( firstname === '') {
@@ -329,10 +329,10 @@ export default function AddUser(props) {
     }
 
     function hasErrorLName(field: string) {
-        if(firstLName) {
+        if(firstLName.trim()) {
             return false;
         } else {
-            if ( lastname === '') {
+            if ( lastname.trim() === '') {
                 lnameString=i18n.t("AddUser.Required")
                 return true;
             } 
@@ -512,23 +512,23 @@ export default function AddUser(props) {
                                     <Label style={styles.modalLabel}>{i18n.t('AddUser.ConfirmTitle')}</Label>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.Username')}:</Label>
-                                            <Input style={styles.value} placeholder={user} disabled={true} />
+                                            <Input style={styles.value} placeholder={user.trim()} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.FName')}:</Label>
-                                            <Input style={styles.value} placeholder={firstname} disabled={true} />
+                                            <Input style={styles.value} placeholder={firstname.trim()} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.LName')}:</Label>
-                                            <Input style={styles.value} placeholder={lastname} disabled={true} />
+                                            <Input style={styles.value} placeholder={lastname.trim()} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.Password')}</Label>
-                                            <Input style={styles.value} placeholder={password} disabled={true} />
+                                            <Input style={styles.value} placeholder={password.trim()} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.Language')}:</Label>
-                                            <Input style={styles.value} placeholder={languageString} disabled={true} />
+                                            <Input style={styles.value} placeholder={languageString.trim()} disabled={true} />
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.Role')}:</Label>
