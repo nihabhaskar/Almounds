@@ -96,6 +96,7 @@ COPY "ADMIN" (id, email) FROM stdin;
 1	sbalasa@ucsd.edu
 2	tmeng@ucsd.edu
 3	nmtaylor@ucsd.edu
+4	almondaficionados@gmail.com
 \.
 
 COPY "GRID" (id, cells, is_deleted, location, rows, columns) FROM stdin;
@@ -652,7 +653,7 @@ COPY "ELEVATOR" (id, grid_cell, is_available, is_deleted) FROM stdin;
 \.
 
 
-SELECT pg_catalog.setval('public."ADMIN_id_seq"', 4, false);
+SELECT pg_catalog.setval('public."ADMIN_id_seq"', 5, false);
 SELECT pg_catalog.setval('public."ELEVATOR_id_seq"', 6, false);
 SELECT pg_catalog.setval('public."GRID_CELL_id_seq"', 251, false);
 SELECT pg_catalog.setval('public."GRID_id_seq"', 2, false);
