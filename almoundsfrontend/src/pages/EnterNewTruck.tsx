@@ -206,11 +206,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewGrowerSub'),
             [
                 {
-                    text: "Add",
+                    text: i18n.t('EnterNewTruck.Add'),
                     onPress: (text) => changeGrower(text.trim())
                 },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               },
             ],
@@ -223,11 +223,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewVarietySub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeAlmondType(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               }
             ]
@@ -240,11 +240,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewFieldSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeField(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               }
             ]
@@ -257,11 +257,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewHSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeHandler(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               },
 

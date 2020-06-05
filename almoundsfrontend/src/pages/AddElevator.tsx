@@ -258,9 +258,9 @@ export default function AddElevator(props) {
     // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "Invalid placement of the elevator", "There is already another elevator at this cell",
+        i18n.t('MoveElevator.InvalidPlace'), i18n.t('MoveElevator.Another'),
         [
-            { text: "Ok", onPress: () => console.log("Ok pressed") }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: "Ok", onPress: () => console.log("Ok pressed") } 
         ],
         { cancelable: false }
     );
@@ -414,7 +414,7 @@ export default function AddElevator(props) {
     };
 
     const onDisableClick = () => {
-        createAlert("Invalid place for an elevator", "Please only place elevators on enabled cells.")
+        createAlert(i18n.t('MoveElevator.InvalidCell'), i18n.t('MoveElevator.OnlyPlace'))
     }
 
     // Render a single cell

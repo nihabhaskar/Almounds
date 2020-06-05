@@ -517,6 +517,7 @@ export default {
         NewFieldSub: 'Enter the name of the field to be added.',
         NewH: 'Enter New Handler',
         NewHSub: 'Enter the name of the handler to be added.',
+        Add: "Add",
     },
 
     EditLoads: {

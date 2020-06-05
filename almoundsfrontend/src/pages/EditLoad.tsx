@@ -283,11 +283,11 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewGrowerSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeGrower(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               },
             ],
@@ -300,11 +300,11 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewVarietySub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeAlmondType(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               }
             ],
@@ -317,11 +317,11 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewFieldSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeField(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               },
             ],
@@ -334,11 +334,11 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewHSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeHandler(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               }
             ],

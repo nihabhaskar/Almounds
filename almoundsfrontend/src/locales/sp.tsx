@@ -24,7 +24,7 @@ export default {
         Title: "Escoge la cuadrícula y la celda a la que quieres añadir el ascensor SR-",
         ConfrimCreation: "Creación del ascensor Confrim",
         Adding: "Añadiendo...",
-        GridSelection: "Selección de la Cuadrícula"
+        GridSelection: "Selección de Cuadrícula"
     },
     AddGrid: {
         Header: 'Añadir Cuadrículas',
@@ -418,7 +418,6 @@ export default {
         PassBannerBody: 'Contraseña cambiada con éxito.',
         Required: 'Este campo es obligatorio.'
     },
-
     ChangeLocation: {
         SameLocationTitle: 'Ubicación Diferente',
         SameLocationBody: 'No se puede asignar esta carga a esta celda porque ya se dirige hacia allí. Elija otra ubicación.',
@@ -513,6 +512,7 @@ export default {
         NewFieldSub: 'Ingrese el nombre del campo que se agregará.',
         NewH: 'Ingrese Nuevo Controlador',
         NewHSub: 'Ingrese el nombre del controlador que se agregará.',
+        Add: "Añadir",
     },
 
     EditLoads: {
