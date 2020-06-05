@@ -348,6 +348,9 @@ export default function EditGrid(props) {
                     setGrid(response.data.grid);
                 }
             )
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
             setModal(false);
             setConfirmButton(false);
             setNothingChanged(true);
@@ -540,6 +543,9 @@ export default function EditGrid(props) {
                     }
                 }
                 enabled = (rows * cols) - disabled;
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
             })
         enabled = (rows * cols) - disabled;
 

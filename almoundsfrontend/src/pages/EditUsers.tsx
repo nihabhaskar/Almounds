@@ -71,6 +71,9 @@ export default function EditUsers(props) {
                 setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
                 setRefreshing(false);
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
         }, [])
     );
 
@@ -109,6 +112,9 @@ export default function EditUsers(props) {
                 setAllUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
                 setPartialUsers(response.data.users.filter(user => user.first_name != currentUser.first_name));
                 setRefreshing(false);
+        })
+        .catch(function() {
+            console.log("This shouldn't happen");
         })
 
         setRefreshing(false);

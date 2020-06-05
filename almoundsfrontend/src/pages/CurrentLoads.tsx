@@ -135,6 +135,9 @@ export default function CurrentLoads(props) {
               setIsRefreshing(false);
 
           })
+          .catch(function() {
+            console.log("This shouldn't happen");
+        })
       }, [])
   );
 
@@ -148,6 +151,9 @@ export default function CurrentLoads(props) {
             setPartialLoads(response.data.loads);
             setIsRefreshing(false);
 
+    })
+    .catch(function() {
+      console.log("This shouldn't happen");
     })
 }
 

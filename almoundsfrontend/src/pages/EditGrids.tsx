@@ -141,6 +141,9 @@ export default function EditGrids(props) {
         .then(function(response) {
             props.navigation.navigate('Edit Grid', {grid: response.data.grid})
         })
+        .catch(function() {
+            console.log("This shouldn't happen");
+        })
     }
     if (!isLoaded) {
         return <AppLoading/>
