@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { useFonts } from '@use-expo/font';
-import { Form, Label, Button, Text } from 'native-base';
+import { Form, Label, Text } from 'native-base';
+import { Button } from 'react-native-elements';
 import { View, Alert, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
@@ -18,69 +19,70 @@ const customFonts = {
 };
 
 const styles = StyleSheet.create({
-  buttonText: {
-    fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Bold",
-    alignItems: 'center',
-    textAlign: 'center',
-    color: "#fff",
-  },
-  buttonCont: {
-      top: "70%",
-      width: "100%",
-      backgroundColor: "#A8A8A8",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-  },
-  buttonRow: {
-    flexDirection: 'row',
-    width: "100%",
-    alignSelf: 'center',
-  },
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  form: {
-      backgroundColor: "#fff",
-      width: "90%",
-      alignSelf: 'center',
-      position: 'absolute',
-      bottom: "50%",
-  },
-  container1: {
-      flex: 1,
+    confirmButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },   
+    disabledButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+        alignSelf: 'center',
+        width: '85%',
+    },
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        color: "#FFFFFF",
+    },
+    container: {
+        flex: 1,
+        backgroundColor: '#fff',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    form: {
+        backgroundColor: "#fff",
+        width: "90%",
+        alignSelf: 'center',
+        position: 'absolute',
+        bottom: "50%",
+    },
+    container1: {
+        flex: 1,
         width: '80%',
         alignSelf: 'center',
-  },
-  label: {
-    alignSelf: 'center',
-    width: "100%",
-    fontFamily: "Quicksand-Medium",
-  },
-  overlay: {
-    marginTop:'11%',
-  },
-  titleLabel: {
-    alignSelf: 'center',
-    fontSize: 0.13 * width,
-    fontFamily: "Quicksand-Bold",
-    textAlign: 'center',
-  },
-  confirmContainer: {
-    marginLeft: 0.009 * width,
-    top: '12%',
-    left: '2%',
-    width: "90%",
-    height:"22%",
-    backgroundColor: "#24E03A",
-    alignSelf: 'center',
-    justifyContent: "center",
-    borderRadius: .02 * height
-  },
+    },
+    label: {
+        alignSelf: 'center',
+        width: "100%",
+        fontFamily: "Quicksand-Medium",
+    },
+    overlay: {
+        marginTop:'11%',
+    },
+    titleLabel: {
+        alignSelf: 'center',
+        fontSize: 0.13 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+    },
+    confirmContainer: {
+        marginLeft: 0.009 * width,
+        top: '12%',
+        left: '2%',
+        width: "90%",
+        height:"22%",
+        backgroundColor: "#24E03A",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height
+    },
 });
 
 export default function EditGrids(props) {
@@ -146,9 +148,7 @@ export default function EditGrids(props) {
                         <View style={styles.container1}>
                             <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={grid} label='Grid Selection' data={allGrids} onChangeText={(value) => setGrid(value)} />
                         </View>
-                        <Button style={styles.confirmContainer} onPress={() => onConfirm()} >
-                            <Text style={styles.buttonText}>Confirm</Text>
-                        </Button>
+                        <Button title="Confirm" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabled={grid==""} onPress={() => onConfirm()}/>
                     </Form>
                 </View>
             </View>

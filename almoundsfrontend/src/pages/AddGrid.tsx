@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useFonts } from '@use-expo/font';
-import { Form, Label, Button, Item, Input } from 'native-base';
+import { Form, Label, Item, Input } from 'native-base';
+import { Button } from 'react-native-elements';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions } from 'react-native';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
@@ -20,38 +21,36 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
-    confirmContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#24E03A",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
+    submitButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    cancelContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
+    editButton: {
+        backgroundColor: "#4DC1F7",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    // Button text
+    disabledButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+        width: '90%',
+        alignSelf: 'center',
+    },
     buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
+        color: "#FFFFFF",
     },
     container: {
         flex: 1,
@@ -89,41 +88,6 @@ const styles = StyleSheet.create({
         width: "100%",
         backgroundColor: "#FFFFFF",
         flex: 1,
-    },
-    submitContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
-    },
-    editContainer: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .011 * height,
-    },
-    disabledContainer: {
-        marginLeft: 0.009 * width,
-        top: '10%',
-        left: '.25%',
-        width: "90%",
-        height: "20%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
     },
     text: {
         fontFamily: 'Quicksand-Medium',
@@ -391,8 +355,8 @@ export default function AddGrid(props) {
                 colString="Number of columns must be a whole number.";
                 return true;
             }
-            if (parseInt(field, 10) > 26) {
-                colString="Number of columns cannot be greater than 26.";
+            if (parseInt(field, 10) > 25) {
+                colString="Number of columns cannot be greater than 25.";
                 return true;
             }
             return false;
@@ -407,6 +371,10 @@ export default function AddGrid(props) {
         } else {
             if (field=="") {
                 nameString="This is a required field.";
+                return true;
+            }
+            if (field.charAt(0).toUpperCase() != field.charAt(0)) {
+                nameString="First letter must be capitalized.";
                 return true;
             } else {
                 type ="info";
@@ -426,6 +394,10 @@ export default function AddGrid(props) {
                 nameString="This is a required field.";
                 return true;
             }
+            if (field.charAt(0).toUpperCase() != field.charAt(0)) {
+                nameString="First letter must be capitalized.";
+                return true;
+            } 
             if (deletedGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
                 disabled = true;
                 type="info"
@@ -444,15 +416,11 @@ export default function AddGrid(props) {
     function Button2 () {
         if (hasErrorLocationText(location) && nameString === "This grid has been deleted.") {
             return (
-                <Button style={styles.editContainer} onPress={() => gridExists()} >
-                    <Text style={styles.buttonText}>Restore Grid</Text>
-                </Button>
+                <Button title="Restore Grid" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => gridExists()}/>
             );
         } else if (hasErrorLocationText(location) && nameString === "This grid already exists.") {
             return (
-                <Button style={styles.editContainer} onPress={() => goToEdit()} >
-                    <Text style={styles.buttonText}>Edit Grid</Text>
-                </Button>
+                <Button title="Edit Grid" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => goToEdit()}/>
             );
         } else {
             return <></>
@@ -539,15 +507,13 @@ export default function AddGrid(props) {
                             >
                             {colString}
                         </HelperText>
-                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName} onPress={() => gridExists()} >
-                            <Text style={styles.buttonText}>Submit</Text>
-                        </Button>
+                        <Button title="Submit" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.submitButton} disabledStyle={styles.disabledButton} disabledTitleStyle={styles.buttonText} disabled={nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocationText(location) || firstRows || firstCols || firstName} onPress={() => gridExists()}/>
                         <Button2/>
                     </Form>
                     <Modal visible={modal}>
                         <Form style={styles.form1}>
                             <Label style={styles.title}>Restoring Deleted Grid</Label>
-                            <Label style={styles.subtitle}>This grid has been deleted, you can either restore this grid if it is of the same name, or choose another name for your new grid. </Label>
+                            <Label style={styles.subtitle}>This grid has previously been deleted. If you do not wish to restore it, you will have to pick another grid name.</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
                                     <Label style={styles.field}>Grid Name:</Label>
@@ -558,15 +524,11 @@ export default function AddGrid(props) {
                                     <Input placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Cols:</Label>
+                                    <Label style={styles.field}>Columns:</Label>
                                     <Input placeholder={cols.toString()} disabled={true} />
                                 </Item>
-                                <Button style={styles.confirmContainer} onPress={() => reAdd()} >
-                                    <Text style={styles.buttonText}>Restore</Text>
-                                </Button>
-                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>Cancel</Text>
-                                </Button>
+                                <Button title="Restore" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.submitButton} onPress={() => reAdd()}/>
+                                <Button title="Cancel" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setModal(false)}/>
                                 <Spinner
                                     visible={spinner}
                                     textContent={'Restoring Grid...'}

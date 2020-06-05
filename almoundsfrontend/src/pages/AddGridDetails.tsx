@@ -272,7 +272,6 @@ export default function EditGridCells(props) {
         }
         tempData[cell].enabled = !(tempData[cell].enabled);
         setData(tempData);
-        console.log(disabledCells)
     } 
     
     const renderItem = ({item}) => {
@@ -437,7 +436,7 @@ export default function EditGridCells(props) {
                                     <Input placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Cols:</Label>
+                                    <Label style={styles.field}>Columns:</Label>
                                     <Input placeholder={cols.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>

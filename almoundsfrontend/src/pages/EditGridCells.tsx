@@ -28,6 +28,16 @@ const styles = StyleSheet.create({
         borderRadius: .02 * height,
         marginRight: 10,
     },
+    // Confirm button
+    disabled: {
+        top: '2%',
+        width: "45%",
+        backgroundColor: "#B3B3B3",
+        alignSelf: 'center',
+        justifyContent: "center",
+        borderRadius: .02 * height,
+        marginRight: 10,
+    },
     // Stockpile title
     title: {
         alignSelf: 'center',
@@ -333,16 +343,18 @@ export default function EditGridCells(props) {
                 return truecell.key == item.key
             })
             if (tempData[cell].blocked) {
-                cellsToRestore.push(tempData[cell]);
                 let index = cellsToDelete.indexOf(tempData[cell])
                 if (index > -1) {
                     cellsToDelete.splice(index, 1)
+                } else {
+                    cellsToRestore.push(tempData[cell])
                 }
             } else {
-                cellsToDelete.push(tempData[cell]);
                 let index = cellsToRestore.indexOf(tempData[cell])
                 if (index > -1) {
                     cellsToRestore.splice(index, 1)
+                } else {
+                    cellsToDelete.push(tempData[cell])
                 }
             }
             tempData[cell].blocked = !tempData[cell].blocked;
@@ -475,7 +487,7 @@ export default function EditGridCells(props) {
                         </View>
                     </ScrollView>
                     <View style={styles.bottomRow}>
-                        <Button style={styles.confirmContainer} onPress={() => confirm()} >
+                        <Button disabled={deleteCell.length == 0 && restoreCell.length == 0} style={(deleteCell.length == 0 && restoreCell.length == 0) ? styles.disabled : styles.confirmContainer} onPress={() => confirm()} >
                                 <Text style={styles.buttonText}>Confirm</Text>
                         </Button>
                         <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
@@ -495,7 +507,7 @@ export default function EditGridCells(props) {
                                     <Input placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Cols:</Label>
+                                    <Label style={styles.field}>Columns:</Label>
                                     <Input placeholder={cols.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>

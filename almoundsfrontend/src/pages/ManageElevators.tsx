@@ -2,7 +2,7 @@ import React from 'react';
 import { useFonts } from '@use-expo/font';
 import { Form, Label} from 'native-base';
 import { View, StyleSheet, Dimensions } from 'react-native';
-import { Button } from 'react-native-elements'
+import { Button } from 'react-native-elements';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import { AppLoading } from 'expo';

@@ -177,11 +177,11 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on a cell with loads
     const createElevatorAlert = (elevatorId: number, gridCell: object) =>
     Alert.alert(
-         "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nYou can also see the information about the load you selected by pressing the second option.",
+        i18n.t('Home.ElevatorHere'), i18n.t('Home.NeedEdit'),
         [
-        { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators", params: {elevatorName: elevatorId}})) }, {text: "See Grid Cell", onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
+        { text: i18n.t('Home.EditElev'), onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators", params: {elevatorName: elevatorId}})) }, {text: i18n.t('Home.SeeCell'), onPress: () => (props.navigation.navigate("Load Info", {cell: gridCell}))},  
 
-        { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+        { text: i18n.t('Home.Cancel'), onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
     );
@@ -189,9 +189,9 @@ export default function Home(props) {
     // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "There is an elevator at this cell", "If you need to edit this elevator, go ahead and press the button.\nThere is no load here currently.",
+        i18n.t('Home.ElevatorHere'), i18n.t('Home.NeedEditNo'),
         [
-            { text: "Edit Elevator", onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators",  params: {elevatorName: elevatorId}})) }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: i18n.t('Home.EditElev'), onPress: () => (props.navigation.navigate("Manage Elevators", {screen: "Edit Elevators",  params: {elevatorName: elevatorId}})) }, { text: i18n.t('Home.Cancel'), onPress: () => (console.log("Cancel pressed"))}
         ],
         { cancelable: false }
     );
@@ -357,14 +357,14 @@ export default function Home(props) {
 
     // Select a cell methods - invalid cell
     const onSelectInvalid = () => {
-        createAlert("Invalid Stockpile",  "This stockpile does not exist on the grid.\nPlease check another.");
+        createAlert(i18n.t('Home.InvalidStockpileTitle'),  i18n.t('Home.InvalidStockpileBody'));
     };
 
     // Select a cell methods - empty cell
     const onSelectEmpty = (elevatorId: number) => {
         // If there is no elevator (or not an admin), prompt
         if (elevatorId == 0) {
-            createAlert("Empty Stockpile", "This stockpile doesn't currently have any loads.\nPlease check another.");
+            createAlert(i18n.t('Home.EmptyStockpileTitle'), i18n.t('Home.EmptyStockpileBody'));
         // Create alert to move elevator
         } else {
             createElevatorAlertEmpty(elevatorId);
@@ -459,8 +459,8 @@ export default function Home(props) {
         if (ID === 0) {
             return (
                 <View style={styles.container4}>
-                    <Text style={styles.container2}>Hi, {user.first_name}!</Text>
-                    <Text style={styles.subtitle}>Select a grid to proceed</Text>
+                    <Text style={styles.container2}>{i18n.t('Home.Title')}{user.first_name}!</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Home.Subtitle')}</Text>
                 </View>  
             )
         // Otherwise
@@ -502,7 +502,7 @@ export default function Home(props) {
                         }
                         stickyHeaderIndices={[1]}>
                         <View style={styles.container1}>
-                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('Home.GridSelection')} data={gridOptions} onChangeText={chooseGrid} />
                         </View>
                         <Body1/>
                         <Body2/>

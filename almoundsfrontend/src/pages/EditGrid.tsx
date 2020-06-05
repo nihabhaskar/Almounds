@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Form, Label, Button, Text, Item, Input } from 'native-base';
+import { Form, Label, Text, Item, Input } from 'native-base';
 import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
+import { Button } from 'react-native-elements';
 import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
@@ -19,6 +20,47 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
+    editButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    editCellsButton: {
+        backgroundColor: "#4DC1F7",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    disabledButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+        width: '90%',
+        alignSelf: 'center',
+    },
+    buttonWrapper2: {
+        marginBottom: "7%",
+        width: '90%',
+        alignSelf: 'center',
+    },    
+    buttonWrapper3: {
+        marginBottom: "7%",
+        width: '80%',
+        alignSelf: 'center',
+    },
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        color: "#FFFFFF",
+    },
     container: {
         flex: 1,
         backgroundColor: '#fff',
@@ -53,52 +95,6 @@ const styles = StyleSheet.create({
         width: "90%",
         alignSelf: 'center',
         position: 'absolute',
-    },
-    // Button text
-    buttonText: {
-        fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
-        textAlign: 'center',
-        justifyContent: 'center',
-        color: "#fff",
-        width: "90%",
-    },
-    disabledContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
-    },
-    updateContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
-    },
-    editContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#4DC1F7",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
-    },
-    deleteContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
     },
       // Stockpile title
     title: {
@@ -383,6 +379,11 @@ export default function EditGrid(props) {
                 console.log("Grid is not deleted");
             })
         setDeleteButton(false);
+        showMessage({
+            message: "Grid Deletion Success",
+            description: location + " Grid was deleted.",
+            type: "success"
+        });
         props.navigation.navigate("Edit Grids")
     }
 
@@ -478,6 +479,10 @@ export default function EditGrid(props) {
                 nameString="This is a required field.";
                 return true;
             }
+            if (field.charAt(0).toUpperCase() != field.charAt(0)) {
+                nameString="First letter must be capitalized.";
+                return true;
+            }
             return false;
         }
     }
@@ -512,7 +517,7 @@ export default function EditGrid(props) {
                 enabled = 0;
                 disabled = 0;
                 for (let i = 0; i < response.data.grid_cells.length; i++) {
-                    if (response.data.grid_cells[i].is_deleted === true) {
+                    if (response.data.grid_cells[i].is_invalid === true) {
                         disabled = disabled + 1;
                     } else {
                         enabled = enabled + 1;
@@ -594,15 +599,9 @@ export default function EditGrid(props) {
                             >
                             You must make a change before you can update the grid.
                         </HelperText>
-                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged()) ? styles.disabledContainer : styles.updateContainer} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()} >
-                            <Text style={styles.buttonText}>Update</Text>
-                        </Button>
-                        <Button style={styles.editContainer} onPress={() => editCells()} >
-                            <Text style={styles.buttonText}>Edit Grid Cells</Text>
-                        </Button>
-                        <Button style={styles.deleteContainer} onPress={() => setDeleteModal(true)} >
-                            <Text style={styles.buttonText}>Delete Grid</Text>
-                        </Button>
+                        <Button title="Update" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()}/>
+                        <Button title="Edit Grid Cells" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editCellsButton} onPress={() => editCells()}/>
+                        <Button title="Delete Grid" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.cancelButton} onPress={() => setDeleteModal(true)}/>
                     </Form>
                     <Modal visible={modal}>
                         <Form style={styles.form}>
@@ -610,30 +609,26 @@ export default function EditGrid(props) {
                             <View>
                                 <Item style={styles.label} disabled={true}>
                                     <Label style={styles.field}>Grid Name:</Label>
-                                    <Input placeholder={location} disabled={true} />
+                                    <Input style={styles.text} placeholder={location} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
                                     <Label style={styles.field}>Rows:</Label>
-                                    <Input placeholder={rows.toString()} disabled={true} />
+                                    <Input style={styles.text} placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Cols:</Label>
-                                    <Input placeholder={cols.toString()} disabled={true} />
+                                    <Label style={styles.field}>Columns:</Label>
+                                    <Input style={styles.text} placeholder={cols.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
                                     <Label style={styles.field}>Active Cells:</Label>
-                                    <Input placeholder={enabled.toString()} disabled={true} />
+                                    <Input style={styles.text} placeholder={enabled.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
                                     <Label style={styles.field}>Disabled Cells:</Label>
-                                    <Input placeholder={disabled.toString()} disabled={true} />
+                                    <Input style={styles.text} placeholder={disabled.toString()} disabled={true} />
                                 </Item>
-                                <Button style={styles.addContainer} onPress={() => onSubmit()} >
-                                    <Text style={styles.buttonText}>Update</Text>
-                                </Button>
-                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>Cancel</Text>
-                                </Button>
+                                <Button title="Update" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => onSubmit()}/>
+                                <Button title="Cancel" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setModal(false)}/>
                                 <Spinner
                                         visible={spinner}
                                         textContent={'Updating Grid...'}
@@ -645,14 +640,9 @@ export default function EditGrid(props) {
                     <Modal visible={deleteModal}>
                         <View style={styles.container1}>
                             <Label style={styles.title}>Confirm Deletion</Label>
-                            <Text style={styles.label1}>Are you sure that you want to delete {grid.location} Grid?
-                                If you want to repopulate this grid later, you can go to the Add Grid page.</Text>
-                            <Button style={styles.deleteContainer} disabled={deleteButton} onPress={() => onDelete()} >
-                                <Text style={styles.buttonText}>Delete Grid</Text>
-                            </Button>
-                            <Button style={styles.cancelContainer2} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
-                                <Text style={styles.buttonText}>Cancel</Text>
-                            </Button>
+                            <Text style={styles.label1}>Are you sure that you want to delete {grid.location} Grid?{"\n\n"}This action will remove the {grid.location} Grid from all user's views.</Text>
+                            <Button title="Delete Grid" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper3} buttonStyle={styles.editButton} onPress={() => onDelete()}/>
+                            <Button title="Cancel" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper3} buttonStyle={styles.cancelButton} onPress={() => setDeleteModal(false)}/>
                             <Spinner
                                 visible={spinner}
                                 textContent={'Deleting Grid...'}
