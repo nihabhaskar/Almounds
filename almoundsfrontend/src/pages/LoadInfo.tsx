@@ -8,6 +8,7 @@ import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -117,13 +118,14 @@ export default function LoadInfo(props) {
     const [refreshing, setRefreshing] = React.useState(false);
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
+    changeLocaleLanguage(user.language)
 
     // Passed in cell object
     const {cell} = props.route.params;
 
     // Information from the cell object to be initialized
     const [fullness, setFullness] = useState((cell.fullness * 25) + "%");
-    const [shellType, setShellType] = useState(cell.inshell ? ("Inshell") : ("Meats"));
+    const [shellType, setShellType] = useState(cell.inshell ? (i18n.t('LoadInfo.Outshell')) : (i18n.t('LoadInfo.Inshell')));
     const [handler, setHandler] = useState(cell.curr_handler);
     const [almondType, setAlmondType] = useState(cell.curr_almond);
     const [field, setField] = useState(cell.curr_field);
@@ -165,7 +167,7 @@ export default function LoadInfo(props) {
                 setField(response.data.grid_cell.curr_field);
                 setGrower(response.data.grid_cell.curr_grower);
                 setPile((response.data.grid_cell.col > 8) ? ((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col) + response.data.grid_cell.row)) : ((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col - 1)) + response.data.grid_cell.row));
-                setShellType(response.data.grid_cell.inshell ? "Inshell" : "Meats");
+                setShellType(response.data.grid_cell.inshell ? (i18n.t('LoadInfo.Outshell')) : (i18n.t('LoadInfo.Inshell')));
                 setFullness(response.data.grid_cell.fullness * 25 + "%");
             })
             .catch( function(error) {
@@ -188,8 +190,8 @@ export default function LoadInfo(props) {
         });
         hideModal();
         showMessage({
-            message: "Empty Success",
-            description: "Emptied stockpile " + pile,
+            message: i18n.t('LoadInfo.EmptyS'),
+            description: i18n.t('LoadInfo.Emptied') + pile,
             type: "success"
         });
         props.navigation.navigate('Home');
@@ -199,7 +201,7 @@ export default function LoadInfo(props) {
     function Empty() {
         if (user.role === "admin") {
             return (
-                <Button title="Empty Cell" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.emptyButton} onPress={() => showModal()}/>
+                <Button title={i18n.t('LoadInfo.EmptyCell')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.emptyButton} onPress={() => showModal()}/>
             );
         } else {
             return (
@@ -214,45 +216,45 @@ export default function LoadInfo(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Stockpile Information" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('LoadInfo.Header')} type="md-arrow-round-back"/>
                 <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}
                     refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                     <Form style={styles.form}>
-                        <Label style={styles.title}>Stockpile {pile}</Label>
+                        <Label style={styles.title}>{i18n.t('LoadInfo.Title')}{pile}</Label>
                         <View>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Grower:</Label>
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Grower')}</Label>
                                 <Input style={styles.text} placeholder={grower} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Field:</Label>
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Field')}</Label>
                                 <Input style={styles.text} placeholder={field} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Variety:</Label>
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Variety')}</Label>
                                 <Input style={styles.text} placeholder={almondType} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Fullness:</Label>
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Fullness')}</Label>
                                 <Input style={styles.text} placeholder={fullness} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Shell Type:</Label>
+                                <Label style={styles.field}>{i18n.t('LoadInfo.ShellType')}</Label>
                                 <Input style={styles.text} placeholder={shellType} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Handler:</Label>
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Handler')}</Label>
                                 <Input style={styles.text} placeholder={handler} disabled={true} />
                             </Item>
                             <Empty/>
                             <Modal visible={modal}>
                                 <View style={styles.modal}>
-                                    <Text style={styles.title}>Confirm Empty Cell</Text>
-                                    <Text style={styles.modalText}>Please ensure that you want to empty the stockpile of all its loads.</Text>
-                                    <Button title="Confirm" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} onPress={() => emptyPile()}/>
-                                    <Button title="Cancel" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => hideModal()}/>
+                                    <Text style={styles.title}>{i18n.t('LoadInfo.ConfTitle')}</Text>
+                                    <Text style={styles.modalText}>{i18n.t('LoadInfo.Confirmation')}</Text>
+                                    <Button title={i18n.t('LoadInfo.Confirm')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} onPress={() => emptyPile()}/>
+                                    <Button title={i18n.t('LoadInfo.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => hideModal()}/>
                                 </View>
                             </Modal>
                         </View>

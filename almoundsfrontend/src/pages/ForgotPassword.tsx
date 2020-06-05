@@ -103,7 +103,6 @@ const styles = StyleSheet.create({
         maxWidth: "30%",
         maxHeight: "20%",
         alignSelf: 'center',
-        //marginBottom: .05 * height,
     },
 });
 
