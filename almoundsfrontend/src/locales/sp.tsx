@@ -222,7 +222,7 @@ export default {
         ConfirmLoad: 'Confirmar Nueva Carga',
         InitialWeight1: 'Peso Inicial (lbs.):',
         Cancel: 'Cancelar',
-        NotZero: 'Initial weight can not be 0.',
+        NotZero: 'El peso inicial no puede ser 0.',
         NewGrower: 'Entrar En Nuevo Productor',
         NewGrowerSub: 'Ingrese el nombre del productor que se agregará.',
         NewVariety: 'Entrar En Nueva Variedad',

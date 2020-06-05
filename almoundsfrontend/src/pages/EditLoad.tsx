@@ -165,6 +165,12 @@ const styles = StyleSheet.create({
       spinnerTextStyle: {
         color: '#FFF'
       },
+      notif: {
+          fontFamily: "Quicksand-Medium"
+      },
+      notiftitle: {
+        fontFamily: "Quicksand-Bold"
+      }
   });
 
 export default function EditLoad(props) { 
@@ -269,14 +275,13 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewGrowerSub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeGrower(text)
-              }
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              },
             ],
           );
     }
@@ -287,13 +292,12 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewVarietySub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeAlmondType(text)
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
               }
             ],
           );
@@ -305,14 +309,13 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewFieldSub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeField(text)
-              }
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              },
             ],
           );
     }
@@ -323,13 +326,12 @@ export default function EditLoad(props) {
             i18n.t('EditLoad.NewHSub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeHandler(text)
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
               }
             ],
           );
@@ -370,7 +372,9 @@ export default function EditLoad(props) {
             showMessage({
                 message: i18n.t('EditLoad.Success'),
                 description: i18n.t('EditLoad.TheFLoad') +  props.route.params.loadToEdit.huller_ticket + i18n.t('EditLoad.hasBeen'),
-                type: "success"
+                type: "success",
+                textStyle: styles.notif,
+                titleStyle: styles.notiftitle
             });
         }
         else {
@@ -378,7 +382,9 @@ export default function EditLoad(props) {
             showMessage({
                 message: i18n.t('EditLoad.Success'),
                 description: i18n.t('EditLoad.TheULoad') + props.route.params.loadToEdit.huller_ticket + i18n.t('EditLoad.hasBeen'),
-                type: "success"
+                type: "success",
+                textStyle: styles.notif,
+                titleStyle: styles.notiftitle
             });
         }
 

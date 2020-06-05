@@ -57,11 +57,7 @@ export default function EditPriorLoads(props) {
             api.get(apiBaseUrl)
             .then(
             function(response) {
-                for(var i = 0; i < response.data.loads.length; i++) {
-                    if(response.data.loads[i].is_dropped_off) {
-                        loads.push(response.data.loads[i]);
-                    }
-                }
+                loads = response.data.loads.filter(item => item.is_dropped_off)
                 setAllLoads(loads);
                 setPartialLoads(loads);
                 setRefreshing(false);
@@ -105,11 +101,7 @@ export default function EditPriorLoads(props) {
         api.get(apiBaseUrl)
         .then(
         function(response) {
-            for(var i = 0; i < response.data.loads.length; i++) {
-                if(response.data.loads[i].is_dropped_off) {
-                    loads.push(response.data.loads[i]);
-                }
-            }
+            loads = response.data.loads.filter(item => item.is_dropped_off)
             setAllLoads(loads);
             setPartialLoads(loads);
         })
@@ -141,7 +133,8 @@ export default function EditPriorLoads(props) {
                                     titleStyle={styles.bold}
                                     subtitle={`${i18n.t('EditLoads.Grower')} ${item.grower}\n${i18n.t('EditLoads.Handler')} ${item.handler}\n${i18n.t('EditLoads.Variety')} ${item.almond_type}`} 
                                     subtitleStyle={styles.text}
-                                    onPress={() => onSelect(item)} 
+                                    onPress={() => onSelect(item)}
+                                    initialNumToRender={10} 
                                 />)}
                             ItemSeparatorComponent = { FlatListItemSeparator }
                         />

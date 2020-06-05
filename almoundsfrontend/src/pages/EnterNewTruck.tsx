@@ -144,6 +144,12 @@ const styles = StyleSheet.create({
     },
     icon: {
         marginLeft: .83 * width,
+    },
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
     }
   });
 
@@ -199,15 +205,14 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewGrower'),
             i18n.t('EnterNewTruck.NewGrowerSub'),
             [
+                {
+                    text: "Add",
+                    onPress: (text) => changeGrower(text)
+                },
               {
                 text: "Cancel",
                 onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
               },
-              {
-                text: "Add",
-                onPress: (text) => changeGrower(text)
-              }
             ],
           );
     }
@@ -218,15 +223,14 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewVarietySub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeAlmondType(text)
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
               }
-            ],
+            ]
           );
     }
 
@@ -236,15 +240,14 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewFieldSub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeField(text)
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
               }
-            ],
+            ]
           );
     }
 
@@ -254,14 +257,14 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewHSub'),
             [
               {
-                text: "Cancel",
-                onPress: () => console.log("Cancel Pressed"),
-                style: "cancel"
-              },
-              {
                 text: "Add",
                 onPress: (text) => changeHandler(text)
-              }
+              },
+              {
+                text: "Cancel",
+                onPress: () => console.log("Cancel Pressed"),
+              },
+
             ],
           );
     }
@@ -348,7 +351,9 @@ export default function TruckInfo(props) {
         showMessage({
             message: i18n.t('EnterNewTruck.LoadCreated'),
             description: i18n.t('EnterNewTruck.NewLoad') + currTicket + i18n.t('EnterNewTruck.BeenCreated'),
-            type: "success"
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle
         });
 
         props.navigation.navigate('Home Navigation');
