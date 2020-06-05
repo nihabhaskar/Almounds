@@ -656,7 +656,7 @@ export default function EditGrid(props) {
                     <Modal visible={deleteModal}>
                         <View style={styles.container1}>
                             <Label style={styles.title}>{i18n.t("EditGrid.ConfirmD")}</Label>
-                            <Text style={styles.label1}>{i18n.t("EditGrid.Sure")}{grid.location}{i18n.t("EditGrid.Grid")}{grid.location}{grid.location}{i18n.t("EditGrid.Views")}</Text>
+                            <Text style={styles.label1}>{i18n.t("EditGrid.Sure")}{grid.location}{i18n.t("EditGrid.Grid")}{grid.location}{i18n.t("EditGrid.Views")}</Text>
                             <Button title={i18n.t("EditGrid.Delete")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper3} buttonStyle={styles.editButton} onPress={() => onDelete()}/>
                             <Button title={i18n.t("AddGrid.Cancel")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper3} buttonStyle={styles.cancelButton} onPress={() => setDeleteModal(false)}/>
                             <Spinner
