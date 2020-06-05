@@ -276,10 +276,10 @@ export default function EditGrid(props) {
                 console.log("Grid is not updated");
             })
         
-        if (location !== grid.location) {
+        if (location.trim() !== grid.location) {
             let apiGridLoc: string = '/api/grids/editgridlocation';
             let locPayload : object = {
-                "location": location,
+                "location": location.trim(),
                 "id": grid.id
             };
             await api.put(apiGridLoc, locPayload) 
@@ -492,11 +492,11 @@ export default function EditGrid(props) {
         if (firstName) {
             return false;
         } else {
-            if (field=="") {
+            if (location.trim()=="") {
                 nameString=i18n.t("AddGrid.Required");
                 return true;
             }
-            if (field.charAt(0).toUpperCase() != field.charAt(0)) {
+            if (location.charAt(0).toUpperCase() != field.charAt(0)) {
                 nameString=i18n.t("AddGrid.Capital");
                 return true;
             }
@@ -508,7 +508,7 @@ export default function EditGrid(props) {
         if (nothingChanged) {
             return false;
         } else {
-            if (location === originalLocationValue && rows === originalRowsValue && cols === originalColsValue) {
+            if (location.trim() === originalLocationValue && rows === originalRowsValue && cols === originalColsValue) {
                 return true;
             }
             return false;
@@ -613,7 +613,7 @@ export default function EditGrid(props) {
                             style={styles.helper}
                             theme={theme}
                             >
-                            {i18n.t("EditGridCells.NoUps")}
+                            {i18n.t("EditGrid.NoUps")}
                         </HelperText>
                         <Button title={i18n.t("EditGrid.Update")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()}/>
                         <Button title={i18n.t("EditGridCells.Header")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editCellsButton} onPress={() => editCells()}/>
