@@ -62,6 +62,9 @@ export default function EditPriorLoads(props) {
                 setPartialLoads(loads);
                 setRefreshing(false);
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
         }, [])
     );
 
@@ -104,6 +107,9 @@ export default function EditPriorLoads(props) {
             loads = response.data.loads.filter(item => item.is_dropped_off)
             setAllLoads(loads);
             setPartialLoads(loads);
+        })
+        .catch(function() {
+            console.log("This shouldn't happen");
         })
 
         setRefreshing(false);
