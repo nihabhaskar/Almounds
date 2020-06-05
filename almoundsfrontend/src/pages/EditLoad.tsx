@@ -276,7 +276,7 @@ export default function EditLoad(props) {
             [
               {
                 text: "Add",
-                onPress: (text) => changeGrower(text)
+                onPress: (text) => changeGrower(text.trim())
               },
               {
                 text: "Cancel",
@@ -293,7 +293,7 @@ export default function EditLoad(props) {
             [
               {
                 text: "Add",
-                onPress: (text) => changeAlmondType(text)
+                onPress: (text) => changeAlmondType(text.trim())
               },
               {
                 text: "Cancel",
@@ -310,7 +310,7 @@ export default function EditLoad(props) {
             [
               {
                 text: "Add",
-                onPress: (text) => changeField(text)
+                onPress: (text) => changeField(text.trim())
               },
               {
                 text: "Cancel",
@@ -327,7 +327,7 @@ export default function EditLoad(props) {
             [
               {
                 text: "Add",
-                onPress: (text) => changeHandler(text)
+                onPress: (text) => changeHandler(text.trim())
               },
               {
                 text: "Cancel",
