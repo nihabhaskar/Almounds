@@ -187,6 +187,9 @@ export default function UserSettings(props) {
                     }
                     setUnameList(tempunames);
                 })
+                .catch(function() {
+                    console.log("This shouldn't happen");
+                })
             console.log("updated")
             user = getCurrUser();
             setUsername(user.username);
@@ -366,6 +369,9 @@ export default function UserSettings(props) {
                     });
 
                     
+                })
+                .catch(function() {
+                    console.log("This shouldn't happen");
                 })
         } else {
             createErrorAlert(i18n.t('UserSettings.MatchPassAlertTitle'), i18n.t('UserSettings.MatchPassAlertBody'));

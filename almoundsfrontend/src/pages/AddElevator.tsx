@@ -307,7 +307,10 @@ export default function AddElevator(props) {
         await api.get(apiBaseUrl)
             .then(async function(response) {
               setNewId(response.data.elevators.length + 1);
-        })
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
     }
 
     // Get information about chosen grid

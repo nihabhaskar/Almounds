@@ -213,7 +213,10 @@ export default function AddUser(props) {
                         tempunames.push(response.data.users[i].username);
                     }
                     setUNameList(tempunames);
-                })
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
             console.log("updated")
         }, [])
     )

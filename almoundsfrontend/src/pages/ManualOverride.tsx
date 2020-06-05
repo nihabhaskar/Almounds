@@ -131,6 +131,9 @@ export default function ManualOverride(props) {
               setPartialLoads(response.data.loads);
               setIsRefreshing(false);
           })
+          .catch(function() {
+            console.log("This shouldn't happen");
+        })
       }, [])
   );
 
@@ -145,6 +148,9 @@ export default function ManualOverride(props) {
             setIsRefreshing(false);
 
     })
+    .catch(function() {
+      console.log("This shouldn't happen");
+  })
 }
 
   // Find a load

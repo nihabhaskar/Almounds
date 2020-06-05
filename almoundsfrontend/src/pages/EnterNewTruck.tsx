@@ -309,6 +309,9 @@ export default function TruckInfo(props) {
                 setAlmondTypeData(newAlmonds.sort((a,b) => a.value.toString().toLowerCase().toString().localeCompare(b.value.toLowerCase().toString())));
                 setIDS(hullerIDS);
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
         }, [])
     );
 

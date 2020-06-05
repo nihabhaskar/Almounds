@@ -248,6 +248,9 @@ export default function AddGrid(props) {
                     .then(function(response) {
                         createAlert(response.data.grid);
                     })
+                    .catch(function() {
+                        console.log("This shouldn't happen");
+                    })
                 }
             })
             .catch(function() {
@@ -290,13 +293,22 @@ export default function AddGrid(props) {
                         .then (function(response) {
                             console.log("Successfully restored grid cell")
                         })
+                        .catch(function() {
+                            console.log("This shouldn't happen");
+                        })
                     }
                         
+                })
+                .catch(function() {
+                    console.log("This shouldn't happen");
                 })
             })
             .catch(function(error) {
                 console.log("Grid is not restored");
             })
+        })
+        .catch(function() {
+            console.log("This shouldn't happen");
         })
         setModal(false);
         showMessage({
@@ -458,6 +470,9 @@ export default function AddGrid(props) {
         api.get(apiBaseUrl, payload)
         .then(function(response) {
             props.navigation.navigate('Edit Grid', {grid: response.data.grid})
+        })
+        .catch(function() {
+            console.log("This shouldn't happen");
         })
     };
 

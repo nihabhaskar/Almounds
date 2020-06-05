@@ -58,6 +58,9 @@ export default function EditPriorLoads(props) {
                 setPartialLoads(response.data.loads);
                 setRefreshing(false);
             })
+            .catch(function() {
+                console.log("This shouldn't happen");
+            })
         }, [])
     );
 
@@ -98,6 +101,9 @@ export default function EditPriorLoads(props) {
             async function(response) {
                 setAllLoads(response.data.loads);
                 setPartialLoads(response.data.loads);
+            })
+            .catch(function() {
+                console.log("This shouldn't happen");
             })
 
         setRefreshing(false);
