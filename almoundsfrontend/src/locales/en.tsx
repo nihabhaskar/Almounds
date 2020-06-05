@@ -306,7 +306,7 @@ export default {
         RequiredField: 'This is a required field.',
         UserExists: 'This username already exists.',
         Success: 'Successful Update',
-        Updated: 'User settings have been updated.'
+        Updated: 'User settings have been updated.',
         SuccessBannerTitle: 'Success',
         SuccessBannerBody: 'User settings updated.',
         PassBannerBody: 'Password successfully changed.',
