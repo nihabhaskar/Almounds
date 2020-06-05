@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { useFonts } from '@use-expo/font';
-import { Form, Input, Item, Label, Button, Card, Icon } from 'native-base';
+import { Form, Item, Input, Label, Card, Icon } from 'native-base';
 import { View, Image, ImageBackground, Text, Alert, StyleSheet, Dimensions } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { AppLoading } from 'expo';
+import { Button } from 'react-native-elements';
 import { AuthContext } from '../navigation/context';
 import api from '../conf';
 
 const customFonts = {
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
 };
 
@@ -16,8 +18,10 @@ let height = Dimensions.get('window').height
 
 const styles = StyleSheet.create({
     logo: {
-        width: '80%',
-        height: '40%',
+        flex: .4,
+        marginTop: .1 * height,
+        height: "100%",
+        width: "100%",
         alignSelf: 'center',
     },
     innerlabel: {
@@ -35,63 +39,60 @@ const styles = StyleSheet.create({
         opacity: 1
     }, 
     container: {
-      flex: 1,
-      backgroundColor: '#fff',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    useForm: {
-        position: 'absolute', 
-        width: "95%",
-    },
-    buttonView: {
-        alignItems: 'center', 
-        position: 'relative',
-        width: "100%"
+        flex: 1,
+        alignItems: 'center',
     },
     form: {
-        flex: 1,
-        backgroundColor: "#ffffff",
-        width: "100%",
+        flex: .35,
+        width: "90%",
         alignSelf: 'center',
-        position: 'relative',
-        borderRadius: 0.06 * width,
+        borderRadius: 0.03 * height,
+        backgroundColor: "#FFFFFF",
+    },
+    form1: {
+        width: "100%",
+        backgroundColor: '#FFFFFF',
+        alignSelf: 'center',
+        justifyContent: 'center',
+        borderRadius: 0.03 * height,
+        paddingBottom: 0.03 * height,
+    },
+    fix: {
+        width: "95%",
+        alignSelf: 'center',
+        alignItems: 'center',
+        paddingTop: .02 * height, 
+        borderRadius: 0.03 * height,
+        paddingBottom: 0.03 * height,
+    },
+    field: {
+        alignSelf: 'center',
+        marginRight: 0.03 * width,
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
-        fontWeight: "500",
-        alignItems: 'center',
+        fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         color: "#ffffff",
     },
-    loginButton: {
-        top: .027 * height,
-        width: "90%",
+    addButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        width: 0.75 * width,
+    },
+    editButton: {
         backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        left: .025 * width
+        borderRadius: 0.03 * height,
+        width: 0.75 * width,
     },
-    passButton: {
-        top: .04 * height,
-        width: "90%",
-        backgroundColor: "#919799",
-        flexDirection: "row",
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        left: .025 * width
+    buttonWrapper: {
+        marginTop: "8%",
+        alignItems: 'center',
     },
-    userpassword: {
-        flex: 1, 
-        alignItems: 'center', 
-        maxHeight: "35%", 
-        height: "20%", 
-        position: 'relative', 
-        width: "90%", 
-        alignSelf: 'center'
-    }
+    buttonWrapper2: {
+        marginTop: "5%",
+        alignItems: 'center',
+    },
 });
   
 export default function Login(props) {
@@ -156,38 +157,34 @@ export default function Login(props) {
     } else {
         return (
             <KeyboardAwareScrollView
-                style={{ backgroundColor: '#b18d68' }}
+                style={{ backgroundColor: '#C0B8AF' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}
                 contentContainerStyle={styles.container}
                 scrollEnabled={false}>
                 <ImageBackground style= { styles.backgroundImage } source={require('../../assets/background-image2.jpg')}>
-                <Image
-                style={styles.logo}
-                source={require('../../assets/almounds.png')}
-                />
-                <View style={styles.userpassword}>
-                    <Card style={styles.form}>
-                        <Form style={styles.useForm}>
-                            <Item floatingLabel>
-                                <Label style={styles.innerlabel}>Username</Label>
-                                <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
-                            </Item> 
-                            <Item floatingLabel>
-                                <Label style={styles.innerlabel}>Password</Label>
-                                <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit()} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
-                                <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
-                            </Item>
-                            <View style={styles.buttonView}>
-                                <Button style={styles.loginButton} onPress={() => onSubmit()} >
-                                    <Text style={styles.button}>Sign In</Text>
-                                </Button>
-                                <Button style={styles.passButton} onPress={() => forgotPassword()} >
-                                    <Text style={styles.button}>Forgot Password</Text>
-                                </Button>
-                            </View>
-                        </Form>
-                    </Card>
-                </View>
+                    <Image
+                    style={styles.logo}
+                    source={require('../../assets/almounds.png')}
+                    />
+                    <View style={{flex: .1}}></View>
+                        <Card style={styles.form}>
+                            <Form style={styles.form1}>
+                                <View style={styles.fix}>
+                                    <Item style={styles.field} floatingLabel>
+                                        <Label style={styles.innerlabel}>Username</Label>
+                                        <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUser(text)} value={user} />
+                                    </Item> 
+                                    <Item style={styles.field} floatingLabel>
+                                        <Label style={styles.innerlabel}>Password</Label>
+                                        <Input style={styles.input} returnKeyType="done" secureTextEntry={secureText} onSubmitEditing={(event) => onSubmit()} autoCapitalize="none" autoCorrect={false} onChangeText={(pass) => setPass(pass)} value={password} />     
+                                        <Icon type="FontAwesome" name={eye} onPress={() => setSecureText(!secureText)} />  
+                                    </Item>
+                                    <Button title="Sign In" titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} onPress={() => onSubmit()}/>
+                                    <Button title="Forgot Password" titleStyle={styles.button} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editButton} onPress={() => forgotPassword()}/>
+                                </View>
+                            </Form>
+                        </Card>  
+                    <View style={{flex: .15}}></View>
                 </ImageBackground>
             </KeyboardAwareScrollView>
         );

@@ -156,6 +156,11 @@ const styles = StyleSheet.create({
       spinnerTextStyle: {
         color: '#FFF'
       },
+          // Labels for each field
+    label1: {
+        alignSelf: 'center',
+        width: "100%",
+    },
   });
 
 export default function EditLoad(props) { 
@@ -433,27 +438,27 @@ export default function EditLoad(props) {
                     contentContainerStyle={styles.container}
                     scrollEnabled={true}>
                     <Form style={styles.form}>
-                            <Item style={styles.input} disabled={true}>
+                            <Item style={styles.label1} disabled={true}>
                                 <Label style={styles.text2}>Grower:</Label>
                                 <Input style={styles.text2} value={grower} disabled={true} />
                             </Item>
-                            <Item style={styles.input} disabled={true}>
+                            <Item style={styles.label1} disabled={true}>
                                 <Label style={styles.text2}>Handler:</Label>
                                 <Input style={styles.text2} value={handler} disabled={true} />
                             </Item>
-                            <Item style={styles.input} disabled={true}>
+                            <Item style={styles.label1} disabled={true}>
                                 <Label style={styles.text2}>Variety:</Label>
                                 <Input style={styles.text2} value={almondType} disabled={true} />
                             </Item>
-                            <Item style={styles.input} disabled={true}>
+                            <Item style={styles.label1} disabled={true}>
                                 <Label style={styles.text2}>Field:</Label>
                                 <Input style={styles.text2} value={field} disabled={true} />
                             </Item>
-                            <Item style={styles.input} disabled={true}>
+                            <Item style={styles.label1} disabled={true}>
                                 <Label style={styles.text2}>Shell Type:</Label>
                                 <Input style={styles.text2} value={shell} disabled={true} />
                             </Item>
-                            <Item style={styles.input} disabled={true}>
+                            <Item style={styles.label1} disabled={true}>
                                 <Label style={styles.text2}>Initial weight (lbs.):</Label>
                                 <Input style={styles.text2} value={textInitialWeight} disabled={true} />
                             </Item>

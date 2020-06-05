@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     label2: {
         alignSelf: 'center',
         width: "104%",
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-Medium",
       },
   });
 
