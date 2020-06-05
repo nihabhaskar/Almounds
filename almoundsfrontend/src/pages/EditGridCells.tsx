@@ -1,7 +1,8 @@
 import React, {useState, useEffect, useRef} from 'react';
 import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
-import { Form, Button, Label, Item, Input } from 'native-base';
+import { Form, Label, Item, Input } from 'native-base';
+import { Button } from 'react-native-elements';
 import { View, Text, TouchableOpacity, FlatList, Alert, Modal, StyleSheet, Dimensions, SafeAreaView, ScrollView } from 'react-native';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
@@ -20,25 +21,11 @@ const customFonts = {
 };
 
 const styles = StyleSheet.create({
-    // Confirm button
-    confirmContainer: {
-        top: '2%',
-        width: "45%",
-        backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginRight: 10,
+    notif: {
+        fontFamily: "Quicksand-Medium"
     },
-    // Confirm button
-    disabled: {
-        top: '2%',
-        width: "45%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginRight: 10,
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
     },
     // Stockpile title
     title: {
@@ -61,45 +48,48 @@ const styles = StyleSheet.create({
         position: 'absolute',
         justifyContent: 'space-between'
     },
-    // Cancel button
-    cancelContainer: {
-        top: "2%",
-        width: "45%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-    },
     label: {
         alignSelf: 'center',
         textAlign: 'center',
         width: "104%",
         fontFamily: "Quicksand-Bold",
-        fontSize: 0.045 * width,
-        
+        fontSize: 0.045 * width,   
+    },
+    confirmButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    editButton: {
+        backgroundColor: "#4DC1F7",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    disabledButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+        width: '43%',
+        alignSelf: 'center',
+    },
+    buttonWrapper2: {
+        marginTop: "7%",
+        width: '90%',
+        alignSelf: 'center',
     },
     buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
-      },
-    buttonCont: {
-        width: "50%",
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        bottom: "10%"
-    },
-    buttonCont1: {
-        marginLeft: 0.009 * width,
-        left:"7%",
-        width: "90%",
-        backgroundColor: "#A8A8A8",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .011 * height,
+        color: "#FFFFFF",
     },
     // Grid cells
     full0: {
@@ -167,24 +157,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
       },
-    buttonContModal: {
-        top: "10%",
-        width: "80%",
-        backgroundColor: "#A8A8A8",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .011 * height,
-    },
-    buttonModal: {
-        fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
-        fontWeight: "500",
-        alignItems: 'center',
-        textAlign: 'center',
-        color: "#fff",
-        width: "90%",
-    },
     bottomRow: {
         flex: .1,
         flexDirection: 'row',
@@ -232,27 +204,6 @@ const styles = StyleSheet.create({
         width: "90%",
         alignSelf: 'center',
         textAlign: 'center',
-    },
-    // Cancel button
-    cancelContainer2: {
-        top: "2%",
-        width: "80%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-    },
-    // Confirm button
-    updateContainer: {
-        top: '5%',
-        width: "80%",
-        backgroundColor: "#24E03A",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
-        marginTop: .03 * height,
     },
     spinnerTextStyle: {
         color: '#FFF'
@@ -452,7 +403,9 @@ export default function EditGridCells(props) {
         showMessage({
             message: i18n.t('EditGridCells.UpdateS'),
             description: i18n.t('EditGridCells.Grid') + grid.location + i18n.t('EditGridCells.Updated'),
-            type: "success"
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle   
         });
         props.navigation.navigate("Manage Grids")
     }
@@ -495,19 +448,15 @@ export default function EditGridCells(props) {
                         </View>
                     </ScrollView>
                     <View style={styles.bottomRow}>
-                        <Button disabled={deleteCell.length == 0 && restoreCell.length == 0} style={(deleteCell.length == 0 && restoreCell.length == 0) ? styles.disabled : styles.confirmContainer} onPress={() => confirm()} >
-                                <Text style={styles.buttonText}>{i18n.t('EditGridCells.Confirm')}</Text>
-                        </Button>
-                        <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
-                                <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
-                        </Button>
+                        <Button title={i18n.t('EditGridCells.Confirm')} titleStyle={styles.buttonText} disabled={deleteCell.length == 0 && restoreCell.length == 0} disabledStyle={styles.disabledButton} disabledTitleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} onPress={() => confirm()}/>
+                        <Button title={i18n.t('EditGridCells.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => cancelGrid()}/>
                     </View>
                     <Modal visible={modal}>
                         <Form style={styles.form}>
                             <Label style={styles.title}>{i18n.t('EditGridCells.ConfirmGrid')}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>{i18n.t('EditGridCells.GridName')}</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Name')}</Label>
                                     <Input placeholder={grid.location} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
@@ -526,12 +475,8 @@ export default function EditGridCells(props) {
                                     <Label style={styles.field}>{i18n.t('EditGridCells.Disabled')}</Label>
                                     <Input placeholder={disabled.toString()} disabled={true} />
                                 </Item>
-                                <Button style={styles.updateContainer} onPress={() => onSubmit()} >
-                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Update')}</Text>
-                                </Button>
-                                <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
-                                </Button>
+                                <Button title={i18n.t('EditGridCells.Update')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.confirmButton} onPress={() => onSubmit()}/>
+                                <Button title={i18n.t('EditGridCells.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.cancelButton} onPress={() => setModal(false)}/>
                                 <Spinner
                                     visible={spinner}
                                     textContent={i18n.t('EditGridCells.Updating')}

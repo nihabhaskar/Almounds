@@ -30,6 +30,12 @@ let height = Dimensions.get('window').height;
 
 // Styles throughout the file
 const styles = StyleSheet.create({
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    },
     confirmButton: {
         backgroundColor: "#24E056",
         borderRadius: 0.03 * height,
@@ -192,7 +198,9 @@ export default function LoadInfo(props) {
         showMessage({
             message: i18n.t('LoadInfo.EmptyS'),
             description: i18n.t('LoadInfo.Emptied') + pile,
-            type: "success"
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle,
         });
         props.navigation.navigate('Home');
     };

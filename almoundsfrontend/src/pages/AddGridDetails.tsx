@@ -20,6 +20,12 @@ const customFonts = {
 };
 
 const styles = StyleSheet.create({
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    },
     spinnerTextStyle: {
         color: '#FFF'
     },
@@ -227,10 +233,10 @@ export default function EditGridCells(props) {
 
     const createAlert = () =>
     Alert.alert(
-      "Cancel Creation of " + name,
-      "Are you sure you don't want to create this grid?",
+        i18n.t('AddGridDetails.CancelCre') + name,
+        i18n.t('AddGridDetails.Sure'),
       [
-        { text: "Yes", onPress: () => props.navigation.navigate("Manage Grids") }, { text: "No", onPress: () => console.log("Did not want to cancel") }
+        { text: i18n.t('AddGridDetails.Yes'), onPress: () => props.navigation.navigate("Manage Grids") }, { text: "No", onPress: () => console.log("Did not want to cancel") }
       ],
       { cancelable: false }
     );
@@ -317,9 +323,11 @@ export default function EditGridCells(props) {
         setSpinner(true);
         await createGrid();
         showMessage({
-            message: "Grid Creation Success",
-            description: "New Grid " + name + " was created.",
-            type: "success"
+            message: i18n.t('AddGridDetails.Success'),
+            description: i18n.t('AddGridDetails.New') + name + i18n.t('AddGridDetails.Created'),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle,
         });
         props.navigation.navigate("Manage Grids");
     }
@@ -406,12 +414,12 @@ export default function EditGridCells(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Add Grid Cells" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('AddGridDetails.AddGrid')} type="md-arrow-round-back"/>
                 <SafeAreaView style={{flex: 1}}>
                     <ScrollView style={{flex: .9}} stickyHeaderIndices={[1]}>
                         <View style={styles.container1}>
-                            <Label style={styles.titleLabel}>Add Grid Cells</Label>
-                            <Text style={styles.label}>Click a cell to toggle whether or not it's enabled.</Text>
+                            <Label style={styles.titleLabel}>{i18n.t('AddGridDetails.AddGrid')}</Label>
+                            <Text style={styles.label}>{i18n.t('EditGridCells.Subtitle')}</Text>
                         </View>
                         <View style={styles.container3}>
                             <FlatList data={header} keyExtractor={item => item.key} 
@@ -432,7 +440,7 @@ export default function EditGridCells(props) {
                     </View>
                     <Modal visible={modal}>
                         <Form style={styles.form}>
-                            <Label style={styles.title}>{i18n.t('EditGridCells.Confirm')}</Label>
+                            <Label style={styles.title}>{i18n.t('AddGridDetails.ConfirmGrid')}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
                                     <Label style={styles.field}>{i18n.t('EditGridCells.GridName')}</Label>
@@ -455,14 +463,14 @@ export default function EditGridCells(props) {
                                     <Input placeholder={disabled.toString()} disabled={true} />
                                 </Item>
                                 <Button style={styles.addContainer} onPress={() => onClick()} >
-                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}{name}</Text>
+                                    <Text style={styles.buttonText}>{i18n.t('AddGridDetails.Add')}{name}</Text>
                                 </Button>
                                 <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
                                     <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
                                 </Button>
                                 <Spinner
                                     visible={spinner}
-                                    textContent={i18n.t('EditGridCells.Creating')}
+                                    textContent={i18n.t('AddGridDetails.Creating')}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </View>

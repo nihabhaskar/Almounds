@@ -23,6 +23,12 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    },
     submitButton: {
         backgroundColor: "#24E056",
         borderRadius: 0.03 * height,
@@ -290,7 +296,9 @@ export default function AddGrid(props) {
         showMessage({
             message: i18n.t("AddGrid.RestoreTitle"),
             description: i18n.t("AddGrid.Grid") + location + i18n.t("AddGrid.RestoreBody"),
-            type: "success"
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle,
         });
         props.navigation.navigate("Manage Grids")
     }
