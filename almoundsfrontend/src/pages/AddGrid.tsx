@@ -198,6 +198,7 @@ export default function AddGrid(props) {
     }, [])
 
     async function findallGrids() {
+        console.log("I am here");
         let apiActiveUrl: string = '/api/grids/getallactivegrids';
         let apiDeletedUrl: string = '/api/grids/getalldeletedgrids';
 
@@ -205,6 +206,9 @@ export default function AddGrid(props) {
         .then(function(response) {
             console.log("Got active grids");
             setActiveGrids(response.data.grids)
+        })
+        .catch(function(response) {
+            console.log("No Grids Exist")
         })
 
         await api.get(apiDeletedUrl)
@@ -295,7 +299,7 @@ export default function AddGrid(props) {
         setModal(false);
         showMessage({
             message: i18n.t("AddGrid.RestoreTitle"),
-            description: i18n.t("AddGrid.Grid") + location + i18n.t("AddGrid.RestoreBody"),
+            description: i18n.t("AddGrid.Grid") + " " + location.trim() + i18n.t("AddGrid.RestoreBody"),
             type: "success",
             textStyle: styles.notif,
             titleStyle: styles.notiftitle,
@@ -405,21 +409,21 @@ export default function AddGrid(props) {
         if (firstName) {
             return false;
         } else {
-            if (field=="") {
+            if (field.trim()=="") {
                 nameString=i18n.t("AddGrid.Required");
                 return true;
             }
-            if (field.charAt(0).toUpperCase() != field.charAt(0)) {
+            if (field.trim().charAt(0).toUpperCase() != field.trim().charAt(0)) {
                 nameString=i18n.t("AddGrid.Capital")
                 return true;
             } 
-            if (deletedGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
+            if (deletedGrids.map(function(e) { return e.location.trim()}).indexOf(field.trim()) != -1) {
                 disabled = true;
                 type="info"
                 nameString=i18n.t("AddGrid.BeenDeleted")
                 return true;
             }
-            if (activeGrids.map(function(e) { return e.location}).indexOf(field) != -1) {
+            if (activeGrids.map(function(e) { return e.location}).indexOf(field.trim()) != -1) {
                 disabled = true;
                 type="info"
                 nameString=i18n.t("AddGrid.Exists")
