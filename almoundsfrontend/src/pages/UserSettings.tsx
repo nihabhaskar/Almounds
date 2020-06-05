@@ -114,7 +114,13 @@ const styles = StyleSheet.create({
     },
     keyboardscroll: {
         backgroundColor: '#ffffff'
-      },
+    },
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    }
 });
 
 const theme = {
@@ -236,13 +242,12 @@ export default function UserSettings(props) {
         }
 
         if(ifContinue) {
-
             //update firstname, lastname, username
             let apiBaseUrl: string = '/api/users/updatecurrentuser';
             let payload : object = {
-                "username": usernm,
-                "first_name": firstName,
-                "last_name": lastName,
+                "username": usernm.trim(),
+                "first_name": firstName.trim(),
+                "last_name": lastName.trim(),
                 "id": user.id
             };
 
@@ -285,7 +290,9 @@ export default function UserSettings(props) {
             showMessage({
                 message: i18n.t("UserSettings.SuccessBannerTitle"),
                 description: i18n.t("UserSettings.SuccessBannerBody"),
-                type: "success"
+                type: "success",
+                textStyle: styles.notif,
+                titleStyle: styles.notiftitle
             });
 
             await changeLocaleLanguage(language);
@@ -349,7 +356,9 @@ export default function UserSettings(props) {
                     showMessage({
                         message: i18n.t("UserSettings.SuccessBannerTitle"),
                         description: i18n.t("UserSettings.PassBannerBody"),
-                        type: "success"
+                        type: "success",
+                        textStyle: styles.notif,
+                        titleStyle: styles.notiftitle
                     });
 
                     

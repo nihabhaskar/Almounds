@@ -143,7 +143,12 @@ export const styles = StyleSheet.create({
     spinnerTextStyle: {
         color: '#FFF'
     },
-    
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    }
 });
 
 const theme = {
@@ -357,12 +362,12 @@ export default function AddUser(props) {
         let apiBaseUrl: string = '/api/users/createuser';
 
         let payload : object = {
-            "role": role,
-            "language": language,
-            "password": password,
-            "first_name": firstname,
-            "last_name": lastname,
-            "username": user
+            "role": role.trim(),
+            "language": language.trim(),
+            "password": password.trim(),
+            "first_name": firstname.trim(),
+            "last_name": lastname.trim(),
+            "username": user.trim()
         };
         
         api.post(apiBaseUrl, payload)
@@ -376,8 +381,10 @@ export default function AddUser(props) {
 
         showMessage({
             message: i18n.t("AddUser.SuccessTitle"),
-            description: i18n.t("AddUser.SuccessBody") + user + i18n.t("AddUser.SuccessBody2"),
-            type: "success"
+            description: i18n.t("AddUser.SuccessBody") + user.trim() + i18n.t("AddUser.SuccessBody2"),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle
         });
     
         props.navigation.navigate('Manage Users');
@@ -525,7 +532,7 @@ export default function AddUser(props) {
                                         </Item>
                                         <Item style={styles.listlabel} disabled={true}>
                                             <Label style={styles.field}>{i18n.t('AddUser.Role')}:</Label>
-                                            <Input style={styles.value} placeholder={role} disabled={true} />
+                                            <Input style={styles.value} placeholder={role.slice(0,1).toUpperCase() + role.slice(1, role.length)} disabled={true} />
                                         </Item>
                                     <Button title={i18n.t('AddUser.Submit')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} onPress={() => onSubmit()} />
                                 </View>
