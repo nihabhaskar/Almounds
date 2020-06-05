@@ -7,7 +7,9 @@ import { View, Alert, StyleSheet, Dimensions } from 'react-native';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
+import { AuthContext } from '../navigation/context';
 import api from '../conf'
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
@@ -89,6 +91,10 @@ export default function EditGrids(props) {
     const [isLoaded] = useFonts(customFonts);
     const [grid, setGrid] = useState("");
     const [allGrids, setAllGrids] = useState([])
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+
+    changeLocaleLanguage(user.language)
 
     useFocusEffect(
         React.useCallback(() => {
