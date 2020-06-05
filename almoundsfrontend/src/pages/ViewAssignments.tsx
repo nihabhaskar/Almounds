@@ -11,7 +11,7 @@ import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
 import { Button } from 'react-native-elements';
-
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -31,6 +31,9 @@ export default function ViewAssignments(props) {
     const { getCurrUser } = React.useContext(AuthContext);
     let currentUser = getCurrUser();
     const [isLoaded] = useFonts(customFonts);
+
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
 
     useFocusEffect(
         React.useCallback(() => {
@@ -115,7 +118,7 @@ export default function ViewAssignments(props) {
         if (search == '') {
             return (
                 <View style={styles.emptyView}>
-                    <Text style={styles.empty}>{"You are not currently assigned to any loads.\nClick on the obtain assignment tab to receive more."}</Text>
+                    <Text style={styles.empty}>{i18n.t('Assignments.NoLoads')}</Text>
                 </View>
             )
         }
@@ -144,8 +147,8 @@ export default function ViewAssignments(props) {
         setModal(false);
         setIsRefreshing(false);
         showMessage({
-            message: "Unassign Success",
-            description: "Successfully unassigned load " + tempObject.huller_ticket + " from " + currentUser.first_name + " " + currentUser.last_name,
+            message: i18n.t('Assignments.UnSuccess'),
+            description: i18n.t('Assignments.Message1') + tempObject.huller_ticket + " from " + currentUser.first_name + " " + currentUser.last_name,
             type: "success"
         });
     }
@@ -165,8 +168,8 @@ export default function ViewAssignments(props) {
         setIsRefreshing(false);
         setModal(false);
         showMessage({
-            message: "Dropoff Success",
-            description: "Successfully dropped off load " + tempObject.huller_ticket + " at " + tempObject.cellLocation + " on Grid " + tempObject.gridLocation,
+            message: i18n.t('Assignments.DropSuccess'),
+            description: i18n.t('Assignments.DMessage1') + tempObject.huller_ticket + i18n.t('Assignments.at') + tempObject.cellLocation + i18n.t('Assignments.onGrid') + tempObject.gridLocation,
             type: "success"
         });
     }
@@ -176,8 +179,8 @@ export default function ViewAssignments(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name="View My Assignments" type="md-menu"/>
-                <SearchBar placeholder={"Search by Huller Ticket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <Header {...props} name={i18n.t('Assignments.ViewMy')} type="md-menu"/>
+                <SearchBar placeholder={i18n.t('Assignments.Search')} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={
                         <RefreshControl 
@@ -193,9 +196,9 @@ export default function ViewAssignments(props) {
                                     <ListItem 
                                         chevron={{color: 'black'}}
                                         titleStyle={styles.bold}
-                                        title={`Huller Ticket: ${item.huller_ticket}`}
+                                        title={`${i18n.t('Assignments.Huller')} ${item.huller_ticket}`}
                                         subtitleStyle={styles.text}
-                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Cell: ${item.cellLocation}`}
+                                        subtitle={`${i18n.t('Assignments.License')} ${item.license_plate}\n${i18n.t('Assignments.AssignedG')} ${item.gridLocation}\n${i18n.t('Assignments.AssignedGC')} ${item.cellLocation}`}
                                         onPress={() => goToNextScreen(item)}
                                     />)}
                                 ItemSeparatorComponent = { FlatListItemSeparator }
@@ -207,40 +210,40 @@ export default function ViewAssignments(props) {
                 <Modal visible={modal}>
                     <Spinner
                         visible={spinner}
-                        textContent={'Updating...'}
+                        textContent={i18n.t('Assignments.Updating')}
                         textStyle={styles.spinnerTextStyle}
                     />
                     <View style={styles.container1}>
                         <Form style={styles.form}>
                             <View style={styles.buttonRow}>
-                                <Label style={styles.titleLabel}>Assigned Load Management</Label>
+                                <Label style={styles.titleLabel}>{i18n.t('Assignments.AssignedLM')}</Label>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Huller Ticket:</Label>
-                                    <Input placeholder={currentItem ? currentItem.huller_ticket : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('Assignments.Huller')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.huller_ticket : i18n.t('Assignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Location:</Label>
-                                    <Input placeholder={currentItem ? currentItem.gridLocation : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('Assignments.AssignedG')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.gridLocation : i18n.t('Assignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Cell:</Label>
-                                    <Input placeholder={currentItem ? currentItem.cellLocation : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('Assignments.AssignedGC')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.cellLocation : i18n.t('Assignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Assigned To:</Label>
+                                    <Label style={styles.field}>{i18n.t('Assignments.Assigned')}</Label>
                                     <Input placeholder={currentUser.first_name + " " + currentUser.last_name} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grower:</Label>
-                                    <Input placeholder={currentItem ? currentItem.grower : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('Assignments.Grower')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.grower : i18n.t('Assignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Variety:</Label>
-                                    <Input placeholder={currentItem ? currentItem.almond_type : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('Assignments.Variety')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.almond_type : i18n.t('Assignments.None')} disabled={true} />
                                 </Item>
-                                <Button title={"Confirm Dropoff"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
-                                <Button title={"Unassign Load"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onUnassign()}/>
-                                <Button title={"Cancel"} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => closeModal()}/>
+                                <Button title={i18n.t('Assignments.Confirm')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
+                                <Button title={i18n.t('Assignments.Unassign')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onUnassign()}/>
+                                <Button title={i18n.t('Assignments.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => closeModal()}/>
                             </View>
                         </Form>
                     </View>
