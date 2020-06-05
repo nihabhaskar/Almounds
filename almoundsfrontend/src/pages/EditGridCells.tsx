@@ -7,6 +7,8 @@ import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { AuthContext } from '../navigation/context';
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -271,15 +273,21 @@ export default function EditGridCells(props) {
     const [disabled, setDisabled] = useState(0);
     const [enabled, setEnabled] = useState(0);
     const [spinner, setSpinner] = useState(false);
+    
     let tempHeader = [];
     let tempArray = [];
 
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+
+    changeLocaleLanguage(user.language)
+
     const createAlert = () =>
     Alert.alert(
-      "Invalid Deletion",
-      "Please empty a stockpile before attempting to temorarily delete it.",
+        i18n.t('EditGridCells.Invalid'),
+        i18n.t('EditGridCells.Empty'),
       [
-        { text: "Ok", onPress: () => console.log("ok") }
+        { text: "OK", onPress: () => console.log("ok") }
       ],
       { cancelable: false }
     );
@@ -442,8 +450,8 @@ export default function EditGridCells(props) {
             }
         }
         showMessage({
-            message: "Grid Update Success",
-            description: "Grid " + grid.location + " was updated.",
+            message: i18n.t('EditGridCells.UpdateS'),
+            description: i18n.t('EditGridCells.Grid') + grid.location + i18n.t('EditGridCells.Updated'),
             type: "success"
         });
         props.navigation.navigate("Manage Grids")
@@ -470,12 +478,12 @@ export default function EditGridCells(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Edit Grid Cells" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('EditGridCells.Header')} type="md-arrow-round-back"/>
                 <SafeAreaView style={{flex: 1}}>
                     <ScrollView style={{flex: .9}} stickyHeaderIndices={[1]}>
                         <View style={styles.container6}>
-                            <Label style={styles.titleLabel}>Edit Grid Cells</Label>
-                            <Text style={styles.label}>Click a cell to toggle whether or not it's enabled.</Text>
+                            <Label style={styles.titleLabel}>{i18n.t('EditGridCells.Header')}</Label>
+                            <Text style={styles.label}>{i18n.t('EditGridCells.Subtitle')}</Text>
                         </View>
                         <View style={styles.container3}>
                             <FlatList data={header} keyExtractor={item => item.key} 
@@ -488,45 +496,45 @@ export default function EditGridCells(props) {
                     </ScrollView>
                     <View style={styles.bottomRow}>
                         <Button disabled={deleteCell.length == 0 && restoreCell.length == 0} style={(deleteCell.length == 0 && restoreCell.length == 0) ? styles.disabled : styles.confirmContainer} onPress={() => confirm()} >
-                                <Text style={styles.buttonText}>Confirm</Text>
+                                <Text style={styles.buttonText}>{i18n.t('EditGridCells.Confirm')}</Text>
                         </Button>
                         <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
-                                <Text style={styles.buttonText}>Cancel</Text>
+                                <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
                         </Button>
                     </View>
                     <Modal visible={modal}>
                         <Form style={styles.form}>
-                            <Label style={styles.title}>Confirm Grid Update</Label>
+                            <Label style={styles.title}>{i18n.t('EditGridCells.ConfirmGrid')}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.GridName')}</Label>
                                     <Input placeholder={grid.location} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Rows:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Rows')}</Label>
                                     <Input placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Columns:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Cols')}</Label>
                                     <Input placeholder={cols.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Active Cells:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Active')}</Label>
                                     <Input placeholder={enabled.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Disabled Cells:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Disabled')}</Label>
                                     <Input placeholder={disabled.toString()} disabled={true} />
                                 </Item>
                                 <Button style={styles.updateContainer} onPress={() => onSubmit()} >
-                                    <Text style={styles.buttonText}>Update</Text>
+                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Update')}</Text>
                                 </Button>
                                 <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>Cancel</Text>
+                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
                                 </Button>
                                 <Spinner
                                     visible={spinner}
-                                    textContent={'Updating Grid...'}
+                                    textContent={i18n.t('EditGridCells.Updating')}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </View>

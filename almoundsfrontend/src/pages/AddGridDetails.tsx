@@ -7,6 +7,8 @@ import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { AuthContext } from '../navigation/context';
 
 let width = Dimensions.get('window').width
 let height = Dimensions.get('window').height
@@ -217,6 +219,11 @@ export default function EditGridCells(props) {
     let tempData = [];
     let tempHeader = [];
 
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+
+    changeLocaleLanguage(user.language)
+
 
     const createAlert = () =>
     Alert.alert(
@@ -417,45 +424,45 @@ export default function EditGridCells(props) {
                     </ScrollView>
                     <View style={styles.bottomRow}>
                         <Button style={styles.confirmContainer} onPress={() => setModal(true)} >
-                            <Text style={styles.buttonText}>Confirm Grid</Text>
+                            <Text style={styles.buttonText}>{i18n.t('EditGridCells.ConfirmG')}</Text>
                         </Button>
                         <Button style={styles.cancelContainer} onPress={() => cancelGrid()} >
-                            <Text style={styles.buttonText}>Cancel</Text>
+                            <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
                         </Button>
                     </View>
                     <Modal visible={modal}>
                         <Form style={styles.form}>
-                            <Label style={styles.title}>Confirm Grid Creation</Label>
+                            <Label style={styles.title}>{i18n.t('EditGridCells.Confirm')}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Name:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.GridName')}</Label>
                                     <Input placeholder={name} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Rows:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Rows')}</Label>
                                     <Input placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Columns:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Cols')}</Label>
                                     <Input placeholder={cols.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Active Cells:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Active')}</Label>
                                     <Input placeholder={(rows * cols - disabled).toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Disabled Cells:</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Disabled')}</Label>
                                     <Input placeholder={disabled.toString()} disabled={true} />
                                 </Item>
                                 <Button style={styles.addContainer} onPress={() => onClick()} >
-                                    <Text style={styles.buttonText}>Add {name}</Text>
+                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}{name}</Text>
                                 </Button>
                                 <Button style={styles.cancelContainer2} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>Cancel</Text>
+                                    <Text style={styles.buttonText}>{i18n.t('EditGridCells.Cancel')}</Text>
                                 </Button>
                                 <Spinner
                                     visible={spinner}
-                                    textContent={'Creating Grid...'}
+                                    textContent={i18n.t('EditGridCells.Creating')}
                                     textStyle={styles.spinnerTextStyle}
                                 />
                             </View>

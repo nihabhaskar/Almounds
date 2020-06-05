@@ -1,3 +1,5 @@
+import { clearUpdateCacheExperimentalAsync } from "expo/build/Updates/Updates";
+
 export default {
     AddElevator: {
         Header: 'Add Elevator',
@@ -98,6 +100,39 @@ export default {
         Emptied: "Emptied stockpile ",
         Outshell: 'Meats',
         Inshell: 'Inshell',
+    },
+    EditGrids: {
+        NoGrid: "No Grid Selected",
+        Select: "Please select a grid in order to edit one!",
+        EditGrids: "Edit Grids",
+        Choose: "Choose Grid to Edit",
+        Confirm: 'Confirm',
+        GridSelection: "Grid Selection",
+    },
+    EditGridCells: {
+        Header: "Edit Grid Cells",
+        Subtitle: "Click a cell to toggle whether or not it's enabled.",
+        Confirm: 'Confirm',
+        Cancel: "Cancel",
+        ConfirmGrid: "Confirm Grid Update",
+        ConfirmG: "Confirm Grid",
+        Name: "Grid Name:",
+        Cols: "Columns:",
+        Rows: "Rows:",
+        Active: "Active Cells:",
+        Disabled: "Disabled Cells:",
+        Update: "Update",
+        Updating: "Updating Grid...",
+        UpdateS: "Grid Update Success",
+        Grid: "Grid ",
+        Updated: " was updated.",
+        Invalid: "Invalid Deletion",
+        Empty: "Please empty a stockpile before attempting to temorarily delete it.",
+    },
+    AddGridDetails: {
+        ConfirmGrid: "Confirm Grid Creation",
+        Creating: "Creating Grid...",
+        Add: "Add ",
     },
     ManageElevators: {
         Header: 'Manage Elevators',

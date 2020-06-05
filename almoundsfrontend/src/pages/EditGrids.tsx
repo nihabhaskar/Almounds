@@ -119,8 +119,8 @@ export default function EditGrids(props) {
 
     const createAlert = () =>
     Alert.alert(
-        "No Grid Selected",
-        "Please select a grid in order to edit one!",
+        i18n.t('EditGrids.NoGrid'),
+        i18n.t('EditGrids.Select'),
       [
         { text: "OK", onPress: () => console.log("OK Pressed") }
       ],
@@ -147,14 +147,14 @@ export default function EditGrids(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Edit Grids" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('EditGrids.EditGrids')} type="md-arrow-round-back"/>
                 <View style={styles.container}>
                     <Form style={styles.form}>
-                        <Label style={styles.titleLabel}>Choose Grid to Edit</Label>
+                        <Label style={styles.titleLabel}>{i18n.t('EditGrids.Choose')}</Label>
                         <View style={styles.container1}>
-                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={grid} label='Grid Selection' data={allGrids} onChangeText={(value) => setGrid(value)} />
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} value={grid} label={i18n.t('EditGrids.GridSelection')} data={allGrids} onChangeText={(value) => setGrid(value)} />
                         </View>
-                        <Button title="Confirm" titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabled={grid==""} onPress={() => onConfirm()}/>
+                        <Button title={i18n.t('EditGrids.Confirm')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabled={grid==""} onPress={() => onConfirm()}/>
                     </Form>
                 </View>
             </View>
