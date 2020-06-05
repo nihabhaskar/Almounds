@@ -198,7 +198,6 @@ export default function AddGrid(props) {
     }, [])
 
     async function findallGrids() {
-        console.log("I am here");
         let apiActiveUrl: string = '/api/grids/getallactivegrids';
         let apiDeletedUrl: string = '/api/grids/getalldeletedgrids';
 
@@ -208,13 +207,16 @@ export default function AddGrid(props) {
             setActiveGrids(response.data.grids)
         })
         .catch(function(response) {
-            console.log("No Grids Exist")
+            console.log("No Active Grids Exist")
         })
 
         await api.get(apiDeletedUrl)
         .then(function(response) {
             console.log("Got deleted grids");
             setDeletedGrids(response.data.grids)
+        })
+        .catch(function(response) {
+            console.log("No Disabled Grids Exist")
         })
     }
 
