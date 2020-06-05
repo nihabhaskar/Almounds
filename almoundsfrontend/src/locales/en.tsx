@@ -51,7 +51,7 @@ export default {
         Restoring: 'Restoring Deleted Grid',
         DeletedSubtitle: 'This grid has previously been deleted. If you do not wish to restore it, you will have to pick another grid name.',
         Rows: "Rows",
-        Columns: 'Columns:',
+        Columns: 'Columns',
         Restore: 'Restore',
         Spinner: 'Restoring Grid...'
     },

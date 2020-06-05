@@ -443,7 +443,7 @@ export default function EditGridCells(props) {
                             <Label style={styles.title}>{i18n.t('AddGridDetails.ConfirmGrid')}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>{i18n.t('EditGridCells.GridName')}</Label>
+                                    <Label style={styles.field}>{i18n.t('EditGridCells.Name')}</Label>
                                     <Input placeholder={name} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
