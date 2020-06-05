@@ -1,15 +1,18 @@
 import React, {useState} from 'react';
-import { Form, Input, Item, Label, Button, CheckBox, Body, ListItem } from 'native-base';
+import { Form, Input, Item, Label, CheckBox, Body, ListItem } from 'native-base';
 import { View, Text, Modal, Alert, StyleSheet, Dimensions} from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
+import { Button } from "react-native-elements";
 import api from '../conf';
+import Spinner from 'react-native-loading-spinner-overlay';
 import { useFonts } from '@use-expo/font';
 import { AppLoading } from 'expo';
 import Header from '../components/Header';
 import { AuthContext } from '../navigation/context';
 import i18n, { changeLocaleLanguage } from '../locales/translations';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { useFocusEffect } from '@react-navigation/native';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -26,7 +29,7 @@ export const styles = StyleSheet.create({
     flex:1
   },
   keyboardscroll: {
-    backgroundColor: '#874c16'
+    backgroundColor: '#ffffff'
   },
   container: {
     flex: 1,
@@ -36,7 +39,9 @@ export const styles = StyleSheet.create({
     marginTop: '-5%',
   },
   field: {
-    fontWeight: "bold",
+    fontFamily: 'Quicksand-SemiBold',
+  },
+  value: {
     fontFamily: 'Quicksand-Medium',
   },
   form: {
@@ -48,51 +53,32 @@ export const styles = StyleSheet.create({
   },
   button: {
     fontSize: 0.05 * width,
-    fontFamily: "Quicksand-Medium",
-    fontWeight: "500",
-    alignItems: 'center',
+    fontFamily: "Quicksand-Bold",
     textAlign: 'center',
-    color: "#fff",
+    color: "#FFFFFF",
   },
   blueButton: {
-      top: "2%",
-      width: "100%",
-      backgroundColor: "#4DC1F7",
-      flexDirection: "row",
-      justifyContent: "center",
-      borderRadius: .011 * height,
-      marginBottom: '1%',
-      marginTop: '1%',
+    backgroundColor: "#4DC1F7",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
   greenButton: {
-    top: "2%",
-    width: "100%",
     backgroundColor: "#24E056",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    marginBottom: '1%',
-    marginTop: '1%',
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
+  },
+  buttonWrapper: {
+    marginTop: "4%",
   },
   redButton: {
-    top: "2%",
-    width: "100%",
-    backgroundColor: "#E03024",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    marginBottom: '1%',
-    marginTop: '1%',
+    backgroundColor: "#EB2E00",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
   grayButton: {
-    top: "2%",
-    width: "100%",
     backgroundColor: "#B3B3B3",
-    flexDirection: "row",
-    justifyContent: "center",
-    borderRadius: .011 * height,
-    marginBottom: '1%',
-    marginTop: '1%',
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
   },
   modalText: {
     alignSelf: 'center',
@@ -137,8 +123,8 @@ export const styles = StyleSheet.create({
   },
   titleLabel: {
     alignSelf: 'center',
-    fontSize: 0.13 * width,
-    fontFamily: "Quicksand-SemiBold",
+    fontSize: 0.12 * width,
+    fontFamily: "Quicksand-Bold",
     fontWeight: "500",
     bottom: "2%"
   }, 
@@ -149,6 +135,20 @@ export const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     flex: 1,
     },
+    listlabel: {
+        alignSelf: 'center',
+        width: "104%",
+        fontFamily: "Quicksand-Medium",
+    },
+    spinnerTextStyle: {
+        color: '#FFF'
+    },
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    }
 });
 
 const theme = {
@@ -178,16 +178,19 @@ export default function AddUser(props) {
     const [isLoaded] = useFonts(customFonts);
 
     const [user, setUser] = useState("");
-    const [password, setPass] = useState("");
+    const [password, setPass] = useState(generate());
     const [firstname, setFirstName] = useState("");
     const [lastname, setLastName] = useState("");
     const [language, setLanguage] = useState("en");
+    const [languageString, setLanguageString] = useState("English");
     const [role, setRole] = useState("admin");
     const [isSelected, setSelection] = useState(false);
     const [isAdmin, setIsAdmin] = useState(true);
     const [isSacler, setIsScaler] = useState(false);
     const [isEscort, setIsEscort] = useState(false);
     const [showModal, setModal] = useState(false);
+    const [unameList, setUNameList] = useState([]);
+    const [spinner, setSpinner] = useState(false);
 
 
     // Error booleans
@@ -198,6 +201,22 @@ export default function AddUser(props) {
     const [passString, setPassString] = useState("");
 
 
+    //initialize fields on page render
+    useFocusEffect(
+        React.useCallback(() => {
+            let apiBaseUrl: string = '/api/users/getallusers';
+            let tempunames = [];
+            api.get(apiBaseUrl)
+            .then(
+                function(response) {
+                    for (var i = 0; i < response.data.users.length; i++) {
+                        tempunames.push(response.data.users[i].username);
+                    }
+                    setUNameList(tempunames);
+                })
+            console.log("updated")
+        }, [])
+    )
 
     function changeRole(role) {
         if (role === "admin") {
@@ -249,32 +268,25 @@ export default function AddUser(props) {
 
     function changeToSpanish () {
         setSelection(true);
-        setLanguage("sp")
+        setLanguage("sp");
+        setLanguageString("Spanish");
     }
 
     function changeToEnglish () {
         setSelection(false);
         setLanguage("en");
+        setLanguageString("English");
     }
 
     async function openModal() {
         let error = 0;
-
-        let apiCheckUrl: string = '/api/users/getuserbyusername';
-        await api.get(apiCheckUrl, {params: {username: user } })
-                .then(function(response) {
-                    error = 1;
-                    createAlert("Username already exists", "Enter a different username to continue.")
-                }).catch(function(response) {
-                    console.log("username does not exist");
-                })
             
         if(error === 0 ) {
 
             if ( password === '') {
                 error = 1;
                 setMissingPass(true);
-                setPassString('This is a required field.');
+                setPassString(i18n.t("AddUser.Required"));
             }
 
             if (error === 0) {
@@ -285,23 +297,31 @@ export default function AddUser(props) {
     }
 
     function hasErrorUName(field: string) {
-        if(firstUName) {
+        if(firstUName.trim()) {
             return false;
         } else {
-            if ( user === '') {
-                unameString="This is a required field."
+            if ( user.trim() === '') {
+                unameString=i18n.t("AddUser.Required")
                 return true;
             } 
+            else {
+                for (var i = 0; i < unameList.length; i++) {
+                    if(unameList[i].trim() === user) {
+                        unameString=i18n.t("AddUser.Exists");
+                        return true;
+                    }
+                }
+            }
             return false;
         }
     }
 
     function hasErrorFName(field: string) {
-        if(firstFName) {
+        if(firstFName.trim()) {
             return false;
         } else {
             if ( firstname === '') {
-                fnameString="This is a required field."
+                fnameString=i18n.t("AddUser.Required")
                 return true;
             } 
             return false;
@@ -309,11 +329,11 @@ export default function AddUser(props) {
     }
 
     function hasErrorLName(field: string) {
-        if(firstLName) {
+        if(firstLName.trim()) {
             return false;
         } else {
-            if ( lastname === '') {
-                lnameString="This is a required field."
+            if ( lastname.trim() === '') {
+                lnameString=i18n.t("AddUser.Required")
                 return true;
             } 
             return false;
@@ -338,15 +358,16 @@ export default function AddUser(props) {
     }
 
     function onSubmit () {
+        setSpinner(true);
         let apiBaseUrl: string = '/api/users/createuser';
 
         let payload : object = {
-            "role": role,
-            "language": language,
-            "password": password,
-            "first_name": firstname,
-            "last_name": lastname,
-            "username": user
+            "role": role.trim(),
+            "language": language.trim(),
+            "password": password.trim(),
+            "first_name": firstname.trim(),
+            "last_name": lastname.trim(),
+            "username": user.trim()
         };
         
         api.post(apiBaseUrl, payload)
@@ -355,22 +376,17 @@ export default function AddUser(props) {
             })
             .catch(function(error) {
                 console.log("User already exists");
-                Alert.alert("Username already used", "Please pick a new username")
+                Alert.alert(i18n.t("AddUser.ExistsErrorTitle"), i18n.t("AddUser.ExistsErrorBody"))
             })
 
         showMessage({
-            message: "User Creation Success",
-            description: "New user " + user + " was created.",
-            type: "success"
+            message: i18n.t("AddUser.SuccessTitle"),
+            description: i18n.t("AddUser.SuccessBody") + user.trim() + i18n.t("AddUser.SuccessBody2"),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle
         });
-        
-        setUser('');
-        setPass('');
-        setFirstName('');
-        setLastName('');
-        setLanguage('en');
-        setRole('admin');
-        setModal(false);
+    
         props.navigation.navigate('Manage Users');
     }
 
@@ -446,19 +462,19 @@ export default function AddUser(props) {
                             <ListItem>
                             <CheckBox checked={isAdmin} onPress={(event) => changeRole("admin")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Admin</Label>
+                                    <Label style={styles.language}>{i18n.t("AddUser.Admin")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isEscort} onPress={(event) => changeRole("escort")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Escort</Label>
+                                    <Label style={styles.language}>{i18n.t("AddUser.Escort")}</Label>
                                 </Body>
                             </ListItem>
                             <ListItem>
                                 <CheckBox checked={isSacler} onPress={(event) => changeRole("scaler")} color="#00BFFF"/>
                                 <Body>
-                                    <Label style={styles.language}>Scaler</Label>
+                                    <Label style={styles.language}>{i18n.t("AddUser.Scaler")}</Label>
                                 </Body>
                             </ListItem>
                         </View>
@@ -481,24 +497,12 @@ export default function AddUser(props) {
                             </ListItem>
                         </View>
                     </View>
-                    <Button style={styles.blueButton} onPress={() => generatePassword()} >
-                            <Text style={styles.button}>{i18n.t('AddUser.GenPass')}</Text>
-                    </Button>
+                    <Button title={i18n.t('AddUser.GenPass')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.blueButton} onPress={() => generatePassword()} />
                     <Item style={styles.label} disabled={true}>
                             <Label style={styles.field}>{i18n.t('AddUser.GendPass')}</Label>
                             <Input style={styles.text} placeholder="" returnKeyType="done" autoCapitalize="none" editable={false} value={password} autoCorrect={false} />
-                            <HelperText
-                                type="error"
-                                visible={missingPass}
-                                style={styles.text}
-                                theme={theme}
-                                >
-                                {passString}
-                            </HelperText>
                     </Item>
-                    <Button style={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName) ? styles.grayButton : styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} onPress={() => openModal()} >
-                            <Text style={styles.button}>{i18n.t('AddUser.AddUser')}</Text>
-                    </Button>  
+                    <Button title={i18n.t('AddUser.AddUser')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} disabled={(hasErrorUName(user) || hasErrorFName(firstname) || hasErrorLName(lastname) || firstUName || firstLName || firstFName)} disabledStyle={styles.grayButton} disabledTitleStyle={styles.button}onPress={() => openModal()} />
                 </Form>
                 <View style={styles.container}>
                     <Modal visible={showModal}>
@@ -506,20 +510,39 @@ export default function AddUser(props) {
                             <Form style={styles.form}>
                                 <View>
                                     <Label style={styles.modalLabel}>{i18n.t('AddUser.ConfirmTitle')}</Label>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Username')} <Text style={styles.text}>{user}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.FName')} <Text style={styles.text}>{firstname}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.LName')} <Text style={styles.text}>{lastname}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Password')} <Text style={styles.text}>{password}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Language')} <Text style={styles.text}>{language}</Text></Text>
-                                    <Text style={styles.modalText}>{i18n.t('AddUser.Role')} <Text style={styles.text}>{role}</Text></Text>
-                                    <Button style={styles.greenButton} onPress={() => onSubmit()} >
-                                        <Text style={styles.button}>{i18n.t('AddUser.Submit')}</Text>
-                                    </Button>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Username')}:</Label>
+                                            <Input style={styles.value} placeholder={user.trim()} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.FName')}:</Label>
+                                            <Input style={styles.value} placeholder={firstname.trim()} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.LName')}:</Label>
+                                            <Input style={styles.value} placeholder={lastname.trim()} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Password')}</Label>
+                                            <Input style={styles.value} placeholder={password.trim()} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Language')}:</Label>
+                                            <Input style={styles.value} placeholder={languageString.trim()} disabled={true} />
+                                        </Item>
+                                        <Item style={styles.listlabel} disabled={true}>
+                                            <Label style={styles.field}>{i18n.t('AddUser.Role')}:</Label>
+                                            <Input style={styles.value} placeholder={role.slice(0,1).toUpperCase() + role.slice(1, role.length)} disabled={true} />
+                                        </Item>
+                                    <Button title={i18n.t('AddUser.Submit')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.greenButton} onPress={() => onSubmit()} />
                                 </View>
                                 <Text></Text>
-                                <Button style={styles.redButton} onPress={() => closeModal()} >
-                                    <Text style={styles.button}>{i18n.t('AddUser.Cancel')}</Text>
-                                </Button>
+                                <Button title={i18n.t('AddUser.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.redButton} onPress={() => closeModal()} />
+                                <Spinner
+                                    visible={spinner}
+                                    textContent={i18n.t("AddUser.Adding")}
+                                    textStyle={styles.spinnerTextStyle}
+                                />
                             </Form>
                         </View>
                     </Modal>

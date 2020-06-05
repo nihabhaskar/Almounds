@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { useFonts } from '@use-expo/font';
 import { View, Text, Modal, StyleSheet, Dimensions, ScrollView, RefreshControl } from 'react-native';
-import { Form, Input, Item, Label, Button } from 'native-base';
+import { Form, Input, Item, Label } from 'native-base';
+import { Button } from 'react-native-elements';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -28,45 +30,37 @@ let height = Dimensions.get('window').height;
 
 // Styles throughout the file
 const styles = StyleSheet.create({
-    // Confirm button
-    confirmContainer: {
-        top: "10%",
-        width: "80%",
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    },
+    confirmButton: {
         backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .03 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    // Cancel button
-    cancelContainer: {
-        top: "10%",
-        width: "80%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    // Empty button
-    emptyContainer: {
-        top: "10%",
-        width: "80%",
+    emptyButton: {
         backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
-    // Button text
+    buttonWrapper: {
+        marginTop: "6%",
+        width: "85%",
+        alignSelf: 'center',
+    },
     buttonText: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
+        color: "#FFFFFF",
     },
     // Full screen
     container: {
@@ -82,6 +76,7 @@ const styles = StyleSheet.create({
     modal: {
         backgroundColor: '#fff',
         justifyContent: 'center',
+        //alignItems: 'center',
         flexGrow: 1,
     },
     // Field names
@@ -94,7 +89,8 @@ const styles = StyleSheet.create({
         width: "90%",
         alignSelf: 'center',
         position: 'absolute',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
+        paddingBottom: '30%',
     },
     // Labels for each field
     label: {
@@ -112,10 +108,14 @@ const styles = StyleSheet.create({
     // Stockpile title
     title: {
         alignSelf: 'center',
-        fontSize: 0.13 * width,
+        textAlign: 'center',
+        fontSize: 0.12 * width,
         fontFamily: "Quicksand-SemiBold",
         bottom: "5%",
     },
+    text: {
+        fontFamily: "Quicksand-Medium"
+    }
 });
 
 export default function LoadInfo(props) {
@@ -124,13 +124,14 @@ export default function LoadInfo(props) {
     const [refreshing, setRefreshing] = React.useState(false);
     const { getCurrUser } = React.useContext(AuthContext);
     let user = getCurrUser();
+    changeLocaleLanguage(user.language)
 
     // Passed in cell object
     const {cell} = props.route.params;
 
     // Information from the cell object to be initialized
     const [fullness, setFullness] = useState((cell.fullness * 25) + "%");
-    const [shellType, setShellType] = useState(cell.inshell ? ("Inshell") : ("Meats"));
+    const [shellType, setShellType] = useState(cell.inshell ? (i18n.t('LoadInfo.Outshell')) : (i18n.t('LoadInfo.Inshell')));
     const [handler, setHandler] = useState(cell.curr_handler);
     const [almondType, setAlmondType] = useState(cell.curr_almond);
     const [field, setField] = useState(cell.curr_field);
@@ -172,7 +173,7 @@ export default function LoadInfo(props) {
                 setField(response.data.grid_cell.curr_field);
                 setGrower(response.data.grid_cell.curr_grower);
                 setPile((response.data.grid_cell.col > 8) ? ((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col) + response.data.grid_cell.row)) : ((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col - 1)) + response.data.grid_cell.row));
-                setShellType(response.data.grid_cell.inshell ? "Inshell" : "Meats");
+                setShellType(response.data.grid_cell.inshell ? (i18n.t('LoadInfo.Outshell')) : (i18n.t('LoadInfo.Inshell')));
                 setFullness(response.data.grid_cell.fullness * 25 + "%");
             })
             .catch( function(error) {
@@ -195,9 +196,11 @@ export default function LoadInfo(props) {
         });
         hideModal();
         showMessage({
-            message: "Empty Success",
-            description: "Emptied stockpile " + pile,
-            type: "success"
+            message: i18n.t('LoadInfo.EmptyS'),
+            description: i18n.t('LoadInfo.Emptied') + pile,
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle,
         });
         props.navigation.navigate('Home');
     };
@@ -206,9 +209,7 @@ export default function LoadInfo(props) {
     function Empty() {
         if (user.role === "admin") {
             return (
-                <Button style={styles.emptyContainer} onPress={() => showModal()}>
-                    <Text style={styles.buttonText}>Empty Cell</Text>
-                </Button>
+                <Button title={i18n.t('LoadInfo.EmptyCell')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.emptyButton} onPress={() => showModal()}/>
             );
         } else {
             return (
@@ -223,48 +224,45 @@ export default function LoadInfo(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Stockpile Information" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('LoadInfo.Header')} type="md-arrow-round-back"/>
                 <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}
                     refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
                     }>
                     <Form style={styles.form}>
-                        <Label style={styles.title}>Stockpile {pile}</Label>
+                        <Label style={styles.title}>{i18n.t('LoadInfo.Title')}{pile}</Label>
                         <View>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Grower:</Label>
-                                <Input placeholder={grower} disabled={true} />
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Grower')}</Label>
+                                <Input style={styles.text} placeholder={grower} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Field:</Label>
-                                <Input placeholder={field} disabled={true} />
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Field')}</Label>
+                                <Input style={styles.text} placeholder={field} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Variety:</Label>
-                                <Input placeholder={almondType} disabled={true} />
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Variety')}</Label>
+                                <Input style={styles.text} placeholder={almondType} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Fullness:</Label>
-                                <Input placeholder={fullness} disabled={true} />
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Fullness')}</Label>
+                                <Input style={styles.text} placeholder={fullness} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Shell Type:</Label>
-                                <Input placeholder={shellType} disabled={true} />
+                                <Label style={styles.field}>{i18n.t('LoadInfo.ShellType')}</Label>
+                                <Input style={styles.text} placeholder={shellType} disabled={true} />
                             </Item>
                             <Item style={styles.label} disabled={true}>
-                                <Label style={styles.field}>Handler:</Label>
-                                <Input placeholder={handler} disabled={true} />
+                                <Label style={styles.field}>{i18n.t('LoadInfo.Handler')}</Label>
+                                <Input style={styles.text} placeholder={handler} disabled={true} />
                             </Item>
                             <Empty/>
                             <Modal visible={modal}>
                                 <View style={styles.modal}>
-                                    <Text style={styles.modalText}>Pressing confirm will empty this stockpile on the grid.{"\n\n"}Please ensure that you want to empty the entire stockpile of all its loads.</Text>
-                                    <Button style={styles.confirmContainer} onPress={() => emptyPile()} >
-                                        <Text style={styles.buttonText}>Confirm</Text>
-                                    </Button>
-                                    <Button style={styles.cancelContainer} onPress={() => hideModal()} >
-                                        <Text style={styles.buttonText}>Cancel</Text>
-                                    </Button>
+                                    <Text style={styles.title}>{i18n.t('LoadInfo.ConfTitle')}</Text>
+                                    <Text style={styles.modalText}>{i18n.t('LoadInfo.Confirmation')}</Text>
+                                    <Button title={i18n.t('LoadInfo.Confirm')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.confirmButton} onPress={() => emptyPile()}/>
+                                    <Button title={i18n.t('LoadInfo.Cancel')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => hideModal()}/>
                                 </View>
                             </Modal>
                         </View>

@@ -153,8 +153,8 @@ def get_deleted_grids():
     grids = Grid.find_all_deleted_grids()
     if grids is None:
         return jsonify({'reason': 'no deleted grids found'}), 400
-    return ({'reason': 'deleted grids are found', 'grids': list(map(lambda
-             grid: grid.to_json(), grids))}), 200
+    return ({'reason': 'deleted grids are found', 'grids': list(map(lambda grid: 
+                grid.to_json(), grids))}), 200
 
 # TESTS
 # 1. grid does not exist - pass, 400

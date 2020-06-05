@@ -86,7 +86,8 @@ class User(UserMixin, db.Model):
         Return:\n
         User object with that username
         '''
-        return User.query.filter_by(username=username).first()
+        return User.query.filter_by(username=username, 
+                                    is_deleted=False).first()
 
     @staticmethod
     def find_user_by_id(user_id: int) -> Optional[User]:

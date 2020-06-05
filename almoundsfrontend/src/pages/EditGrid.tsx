@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Form, Label, Button, Text, Item, Input } from 'native-base';
+import { Form, Label, Text, Item, Input } from 'native-base';
 import { View, Alert, Modal, StyleSheet, Dimensions } from 'react-native';
+import { Button } from 'react-native-elements';
 import Spinner from 'react-native-loading-spinner-overlay';
 import Header from '../components/Header';
 import { TextInput, DefaultTheme, HelperText } from 'react-native-paper';
@@ -8,6 +9,8 @@ import { AppLoading } from 'expo';
 import { useFonts } from '@use-expo/font';
 import api from '../conf';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { AuthContext } from '../navigation/context';
+import i18n, { changeLocaleLanguage } from '../locales/translations';
 
 // Fonts imported from ttf files. 
 const customFonts = {
@@ -19,6 +22,53 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    },
+    editButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    editCellsButton: {
+        backgroundColor: "#4DC1F7",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    disabledButton: {
+        backgroundColor: "#B3B3B3",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    buttonWrapper: {
+        marginTop: "7%",
+        width: '90%',
+        alignSelf: 'center',
+    },
+    buttonWrapper2: {
+        marginBottom: "7%",
+        width: '90%',
+        alignSelf: 'center',
+    },    
+    buttonWrapper3: {
+        marginBottom: "7%",
+        width: '80%',
+        alignSelf: 'center',
+    },
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        color: "#FFFFFF",
+    },
     container: {
         flex: 1,
         backgroundColor: '#fff',
@@ -53,52 +103,6 @@ const styles = StyleSheet.create({
         width: "90%",
         alignSelf: 'center',
         position: 'absolute',
-    },
-    // Button text
-    buttonText: {
-        fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Bold",
-        alignItems: 'center',
-        textAlign: 'center',
-        justifyContent: 'center',
-        color: "#fff",
-        width: "90%",
-    },
-    disabledContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#B3B3B3",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
-    },
-    updateContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
-    },
-    editContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#4DC1F7",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
-    },
-    deleteContainer: {
-        width: "90%",
-        height:"10%",
-        marginTop: "3%",
-        backgroundColor: "#E03024",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height
     },
       // Stockpile title
     title: {
@@ -233,6 +237,11 @@ export default function EditGrid(props) {
     const [firstName, setFirstName] = useState(true)
     const [nothingChanged, setNothingChanged] = useState(true);
 
+    //language
+    const { getCurrUser, setCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
+
     const createAlert = (title:string, body:string) =>
     Alert.alert(
         title,
@@ -267,10 +276,10 @@ export default function EditGrid(props) {
                 console.log("Grid is not updated");
             })
         
-        if (location !== grid.location) {
+        if (location.trim() !== grid.location) {
             let apiGridLoc: string = '/api/grids/editgridlocation';
             let locPayload : object = {
-                "location": location,
+                "location": location.trim(),
                 "id": grid.id
             };
             await api.put(apiGridLoc, locPayload) 
@@ -347,12 +356,14 @@ export default function EditGrid(props) {
             setFirstRows(true);
             setSpinner(false);
             showMessage({
-                message: "Grid Update Success",
-                description: "Grid " + location + " was updated.",
-                type: "success"
+                message: i18n.t("EditGridCells.UpdateS"),
+                description: i18n.t("EditGridCells.Grid") + location + i18n.t("EditGridCells.Updated"),
+                type: "success",
+                textStyle: styles.notif,
+                titleStyle: styles.notiftitle,
             });
         } else {
-            createAlert("Invalid Location", "A grid with that name has already been created");
+            createAlert(i18n.t("EditGrid.Invalid"), i18n.t("EditGrid.AlreadyC"));
             setConfirmButton(false);
         }
     }
@@ -383,6 +394,13 @@ export default function EditGrid(props) {
                 console.log("Grid is not deleted");
             })
         setDeleteButton(false);
+        showMessage({
+            message: i18n.t("EditGrid.DeletionS"),
+            description: location + i18n.t("EditGrid.Deleted"),
+            type: "success",
+            textStyle: styles.notif,
+            titleStyle: styles.notiftitle,
+        });
         props.navigation.navigate("Edit Grids")
     }
 
@@ -409,23 +427,27 @@ export default function EditGrid(props) {
             return false;
         } else {
             if (field=="") {
-                rowString="This is a required field.";
+                rowString=i18n.t("AddGrid.Required");
                 return true;
             }
             if (isNaN(field)) {
-                rowString="Number of rows must be a number."
+                rowString=i18n.t("AddGrid.RowNum");
                 return true;
             }
             if (parseInt(field, 10) == 0) {
-                rowString="Number of rows must be more than 0."
+                rowString=i18n.t("AddGrid.RowMin");
                 return true;
             }
             if (field.indexOf(".") != -1) {
-                rowString="Number of rows must be a whole number.";
+                rowString=i18n.t("AddGrid.RowWhole");
                 return true;
             }
             if (parseInt(field, 10) > 50) {
-                rowString="Number of rows cannot be greater than 50.";
+                rowString=i18n.t("AddGrid.RowMax");
+                return true;
+            }
+            if (parseInt(field, 10) < parseInt(originalRowsValue, 10)) {
+                rowString=i18n.t("EditGrid.RowSmaller");
                 return true;
             }
             return false;
@@ -438,23 +460,27 @@ export default function EditGrid(props) {
             return false;
         } else {
             if (field=="") {
-                colString="This is a required field.";
+                colString=i18n.t("AddGrid.Required")
                 return true;
             }
             if (isNaN(field)) {
-                colString="Number of columns must be a number."
+                colString=i18n.t("AddGrid.ColNum")
                 return true;
             }
             if (parseInt(field, 10) == 0) {
-                colString="Number of columns must be more than 0."
+                colString=i18n.t("AddGrid.ColMin")
                 return true;
             }
             if (field.indexOf(".") != -1) {
-                colString="Number of columns must be a whole number.";
+                colString=i18n.t("AddGrid.ColWhole");
                 return true;
             }
-            if (parseInt(field, 10) > 26) {
-                colString="Number of columns cannot be greater than 26.";
+            if (parseInt(field, 10) > 25) {
+                colString=i18n.t("AddGrid.ColMax");
+                return true;
+            }
+            if (parseInt(field, 10) < parseInt(originalColsValue, 10)) {
+                colString=i18n.t("EditGrid.ColSmaller");
                 return true;
             }
             return false;
@@ -466,8 +492,12 @@ export default function EditGrid(props) {
         if (firstName) {
             return false;
         } else {
-            if (field=="") {
-                nameString="This is a required field.";
+            if (location.trim()=="") {
+                nameString=i18n.t("AddGrid.Required");
+                return true;
+            }
+            if (location.charAt(0).toUpperCase() != field.charAt(0)) {
+                nameString=i18n.t("AddGrid.Capital");
                 return true;
             }
             return false;
@@ -478,7 +508,7 @@ export default function EditGrid(props) {
         if (nothingChanged) {
             return false;
         } else {
-            if (location === originalLocationValue && rows === originalRowsValue && cols === originalColsValue) {
+            if (location.trim() === originalLocationValue && rows === originalRowsValue && cols === originalColsValue) {
                 return true;
             }
             return false;
@@ -486,7 +516,6 @@ export default function EditGrid(props) {
     }  
     async function onChange() {  
         await findDisabled();
-        console.log("here")
         setModal(true);
     }
     
@@ -504,7 +533,7 @@ export default function EditGrid(props) {
                 enabled = 0;
                 disabled = 0;
                 for (let i = 0; i < response.data.grid_cells.length; i++) {
-                    if (response.data.grid_cells[i].is_deleted === true) {
+                    if (response.data.grid_cells[i].is_invalid === true) {
                         disabled = disabled + 1;
                     } else {
                         enabled = enabled + 1;
@@ -522,12 +551,12 @@ export default function EditGrid(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Edit Grid" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t("EditGrid.Header")} type="md-arrow-round-back"/>
                 <View style={styles.container}>
                     <Form style={styles.form}>
-                        <Label style={styles.titleLabel}>Edit {gridName} Grid</Label>
+                        <Label style={styles.titleLabel}>{i18n.t("EditGrid.Edit")}{gridName}{i18n.t("EditGrid.GridS")}</Label>
                         <TextInput
-                            label='Grid Name'
+                            label={i18n.t("AddGrid.Name")}
                             value={location}
                             error={hasErrorLocation(location)}
                             mode={'outlined'}
@@ -543,7 +572,7 @@ export default function EditGrid(props) {
                             {nameString}
                         </HelperText>
                         <TextInput
-                            label='Number of Rows'
+                            label={i18n.t("AddGrid.NumRows")}
                             value={rows}
                             error={hasErrorRows(rows)}
                             mode={'outlined'}
@@ -561,7 +590,7 @@ export default function EditGrid(props) {
                             {rowString}
                         </HelperText>
                         <TextInput
-                            label='Number of Columns'
+                            label={i18n.t("AddGrid.NumCols")}
                             value={cols}
                             mode={'outlined'}
                             error={hasErrorCols(cols)}
@@ -584,51 +613,41 @@ export default function EditGrid(props) {
                             style={styles.helper}
                             theme={theme}
                             >
-                            You must make a change before you can update the grid.
+                            {i18n.t("EditGrid.NoUps")}
                         </HelperText>
-                        <Button style={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged()) ? styles.disabledContainer : styles.updateContainer} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()} >
-                            <Text style={styles.buttonText}>Update</Text>
-                        </Button>
-                        <Button style={styles.editContainer} onPress={() => editCells()} >
-                            <Text style={styles.buttonText}>Edit Grid Cells</Text>
-                        </Button>
-                        <Button style={styles.deleteContainer} onPress={() => setDeleteModal(true)} >
-                            <Text style={styles.buttonText}>Delete Grid</Text>
-                        </Button>
+                        <Button title={i18n.t("EditGrid.Update")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.disabledButton} disabled={(nothingChanged || hasErrorRows(rows) || hasErrorCols(cols) || hasErrorLocation(location) || hasErrorUnchanged())} onPress={() => onChange()}/>
+                        <Button title={i18n.t("EditGridCells.Header")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.editCellsButton} onPress={() => editCells()}/>
+                        <Button title={i18n.t("EditGrid.Delete")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper2} buttonStyle={styles.cancelButton} onPress={() => setDeleteModal(true)}/>
                     </Form>
                     <Modal visible={modal}>
                         <Form style={styles.form}>
-                            <Label style={styles.title}>Update Grid</Label>
+                            <Label style={styles.title}>{i18n.t("EditGrid.UpdateG")}</Label>
                             <View>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Name:</Label>
-                                    <Input placeholder={location} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t("EditGridCells.Name")}</Label>
+                                    <Input style={styles.text} placeholder={location} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Rows:</Label>
-                                    <Input placeholder={rows.toString()} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t("EditGridCells.Rows")}</Label>
+                                    <Input style={styles.text} placeholder={rows.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Cols:</Label>
-                                    <Input placeholder={cols.toString()} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t("EditGridCells.Cols")}</Label>
+                                    <Input style={styles.text} placeholder={cols.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Active Cells:</Label>
-                                    <Input placeholder={enabled.toString()} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t("EditGridCells.Active")}</Label>
+                                    <Input style={styles.text} placeholder={enabled.toString()} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Disabled Cells:</Label>
-                                    <Input placeholder={disabled.toString()} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t("EditGridCells.Disabled")}</Label>
+                                    <Input style={styles.text} placeholder={disabled.toString()} disabled={true} />
                                 </Item>
-                                <Button style={styles.addContainer} onPress={() => onSubmit()} >
-                                    <Text style={styles.buttonText}>Update</Text>
-                                </Button>
-                                <Button style={styles.cancelContainer} onPress={() => setModal(false)} >
-                                    <Text style={styles.buttonText}>Cancel</Text>
-                                </Button>
+                                <Button title={i18n.t("EditGrid.Update")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.editButton} onPress={() => onSubmit()}/>
+                                <Button title={i18n.t("AddGrid.Cancel")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.cancelButton} onPress={() => setModal(false)}/>
                                 <Spinner
                                         visible={spinner}
-                                        textContent={'Updating Grid...'}
+                                        textContent={i18n.t("EditGrid.Updating")}
                                         textStyle={styles.spinnerTextStyle}
                                 />
                             </View>
@@ -636,18 +655,13 @@ export default function EditGrid(props) {
                     </Modal>
                     <Modal visible={deleteModal}>
                         <View style={styles.container1}>
-                            <Label style={styles.title}>Confirm Deletion</Label>
-                            <Text style={styles.label1}>Are you sure that you want to delete {grid.location} Grid?
-                                If you want to repopulate this grid later, you can go to the Add Grid page.</Text>
-                            <Button style={styles.deleteContainer} disabled={deleteButton} onPress={() => onDelete()} >
-                                <Text style={styles.buttonText}>Delete Grid</Text>
-                            </Button>
-                            <Button style={styles.cancelContainer2} disabled={deleteButton} onPress={() => setDeleteModal(false)} >
-                                <Text style={styles.buttonText}>Cancel</Text>
-                            </Button>
+                            <Label style={styles.title}>{i18n.t("EditGrid.ConfirmD")}</Label>
+                            <Text style={styles.label1}>{i18n.t("EditGrid.Sure")}{grid.location}{i18n.t("EditGrid.Grid")}{grid.location}{i18n.t("EditGrid.Views")}</Text>
+                            <Button title={i18n.t("EditGrid.Delete")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper3} buttonStyle={styles.editButton} onPress={() => onDelete()}/>
+                            <Button title={i18n.t("AddGrid.Cancel")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper3} buttonStyle={styles.cancelButton} onPress={() => setDeleteModal(false)}/>
                             <Spinner
                                 visible={spinner}
-                                textContent={'Deleting Grid...'}
+                                textContent={i18n.t("EditGrid.Deleting")}
                                 textStyle={styles.spinnerTextStyle}
                             />
                         </View>
