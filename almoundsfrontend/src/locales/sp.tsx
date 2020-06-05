@@ -168,7 +168,7 @@ export default {
         Confirm: "Confirmar",
         Cancel: "Cancelar",
         ConfirmGrid: "Confirmar Actualización de Cuadrícula",
-        ConfirmG: "Confirmar Cuadrícula",
+        ConfirmG: "Confirmar",
         Name: "Nombre de Cuadrícula:",
         Cols: "Columnas:",
         Rows: "Filas:",
