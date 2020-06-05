@@ -366,7 +366,7 @@ export default function ChangeLocation(props) {
             (item.blocked ? (styles.invalid) :
             (item.full === 0 ? (styles.full0) :
             (item.full === 1 ? (styles.full2) :
-            (item.full === 2 ? (styles.full2) : 
+            (item.full === 2 ? (styles.full3) : 
             (item.full === 3 ? (styles.full3) :
             ((styles.full4)))))))));
 
