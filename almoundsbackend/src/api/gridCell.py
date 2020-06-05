@@ -287,6 +287,25 @@ def delete_grid_cell():
     return jsonify({'reason': 'Grid cell was successfully deleted',
                     'grid_cell': grid_cell.to_json()}), 200
 
+@grid_cell_bp.route("/invalidategridcell", methods=["PUT"])
+def invalidate_grid_cell():
+    '''
+    Invalidates the grid cell
+    Params:\n
+    None:\n
+    Return:\n
+    400 indicating that the grid cell does not exists
+    200 indicating that the grid cell had been invalidated
+    and the grid cell in json format
+    '''
+    grid_cell = Grid_Cell.find_grid_cell_by_id(request.json['id'])
+    if grid_cell is None:
+        return jsonify({'reason': 
+                        'Grid cell does not exist in the database'}), 400
+    grid_cell.invalidate_grid_cell()
+    return jsonify({'reason': 'Grid cell was successfully deleted',
+                    'grid_cell': grid_cell.to_json()}), 200
+
 @grid_cell_bp.route('/restoregridcell', methods=['PUT'])
 def restore_grid():
     '''
