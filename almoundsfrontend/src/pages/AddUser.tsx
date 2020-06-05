@@ -300,7 +300,7 @@ export default function AddUser(props) {
     }
 
     function hasErrorUName(field: string) {
-        if(firstUName.trim()) {
+        if(firstUName) {
             return false;
         } else {
             if ( user.trim() === '') {
@@ -320,10 +320,10 @@ export default function AddUser(props) {
     }
 
     function hasErrorFName(field: string) {
-        if(firstFName.trim()) {
+        if(firstFName) {
             return false;
         } else {
-            if ( firstname === '') {
+            if ( firstname.trim() === '') {
                 fnameString=i18n.t("AddUser.Required")
                 return true;
             } 
@@ -332,7 +332,7 @@ export default function AddUser(props) {
     }
 
     function hasErrorLName(field: string) {
-        if(firstLName.trim()) {
+        if(firstLName) {
             return false;
         } else {
             if ( lastname.trim() === '') {

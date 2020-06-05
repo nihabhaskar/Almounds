@@ -362,7 +362,7 @@ export default {
         Variety: 'Variety:',
         Updating: 'Updating...',
         HullerTicket: 'Huller Ticket:',
-        UpdateSucess: 'Update Success',
+        UpdateSuccess: 'Update Success',
         Message1: 'The final weight for load ',
         Message2: ' has been entered.'
     },
