@@ -297,7 +297,7 @@ export default function AddElevator(props) {
     }
 
     async function getElevatorId() {
-      let apiBaseUrl: string = '/api/elevators//getcreatedelevators';
+      let apiBaseUrl: string = '/api/elevators/getcreatedelevators';
         await api.get(apiBaseUrl)
             .then(async function(response) {
               setNewId(response.data.elevators.length + 1);
@@ -477,8 +477,8 @@ export default function AddElevator(props) {
             })
         setActiveButton(false);
         showMessage({
-            message: "Success",
-            description: "Added Elevator SR-" + newId + " to " + currentCell.col + currentCell.label,
+            message: i18n.t('AddElevator.Success'),
+            description: i18n.t('AddElevator.AddedElevator') + newId + i18n.t('AddElevator.To') + currentCell.col + currentCell.label,
             type: "success"
         });
         props.navigation.navigate("Manage Elevators");
@@ -521,7 +521,7 @@ export default function AddElevator(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Add Elevator" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('AddElevator.Header')} type="md-arrow-round-back"/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={
@@ -529,10 +529,10 @@ export default function AddElevator(props) {
                         }
                         stickyHeaderIndices={[2]}>
                         <View style={styles.container1}>
-                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' data={gridOptions} onChangeText={chooseGrid} />
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('AddElevator.GridSelection')} data={gridOptions} onChangeText={chooseGrid} />
                             
                         </View>
-                        <Text style={styles.mainText}>Pick the grid and the cell you would like to add elevator SR-{newId} to</Text>
+                        <Text style={styles.mainText}>{i18n.t('AddElevator.Title')}{newId}{i18n.t('AddElevator.To')}</Text>
                         <Body1/>
                         <Body2/>
                     </ScrollView>
@@ -541,27 +541,27 @@ export default function AddElevator(props) {
                     <Modal visible={modal}>
                         <Spinner
                             visible={spinner}
-                            textContent={'Adding...'}
+                            textContent={i18n.t('AddElevator.Adding')}
                             textStyle={styles.spinnerTextStyle}
                         />
                         <View style={styles.container6}>
                             <Form style={styles.form}>
                                 <View style={styles.buttonRow}>
-                                    <Label style={styles.titleLabel}>Confirm Elevator Creation</Label>
+                                    <Label style={styles.titleLabel}>{i18n.t('AddElevator.ConfrimCreation')}</Label>
                                     <Item style={styles.label} disabled={true}>
-                                        <Label style={styles.field}>Elevator Name:</Label>
+                                        <Label style={styles.field}>{i18n.t('MoveElevator.Elevator')}</Label>
                                         <Input placeholder={newId ? "SR-" + newId : "None"} disabled={true} />
                                     </Item>
                                     <Item style={styles.label} disabled={true}>
-                                        <Label style={styles.field}>Grid Location:</Label>
+                                        <Label style={styles.field}>{i18n.t('MoveElevator.GridL')}</Label>
                                         <Input placeholder={gridOptions[ID - 1] ? gridOptions[ID - 1].value : "None"} disabled={true} />
                                     </Item>
                                     <Item style={styles.label} disabled={true}>
-                                        <Label style={styles.field}>Grid Cell:</Label>
+                                        <Label style={styles.field}>{i18n.t('MoveElevator.GridC')}</Label>
                                         <Input placeholder={currentCell ? currentCell.col + currentCell.label : "None"} disabled={true} />
                                     </Item>
-                                    <Button title={"Confirm"} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => addElevator()}/>
-                                    <Button title={"Cancel"} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal(false)}/>
+                                    <Button title={i18n.t('MoveElevator.Confirm')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => addElevator()}/>
+                                    <Button title={i18n.t('MoveElevator.Cancel')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal(false)}/>
                                 </View>
                             </Form>
                         </View>

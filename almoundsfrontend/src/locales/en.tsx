@@ -17,7 +17,14 @@ export default {
         RowAlertTitle: 'Grid Row Location is not a number',
         RowAlertBody: 'Your row location must be a number.',
         ColAlertTitle: 'Grid Column Location is not a number', 
-        ColAlertBody: 'Your column location must be a number.'
+        ColAlertBody: 'Your column location must be a number.',
+        AddedElevator: "Added Elevator SR-",
+        To: " to ",
+        Success: "Success",
+        Title: "Pick the grid and the cell you would like to add elevator SR-",
+        ConfrimCreation: "Confrim Elevator Creation",
+        Adding: "Adding...",
+        GridSelection: "Grid Selection"
     },
     AddUser: {
         Header: 'Add User',

@@ -537,7 +537,7 @@ export default function MoveElevator(props) {
                         }
                         stickyHeaderIndices={[2]}>
                         <View style={styles.container1}>
-                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' value={gridOptions[props.route.params.gridId - 1] ? gridOptions[props.route.params.gridId - 1].value : ""} data={gridOptions} onChangeText={chooseGrid} />
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('AddElevator.GridSelection')} value={gridOptions[props.route.params.gridId - 1] ? gridOptions[props.route.params.gridId - 1].value : ""} data={gridOptions} onChangeText={chooseGrid} />
                             
                         </View>
                         <Text style={styles.mainText}>{i18n.t('MoveElevator.Pick')} {props.route.params.elevatorName.value}.</Text>

@@ -17,7 +17,14 @@ export default {
         RowAlertTitle: 'La ubicación de la fila de cuadrícula no es un número',
         RowAlertBody: 'Su ubicación de fila debe ser un número.',
         ColAlertTitle: 'La ubicación de la columna de cuadrícula no es un número', 
-        ColAlertBody: 'Su ubicación de columna debe ser un número.'
+        ColAlertBody: 'Su ubicación de columna debe ser un número.',
+        AddedElevator: "Elevador Añadido SR-",
+        To: " a ",
+        Success: "Éxito",
+        Title: "Escoge la cuadrícula y la celda a la que quieres añadir el ascensor SR-",
+        ConfrimCreation: "Creación del ascensor Confrim",
+        Adding: "Añadiendo...",
+        GridSelection: "Selección de la Cuadrícula"
     },
     AddUser: {
         Header: 'Añadir Usario',
