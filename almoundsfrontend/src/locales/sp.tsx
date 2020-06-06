@@ -58,7 +58,8 @@ export default {
         Rows: "Filas",
         Columns: 'Columnas',
         Restore: 'Restaurar',
-        Spinner: 'Restaurando Cuadrícula...'
+        Spinner: 'Restaurando Cuadrícula...',
+        AddGridInfo: "Añadir Información de Cuadrícula"
     },
     EditGrid: {
         Header: "Editar Cuadrícula",

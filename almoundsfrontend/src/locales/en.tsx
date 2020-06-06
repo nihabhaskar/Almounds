@@ -60,7 +60,8 @@ export default {
         Rows: "Rows",
         Columns: 'Columns',
         Restore: 'Restore',
-        Spinner: 'Restoring Grid...'
+        Spinner: 'Restoring Grid...',
+        AddGridInfo: "Add Grid Info"
     },
     EditGrid: {
         Header: "Edit Grid",
@@ -147,7 +148,7 @@ export default {
         DMessage1: 'Successfully dropped off load  ',
         at: ' at ',
         onGrid: ' on Grid ',
-        Search: 'Search by huller Ticket',
+        Search: 'Search by Huller Ticket',
         ViewMy: 'View My Assignments',
         Huller: 'Huller Ticket:',
         License: 'License Plate:',

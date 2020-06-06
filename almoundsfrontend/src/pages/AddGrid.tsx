@@ -489,7 +489,7 @@ export default function AddGrid(props) {
                     contentContainerStyle={styles.container}
                     scrollEnabled={true}>
                     <Form style={styles.form}>
-                        <Label style={styles.titleLabel}>Add Grid Info</Label>
+                        <Label style={styles.titleLabel}>{i18n.t("AddGrid.AddGridInfo")}</Label>
                         <TextInput
                             label={i18n.t("AddGrid.Name")}
                             mode={'outlined'}

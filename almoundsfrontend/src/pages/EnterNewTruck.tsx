@@ -478,6 +478,7 @@ export default function TruckInfo(props) {
                 contentContainerStyle={styles.container2}
                 scrollEnabled={true}>
                 <Form style={styles.form}>
+                        <ScrollView contentContainerStyle={{ flexGrow: 1, paddingBottom: .1 * height}}>
                         <Label style={styles.titleLabel}>{i18n.t('EnterNewTruck.EnterNewLoad')}</Label>
                         <View style={styles.outer}>
                             <View style={styles.pane2}>
@@ -577,6 +578,7 @@ export default function TruckInfo(props) {
                         <View style={styles.buttonRow}>
                             <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.greyButton} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense}/>
                         </View>
+                        </ScrollView>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>
                             <View style={styles.container}>
