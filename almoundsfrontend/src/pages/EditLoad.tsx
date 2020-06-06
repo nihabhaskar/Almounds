@@ -541,7 +541,7 @@ export default function EditLoad(props) {
         if(props.route.params.loadToEdit.is_dropped_off) {
             return (
                 <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('EditLoad.EditFinal')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('EditLoad.EditFinal')} type="arrow-left"/>
                 <KeyboardAwareScrollView
                     style={{ backgroundColor: '#ffffff' }}
                     resetScrollToCoords={{ x: 0, y: 0 }}
@@ -705,7 +705,7 @@ export default function EditLoad(props) {
         else {
             return (
                 <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('EditLoad.EditUnassigned')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('EditLoad.EditUnassigned')} type="arrow-left"/>
                 <KeyboardAwareScrollView
                     style={{ backgroundColor: '#ffffff' }}
                     resetScrollToCoords={{ x: 0, y: 0 }}

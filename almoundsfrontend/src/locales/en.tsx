@@ -24,7 +24,7 @@ export default {
         To: " to ",
         Success: "Success",
         Title: "Pick the grid and the cell you would like to add elevator SR-",
-        ConfrimCreation: "Confrim Elevator Creation",
+        ConfrimCreation: "Confirm Elevator Creation",
         Adding: "Adding...",
         GridSelection: "Grid Selection"
     },

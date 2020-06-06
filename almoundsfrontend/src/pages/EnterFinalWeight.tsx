@@ -288,7 +288,7 @@ export default function EnterFinalWeight(props) {
     } else {
       return (
           <View style={{flex: 1}}>
-              <Header {...props} name={i18n.t('EnterFinalWeight.Title')} type="md-arrow-round-back"/>
+              <Header {...props} name={i18n.t('EnterFinalWeight.Title')} type="arrow-left"/>
               <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}

@@ -224,7 +224,7 @@ export default function LoadInfo(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('LoadInfo.Header')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('LoadInfo.Header')} type="arrow-left"/>
                 <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}
                     refreshControl={
                         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

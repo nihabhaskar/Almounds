@@ -235,7 +235,7 @@ const EmptyText = () => {
       return (
 
           <View style={styles.container}>
-              <Header {...props} name={i18n.t('ChangeLocation.ManualOverride')} type="md-menu"/>
+              <Header {...props} name={i18n.t('ChangeLocation.ManualOverride')} type="menu"/>
               <SearchBar inputStyle={styles.text4} placeholder={i18n.t('ChangeLocation.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
               <View style={styles.topview}>
                   <ScrollView refreshControl={

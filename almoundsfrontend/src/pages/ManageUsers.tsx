@@ -85,7 +85,7 @@ export default function ManageUsers(props) {
     } else {
         return (
         <View style={{flex: 1}}>
-            <Header {...props} name={i18n.t('ManageUsers.Header')} type="md-menu"/>
+            <Header {...props} name={i18n.t('ManageUsers.Header')} type="menu"/>
             <View style={styles.container}>
                 <Form style={styles.form}>
                     <Label style={styles.title}>{i18n.t('ManageUsers.Header')} </Label>

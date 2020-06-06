@@ -399,7 +399,7 @@ export default function AddUser(props) {
     } else {
         return (
         <View style={styles.topview}>
-            <Header {...props} name={i18n.t('AddUser.Header')} type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t('AddUser.Header')} type="arrow-left"/>
             <KeyboardAwareScrollView
                 style={styles.keyboardscroll}
                 resetScrollToCoords={{ x: 0, y: 0 }}
