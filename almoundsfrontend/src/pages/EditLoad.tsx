@@ -163,7 +163,8 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
       },
       spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
       },
       notif: {
           fontFamily: "Quicksand-Medium"

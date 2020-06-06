@@ -190,7 +190,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
 });
 

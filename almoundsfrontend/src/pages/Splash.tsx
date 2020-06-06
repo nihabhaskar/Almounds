@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
 });

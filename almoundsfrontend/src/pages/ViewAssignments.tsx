@@ -386,6 +386,7 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Bold",
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
 });
