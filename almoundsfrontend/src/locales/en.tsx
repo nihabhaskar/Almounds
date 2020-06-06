@@ -122,7 +122,7 @@ export default {
         DMessage1: 'Successfully dropped off load  ',
         at: ' at ',
         ViewAll: 'View All Assignments',
-        Search: 'Search by huller Ticket',
+        Search: 'Search by Huller Ticket',
         Huller: 'Huller Ticket:',
         Assigned: 'Assigned To:',
         License: 'License Plate:',
