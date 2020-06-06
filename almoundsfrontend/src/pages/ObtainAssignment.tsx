@@ -344,7 +344,8 @@ const styles = StyleSheet.create({
         paddingBottom: "6%"
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
 });
 

@@ -121,7 +121,8 @@ const styles = StyleSheet.create({
       width: "90%",
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
     buttonWrapper: {
         marginTop: "7%",

@@ -393,7 +393,8 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-SemiBold",
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
     buttonWrapper: {
         marginTop: "5%",

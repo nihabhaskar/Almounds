@@ -64,7 +64,8 @@ const styles = StyleSheet.create({
         color: "#FFFFFF",
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
     // Field names
     field: {

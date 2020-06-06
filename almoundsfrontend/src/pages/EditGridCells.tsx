@@ -206,7 +206,8 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
     spinnerTextStyle: {
-        color: '#FFF'
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
     },
   });
 

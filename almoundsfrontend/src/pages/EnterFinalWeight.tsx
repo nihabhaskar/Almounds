@@ -145,7 +145,8 @@ const styles = StyleSheet.create({
       marginBottom: .02 * height,
   },
   spinnerTextStyle: {
-    color: '#FFF'
+    color: '#FFF',
+    fontFamily: 'Quicksand-Medium',
   },
     text: {
       fontFamily: 'Quicksand-Medium',
