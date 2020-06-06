@@ -180,7 +180,6 @@ const styles = StyleSheet.create({
   });
 
 export default function EditLoad(props) { 
-
     const [error1, setError1] = useState(true);
     const [error2, setError2] = useState(true);
     const [error3, setError3] = useState(true);
@@ -638,7 +637,7 @@ export default function EditLoad(props) {
                                 theme={theme}>
                                 {fString}
                             </HelperText>
-                            <Button title={i18n.t('EditLoad.UpdateFLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={(error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license)) ? styles.greyButton : styles.addButton} onPress={() => onUpdate()} disabled={(error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license))} />
+                            <Button title={i18n.t('EditLoad.UpdateFLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} disabledStyle={styles.greyButton} disabledTitleStyle={styles.buttonText} onPress={() => onUpdate()} disabled={(error1 || hasErrors(hullerTicket) || hasErrorFWeight(textFinalWeight) || hasErrorLicense(license))} />
                         </ScrollView>
                     </Form>
                     <View style={styles.container}>
@@ -809,7 +808,7 @@ export default function EditLoad(props) {
                                 theme={theme}>
                                 {wString}
                             </HelperText>
-                            <Button title={i18n.t('EditLoad.UpdateULoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license)) ? styles.greyButton : styles.addButton} onPress={() => onUpdate()} disabled={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license))} />
+                            <Button title={i18n.t('EditLoad.UpdateULoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.addButton} disabledStyle={styles.greyButton} disabledTitleStyle={styles.buttonText} onPress={() => onUpdate()} disabled={((error1 && error2 && error3 && error4 && error5)|| hasErrors(hullerTicket) || hasErrorWeight(textInitialWeight) || hasErrorLicense(license))} />
                             </ScrollView>
                             <Modal visible={showModal}>
                             <Spinner
