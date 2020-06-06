@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Alert, View, Text, StyleSheet, Dimensions } from 'react-native';
 import { useFonts } from '@use-expo/font';
 import Header from '../components/Header';
-import { Form, Button } from 'native-base';
+import { Form } from 'native-base';
+import { Button } from 'react-native-elements';
 import { AppLoading } from 'expo';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
@@ -33,6 +34,12 @@ const styles = StyleSheet.create({
       fontWeight: "bold",
       fontFamily: "Quicksand-Bold",
     },
+    buttonText: {
+      fontSize: 0.05 * width,
+      fontFamily: "Quicksand-Bold",
+      textAlign: 'center',
+      color: "#FFFFFF",
+  },
     form: {
       backgroundColor: "#fff",
       width: "90%",
@@ -148,6 +155,21 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontFamily: 'Quicksand-Medium',
   },
+  submitButton: {
+    backgroundColor: "#24E056",
+    borderRadius: 0.03 * height,
+    height: 0.06 * height,
+},
+disabledButton: {
+  backgroundColor: "#B3B3B3",
+  borderRadius: 0.03 * height,
+  height: 0.06 * height,
+},
+buttonWrapper: {
+  marginTop: "7%",
+  width: '90%',
+  alignSelf: 'center',
+},
     text: {
       fontFamily: 'Quicksand-Medium',
     }
@@ -222,7 +244,7 @@ export default function EnterFinalWeight(props) {
             weightString=i18n.t('EnterFinalWeight.WeightNumber');
             return true;
         }
-        if (props.route.params.loadToEdit.initial_weight < parseFloat(weight)) {
+        if (props.route.params.loadToEdit.initial_weight <= parseFloat(weight)) {
             weightString=i18n.t('EnterFinalWeight.GreaterThan');
             return true;
         }
@@ -296,10 +318,8 @@ export default function EnterFinalWeight(props) {
                                     theme={theme}
                                     >
                                 {weightString}
-                          </HelperText>                        
-                          <Button style={(nothingChanged || hasErrorWeight(weight) || firstWeight ) ? styles.disabledContainer : styles.submitContainer} disabled={nothingChanged || hasErrorWeight(weight) || firstWeight} onPress={() => update_load()} >
-                                  <Text style={styles.button}>{i18n.t('UserSettings.Submit')}</Text>
-                            </Button>
+                          </HelperText>  
+                          <Button title={i18n.t("AddGrid.Submit")} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={styles.submitButton} disabledStyle={styles.disabledButton} disabledTitleStyle={styles.buttonText} disabled={nothingChanged || hasErrorWeight(weight) || firstWeight} onPress={() => update_load()}/>
                   </Form>
               </View>
               </KeyboardAwareScrollView>

@@ -6,9 +6,10 @@ import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
 import Header from '../components/Header';
+import { Button } from 'react-native-elements';
 import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
-import { Form, Label, Button, Item, Input } from 'native-base';
+import { Form, Label, Item, Input } from 'native-base';
 import { setWorldAlignment } from 'expo/build/AR';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
@@ -511,7 +512,7 @@ export default function ChangeLocation(props) {
                         <View style={styles.container1}>
                             <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('ChangeLocation.GridSelection')} value={gridOptions[props.route.params.gridId - 1] ? gridOptions[props.route.params.gridId - 1].value : ""} data={gridOptions} onChangeText={chooseGrid} />
                         </View>
-                        { ID ? <Text style={styles.button1}>{i18n.t('ChangeLocation.PendingLoads')}</Text> : <Text></Text>}
+                        { ID ? <Text style={styles.button9}>{i18n.t('ChangeLocation.PendingLoads')}</Text> : <Text></Text>}
                         <Body1/>
                         <Body2/>
                     </ScrollView>
@@ -553,13 +554,8 @@ export default function ChangeLocation(props) {
                                             <Label style={styles.field}>{i18n.t('ChangeLocation.Handler')}</Label>
                                             <Input  placeholder={currentCell ? currentCell.handler : "You shouldn't be here" } disabled={true} />
                                         </Item>
-                                        <Button style={styles.buttonCont5} onPress={() => onAssignment()} >
-                                            <Text style={styles.button}>{i18n.t('ChangeLocation.AssignLoad')}</Text>
-                                        </Button>
-                                        <Text></Text>
-                                        <Button style={styles.buttonCont6} onPress={() => setModal(false)} >
-                                            <Text style={styles.button}>{i18n.t('ChangeLocation.Cancel')}</Text>
-                                        </Button>
+                                        <Button title={i18n.t('ChangeLocation.AssignLoad')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onAssignment()}/>
+                                        <Button title={i18n.t('ChangeLocation.Cancel')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal(false)}/>                                        
                                 </Form>
                             </View>
                         </View>
@@ -582,12 +578,8 @@ export default function ChangeLocation(props) {
                                             <Label style={styles.field}>{i18n.t('ChangeLocation.GridCell')}</Label>
                                             <Input placeholder={currentCell ? currentCell.col + currentCell.label1 : "You shouldn't be here"} disabled={true} />
                                         </Item>
-                                        <Button style={styles.buttonCont1} onPress={() => onAssignment()} >
-                                             <Text style={styles.button}>{i18n.t('ChangeLocation.AssignLoad')}</Text>
-                                      </Button>
-                                        <Button style={styles.buttonCont2} onPress={() => setModal1(false)} >
-                                        <Text style={styles.button}>{i18n.t('ChangeLocation.Cancel')}</Text>
-                                        </Button>
+                                        <Button title={i18n.t('ChangeLocation.AssignLoad')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onAssignment()}/>
+                                    <Button title={i18n.t('ChangeLocation.Cancel')} titleStyle={styles.button1} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal1(false)}/>
                                 </Form>
                             </View>
                         </View>
@@ -621,6 +613,16 @@ const styles = StyleSheet.create({
         margin: 1,
         height: (width - (0.03 * width)) / 10, 
     },
+    cancelButton: {
+        backgroundColor: "#EB2E00",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
+    editButton: {
+        backgroundColor: "#24E056",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+    },
     full3: {
         backgroundColor: '#E97900',
         alignItems: 'center',
@@ -646,13 +648,24 @@ const styles = StyleSheet.create({
         height: (width - (0.03 * width)) / 10, 
 
     },
+     
+    button9: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        fontWeight: "500",
+        alignItems: 'center',
+        textAlign: 'center',
+        width: "90%",
+        left: "4%"
+    },
+
     button1: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
-        color: "#000",
+        color: "#fff",
         width: "90%",
         left: "4%"
     },
@@ -697,6 +710,11 @@ const styles = StyleSheet.create({
         width: "60%",
         alignSelf: 'center',
     },
+    buttonCont3: {
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+        backgroundColor: "#E03024",
+  },
     // First prompt
     container2: {
         width: "90%",
@@ -745,15 +763,9 @@ const styles = StyleSheet.create({
         color: "#fff",
       },
       buttonCont1: {
-        top: "10%",
-        width: "90%",
-        height: "13%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .02 * height,
+        backgroundColor: "#24E03A",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     // Edit button
     buttonCont2: {
@@ -779,20 +791,15 @@ const styles = StyleSheet.create({
         borderRadius: .02 * height,
         marginBottom: .02 * height,
     },
-    // Edit button
-    buttonCont6: {
-        top: "5%",
-        bottom: "5%",
-        width: "90%",
-        height: "11%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .02 * height,
+    buttonText: {
+        fontSize: 0.05 * width,
+        fontFamily: "Quicksand-Bold",
+        textAlign: 'center',
+        color: "#FFFFFF",
     },
-    
+    buttonWrapper: {
+        marginTop: "7%",
+    },
       buttonCont: {
         marginTop: 20,
         width: "100%",
@@ -806,8 +813,8 @@ const styles = StyleSheet.create({
         fontSize: 0.055 * width,
         fontFamily: "Quicksand-SemiBold",
         fontWeight: "bold",
-        bottom: "3%",
-        top: "0.2%",
+        marginBottom: "6%",
+        marginTop: "0%",
         textAlign:"center"
       },
       titleLabel: {
