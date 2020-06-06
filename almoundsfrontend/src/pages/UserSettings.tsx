@@ -284,11 +284,17 @@ export default function UserSettings(props) {
                     return;
                 })
 
+            for (var j = 0; j < unameList.length; j++) {
+                if (unameList[j] == user.username) {
+                    unameList[j] = usernm.trim();
+                    setUnameList(unameList);
+                }
+            }
+            user.username = usernm.trim();
             //success message
             setUsername(usernm.trim());
             setFirstName(firstName.trim());
             setLastName(lastName.trim());
-
             setCurrentPassword("");
             setNewPassword1("");
             setNewPassword2("");
@@ -530,7 +536,7 @@ export default function UserSettings(props) {
                                                 <Form style={styles.form}>
                                                     <Label style={styles.promptLabel}>{i18n.t('UserSettings.NewPassPrompt')}</Label>
                                                     <Item style={styles.label} disabled={true}>
-                                                        <Input placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText2} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} value={newPassword1} />
+                                                        <Input style={styles.field} placeholder={i18n.t('UserSettings.NewPass')} secureTextEntry={secureText2} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setNewPassword1(text)} value={newPassword1} />
                                                         <Icon type="FontAwesome" name={eye2} onPress={() => setSecureText2(!secureText2)} /> 
                                                     </Item>
                                                     <Item style={styles.label} disabled={true}>
