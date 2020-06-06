@@ -24,6 +24,9 @@ let width = Dimensions.get('window').width;
 let height = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
+  text4: {
+    fontFamily: 'Quicksand-Medium',
+  },  
     container: {
         flex: 1,
         flexGrow: 1 ,
@@ -38,6 +41,17 @@ const styles = StyleSheet.create({
       label: {
         alignSelf: 'center',
       },
+      emptyView: {
+        flex: 1, 
+        alignItems: 'center',
+        justifyContent: 'center', 
+        paddingBottom: "30%",
+        paddingTop: "50%"
+    },
+    empty: {
+        fontFamily: 'Quicksand-Medium',
+        textAlign: "center"
+    },
       titleLabel: {
         marginTop: .15 * height,
         alignSelf: 'center',
@@ -157,6 +171,19 @@ export default function CurrentLoads(props) {
     })
 }
 
+const EmptyText = () => {
+  if (search == '') {
+      return (
+          <View style={styles.emptyView}>
+              <Text style={styles.empty}>{i18n.t('EnterFinalWeight.EmptyText')}</Text>
+          </View>
+      )
+  }
+  return (
+      <Text></Text>
+  )
+}
+
   
 
 
@@ -194,7 +221,7 @@ export default function CurrentLoads(props) {
 
           <View style={styles.container}>
               <Header {...props} name={i18n.t('EnterFinalWeight.CurrentLoads')} type="md-menu"/>
-              <SearchBar placeholder={i18n.t('EnterFinalWeight.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
+              <SearchBar inputStyle={styles.text4} placeholder={i18n.t('EnterFinalWeight.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
               <View style={styles.topview}>
                   <ScrollView refreshControl={
                       <RefreshControl 
@@ -216,6 +243,8 @@ export default function CurrentLoads(props) {
                           onPress={() => onSelect(item)} 
                       />)}
                   ItemSeparatorComponent = { FlatListItemSeparator }
+                  ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
+
               />
               </List>
               </ScrollView>

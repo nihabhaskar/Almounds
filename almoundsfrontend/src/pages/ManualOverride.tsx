@@ -65,6 +65,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap'
   },
+  text4: {
+    fontFamily: 'Quicksand-Medium',
+},
   text: { 
     margin: .005 * height,
     fontSize: 0.25 * .15 * width,
@@ -88,6 +91,17 @@ export const styles = StyleSheet.create({
     fontWeight: "500",
     alignItems: 'center',
   },
+  emptyView: {
+    flex: 1, 
+    alignItems: 'center',
+    justifyContent: 'center', 
+    paddingBottom: "30%",
+    paddingTop: "50%"
+},
+empty: {
+    fontFamily: 'Quicksand-Medium',
+    textAlign: "center"
+},
   dividers: {
     height: .0011 * height,
     width: "100%",
@@ -153,6 +167,19 @@ export default function ManualOverride(props) {
   })
 }
 
+const EmptyText = () => {
+  if (search == '') {
+      return (
+          <View style={styles.emptyView}>
+              <Text style={styles.empty}>{i18n.t('ObtainAssignment.EmptyText')}</Text>
+          </View>
+      )
+  }
+  return (
+      <Text></Text>
+  )
+}
+
   // Find a load
   async function findLoad(cellId) {
     let apiBaseUrl: string = '/api/grid_cells/findgridcellbyid';
@@ -208,8 +235,8 @@ export default function ManualOverride(props) {
       return (
 
           <View style={styles.container}>
-              <Header {...props} name={i18n.t('ChangeLocation.UnassignedTrucks')} type="md-menu"/>
-              <SearchBar placeholder={i18n.t('ChangeLocation.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
+              <Header {...props} name={i18n.t('ChangeLocation.ManualOverride')} type="md-menu"/>
+              <SearchBar inputStyle={styles.text4} placeholder={i18n.t('ChangeLocation.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
               <View style={styles.topview}>
                   <ScrollView refreshControl={
                       <RefreshControl 
@@ -231,6 +258,8 @@ export default function ManualOverride(props) {
                           onPress={() => onSelect(item)} 
                       />)}
                   ItemSeparatorComponent = { FlatListItemSeparator }
+                  ListEmptyComponent = { isRefreshing ? <Text></Text> : EmptyText }
+
               />
               </List>
               </ScrollView>

@@ -450,18 +450,19 @@ export default {
         EmptyStockpile: 'Empty Stockpile Chosen',
         ChangeLocation: 'Change Location',
         GridSelection: 'Grid Selection',
-        UnassignedTrucks: 'Unassigned Loads',
+        ManualOverride: 'Manual Override',
         Search: 'Search by Huller Ticket',
         AlmondType: 'Almond Type',
         Updating: 'Updating...',
         LoadSuccess: 'Load Update Success',
         HullerTicket: 'Huller Ticket:',
-        Assigned: "The load has been assigned to: "
+        Assigned: 'The load has been assigned to: ',
+
     },
     EnterFinalWeight: {
         MissingWeight: 'Missing weight.',
         WeightNumber: 'Weight must be a number',
-        GreaterThan: "Final weight greater than initial weight",
+        GreaterThan: 'Final weight greater than or equal to initial weight',
         Title: 'Enter Final Weight',
         FinalWeight: 'Final Weight',
         CurrentLoads: 'Current Loads',
@@ -473,7 +474,9 @@ export default {
         HullerTicket: 'Huller Ticket:',
         UpdateSuccess: 'Update Success',
         Message1: 'The final weight for load ',
-        Message2: ' has been entered.'
+        Message2: ' has been entered.',
+        EmptyText: 'There are currently no loads that need final weight entered.\nPull down on the screen to refresh to see if any new loads have been dropped off.',
+
     },
 
     EnterNewTruck: {

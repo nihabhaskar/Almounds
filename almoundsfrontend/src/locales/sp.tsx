@@ -445,7 +445,7 @@ export default {
         EmptyStockpile: 'Se Eligió la Reserva Vacía',
         ChangeLocation: 'Cambiar Ubicación',
         GridSelection: 'Selección de Cuadrícula',
-        UnassignedTrucks: 'Cargas no Asignados',
+        ManualOverride: 'Anulación Manual',
         Search: 'Busca por el Boleto de Huller',
         AlmondType: 'Tipo de Almendra',
         Updating: 'Actualización...',
@@ -457,7 +457,7 @@ export default {
     EnterFinalWeight: {
         MissingWeight: 'Falta de peso.',
         WeightNumber: 'El peso debe ser un número.',
-        GreaterThan: 'El peso final es mayor que el peso inicial.',
+        GreaterThan: 'Peso final mayor o igual al peso inicial.',
         Title: 'Introduzca Peso Final',
         FinalWeight: 'Peso Final',
         CurrentLoads: 'Cargas Actuales',
@@ -469,7 +469,9 @@ export default {
         HullerTicket: 'Boleto De Huller:',
         UpdateSuccess: 'Actualización Exitosa',
         Message1: 'El peso final para carga ',
-        Message2: ' ha sido ingresado.'
+        Message2: ' ha sido ingresado.',
+        EmptyText: 'Actualmente no hay cargas que necesiten que se introduzca el peso final.\nTire hacia abajo de la pantalla para refrescarla y ver si se han introducido nuevas cargas.',
+
     },
 
     EnterNewTruck: {
