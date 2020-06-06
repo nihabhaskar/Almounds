@@ -3,9 +3,11 @@ import { useFonts } from '@use-expo/font';
 import { View, ImageBackground, Image, Text, Alert, StyleSheet, Dimensions} from 'react-native';
 import { Form, Label, Card, Item, Input } from 'native-base';
 import { Button } from 'react-native-elements';
+import Spinner from 'react-native-loading-spinner-overlay';
 import { AppLoading } from 'expo';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import api from '../conf';
+import { showMessage, hideMessage } from "react-native-flash-message";
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -104,13 +106,25 @@ const styles = StyleSheet.create({
         maxHeight: "20%",
         alignSelf: 'center',
     },
+    spinnerTextStyle: {
+        color: '#FFF',
+        fontFamily: 'Quicksand-Medium',
+    },
+    notif: {
+        fontFamily: "Quicksand-Medium"
+    },
+    notiftitle: {
+      fontFamily: "Quicksand-Bold"
+    }
 });
 
 export default function ForgotPassword(props) {
     const [isLoaded] = useFonts(customFonts);
     const [username, setUsername] = useState("");
+    const [spinner, setSpinner] = useState(false);
 
     const backtologin = () => {
+        hideMessage();
         props.navigation.navigate('Login');
     }
 
@@ -124,34 +138,51 @@ export default function ForgotPassword(props) {
         { cancelable: false }
     );
 
-    const createSuccessAlert = () =>
-        Alert.alert(
-        "Successful",
-        "An email has been sent to the admins containing your login information.",
-        [
-            { text: "OK", onPress: () => console.log("OK Pressed") }
-        ],
-        { cancelable: false }
-    );
-
-    function onSubmit () {
+    async function onSubmit () {
+        setSpinner(true);
         let apiBaseUrl: string = '/api/users/forgotpassword';
         let payload : object = {
             "username": username
         };
-        api.post(apiBaseUrl, payload)
+        let success = false;
+        await api.post(apiBaseUrl, payload)
             .then(function(reponse) {
                 console.log("Email sent");
-                createSuccessAlert();
+                success = true;
+                setSpinner(false);
                 setUsername("");
             })
             .catch(function() {
                 console.log("Username does not exist");
-                createErrorAlert();
+                setSpinner(false);
                 setUsername("");
             })
+        if (success) {
+            showMessage({
+                message: "Successful",
+                description: "An email has been sent to the admins containing your login information.\nTap to dismiss.",
+                type: "success",
+                autoHide: false,
+                textStyle: styles.notif,
+                titleStyle: styles.notiftitle
+            });
+        } else {
+            showMessage({
+                message: "Incorrect Information",
+                description: "The username you entered cannot be found.\nTap to dismiss.",
+                type: "danger",
+                autoHide: false,
+                textStyle: styles.notif,
+                titleStyle: styles.notiftitle
+            });
+        }
 
     };
+
+    const enterUsername = (text) => {
+        hideMessage();
+        setUsername(text);
+    }
     if (!isLoaded) {
         return <AppLoading/>
     } else {
@@ -171,7 +202,7 @@ export default function ForgotPassword(props) {
                                 <Text style={styles.label}>Forgot Password?</Text>
                                 <Item style={styles.field} floatingLabel>
                                     <Label style={styles.innerlabel}>Username</Label>
-                                    <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={(text) => setUsername(text)} value={username} />
+                                    <Input style={styles.input} returnKeyType="done" autoCapitalize="none" autoCorrect={false} onChangeText={enterUsername} value={username} />
                                 </Item> 
                                 <Button title="Send Email" titleStyle={styles.button} disabled={username==""} disabledStyle={styles.disabled} disabledTitleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.emailButton} onPress={() => onSubmit()}/>
                                 <Button title="Back" titleStyle={styles.button} containerStyle={styles.buttonWrapper2} buttonStyle={styles.backButton} onPress={() => backtologin()}/>
@@ -179,6 +210,11 @@ export default function ForgotPassword(props) {
                         </Form>
                     </Card>
                     <View style={{flex: .08}}></View>
+                    <Spinner
+                        visible={spinner}
+                        textContent="Sending"
+                        textStyle={styles.spinnerTextStyle}
+                    />
                 </ImageBackground>
             </KeyboardAwareScrollView>
         );
