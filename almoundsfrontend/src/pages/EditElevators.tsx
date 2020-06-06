@@ -97,9 +97,9 @@ const styles = StyleSheet.create({
         backgroundColor: "#E03024",
     },
     buttonDisabled: {
+        backgroundColor: "#B3B3B3",
         borderRadius: 0.03 * height,
         height: 0.06 * height,
-        backgroundColor: "#B3B3B3",
     },
     buttonCont4: {
         backgroundColor: "#24E03A",
@@ -401,14 +401,14 @@ export default function EditElevators(props) {
                                 currElevator.is_available ?
                                     <Button title={i18n.t('EditElevators.Move')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
                                     :
-                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} disabledTitleStyle={styles.button} containerStyle={styles.buttonWrapper} disabledStyle={styles.buttonDisabled} />
                                 :  beginningElevator ? 
                                     beginningElevator.is_available ?
                                     <Button title={i18n.t('EditElevators.Move')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
                                     :
-                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} disabledTitleStyle={styles.button} containerStyle={styles.buttonWrapper} disabledStyle={styles.buttonDisabled} />
                                 :
-                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                                    <Button title={i18n.t('EditElevators.Move')} disabled={true} disabledTitleStyle={styles.button} containerStyle={styles.buttonWrapper} disabledStyle={styles.buttonDisabled} />
                         }
                         { currElevator ? 
                                 currElevator.is_available ?
@@ -421,12 +421,12 @@ export default function EditElevators(props) {
                                     :
                                     <Button title={i18n.t('EditElevators.Enable')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onDisable()}/>
                                 :
-                                    <Button title={i18n.t('EditElevators.Mixable')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                                    <Button title={i18n.t('EditElevators.Mixable')} disabled={true} disabledTitleStyle={styles.button} containerStyle={styles.buttonWrapper} disabledStyle={styles.buttonDisabled} />
                         }
                         { currElevator || beginningElevator ? 
                                     <Button title={i18n.t('EditElevators.Delete')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => onDelete()}/>
                                 :
-                                    <Button title={i18n.t('EditElevators.Delete')} disabled={true} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonDisabled} />
+                                    <Button title={i18n.t('EditElevators.Delete')} disabled={true} disabledTitleStyle={styles.button} containerStyle={styles.buttonWrapper} disabledStyle={styles.buttonDisabled} />
                         }
                         <View style={styles.container}>
                             <Modal visible={deleteModal}>
