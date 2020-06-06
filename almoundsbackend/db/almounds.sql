@@ -188,9 +188,9 @@ COPY "GRID_CELL" (id, grid, "row", col, block, fullness, algo_fullness, curr_gro
 69	1	20	2	40	4	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f	f
 70	1	20	1	40	4	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	t	f	f
 71	1	19	1	30	4	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f	f
-72	1	19	2	30	1	1	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f	f
-73	1	18	2	30	3	3	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	f	f
-74	1	18	1	30	2	2	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	f	f
+72	1	19	2	30	1	4	JSA Farms	Nonpareil	33-3N	NSENFJTS1	f	f	f
+73	1	18	2	30	3	4	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	t	f	f
+74	1	18	1	30	2	4	Terra Linda Farms	Nonpareil	480-Merry	NSENFJTS1	f	f	f
 75	1	13	1	20	0	0	\N	\N	\N	\N	f	f	t
 76	1	14	1	20	0	0	\N	\N	\N	\N	f	f	t
 77	1	15	1	30	0	0	\N	\N	\N	\N	f	f	t
