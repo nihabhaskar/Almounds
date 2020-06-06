@@ -1,17 +1,29 @@
 import React from 'react';
 import { View, Image, ImageBackground,StyleSheet } from 'react-native';
+import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { AppLoading } from 'expo';
+
+const customFonts = {
+    'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
+    'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+};
 
 export default function Splash() { 
-    return (
-        <View style={styles.container}>
-            <Spinner
-                visible={true}
-                textContent={'Loading...'}
-                textStyle={styles.spinnerTextStyle}
-            />
-        </View>
-    );
+    const [isLoaded] = useFonts(customFonts);
+    if (!isLoaded) {
+        return <AppLoading/>
+    } else {
+        return (
+            <View style={styles.container}>
+                <Spinner
+                    visible={true}
+                    textContent={'Loading...'}
+                    textStyle={styles.spinnerTextStyle}
+                />
+            </View>
+        );
+    }
 };
 const styles = StyleSheet.create({
     container: {
