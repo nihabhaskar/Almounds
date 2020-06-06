@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useFonts } from '@use-expo/font';
 import { useFocusEffect } from '@react-navigation/native';
 import { Alert, View, TouchableOpacity, FlatList, StyleSheet, Dimensions, ScrollView, SafeAreaView, RefreshControl, Modal } from 'react-native';
-import { Button, Text, Form, Label, Item, Input } from 'native-base';
+import { Text, Form, Label, Item, Input } from 'native-base';
 import { Dropdown } from 'react-native-material-dropdown';
 import { AppLoading } from 'expo';
 import { AuthContext } from '../navigation/context';
@@ -11,12 +11,13 @@ import api from '../conf';
 import i18n, {changeLocaleLanguage} from '../locales/translations';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
-
+import { Button } from 'react-native-elements';
 
 // Fonts imported from ttf files. 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 // Wait for things to reload
@@ -139,15 +140,11 @@ const styles = StyleSheet.create({
         borderColor: "#F2F2F2",
         borderTopWidth: 0.03 * height,
     },
-    button1: {
+    button: {
         fontSize: 0.05 * width,
         fontFamily: "Quicksand-Bold",
-        fontWeight: "500",
-        alignItems: 'center',
         textAlign: 'center',
-        color: "#fff",
-        width: "90%",
-        left: "4%"
+        color: "#FFFFFF",
     },
     mainText: {
         fontSize: 0.05 * width,
@@ -167,25 +164,14 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
     },
     buttonCont1: {
-        marginLeft: 0.009 * width,
-        top: '10%',
-        left: '.25%',
-        width: "90%",
         backgroundColor: "#24E03A",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .010 * height,
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
     },
     buttonCont3: {
-        top: "14%",
-        left: ".25%",
-        width: "90%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .010 * height,
-        marginBottom: .011 * height,
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
+          backgroundColor: "#E03024",
     },
     modalContainer: {
         flex: 1,
@@ -195,7 +181,7 @@ const styles = StyleSheet.create({
     },
     form: {
         backgroundColor: "#fff",
-        width: "90%",
+        width: "100%",
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
@@ -207,16 +193,19 @@ const styles = StyleSheet.create({
     },
     titleLabel: {
         alignSelf: 'center',
-        fontSize: 0.09 * width,
+        fontSize: 0.1 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         bottom: "10%"
     },
     field: {
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-SemiBold",
     },
     spinnerTextStyle: {
         color: '#FFF'
+    },
+    buttonWrapper: {
+        marginTop: "6%",
     },
 });
 
@@ -267,9 +256,9 @@ export default function MoveElevator(props) {
     // Alert admin user if there is an elevator on an empty cell
     const createElevatorAlertEmpty = (elevatorId: number) =>
     Alert.alert(
-        "Invalid placement of the elevator", "There is already another elevator at this cell",
+        i18n.t('MoveElevator.InvalidPlace'), i18n.t('MoveElevator.Another'),
         [
-            { text: "Ok", onPress: () => console.log("Ok pressed") }, { text: "Cancel", onPress: () => (console.log("Cancel pressed"))}
+            { text: "Ok", onPress: () => console.log("Ok pressed") }
         ],
         { cancelable: false }
     );
@@ -413,16 +402,16 @@ export default function MoveElevator(props) {
             setCurrentCell(realCell);
             setModal(true);
         } else if (!realElevator.is_available) {
-            createAlert("Disabled Elevator", "You need to re-enable this elevator to move it")
+            createAlert(i18n.t('MoveElevator.Disabled'), i18n.t('MoveElevator.ReAble'))
         } else if (elevatorId == realElevator.id){ 
-            createAlert("Already Here", "The elevator already is placed at this location");
+            createAlert(i18n.t('MoveElevator.AlreadyHere'), i18n.t('MoveElevator.AlreadyPlaced'));
         } else {
             createElevatorAlertEmpty(elevatorId);
         }
     };
 
     const onDisableClick = () => {
-        createAlert("Invalid Cell", "Only place elevators on valid cells.")
+        createAlert(i18n.t('MoveElevator.InvalidCell'), i18n.t('MoveElevator.OnlyPlace'))
     }
 
     // Render a single cell
@@ -496,8 +485,8 @@ export default function MoveElevator(props) {
                 console.log("Elevator is not updated");
             })
         showMessage({
-                message: "Move Success",
-                description: "Moved Elevator " + realElevator.value +  " to " + currentCell.col + currentCell.label,
+                message: i18n.t('MoveElevator.MoveSuccess'),
+                description: i18n.t('MoveElevator.Moved') + realElevator.value +  i18n.t('MoveElevator.to') + currentCell.col + currentCell.label + '.',
                 type: "success"
         });
         props.navigation.navigate("Edit Elevators", {elevatorUpdate: realElevator, elevatorName: realElevator.id});
@@ -540,7 +529,7 @@ export default function MoveElevator(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name="Move Elevator" type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('MoveElevator.Move')} type="md-arrow-round-back"/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={
@@ -548,10 +537,10 @@ export default function MoveElevator(props) {
                         }
                         stickyHeaderIndices={[2]}>
                         <View style={styles.container1}>
-                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label='Grid Selection' value={gridOptions[props.route.params.gridId - 1] ? gridOptions[props.route.params.gridId - 1].value : ""} data={gridOptions} onChangeText={chooseGrid} />
+                            <Dropdown style={styles.label} overlayStyle={styles.overlay} labelTextStyle={styles.label} itemTextStyle={styles.label} label={i18n.t('AddElevator.GridSelection')} value={gridOptions[props.route.params.gridId - 1] ? gridOptions[props.route.params.gridId - 1].value : ""} data={gridOptions} onChangeText={chooseGrid} />
                             
                         </View>
-                        <Text style={styles.mainText}>Pick the location you would like to move elevator {props.route.params.elevatorName.value}</Text>
+                        <Text style={styles.mainText}>{i18n.t('MoveElevator.Pick')} {props.route.params.elevatorName.value}.</Text>
                         <Body1/>
                         <Body2/>
                     </ScrollView>
@@ -561,30 +550,26 @@ export default function MoveElevator(props) {
                         <View style={styles.container6}>
                             <Spinner
                                 visible={spinner}
-                                textContent={'Placing...'}
+                                textContent={i18n.t('MoveElevator.Placing')}
                                 textStyle={styles.spinnerTextStyle}
                             />
                             <Form style={styles.form}>
                                 <View style={styles.buttonRow}>
-                                    <Label style={styles.titleLabel}>Confirm Elevator Placement</Label>
+                                    <Label style={styles.titleLabel}>{i18n.t('MoveElevator.ConfirmE')}</Label>
                                     <Item style={styles.label} disabled={true}>
-                                        <Label style={styles.field}>Elevator Name:</Label>
-                                        <Input placeholder={realElevator ? realElevator.value : "None"} disabled={true} />
+                                        <Label style={styles.field}>{i18n.t('MoveElevator.Elevator')}</Label>
+                                        <Input placeholder={realElevator ? realElevator.value : i18n.t('MoveElevator.None')} disabled={true} />
                                     </Item>
                                     <Item style={styles.label} disabled={true}>
-                                        <Label style={styles.field}>Grid Location:</Label>
-                                        <Input placeholder={gridOptions[ID - 1] ? gridOptions[ID - 1].value : "None"} disabled={true} />
+                                        <Label style={styles.field}>{i18n.t('MoveElevator.GridL')}</Label>
+                                        <Input placeholder={gridOptions[ID - 1] ? gridOptions[ID - 1].value : i18n.t('MoveElevator.None')} disabled={true} />
                                     </Item>
                                     <Item style={styles.label} disabled={true}>
-                                        <Label style={styles.field}>Grid Cell:</Label>
-                                        <Input placeholder={currentCell ? currentCell.col + currentCell.label : "None"} disabled={true} />
+                                        <Label style={styles.field}>{i18n.t('MoveElevator.GridC')}</Label>
+                                        <Input placeholder={currentCell ? currentCell.col + currentCell.label : i18n.t('MoveElevator.None')} disabled={true} />
                                     </Item>
-                                    <Button style={styles.buttonCont1} onPress={() => changeLocation()} >
-                                        <Text style={styles.button1}>Confirm</Text>
-                                    </Button>
-                                    <Button style={styles.buttonCont3} onPress={() => setModal(false)} >
-                                        <Text style={styles.button1}>Cancel</Text>
-                                    </Button>
+                                    <Button title={i18n.t('MoveElevator.Confirm')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => changeLocation()}/>
+                                    <Button title={i18n.t('MoveElevator.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => setModal(false)}/>
                                 </View>
                             </Form>
                         </View>

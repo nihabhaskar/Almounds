@@ -43,7 +43,6 @@ import { loadLocale, getLocaleLanguage } from '../locales/translations';
 import EditGridCells from '../pages/EditGridCells';
 import CurrentLoads from '../pages/CurrentLoads';
 import EditPriorLoads from '../pages/EditPriorLoads';
-import i18n from 'i18n-js';
 
 let width = Dimensions.get('window').width;
 
@@ -160,7 +159,7 @@ const AssignmentNavScreen = () => (
         <AssignmentNav.Screen name="Obtain Assignment" 
             component={ObtainAssignment} options={{
                 unmountOnBlur: true,
-                tabBarLabel: 'Obtain Assignment',
+                tabBarLabel: getLocaleLanguage() ==='en' ? 'Obtain Assignment' : 'Obtener Asignación',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-plus" color={color} size={size} />
                 ),
@@ -168,7 +167,7 @@ const AssignmentNavScreen = () => (
         <AssignmentNav.Screen name="View My Assignments" 
             component={ViewsAssignments} options={{
                 unmountOnBlur: true,
-                tabBarLabel: 'View My Assignments',
+                tabBarLabel: getLocaleLanguage() ==='en' ? 'View My Assignments' : 'Ver Mis Asignaciones',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-check" color={color} size={size} />
                 ),
@@ -176,7 +175,7 @@ const AssignmentNavScreen = () => (
         <AssignmentNav.Screen name="View All Assignments" 
             component={ViewAllAssignments} options={{
                 unmountOnBlur: true,
-                tabBarLabel: 'View All Assignments',
+                tabBarLabel: getLocaleLanguage() ==='en' ? 'View All Assignments': 'Ver Todas Asignaciones',
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons name="clipboard-text" color={color} size={size} />
                 ),

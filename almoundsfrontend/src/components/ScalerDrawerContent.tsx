@@ -73,16 +73,6 @@ export default function ScalerDrawerContent(props) {
                         <DrawerItem
                             icon={({color, size}) =>(
                                 <Icon 
-                                    name="pencil"
-                                    color={color}
-                                    size={size} />
-                            )}
-                            labelStyle={{fontFamily: 'Quicksand-Medium'}}
-                            label={i18n.t('SideBar.Edit_Loads')}
-                            onPress={() => {props.navigation.navigate('Edit Loads Navigation')}}/>
-                        <DrawerItem
-                            icon={({color, size}) =>(
-                                <Icon 
                                     name="scale-balance"
                                     color={color}
                                     size={size} />

@@ -206,11 +206,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewGrowerSub'),
             [
                 {
-                    text: "Add",
+                    text: i18n.t('EnterNewTruck.Add'),
                     onPress: (text) => changeGrower(text.trim())
                 },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               },
             ],
@@ -223,11 +223,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewVarietySub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeAlmondType(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               }
             ]
@@ -240,11 +240,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewFieldSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeField(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               }
             ]
@@ -257,11 +257,11 @@ export default function TruckInfo(props) {
             i18n.t('EnterNewTruck.NewHSub'),
             [
               {
-                text: "Add",
+                text: i18n.t('EnterNewTruck.Add'),
                 onPress: (text) => changeHandler(text.trim())
               },
               {
-                text: "Cancel",
+                text: i18n.t('EnterNewTruck.Cancel'),
                 onPress: () => console.log("Cancel Pressed"),
               },
 
@@ -575,7 +575,7 @@ export default function TruckInfo(props) {
                             {wString}
                         </HelperText>
                         <View style={styles.buttonRow}>
-                            <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.buttonWrapper} buttonStyle={(error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense) ? styles.greyButton : styles.addButton} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense}/>
+                            <Button title={i18n.t('EnterNewTruck.CreateLoad')} titleStyle={styles.buttonText} containerStyle={styles.addButton} disabledTitleStyle={styles.buttonText} disabledStyle={styles.greyButton} onPress={() => checks()} disabled={error1 || error2 || error3 || error4 || error5 || hasErrors(hullerTicket) || hasErrorWeight(textWeight) || hasErrorLicense(license) || firstWeight || firstHuller || firstLicense}/>
                         </View>
                         <Modal visible={showModal}>
                         <View style={{flex: 1}}>

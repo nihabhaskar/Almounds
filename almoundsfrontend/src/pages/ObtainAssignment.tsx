@@ -10,7 +10,7 @@ import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { AppLoading } from 'expo';
 import { showMessage, hideMessage } from "react-native-flash-message";
-
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
@@ -31,6 +31,8 @@ export default function ViewAllAssignments(props) {
     let user = getCurrUser();
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
 
+    // spanish <--> english
+    changeLocaleLanguage(user.language)
 
     useFocusEffect(
         React.useCallback(() => {
@@ -115,10 +117,11 @@ export default function ViewAllAssignments(props) {
         }
         let currentLoads = numberLoads
         setNumberLoads(0);
+        isAssigning(true);
         onRefresh();
         showMessage({
-            message: "Assign Success",
-            description: "Successfully assigned " + currentLoads + " loads",
+            message: i18n.t('ObtainAssignment.AssignSuccess'),
+            description: i18n.t('ObtainAssignment.Message1') + currentLoads + i18n.t('ObtainAssignment.Message2'),
             type: "success"
         });
     }
@@ -174,6 +177,7 @@ export default function ViewAllAssignments(props) {
             console.log("This shouldn't happen");
         })
         setNumberLoads(0);
+        isAssigning(true);
         setIsRefreshing(false);
         setSpinner(false)
         setSearch('');
@@ -181,10 +185,10 @@ export default function ViewAllAssignments(props) {
 
     const obtainLoads = () => {
         Alert.alert(
-            "Assign Confirmation",
-            "Are you sure you want to assign " + numberLoads + " loads to yourself?",
+            i18n.t('ObtainAssignment.AssignConfirm'),
+            i18n.t('ObtainAssignment.AMessage1')+ numberLoads + i18n.t('ObtainAssignment.AMessage2'),
             [
-              { text: "Yes", onPress: function () { setSpinner(true);
+              { text: i18n.t('ObtainAssignment.Yes'), onPress: function () { setSpinner(true);
                                                       onSubmit();}},
               { text: "No", onPress: () => console.log("no")}
             ],
@@ -194,10 +198,10 @@ export default function ViewAllAssignments(props) {
 
     const askConfirmation = (newItem) => {
         Alert.alert(
-            "You are currently assigned to loads",
-            "Do you want to obtain more loads?",
+            i18n.t('ObtainAssignment.CurrAss'),
+            i18n.t('ObtainAssignment.WantMore'),
             [
-              { text: "Yes", onPress: function () { setAssigned(false);
+              { text: i18n.t('ObtainAssignment.Yes'), onPress: function () { setAssigned(false);
                                                       onAdd(newItem);}},
               { text: "No", onPress: () => setAssigned(true)}
             ],
@@ -209,7 +213,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
                 <View style={styles.emptyView}>
-                    <Text style={styles.empty}>There are currently no unassigned loads. Pull down on the screen to refresh to see if any new loads have arrived.</Text>
+                    <Text style={styles.empty}>{i18n.t('ObtainAssignment.EmptyText')}</Text>
                 </View>
             )
         }
@@ -223,11 +227,11 @@ export default function ViewAllAssignments(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name="Obtain Assignment" type="md-menu"/>
-                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <Header {...props} name={i18n.t('ObtainAssignment.Obtain')} type="md-menu"/>
+                <SearchBar placeholder={i18n.t('ObtainAssignment.Search')} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <Spinner
                     visible={spinner}
-                    textContent={'Assigning...'}
+                    textContent={i18n.t('ObtainAssignment.Assigning')}
                     textStyle={styles.spinnerTextStyle}
                 />
                 <View style={styles.topview}>
@@ -246,16 +250,16 @@ export default function ViewAllAssignments(props) {
                                     <ListItem 
                                         containerStyle={{backgroundColor: "#32CD32"}}
                                         titleStyle={styles.bold}
-                                        title={`Huller Ticket: ${item.huller_ticket}`}
+                                        title={`${i18n.t('ObtainAssignment.Huller')} ${item.huller_ticket}`}
                                         subtitleStyle={styles.text}
-                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        subtitle={`${i18n.t('ObtainAssignment.License')} ${item.license_plate}\n${i18n.t('ObtainAssignment.AssignedG')} ${item.gridLocation}\n${i18n.t('ObtainAssignment.AssignedGC')} ${item.cellLocation}`}
                                         onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
                                         rightIcon={{name: "check"}}
                                     />) :
                                     <ListItem 
-                                        title={`Huller Ticket: ${item.huller_ticket}`}
+                                        title={`${i18n.t('ObtainAssignment.Huller')} ${item.huller_ticket}`}
                                         titleStyle={styles.bold}
-                                        subtitle={`License Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        subtitle={`${i18n.t('ObtainAssignment.License')} ${item.license_plate}\n${i18n.t('ObtainAssignment.AssignedG')} ${item.gridLocation}\n${i18n.t('ObtainAssignment.AssignedGC')} ${item.cellLocation}`}
                                         onPress={assigned ? () => askConfirmation(item) : () => onAdd(item)}
                                     />)}
                                 ItemSeparatorComponent = { FlatListItemSeparator }
@@ -265,7 +269,7 @@ export default function ViewAllAssignments(props) {
                     </ScrollView>
                 </View>
                 <Button style={numberLoads == 0 ? styles.buttonCont2 : styles.buttonCont1} disabled={assigning} onPress={() => obtainLoads()}>
-                        <Text style={styles.button}>Assign {numberLoads} loads</Text>
+                        <Text style={styles.button}>{i18n.t('ObtainAssignment.Assign')}{numberLoads}{i18n.t('ObtainAssignment.Loads')}</Text>
                 </Button>
             </View>
         );
@@ -325,13 +329,13 @@ const styles = StyleSheet.create({
     },
     buttonCont2: {
         width: "100%",
-        backgroundColor: "#A8A8A8",
+        backgroundColor: "#B3B3B3",
         justifyContent: "center",
         marginBottom: ".33%",
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-Bold",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',

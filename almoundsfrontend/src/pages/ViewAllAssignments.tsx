@@ -1,7 +1,7 @@
 import React, { useState, useReducer } from 'react';
 import { View, FlatList, StyleSheet, Dimensions, RefreshControl, ScrollView, Alert, Modal } from 'react-native';
 import { SearchBar, ListItem, } from "react-native-elements";
-import { List, Button, Text, Form, Label, Item, Input } from 'native-base';
+import { List, Text, Form, Label, Item, Input } from 'native-base';
 import Header from '../components/Header';
 import api from '../conf';
 import { AuthContext } from '../navigation/context';
@@ -10,10 +10,13 @@ import { AppLoading } from 'expo';
 import { useFonts } from '@use-expo/font';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { showMessage, hideMessage } from "react-native-flash-message";
+import { Button } from 'react-native-elements';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
 
 const customFonts = {
     'Quicksand-Medium': require('../../assets/fonts/Quicksand-Medium.ttf'),
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
+    'Quicksand-SemiBold': require('../../assets/fonts/Quicksand-SemiBold.ttf'),
 };
 
 export default function ViewAllAssignments(props) { 
@@ -26,6 +29,10 @@ export default function ViewAllAssignments(props) {
     const [modal, setModal] = useState(false);
     const [spinner, setSpinner] = useState(false);
     let charList = "ABCDEFGHJKLMNOPQRSTUVWXYZ";
+
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
 
     useFocusEffect(
         React.useCallback(() => {
@@ -150,7 +157,7 @@ export default function ViewAllAssignments(props) {
         if (search == '') {
             return (
             <View style={styles.emptyView}>
-                <Text style={styles.empty}>There are no loads which are currently assigned to people.</Text>
+                <Text style={styles.empty}>{i18n.t('AllAssignments.NoLoads')}</Text>
             </View>
             ) 
         }
@@ -179,8 +186,8 @@ export default function ViewAllAssignments(props) {
         setModal(false);
         setIsRefreshing(false);
         showMessage({
-            message: "Unassign Success",
-            description: "Successfully unassigned load " + tempObject.huller_ticket + " from " + tempObject.assignedUser,
+            message: i18n.t('AllAssignments.UnSuccess'),
+            description: i18n.t('AllAssignments.Message1') + tempObject.huller_ticket + i18n.t('AllAssignments.Message2') + tempObject.assignedUser + ".",
             type: "success"
         });
     }
@@ -200,8 +207,8 @@ export default function ViewAllAssignments(props) {
         setIsRefreshing(false);
         setModal(false);
         showMessage({
-            message: "Dropoff Success",
-            description: "Successfully dropped off load  " + tempObject.huller_ticket + " at " + tempObject.cellLocation,
+            message: i18n.t('AllAssignments.DropSuccess'),
+            description: i18n.t('AllAssignments.DMessage1') + tempObject.huller_ticket + i18n.t('AllAssignments.at') + tempObject.cellLocation + ".",
             type: "success"
         });
     }
@@ -211,8 +218,8 @@ export default function ViewAllAssignments(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name="View All Assignments" type="md-menu"/>
-                <SearchBar placeholder={"HullerTicket"} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
+                <Header {...props} name={i18n.t('AllAssignments.ViewAll')} type="md-menu"/>
+                <SearchBar placeholder={i18n.t('AllAssignments.Search')} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={
                         <RefreshControl 
@@ -228,9 +235,9 @@ export default function ViewAllAssignments(props) {
                                     <ListItem 
                                         chevron={{color: 'black'}}
                                         titleStyle={styles.bold}
-                                        title={`Huller Ticket: ${item.huller_ticket}`}
+                                        title={`${i18n.t('AllAssignments.Huller')} ${item.huller_ticket}`}
                                         subtitleStyle={styles.text}
-                                        subtitle={`Assigned To: ${item.assignedUser}\nLicense Plate: ${item.license_plate}\nAssigned Grid: ${item.gridLocation}\nAssigned Grid Cell: ${item.cellLocation}`}
+                                        subtitle={`${i18n.t('AllAssignments.Assigned')} ${item.assignedUser}\n${i18n.t('AllAssignments.License')} ${item.license_plate}\n${i18n.t('AllAssignments.AssignedG')} ${item.gridLocation}\n${i18n.t('AllAssignments.AssignedGC')} ${item.cellLocation}`}
                                         onPress={() => goToNextScreen(item)}
                                     />)}
                                 ItemSeparatorComponent = { FlatListItemSeparator }
@@ -242,46 +249,40 @@ export default function ViewAllAssignments(props) {
                 <Modal visible={modal}>
                     <Spinner
                         visible={spinner}
-                        textContent={'Updating...'}
+                        textContent={i18n.t('AllAssignments.Updating')}
                         textStyle={styles.spinnerTextStyle}
                     />
                     <View style={styles.container1}>
                         <Form style={styles.form}>
                             <View style={styles.buttonRow}>
-                                <Label style={styles.titleLabel}>Assigned Load Management</Label>
+                                <Label style={styles.titleLabel}>{i18n.t('AllAssignments.AssignedLM')}</Label>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Huller Ticket:</Label>
-                                    <Input placeholder={currentItem ? currentItem.huller_ticket : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('AllAssignments.Huller')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.huller_ticket : i18n.t('AllAssignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Location:</Label>
-                                    <Input placeholder={currentItem ? currentItem.gridLocation : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('AllAssignments.GridL')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.gridLocation : i18n.t('AllAssignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grid Cell:</Label>
-                                    <Input placeholder={currentItem ? currentItem.cellLocation : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('AllAssignments.GridC')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.cellLocation : i18n.t('AllAssignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Assigned To:</Label>
-                                    <Input placeholder={currentItem ? currentItem.assignedUser : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('AllAssignments.Assigned')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.assignedUser : i18n.t('AllAssignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Grower:</Label>
-                                    <Input placeholder={currentItem ? currentItem.grower : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('AllAssignments.Grower')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.grower : i18n.t('AllAssignments.None')} disabled={true} />
                                 </Item>
                                 <Item style={styles.label} disabled={true}>
-                                    <Label style={styles.field}>Variety:</Label>
-                                    <Input placeholder={currentItem ? currentItem.almond_type : "None"} disabled={true} />
+                                    <Label style={styles.field}>{i18n.t('AllAssignments.Variety')}</Label>
+                                    <Input placeholder={currentItem ? currentItem.almond_type : i18n.t('AllAssignments.None')} disabled={true} />
                                 </Item>
-                                <Button style={styles.buttonCont1} onPress={() => onConfirm()} >
-                                    <Text style={styles.button}>Confirm Dropoff</Text>
-                                </Button>
-                                <Button style={styles.buttonCont2} onPress={() => onUnassign()} >
-                                    <Text style={styles.button}>Unassign Load</Text>
-                                </Button>
-                                <Button style={styles.buttonCont3} onPress={() => closeModal()} >
-                                    <Text style={styles.button}>Cancel</Text>
-                                </Button>
+                                <Button title={i18n.t('AllAssignments.Confirm')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont1} onPress={() => onConfirm()}/>
+                                <Button title={i18n.t('AllAssignments.Unassign')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont2} onPress={() => onUnassign()}/>
+                                <Button title={i18n.t('AllAssignments.Cancel')} titleStyle={styles.button} containerStyle={styles.buttonWrapper} buttonStyle={styles.buttonCont3} onPress={() => closeModal()}/>
                             </View>
                         </Form>
                     </View>
@@ -336,43 +337,23 @@ const styles = StyleSheet.create({
         paddingTop: "50%"
     },
     buttonCont1: {
-        top: "10%",
-        width: "90%",
-        height: "10%",
-        backgroundColor: "#24E056",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .02 * height,
-    },
-    // Edit button
+        backgroundColor: "#24E03A",
+        borderRadius: 0.03 * height,
+        height: 0.06 * height,
+      },
     buttonCont2: {
-        top: "7.5%",
-        bottom: "5%",
-        width: "90%",
-        height: "10%",
-        backgroundColor: "#4DC1F7",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .02 * height,
+          backgroundColor: "#4DC1F7",
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
     },
     buttonCont3: {
-        top: "5%",
-        width: "90%",
-        height: "10%",
-        backgroundColor: "#E03024",
-        flexDirection: "row",
-        alignSelf: 'center',
-        justifyContent: "center",
-        borderRadius: .02 * height,
-        marginBottom: .005 * height,
+          borderRadius: 0.03 * height,
+          height: 0.06 * height,
+          backgroundColor: "#E03024",
     },
     button: {
         fontSize: 0.05 * width,
-        fontFamily: "Quicksand-Medium",
+        fontFamily: "Quicksand-Bold",
         fontWeight: "500",
         alignItems: 'center',
         textAlign: 'center',
@@ -380,7 +361,7 @@ const styles = StyleSheet.create({
     },
     form: {
         backgroundColor: "#fff",
-        width: "90%",
+        width: "100%",
         position: 'absolute',
         justifyContent: 'center',
         alignItems: 'center',
@@ -398,7 +379,7 @@ const styles = StyleSheet.create({
     },
     titleLabel: {
         alignSelf: 'center',
-        fontSize: 0.08 * width,
+        fontSize: 0.1 * width,
         fontFamily: "Quicksand-Bold",
         textAlign: 'center',
         bottom: "4%"
@@ -409,9 +390,12 @@ const styles = StyleSheet.create({
         fontFamily: "Quicksand-Medium",
     },
     field: {
-        fontFamily: "Quicksand-Bold",
+        fontFamily: "Quicksand-SemiBold",
     },
     spinnerTextStyle: {
         color: '#FFF'
+    },
+    buttonWrapper: {
+        marginTop: "5%",
     },
 });
