@@ -168,7 +168,7 @@ export default function MyHeader(props) {
         } else {
             return (
                 <View style={styles.container}>
-                    <Text style={styles.title}>{i18n.t('Key.Key')}:</Text>
+                    <Text style={styles.title}>{i18n.t('Key.Key')}</Text>
                     <Icon name="square" size={30} color='#EB2E00'/>
                     <Text style={styles.subtitle}>100% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E97900'/>

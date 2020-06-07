@@ -225,7 +225,7 @@ export default {
         SuccessBannerBody2: ' has been updated',
         Success: 'Success',
         DeletedBannerBody: ' has been deleted',
-        MustUpdate: 'You must make a change before you can update the grid.',
+        MustUpdate: 'You must make a change before you can update the user.',
         Updating: 'Updating User...',
         Deleting: 'Deleting User...',
 
@@ -465,7 +465,7 @@ export default {
         WeightNumber: 'Weight must be a number',
         GreaterThan: 'Final weight greater than or equal to initial weight',
         Title: 'Enter Final Weight',
-        FinalWeight: 'Final Weight',
+        FinalWeight: 'Final Weight (lbs.)',
         CurrentLoads: 'Current Loads',
         Search: 'Search by Huller Ticket',
         Grower: 'Grower:',

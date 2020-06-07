@@ -223,7 +223,7 @@ export default {
         SuccessBannerBody2: ' se ha actualizado',
         Success: 'Éxito',
         DeletedBannerBody: ' se ha eliminado',
-        MustUpdate: 'Debe realizar un cambio antes de poder actualizar la cuadrícula.',
+        MustUpdate: 'Debe realizar un cambio antes de poder actualizar la usuario.',
         Updating: 'Actualizando Usuario...',
         Deleting: 'Eliminando Usuario...',
 
@@ -460,7 +460,7 @@ export default {
         WeightNumber: 'El peso debe ser un número.',
         GreaterThan: 'Peso final mayor o igual al peso inicial.',
         Title: 'Introduzca Peso Final',
-        FinalWeight: 'Peso Final',
+        FinalWeight: 'Peso Final (lbs.)',
         CurrentLoads: 'Cargas Actuales',
         Search: 'Busca por el Boleto de Huller',
         Grower: 'Cultivador:',
