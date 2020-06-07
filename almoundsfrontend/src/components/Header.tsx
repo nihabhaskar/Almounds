@@ -5,6 +5,9 @@ import { Header, Left, Body, Title, Right } from 'native-base';
 import { AppLoading } from 'expo';
 import { Tooltip, Text } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import i18n, {changeLocaleLanguage} from '../locales/translations';
+import { AuthContext } from '../navigation/context';
+
 
 const customFonts = {
     'Quicksand-Bold': require('../../assets/fonts/Quicksand-Bold.ttf'),
@@ -52,6 +55,11 @@ const styles = StyleSheet.create({
   });
 
 export default function MyHeader(props) {
+    const { getCurrUser } = React.useContext(AuthContext);
+    let user = getCurrUser();
+    changeLocaleLanguage(user.language);
+
+
     const [isLoaded] = useFonts(customFonts);
 
     function Container() {
@@ -95,84 +103,84 @@ export default function MyHeader(props) {
         if (props.add) {
             return (
                 <View style={styles.container}>
-                    <Text style={styles.title}>Key:</Text>
+                    <Text style={styles.title}>{i18n.t('Key.Key')}</Text>
                     <Icon name="square" size={30} color='#00E509'/>
-                    <Text style={styles.subtitle}>Enabled</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Enabled')}</Text>
                     <Icon name="square" size={30} color='#B3B3B3'/>
-                    <Text style={styles.subtitle}>Disabled</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Disabled')}</Text>
                 </View> 
             )
         }
         if (props.edit) {
             return (
                 <View style={styles.container}>
-                    <Text style={styles.title}>Key:</Text>
+                    <Text style={styles.title}>{i18n.t('Key.Key')}</Text>
                     <Icon name="square" size={30} color='#EB2E00'/>
-                    <Text style={styles.subtitle}>Not empty</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.NotEmpty')}</Text>
                     <Icon name="square" size={30} color='#00E509'/>
-                    <Text style={styles.subtitle}>Enabled</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Enabled')}</Text>
                     <Icon name="square" size={30} color='#B3B3B3'/>
-                    <Text style={styles.subtitle}>Disabled</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Disabled')}</Text>
                 </View> 
             )
         }
         if (props.move) {
             return (
                 <View style={styles.container}>
-                    <Text style={styles.title}>Key:</Text>
+                    <Text style={styles.title}>{i18n.t('Key.Key')}</Text>
                     <Icon name="numeric" size={30} color='white'/>
-                    <Text style={styles.subtitle}>Current Elevator</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.CurrentElev')}</Text>
                     <Icon name="square" size={30} color='#EB2E00'/>
-                    <Text style={styles.subtitle}>100% Full</Text>
+                    <Text style={styles.subtitle}>100% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E97900'/>
-                    <Text style={styles.subtitle}>50-75% Full</Text>
+                    <Text style={styles.subtitle}>50-75% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E8C300'/>
-                    <Text style={styles.subtitle}>25% Full</Text>
+                    <Text style={styles.subtitle}>25% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#00E509'/>
-                    <Text style={styles.subtitle}>Empty</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Empty')}</Text>
                     <Icon name="square" size={30} color='#B3B3B3'/>
-                    <Text style={styles.subtitle}>Nonexistent/Invalid</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Invalid')}</Text>
                     <Icon name="numeric" size={30}/>
-                    <Text style={styles.subtitle}>Elevators</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Elevators')}</Text>
                 </View>
             )
         }
         if (props.manual) {
             return (
                 <View style={styles.container}>
-                    <Text style={styles.title}>Key:</Text>
+                    <Text style={styles.title}>{i18n.t('Key.Key')}</Text>
                     <Icon name="square" size={30} color='#23a9f7'/>
-                    <Text style={styles.subtitle}>Current Location</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.CurrentLoc')}</Text>
                     <Icon name="square" size={30} color='#EB2E00'/>
-                    <Text style={styles.subtitle}>100% Full</Text>
+                    <Text style={styles.subtitle}>100% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E97900'/>
-                    <Text style={styles.subtitle}>50-75% Full</Text>
+                    <Text style={styles.subtitle}>50-75% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E8C300'/>
-                    <Text style={styles.subtitle}>25% Full</Text>
+                    <Text style={styles.subtitle}>25% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#00E509'/>
-                    <Text style={styles.subtitle}>Empty</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Empty')}</Text>
                     <Icon name="square" size={30} color='#B3B3B3'/>
-                    <Text style={styles.subtitle}>Nonexistent/Invalid</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Invalid')}</Text>
                     <Icon name="numeric" size={30}/>
-                    <Text style={styles.subtitle}>Elevators</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Elevators')}</Text>
                 </View>
             )
         } else {
             return (
                 <View style={styles.container}>
-                    <Text style={styles.title}>Key:</Text>
+                    <Text style={styles.title}>{i18n.t('Key.Key')}:</Text>
                     <Icon name="square" size={30} color='#EB2E00'/>
-                    <Text style={styles.subtitle}>100% Full</Text>
+                    <Text style={styles.subtitle}>100% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E97900'/>
-                    <Text style={styles.subtitle}>50-75% Full</Text>
+                    <Text style={styles.subtitle}>50-75% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#E8C300'/>
-                    <Text style={styles.subtitle}>25% Full</Text>
+                    <Text style={styles.subtitle}>25% {i18n.t('Key.Full')}</Text>
                     <Icon name="square" size={30} color='#00E509'/>
-                    <Text style={styles.subtitle}>Empty</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Empty')}</Text>
                     <Icon name="square" size={30} color='#B3B3B3'/>
-                    <Text style={styles.subtitle}>Nonexistent/Invalid</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Invalid')}</Text>
                     <Icon name="numeric" size={30}/>
-                    <Text style={styles.subtitle}>Elevators</Text>
+                    <Text style={styles.subtitle}>{i18n.t('Key.Elevators')}</Text>
                 </View>
             )
         }
