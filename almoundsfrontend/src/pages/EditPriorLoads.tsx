@@ -120,7 +120,7 @@ export default function EditPriorLoads(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name={i18n.t('EditLoads.Edit_Loads')} type="md-menu"/>
+                <Header {...props} name={i18n.t('EditLoads.Edit_Loads')} type="menu"/>
                 <SearchBar inputStyle={styles.text} placeholder={i18n.t('EditLoads.Search')} value={search} onChangeText={(text) => updateSearch(text)}/>
                 <ScrollView refreshControl={
                     <RefreshControl 

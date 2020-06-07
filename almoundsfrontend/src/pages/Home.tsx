@@ -494,7 +494,7 @@ export default function Home(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('Home.Header')} type="md-menu"/>
+                <Header {...props} name={i18n.t('Home.Header')} type="menu" grid={true}/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={

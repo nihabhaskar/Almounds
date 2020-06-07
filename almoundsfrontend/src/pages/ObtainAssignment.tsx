@@ -227,7 +227,7 @@ export default function ViewAllAssignments(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name={i18n.t('ObtainAssignment.Obtain')} type="md-menu"/>
+                <Header {...props} name={i18n.t('ObtainAssignment.Obtain')} type="menu"/>
                 <SearchBar placeholder={i18n.t('ObtainAssignment.Search')} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <Spinner
                     visible={spinner}

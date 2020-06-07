@@ -83,7 +83,7 @@ export default function ManageGrids(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('ManageGrids.Header')} type="md-menu"/>
+                <Header {...props} name={i18n.t('ManageGrids.Header')} type="menu"/>
                 <View style={styles.container}>
                     <Form style={styles.form}>
                         <Label style={styles.title}>{i18n.t('ManageGrids.Header')}</Label>

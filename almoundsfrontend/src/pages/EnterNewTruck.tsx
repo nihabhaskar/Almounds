@@ -471,7 +471,7 @@ export default function TruckInfo(props) {
 
     return (
         <View style={{flex: 1}}>
-            <Header {...props} name={i18n.t('EnterNewTruck.EnterNewLoad')} type="md-menu"/>
+            <Header {...props} name={i18n.t('EnterNewTruck.EnterNewLoad')} type="menu"/>
             <KeyboardAwareScrollView
                 style={{ backgroundColor: '#ffffff' }}
                 resetScrollToCoords={{ x: 0, y: 0 }}

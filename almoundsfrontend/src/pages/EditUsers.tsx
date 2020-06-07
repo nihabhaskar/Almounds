@@ -124,7 +124,7 @@ export default function EditUsers(props) {
         return <AppLoading/>; 
     }return (
         <View style={styles.topview}>
-            <Header {...props} name={i18n.t('EditUsers.Header')} type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t('EditUsers.Header')} type="arrow-left"/>
             <SearchBar inputStyle={styles.text} value={search} placeholder={i18n.t('EditUsers.Search')} onChangeText={(text) => updateFilter(text)} />
             <ScrollView refreshControl={
                     <RefreshControl 

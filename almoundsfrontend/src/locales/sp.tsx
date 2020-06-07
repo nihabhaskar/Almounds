@@ -575,5 +575,19 @@ export default {
         NewFieldSub: 'Ingrese el nombre del campo que se agregará.',
         NewH: 'Ingrese Nuevo Controlador',
         NewHSub: 'Ingrese el nombre del controlador que se agregará.',
+    },
+    Key: {
+        Key: 'Clave',
+        Full: 'Completo',
+        Empty: 'Vacío',
+        Invalid: 'Inexistente/Inválido',
+        Elevators: 'Ascensores',
+        CurrentLoc: 'Ubicación Actual',
+        CurrentElev: 'Ascensor Actual',
+        NotEmpty: 'No está vacío',
+        Enabled: 'Habilitado',
+        Disabled: 'Discapacitados'
+
+
     }
 }

@@ -218,7 +218,7 @@ export default function ViewAllAssignments(props) {
     } else {
         return (
             <View style={styles.topview}>
-                <Header {...props} name={i18n.t('AllAssignments.ViewAll')} type="md-menu"/>
+                <Header {...props} name={i18n.t('AllAssignments.ViewAll')} type="menu"/>
                 <SearchBar placeholder={i18n.t('AllAssignments.Search')} inputStyle={styles.text} value={search} onChangeText={(text) => updateFilter(text)} />
                 <View style={styles.listview}>
                     <ScrollView refreshControl={

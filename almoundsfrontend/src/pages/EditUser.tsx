@@ -436,7 +436,7 @@ export default function EditUser(props) {
         return <AppLoading/>; 
     }return (
         <View style={styles.topview}>
-            <Header {...props} name={i18n.t("EditUser.Header")} type="md-arrow-round-back"/>
+            <Header {...props} name={i18n.t("EditUser.Header")} type="arrow-left"/>
             <KeyboardAwareScrollView
                 style={styles.keyboardscroll}
                 resetScrollToCoords={{ x: 0, y: 0 }}

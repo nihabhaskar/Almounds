@@ -530,7 +530,7 @@ export default function MoveElevator(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('MoveElevator.Move')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('MoveElevator.Move')} type="arrow-left" grid={true} move={true}/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={

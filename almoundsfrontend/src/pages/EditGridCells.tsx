@@ -432,7 +432,7 @@ export default function EditGridCells(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('EditGridCells.Header')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('EditGridCells.Header')} type="arrow-left" grid={true} edit={true}/>
                 <SafeAreaView style={{flex: 1}}>
                     <ScrollView style={{flex: .9}} stickyHeaderIndices={[1]}>
                         <View style={styles.container6}>

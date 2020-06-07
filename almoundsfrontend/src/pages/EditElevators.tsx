@@ -386,7 +386,7 @@ export default function EditElevators(props) {
     } else {
         return (   
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('EditElevators.Header')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('EditElevators.Header')} type="arrow-left"/>
                 <View style={styles.container}>
                     <Spinner
                         visible={spinner}

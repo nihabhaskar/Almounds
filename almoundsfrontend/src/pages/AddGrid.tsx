@@ -482,7 +482,7 @@ export default function AddGrid(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t("AddGrid.Header")} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t("AddGrid.Header")} type="arrow-left"/>
                 <KeyboardAwareScrollView 
                     style={{ backgroundColor: '#ffffff' }}
                     resetScrollToCoords={{ x: 0, y: 0 }}

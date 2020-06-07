@@ -444,7 +444,7 @@ export default function UserSettings(props) {
     } else {
         return (
         <View style={{flex: 1}}>
-            <Header {...props} name={i18n.t('UserSettings.Header')} type="md-menu"/>
+            <Header {...props} name={i18n.t('UserSettings.Header')} type="menu"/>
             <KeyboardAwareScrollView
                 style={styles.keyboardscroll}
                 resetScrollToCoords={{ x: 0, y: 0 }}

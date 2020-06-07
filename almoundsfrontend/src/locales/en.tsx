@@ -24,7 +24,7 @@ export default {
         To: " to ",
         Success: "Success",
         Title: "Pick the grid and the cell you would like to add elevator SR-",
-        ConfrimCreation: "Confrim Elevator Creation",
+        ConfrimCreation: "Confirm Elevator Creation",
         Adding: "Adding...",
         GridSelection: "Grid Selection"
     },
@@ -581,5 +581,19 @@ export default {
         NewFieldSub: 'Enter the name of the field to be added.',
         NewH: 'Enter New Handler',
         NewHSub: 'Enter the name of the handler to be added.',
+    },
+    Key: {
+        Key: 'Key',
+        Full: 'Full',
+        Empty: 'Empty',
+        Invalid: 'Nonexistent/Invalid',
+        Elevators: 'Elevators',
+        CurrentLoc: 'Current Location',
+        CurrentElev: 'Current Elevator',
+        NotEmpty: 'Not empty',
+        Enabled: 'Enabled',
+        Disabled: 'Disabled'
+
+
     }
 }

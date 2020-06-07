@@ -525,7 +525,7 @@ export default function AddElevator(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('AddElevator.Header')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('AddElevator.Header')} type="arrow-left" grid={true}/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={

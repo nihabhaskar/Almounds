@@ -558,7 +558,7 @@ export default function EditGrid(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t("EditGrid.Header")} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t("EditGrid.Header")} type="arrow-left"/>
                 <View style={styles.container}>
                     <Form style={styles.form}>
                         <Label style={styles.titleLabel}>{i18n.t("EditGrid.Edit")}{gridName}{i18n.t("EditGrid.GridS")}</Label>

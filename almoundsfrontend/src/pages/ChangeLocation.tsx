@@ -502,7 +502,7 @@ export default function ChangeLocation(props) {
     } else {
         return (
             <View style={{flex: 1}}>
-                <Header {...props} name={i18n.t('ChangeLocation.ChangeLocation')} type="md-arrow-round-back"/>
+                <Header {...props} name={i18n.t('ChangeLocation.ChangeLocation')} type="arrow-left" grid={true} manual={true}/>
                 <SafeAreaView style={{flex:1}}>
                     <ScrollView
                         refreshControl={
