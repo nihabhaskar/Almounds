@@ -62,8 +62,13 @@ def distanceFromElevator(cellList: List[Grid_Cell]):
             # will need to replace .x and .y calls with CELL MODEL CALLS
             # need to abs here?
             gridCell = Grid_Cell.find_grid_cell_by_id(e.grid_cell)
-            dist = abs(pow((gridCell.row - cell.row), 2) + pow((gridCell.col -
-                       cell.col), 2))
+
+            if (gridCell.grid == cell.grid):
+                dist = abs(pow((gridCell.row - cell.row), 2) + pow((gridCell.col -
+                    cell.col), 2))
+            else:
+                dist = float(inf)
+
             if dist < minDist:
                 minDist = dist
                 currEl = e
@@ -136,7 +141,8 @@ def distToCell(currCell: Grid_Cell):
     for eCell in empty_cells:  # X AND Y will be cell MODEL calls
         minDist = abs(pow((currCell.row - eCell.row), 2) + pow((currCell.col
                       - eCell.col), 2))
-        heapq.heappush(alECells, (minDist, eCell))
+        if (eCell.grid == currCell.grid):
+            heapq.heappush(alECells, (minDist, eCell))
 
     return alECells
 

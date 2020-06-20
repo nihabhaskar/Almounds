@@ -131,7 +131,7 @@ export default function LoadInfo(props) {
 
     // Information from the cell object to be initialized
     const [fullness, setFullness] = useState((cell.fullness * 25) + "%");
-    const [shellType, setShellType] = useState(cell.inshell ? (i18n.t('LoadInfo.Outshell')) : (i18n.t('LoadInfo.Inshell')));
+    const [shellType, setShellType] = useState(cell.inshell ? (i18n.t('LoadInfo.Inshell')) : (i18n.t('LoadInfo.Outshell')));
     const [handler, setHandler] = useState(cell.curr_handler);
     const [almondType, setAlmondType] = useState(cell.curr_almond);
     const [field, setField] = useState(cell.curr_field);
@@ -173,7 +173,7 @@ export default function LoadInfo(props) {
                 setField(response.data.grid_cell.curr_field);
                 setGrower(response.data.grid_cell.curr_grower);
                 setPile((response.data.grid_cell.col > 8) ? ((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col) + response.data.grid_cell.row)) : ((String.fromCharCode("A".charCodeAt(0) + response.data.grid_cell.col - 1)) + response.data.grid_cell.row));
-                setShellType(response.data.grid_cell.inshell ? (i18n.t('LoadInfo.Outshell')) : (i18n.t('LoadInfo.Inshell')));
+                setShellType(response.data.grid_cell.inshell ? (i18n.t('LoadInfo.Inshell')) : (i18n.t('LoadInfo.Outshell')));
                 setFullness(response.data.grid_cell.fullness * 25 + "%");
             })
             .catch( function(error) {

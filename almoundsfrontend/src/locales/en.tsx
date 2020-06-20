@@ -160,7 +160,7 @@ export default {
         GridL: 'Grid Location:',
         GridC: 'Grid Cell:',
         Grower: 'Grower',
-        Variety: 'Grower',
+        Variety: 'Variety',
         None: 'None',
         Confirm: 'Confirm Dropoff',
         Unassign: 'Unassign Load',
